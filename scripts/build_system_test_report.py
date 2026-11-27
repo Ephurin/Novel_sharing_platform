@@ -7,14 +7,24 @@ optionally, the SRS evidence of baseline runs on main. Every Evaluation cell com
 Pass only when every run passed, Fail when any run failed (a mismatch between runs is reported as
 unstable), N/A with the reason when a case could not be executed.
 
+The 12 template sheets keep the course layout (columns B…AC); columns AD…AG add the test type, SRS
+reference, Fail cause group and an evidence link. Extra sheets (scripts/system_test_report_extras.py):
+Dashboard, Unit_Tests, UI_Acceptance, Defects and Traceability. Counts are written as values, so viewers
+that do not recalculate formulas still show them. Every Fail must be classified in --causes; otherwise the
+workbook is still written but the builder exits 1.
+
 Usage:
-  python scripts/build_system_test_report.py --manifest docs/development/PR73-REVIEW-R3/pr73-head/manifest.json \
-      --baseline <main srs-1 evidence.json> <main srs-2 evidence.json> --out docs/development/PR73-REVIEW-R3/system-test-report.xlsx
+  python scripts/build_system_test_report.py --manifest <evidence>/main-head/manifest.json \
+      --unit-summary <evidence>/unit/summary.json --acceptance <evidence>/ci-acceptance \
+      --causes <evidence>/fail-causes.json --out <evidence>/system-test-report.xlsx
+Optional: --baseline <srs evidence.json>... and --browser-baseline <folder> compare with runs on main.
 """
 
 import argparse
 import json
 import os
+import re
+import sys
 from typing import Any, Dict, List, Optional, Tuple
 
 from openpyxl import Workbook
@@ -22,6 +32,9 @@ from openpyxl.formatting.rule import CellIsRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import system_test_report_extras as extras  # noqa: E402  (Dashboard, Unit_Tests, UI_Acceptance, Defects, Traceability)
 
 PR_LABEL = "PR #73"  # set from --pr-label
 
@@ -36,6 +49,42 @@ COLUMNS = [("B", "C", "Test ID"), ("D", "G", "Test Objective"), ("H", "L", "Test
 
 ALL_COMBOS = "375/390/1440 px × sáng/tối"
 SMOKE_NOTE = f"Chạy trên trình duyệt Edge thật ({ALL_COMBOS}), 2 lượt"
+
+# Columns added after AC: (column, header, width).
+EXTRA_COLUMNS = [("AD", "Loại test", 11), ("AE", "Tham chiếu SRS", 14), ("AF", "Nhóm nguyên nhân Fail", 16), ("AG", "Bằng chứng", 24)]
+ROWS_OUT: List[Dict[str, Any]] = []  # every template row as built, for the Dashboard, Defects and Traceability sheets
+
+# Classification of every Fail of this run, written after reading its log (cause ∈ the four groups of the skill:
+# Lỗi sản phẩm, Script test cũ, Môi trường, Chưa triển khai). A Fail missing here shows as "Chưa phân loại" and
+# makes the builder exit non-zero, so nothing ships unclassified.
+CAUSES: Dict[str, Dict[str, str]] = {}
+
+
+def test_type(source: Tuple, section: str) -> str:
+    kind = source[0]
+    if kind == "srs":
+        return "API"
+    if kind == "smoke":
+        return "Giao diện" if section != "Luồng" else "Luồng"
+    if kind in ("social", "discovery"):
+        return "Luồng"
+    if kind == "step":
+        return "Unit/Tĩnh"
+    return {"Giao diện": "Giao diện", "Luồng": "Luồng"}.get(section, "API")
+
+
+def evidence_target(source: Tuple, ev: "Evidence") -> Optional[str]:
+    """Relative link from the workbook folder to the file that proves this row (runner evidence or step log)."""
+    kind = source[0]
+    step = {"srs": "srs_acceptance_1", "smoke": "smoke_matrix_1", "social": "social_run_1", "discovery": "discovery_run_1"}.get(kind)
+    root = ev.evidence_root
+    if step:
+        path = os.path.join(root, "runner-evidence", f"{step}.json")
+    elif kind == "step":
+        path = os.path.join(root, "logs", f"{source[1]}.log")
+    else:
+        return None
+    return os.path.relpath(path, ev.workbook_dir).replace("\\", "/") if os.path.exists(path) else None
 
 # Each row: (id, objective, steps, expected, input data, source).
 # source: ("srs", "TC-..") | ("smoke", role, step_prefix) | ("social", key) | ("discovery", key)
@@ -60,11 +109,13 @@ FEATURES: List[Dict[str, Any]] = [
                 ("AUTH_09", "Tài khoản bị khoá (TC-AUTH-08)", "1. Admin khoá tài khoản\n2. Đăng nhập\n3. Admin mở khoá", "Đăng nhập bị từ chối với AUTH_004", "lý do khoá: SRS acceptance", ("srs", "TC-AUTH-08")),
                 ("AUTH_10", "Refresh token (TC-AUTH-10)", "1. Đăng nhập\n2. Gọi /auth/refresh-token bằng cookie", "Cookie Max-Age 7 ngày; trả access token mới", "tài khoản riêng srs_refresh_*", ("srs", "TC-AUTH-10")),
                 ("AUTH_11", "Phân quyền API admin (TC-AUTH-11)", "Độc giả gọi GET /admin/users", "403 AUTH_008", "reader04", ("srs", "TC-AUTH-11")),
+                ("AUTH_15", "Mã xác nhận email sai (TC-AUTH-14)", "1. Đăng ký\n2. Nhập mã 8 số sai\n3. Thử đăng nhập", "Mã sai bị từ chối; chưa tạo tài khoản; đăng nhập 401", "mã 00000000 (khác mã trong hộp thư thử)", ("srs", "TC-AUTH-14")),
+                ("AUTH_16", "Huỷ phiên đăng ký (TC-AUTH-15)", "1. Đăng ký\n2. Client khác gọi huỷ\n3. Trình duyệt gốc huỷ\n4. Dùng mã cũ", "Client khác bị chặn AUTH_EMAIL_BROWSER; trình duyệt gốc huỷ được; mã cũ bị từ chối", "mã thật từ hộp thư thử Mailpit", ("srs", "TC-AUTH-15")),
             ]),
             ("Luồng", [
-                ("AUTH_12", "Chuyển trang sau đăng nhập theo vai trò (TC-AUTH-09)", "Đăng nhập lần lượt độc giả, tác giả, admin", "Độc giả → /reader, tác giả → /author, admin → /admin", SMOKE_NOTE, ("smoke", "*", "login")),
-                ("AUTH_13", "Đăng xuất (TC-AUTH-12)", "Mở menu tài khoản → Đăng xuất", "Về /login, token bị xoá", SMOKE_NOTE, ("smoke", "*", "logout")),
-                ("AUTH_14", "Đăng nhập Google/Facebook (TC-AUTH-13)", "—", "Tạo tài khoản READER qua OAuth", "—", ("na", "Chưa triển khai: màn đăng nhập ghi rõ OAuth chưa được nối.")),
+                ("AUTH_12", "Chuyển trang sau đăng nhập theo vai trò (TC-AUTH-09)", "Đăng nhập lần lượt độc giả, tác giả, admin", "Độc giả → / (trang chủ), tác giả → /sang-tac, admin → /quan-tri", SMOKE_NOTE, ("smoke", "*", "login")),
+                ("AUTH_13", "Đăng xuất (TC-AUTH-12)", "Mở menu tài khoản → Đăng xuất", "Về /dang-nhap, token bị xoá khỏi localStorage và sessionStorage", SMOKE_NOTE, ("smoke", "*", "logout")),
+                ("AUTH_14", "Đăng nhập Google/Facebook (TC-AUTH-13)", "—", "Tạo tài khoản READER qua OAuth", "—", ("na", "Không chạy được ở local: Google đã có code và test backend google-login.postgres.test.ts nhưng cần Google OAuth client thật; Facebook chưa triển khai.")),
             ]),
         ],
     },
@@ -76,8 +127,8 @@ FEATURES: List[Dict[str, Any]] = [
                 ("READ_01", "Màn đọc chương với nền Sepia (TC-READ-01, TC-READ-03)", "1. Lưu tuỳ chỉnh nền Sepia\n2. Mở chương", "Có bảng tuỳ chỉnh; chữ chương tương phản ≥ 4,5:1; nút tăng/giảm nằm trong ô số", SMOKE_NOTE, ("smoke", "reader", "chapter-prose-sepia")),
                 ("READ_02", "Màn đọc chương với nền Tối", "1. Lưu nền Tối\n2. Mở chương", "Chữ chương tương phản ≥ 4,5:1, không tràn ngang", SMOKE_NOTE, ("smoke", "reader", "chapter-prose-dark")),
                 ("READ_03", "Màn đọc chương với nền Sáng", "1. Lưu nền Sáng\n2. Mở chương", "Chữ chương tương phản ≥ 4,5:1, không tràn ngang", SMOKE_NOTE, ("smoke", "reader", "chapter-prose-light")),
-                ("READ_04", "Màn chi tiết truyện của độc giả", "Mở /reader/novels/:id", "Hiển thị tiêu đề, nút thích/thêm thư viện; không lỗi", SMOKE_NOTE, ("smoke", "reader", "novel-detail")),
-                ("READ_05", "Màn đọc chương công khai cho khách", "Mở /public/chapters/:id khi chưa đăng nhập", "Nội dung chương đọc được, tương phản ≥ 4,5:1", SMOKE_NOTE, ("smoke", "guest", "public-chapter")),
+                ("READ_04", "Màn chi tiết truyện của độc giả", "Mở /truyen/<slug>", "Hiển thị tiêu đề, nút Theo dõi truyện; không lỗi", SMOKE_NOTE, ("smoke", "reader", "novel-detail")),
+                ("READ_05", "Màn đọc chương công khai cho khách", "Mở /truyen/<slug>/chuong/<slug> khi chưa đăng nhập", "Nội dung chương đọc được, tương phản ≥ 4,5:1", SMOKE_NOTE, ("smoke", "guest", "public-chapter")),
             ]),
             ("Chức năng", [
                 ("READ_06", "Tìm theo từ khoá (TC-READ-05)", "Gọi tìm kiếm q=Ashenhold", "Trả đúng truyện", "q: Ashenhold", ("srs", "TC-READ-05")),
@@ -88,12 +139,13 @@ FEATURES: List[Dict[str, Any]] = [
                 ("READ_11", "Lịch sử đọc cần đăng nhập (TC-READ-10)", "Khách gọi GET lịch sử", "401", "không có token", ("srs", "TC-READ-10")),
                 ("READ_12", "Tốc độ trang đọc chương (TC-READ-13)", "Đo 5 lần tải chương", "Mỗi lần < 2 giây (local)", "chương 1 Ashenhold", ("srs", "TC-READ-13")),
                 ("READ_13", "Tuỳ chỉnh đọc theo từng người (TC-READ-14)", "reader04 lưu cỡ chữ 22; reader05 đọc tuỳ chỉnh", "reader05 không nhận thiết lập của reader04", "fontSize 22, SEPIA", ("srs", "TC-READ-14")),
+                ("READ_20", "Đánh dấu theo dòng (TC-READ-15)", "1. Lưu đánh dấu (đoạn 2, vị trí 10–42, trích đoạn)\n2. Liệt kê\n3. Độc giả khác liệt kê\n4. Gửi vị trí kết thúc < bắt đầu\n5. Xoá", "Lưu và liệt kê được; người khác không thấy; vị trí sai 400; xoá 204", "startOffset 10, endOffset 42", ("srs", "TC-READ-15")),
             ]),
             ("Luồng", [
                 ("READ_14", "Đổi tuỳ chỉnh, lưu, tải lại (TC-READ-02)", "1. Chọn Serif, cỡ 20, Sepia, giãn dòng 1.9\n2. Lưu\n3. Tải lại trang", "Giá trị giữ nguyên trong giao diện và DB", "Georgia, 20, SEPIA, 1.9", ("social", "interact_e")),
-                ("READ_15", "Khám phá → đọc → lịch sử (TC-READ-09)", "Tìm truyện, đọc chương, mở lịch sử, đọc tiếp", "Lịch sử ghi đúng chương, Đọc tiếp mở đúng chương", "reader04, Ashenhold", ("discovery", "reader_f")),
-                ("READ_16", "Đọc tiếp từ lịch sử", "Bấm Đọc tiếp trong lịch sử", "Mở đúng chương cuối đã đọc", "reader04", ("discovery", "reader_g")),
-                ("READ_17", "Thêm và bỏ truyện khỏi thư viện (TC-READ-11)", "Thêm truyện → mở thư viện → bỏ truyện", "Có rồi không còn bản ghi bookmark", "reader04, Ashenhold", ("discovery", "reader_h")),
+                ("READ_15", "Đọc chương ghi lịch sử (TC-READ-09)", "Mở chương từ trang truyện; trang tự đồng bộ vị trí đọc", "PUT /reading/history/me 200; DB reading_histories đúng chương", "reader04, Ashenhold", ("discovery", "reader_f")),
+                ("READ_16", "Đọc tiếp từ lịch sử", "Menu tài khoản → Lịch sử đọc → tải lại → bấm Đọc tiếp", "Lịch sử còn sau khi tải lại; mở đúng chương cuối đã đọc", "reader04", ("discovery", "reader_g")),
+                ("READ_17", "Bỏ truyện khỏi thư viện (TC-READ-11)", "Thư viện → Tùy chọn khác → Bỏ theo dõi → tải lại", "Truyện biến mất khỏi danh sách và DB; lịch sử đọc vẫn giữ", "reader04, Ashenhold", ("discovery", "reader_h")),
                 ("READ_18", "Lưu tuỳ chỉnh thất bại (TC-READ-04)", "—", "Báo cấu hình chưa đồng bộ", "—", ("na", "Chưa tự động hoá: cần giả lập lỗi máy chủ khi lưu.")),
                 ("READ_19", "Redis cache và worker đồng bộ (TC-READ-12)", "—", "Có cache và worker", "—", ("na", "Chưa triển khai: stack không có Redis.")),
             ]),
@@ -115,17 +167,21 @@ FEATURES: List[Dict[str, Any]] = [
                 ("SOC_07", "Thích / thích trùng / bỏ thích (TC-SOC-09)", "Like, like lại, bỏ like", "likesCount +1; trùng 409; bỏ like −1", "reader05, Ashenhold", ("srs", "TC-SOC-09")),
                 ("SOC_08", "Theo dõi tác giả (TC-SOC-11)", "reader05 theo dõi reader03", "Có bản ghi follows, số người theo dõi tăng", "reader05 → reader03", ("srs", "TC-SOC-11")),
                 ("SOC_09", "Thông báo chương mới cho người theo dõi (TC-SOC-12)", "Tác giả xuất bản chương mới; đọc thông báo của reader05", "reader05 nhận thông báo Unread", "chương 'Chương sạch'", ("srs", "TC-SOC-12")),
+                ("SOC_19", "Trả lời bình luận, bày tỏ cảm xúc (TC-SOC-15)", "1. reader05 trả lời bình luận\n2. Khách xem luồng trả lời\n3. reader05 LIKE\n4. Khách LIKE", "Trả lời 201 và hiện trong luồng; LIKE 200; khách 401", "bình luận của TC-SOC-08", ("srs", "TC-SOC-15")),
+                ("SOC_20", "Đánh giá truyện (TC-SOC-16)", "1. reader05 chấm 8 điểm kèm nhận xét\n2. Chấm 11 điểm\n3. Tác giả, khách chấm\n4. Xoá đánh giá", "Đánh giá hiện trong danh sách; 11 điểm 400; tác giả 403, khách 401; xoá được", "score 8, review 'Đánh giá SRS *'", ("srs", "TC-SOC-16")),
+                ("SOC_21", "Chuông thông báo truyện (TC-SOC-17)", "1. reader05 theo dõi truyện, bật thông báo\n2. Tác giả đăng chương mới", "Đúng 1 thông báo cho chương đó (không trùng với thông báo theo dõi tác giả)", "truyện của TC-NOV-15", ("srs", "TC-SOC-17")),
+                ("SOC_22", "Diễn đàn thảo luận (TC-SOC-18)", "1. Khách đăng chủ đề\n2. reader04 tạo chủ đề\n3. reader05 bình luận, thích, sửa chủ đề", "Khách 401; tạo được; bình luận, thích được; sửa chủ đề người khác bị 403", "danh mục đầu tiên của diễn đàn", ("srs", "TC-SOC-18")),
             ]),
             ("Luồng", [
-                ("SOC_10", "Thích và bỏ thích trên giao diện", "Bấm Thích, rồi Bỏ thích", "Phản hồi 200; DB có rồi không còn bản ghi like", "reader04", ("social", "interact_b")),
-                ("SOC_11", "Bỏ thích trên giao diện", "Bấm Bỏ thích", "DB không còn bản ghi like", "reader04", ("social", "interact_c")),
-                ("SOC_12", "Theo dõi và bỏ theo dõi trên giao diện", "Bấm Theo dõi tác giả, rồi Bỏ theo dõi", "DB có rồi không còn bản ghi follows", "reader04 → tác giả", ("social", "interact_d")),
+                ("SOC_10", "Thích truyện trên giao diện", "Mở trang truyện, tìm nút Thích", "Có nút Thích; bấm thì DB có bản ghi like", "reader04", ("social", "interact_b")),
+                ("SOC_11", "Bỏ thích truyện trên giao diện", "Bấm Bỏ thích", "DB không còn bản ghi like", "reader04", ("social", "interact_c")),
+                ("SOC_12", "Theo dõi và bỏ theo dõi tác giả trên giao diện", "Trang tác giả → Theo dõi → Đang theo dõi (bỏ)", "DB có rồi không còn bản ghi follows", "reader04 → tác giả", ("social", "interact_d")),
                 ("SOC_13", "Sửa bình luận của mình (TC-SOC-05)", "Bấm Sửa → nhập nội dung → Lưu bình luận → tải lại", "Nội dung mới hiển thị, nội dung cũ biến mất", "E2E updated comment", ("social", "interact_g")),
                 ("SOC_14", "Xoá bình luận của mình (TC-SOC-05)", "Bấm Xóa → Xác nhận xóa → tải lại", "Bình luận biến mất; DB ghi DELETED", "comment vừa tạo", ("social", "interact_h")),
-                ("SOC_15", "Thêm truyện vào kệ sách (TC-SOC-10)", "Bấm Thêm vào thư viện", "Có bản ghi bookmarks, thông báo thành công", "reader04", ("discovery", "reader_c")),
-                ("SOC_16", "Bình luận inline theo đoạn (TC-SOC-08)", "—", "Lưu và hiển thị đúng đoạn", "—", ("na", "Chưa triển khai: chỉ có bình luận theo chương và truyện.")),
+                ("SOC_15", "Thêm truyện vào kệ sách (TC-SOC-10)", "Trang truyện → nút trái tim Theo dõi truyện", "PUT /novels/:id/follow 200; có bản ghi bookmarks; nút chuyển trạng thái", "reader04", ("discovery", "reader_c")),
+                ("SOC_16", "Bình luận inline theo đoạn (TC-SOC-08)", "1. Bình luận ở đoạn 3\n2. Xem bình luận đoạn 3 và đoạn 7", "Có ở đoạn 3, không có ở đoạn 7; paragraphOffset = 3", "paragraphOffset 3", ("srs", "TC-SOC-08")),
                 ("SOC_17", "Push FCM (TC-SOC-13)", "—", "Thiết bị nhận push", "—", ("na", "Không chạy được: môi trường local không có FCM.")),
-                ("SOC_18", "Tác giả không có người theo dõi (TC-SOC-14)", "—", "Không tạo thông báo", "—", ("na", "Không áp dụng: chưa có thông báo cho người theo dõi (xem SOC_09).")),
+                ("SOC_18", "Tác giả không có người theo dõi (TC-SOC-14)", "Tác giả mới (không người theo dõi) xuất bản truyện và chương", "Không có sự kiện NEW_CHAPTER nào cho chương đó", "tài khoản tác giả thứ hai trong DB tạm", ("srs", "TC-SOC-14")),
             ]),
         ],
     },
@@ -134,8 +190,8 @@ FEATURES: List[Dict[str, Any]] = [
         "precondition": "Precond: Tác giả reader03 đã đăng nhập; có rule lọc từ khoá kiểm thử; admin reader02 để duyệt.",
         "sections": [
             ("Giao diện", [
-                ("NOV_01", "Màn quản lý truyện của tác giả", "Mở /author/novels/:id", "Hiển thị đúng truyện, không lỗi, không tràn ngang", SMOKE_NOTE, ("smoke", "author", "novel-workspace")),
-                ("NOV_02", "Trình soạn thảo (IDE)", "Mở /author/ide?novelId=...", "Có vùng soạn thảo, không lỗi", SMOKE_NOTE, ("smoke", "author", "writing-ide")),
+                ("NOV_01", "Màn quản lý truyện của tác giả", "Mở /sang-tac/tac-pham/<slug>", "Hiển thị đúng truyện, không lỗi, không tràn ngang", SMOKE_NOTE, ("smoke", "author", "novel-workspace")),
+                ("NOV_02", "Trình soạn thảo (IDE)", "Mở /sang-tac/viet?tac-pham=<slug>", "Có vùng soạn thảo, không lỗi", SMOKE_NOTE, ("smoke", "author", "writing-ide")),
             ]),
             ("Chức năng", [
                 ("NOV_03", "Tạo truyện (TC-NOV-01)", "Gửi tạo truyện hợp lệ", "Trạng thái DRAFT", "tiêu đề SRS Novel *, tóm tắt > 500 ký tự", ("srs", "TC-NOV-01")),
@@ -153,7 +209,8 @@ FEATURES: List[Dict[str, Any]] = [
                 ("NOV_13", "Admin duyệt chương (TC-NOV-09)", "Admin resolve APPROVED", "PUBLISHED", "decision APPROVED", ("srs", "TC-NOV-09")),
                 ("NOV_14", "Admin từ chối chương (TC-NOV-10)", "Admin resolve REJECTED kèm lý do", "Chương không công khai; tác giả nhận lý do", "lý do 'Lý do SRS *'", ("srs", "TC-NOV-10")),
                 ("NOV_15", "Khách mở chương VIP (TC-NOV-12)", "Khách gọi đọc chương VIP", "Không nhận nội dung (402)", "chương VIP 50 xu", ("srs", "TC-NOV-12")),
-                ("NOV_16", "Nhân vật/timeline (TC-NOV-11)", "—", "Lưu kèm nguồn; người không sở hữu bị chặn", "—", ("na", "Không chạy: thuộc luồng Writing Copilot, ngoài phạm vi lần kiểm thử này.")),
+                ("NOV_16", "Nhân vật/timeline (TC-NOV-11)", "1. Tác giả tạo nhân vật và mốc timeline\n2. Tác giả khác xem, sửa\n3. Độc giả xem", "Lưu kèm nguồn AUTHOR_MANUAL; tác giả khác 403 CONTENT_005; độc giả 403", "nhân vật SUPPORTING, mốc thứ tự 1", ("srs", "TC-NOV-11")),
+                ("NOV_17", "Xuất bản lần đầu chờ Admin duyệt (TC-NOV-15)", "1. Tạo truyện + 2 chương, gửi xuất bản\n2. Khách mở truyện\n3. Admin duyệt\n4. Khách mở lại", "PENDING_MODERATION; khách 404 trước khi duyệt, 200 sau khi duyệt", "truyện 'SRS Approval *'", ("srs", "TC-NOV-15")),
             ]),
         ],
     },
@@ -220,8 +277,9 @@ FEATURES: List[Dict[str, Any]] = [
             ("Luồng", [
                 ("ADM_07", "Gỡ mềm truyện đang công khai (TC-ADM-03)", "Khách/tác giả đọc truyện và chương → DELETE có confirm và lý do → đọc lại", "Truyện và chương có deleted_at; khách và tác giả nhận 404; mất khỏi danh sách công khai và admin; tác giả nhận 'Truyện đã bị gỡ bởi Admin'", "truyện SRS Pipeline đã công khai, reason 'Gỡ truyện SRS *'", ("srs", "TC-ADM-03")),
                 ("ADM_08", "Bản nháp của truyện bị gỡ (TC-ADM-08)", "Kiểm tra draft_chapters trong Mongo sau khi gỡ", "deletedAt được đặt cho mọi bản nháp", "các bản nháp của truyện SRS Pipeline", ("srs", "TC-ADM-08")),
-                ("ADM_09", "Khôi phục truyện (TC-ADM-06)", "POST /admin/novels/:id/restore → đọc lại như trước khi gỡ", "Khách/tác giả đọc lại được như trước; số bản nháp còn hiệu lực như trước khi gỡ", "reason 'SRS acceptance'", ("srs", "TC-ADM-06")),
-                ("ADM_10", "Hộp thoại cảnh báo trước khi gỡ (TC-ADM-07)", "—", "Có cảnh báo", "—", ("na", "Chưa tự động hoá: cần kịch bản trình duyệt cho màn admin mới của PR #74.")),
+                ("ADM_09", "Khôi phục truyện (TC-ADM-06)", "Admin thứ hai gọi POST /admin/novels/:id/restore → đọc lại như trước khi gỡ", "Khách/tác giả đọc lại được như trước; số bản nháp còn hiệu lực như trước khi gỡ", "admin thứ hai (main cấm tự đảo quyết định)", ("srs", "TC-ADM-06")),
+                ("ADM_10", "Hộp thoại cảnh báo trước khi gỡ (TC-ADM-07)", "—", "Có cảnh báo", "—", ("na", "Chưa tự động hoá trong bộ này: cần kịch bản trình duyệt cho màn admin.")),
+                ("ADM_11", "Kháng nghị khoá tài khoản (TC-ADM-09)", "1. Admin khoá tài khoản\n2. Người dùng mở phiên kháng nghị, gửi kháng nghị (ngắn, đúng, trùng)\n3. Admin khoá tự xử; admin khác chấp nhận\n4. Đăng nhập lại", "Ngắn 400; gửi 201; trùng 409; vào hàng đợi; tự xử 403; admin khác chấp nhận 200; đăng nhập 200", "tài khoản srs_appeal_*", ("srs", "TC-ADM-09")),
             ]),
         ],
     },
@@ -244,19 +302,19 @@ FEATURES: List[Dict[str, Any]] = [
         "precondition": f"Precond: Web production build trên môi trường tạm; trình duyệt Edge headless; {ALL_COMBOS}.",
         "sections": [
             ("Giao diện", [
-                ("UI_01", "Thư viện công khai cho khách (TC-UI-01)", "Mở /public khi chưa đăng nhập", "Navbar khách, không có phiên, không tràn ngang", SMOKE_NOTE, ("smoke", "guest", "public-library")),
-                ("UI_02", "Hồ sơ tác giả từ trang truyện công khai", "Từ /public/novels/:id bấm tên tác giả", "Mở /authors/:id, nút Đăng nhập để theo dõi, link về /public, tên không bị ảnh bìa che", SMOKE_NOTE, ("smoke", "guest", "author-from-public-novel")),
-                ("UI_03", "Hồ sơ tác giả sau khi tải lại", "Tải lại /authors/:id", "Vẫn hiển thị cho khách, không chuyển về /login", SMOKE_NOTE, ("smoke", "guest", "author-after-reload")),
-                ("UI_04", "Hồ sơ tác giả mở trực tiếp bằng URL", "Mở /authors/:id trên trình duyệt chưa có token", "Hiển thị cho khách", SMOKE_NOTE, ("smoke", "guest", "author-direct-url")),
-                ("UI_05", "Hồ sơ tác giả khi độc giả đã đăng nhập", "reader04 mở /authors/:id", "Có nút Theo dõi, không có nút đăng nhập", SMOKE_NOTE, ("smoke", "reader", "author-profile")),
-                ("UI_06", "Hồ sơ của chính tác giả", "reader03 mở /authors/<mình>", "Có nút Chỉnh sửa hồ sơ", SMOKE_NOTE, ("smoke", "author", "own-public-profile")),
-                ("UI_07", "Navbar độc giả (TC-UI-06)", "Đăng nhập reader04", "Khám phá · Thư viện · Lịch sử đọc · Ví xu", SMOKE_NOTE, ("smoke", "reader", "navigation")),
+                ("UI_01", "Danh sách truyện công khai cho khách (TC-UI-01)", "Mở /danh-sach khi chưa đăng nhập", "Navbar khách, không có phiên, không tràn ngang", SMOKE_NOTE, ("smoke", "guest", "public-library")),
+                ("UI_02", "Hồ sơ tác giả từ trang truyện công khai", "Từ /truyen/<slug> bấm tên tác giả", "Mở /tac-gia/<khoá>, nút Đăng nhập để theo dõi, tác phẩm trỏ tới /truyen/, tên không bị ảnh bìa che", SMOKE_NOTE, ("smoke", "guest", "author-from-public-novel")),
+                ("UI_03", "Hồ sơ tác giả sau khi tải lại", "Tải lại /tac-gia/<khoá>", "Vẫn hiển thị cho khách, không chuyển về trang đăng nhập", SMOKE_NOTE, ("smoke", "guest", "author-after-reload")),
+                ("UI_04", "Hồ sơ tác giả mở trực tiếp bằng URL", "Mở /tac-gia/<khoá> trên trình duyệt chưa có token", "Hiển thị cho khách", SMOKE_NOTE, ("smoke", "guest", "author-direct-url")),
+                ("UI_05", "Hồ sơ tác giả khi độc giả đã đăng nhập", "reader04 mở /tac-gia/<khoá>", "Có nút Theo dõi, không có nút đăng nhập", SMOKE_NOTE, ("smoke", "reader", "author-profile")),
+                ("UI_06", "Hồ sơ của chính tác giả", "reader03 mở trang tác giả của mình", "Có nút Chỉnh sửa hồ sơ", SMOKE_NOTE, ("smoke", "author", "own-public-profile")),
+                ("UI_07", "Navbar độc giả (TC-UI-06)", "Đăng nhập reader04", "Trang chủ · Danh sách truyện · Thảo luận (Thư viện, Lịch sử, Ví trong menu tài khoản)", SMOKE_NOTE, ("smoke", "reader", "navigation")),
                 ("UI_08", "Navbar tác giả (TC-UI-06)", "Đăng nhập reader03", "Có mục Tác phẩm", SMOKE_NOTE, ("smoke", "author", "navigation")),
                 ("UI_09", "Tương phản màu theo token (sáng/tối)", "Chạy npm run test:contrast cùng test color-scheme, project-sorting", "Mọi cặp chữ/nền ≥ 4,5:1", "web/tests/*.test.mjs", ("step", "web_unit_tests")),
             ]),
             ("Luồng", [
                 ("UI_10", "Luồng khách (TC-UI-01)", "Thư viện → truyện → tác giả → chương", "Đi hết luồng không cần đăng nhập", SMOKE_NOTE, ("smoke", "guest", "")),
-                ("UI_11", "Luồng độc giả (TC-UI-03)", "Khám phá → chi tiết → đọc → lịch sử/thư viện", "Đi hết luồng", "reader04", ("discovery", "reader_b")),
+                ("UI_11", "Luồng độc giả (TC-UI-03)", "Tìm kiếm → chi tiết → theo dõi → thư viện → đọc → lịch sử", "Đi hết luồng (8 checkpoint Reader-A→H)", "reader04", ("discovery", "*")),
                 ("UI_12", "Luồng tác giả (TC-UI-04)", "Dashboard → quản lý truyện → IDE → hồ sơ", "Đi hết luồng", SMOKE_NOTE, ("smoke", "author", "")),
                 ("UI_13", "Luồng admin (TC-UI-05)", "Đăng nhập → hàng đợi kiểm duyệt → đăng xuất", "Đi hết luồng", SMOKE_NOTE, ("smoke", "admin", "")),
                 ("UI_14", "Toàn bộ trang ở mọi kích thước/giao diện (TC-UI-07)", "Smoke 4 vai trò", "Không tràn ngang, đúng giao diện, không lỗi", SMOKE_NOTE, ("smoke", "*", "")),
@@ -306,8 +364,11 @@ def fmt_detail(detail: Any) -> str:
 
 
 class Evidence:
-    def __init__(self, manifest: Dict[str, Any], baseline: List[Dict[str, Any]], browser: Optional[Dict[str, Any]] = None):
+    def __init__(self, manifest: Dict[str, Any], baseline: List[Dict[str, Any]], browser: Optional[Dict[str, Any]] = None,
+                 evidence_root: str = ""):
         self.manifest = manifest
+        self.evidence_root = evidence_root  # folder of manifest.json (main-head/)
+        self.workbook_dir = os.path.dirname(evidence_root)
         self.steps = {step["name"]: step for step in manifest["steps"]}
         self.baseline = [{r["id"]: r for r in run.get("results", [])} for run in baseline]
         self.baseline_sha = baseline[0].get("tested_code_sha", "")[:8] if baseline else ""
@@ -316,6 +377,7 @@ class Evidence:
         self.browser = browser or {}
         self.browser_sha = next((run.get("tested_code_sha", "")[:8] for run in self.browser.values() if run.get("tested_code_sha")), "")
         self.fail_origin: List[str] = []  # one entry per Fail row: "main" (fails on main too), "flaky" or "new"
+        self.first_use: Dict[Tuple, str] = {}  # source → first template row that reported it
 
     def browser_origin(self, failed_on_main: bool, flaky: bool = False) -> str:
         self.fail_origin.append("main" if failed_on_main else "flaky" if flaky else "new")
@@ -329,6 +391,18 @@ class Evidence:
 
     def runs(self, prefix: str) -> List[Dict[str, Any]]:
         return [step.get("evidence") or {} for name, step in self.steps.items() if name.startswith(prefix)]
+
+    def checkpoint_details(self, prefix: str, key: str) -> List[Dict[str, Any]]:
+        """Full checkpoint records from the runner evidence copied next to the manifest (the manifest keeps results only)."""
+        details = []
+        for name in self.steps:
+            path = os.path.join(self.evidence_root, "runner-evidence", f"{name}.json") if name.startswith(prefix) else ""
+            if path and os.path.exists(path):
+                with open(path, encoding="utf-8-sig") as handle:
+                    record = (json.load(handle).get("checkpoints") or {}).get(key)
+                if isinstance(record, dict):
+                    details.append(record)
+        return details
 
     def evaluate(self, source: Tuple) -> Tuple[str, str]:
         kind = source[0]
@@ -360,13 +434,23 @@ class Evidence:
         if kind in ("social", "discovery"):
             prefix = "social_run" if kind == "social" else "discovery_run"
             runs = self.runs(prefix)
-            outcomes = [(run.get("checkpoints") or {}).get(source[1]) for run in runs]
+            if source[1] == "*":
+                # Whole flow: every checkpoint of every run must pass.
+                per_run = [list((run.get("checkpoints") or {}).values()) for run in runs]
+                outcomes = ["PASS" if cps and all(c == "PASS" for c in cps) else "FAIL" for cps in per_run]
+                if runs and all(o == "PASS" for o in outcomes):
+                    return "Pass", f"Đạt {len(runs)}/{len(runs)} lần chạy, mỗi lần {len(per_run[0])}/{len(per_run[0])} checkpoint trên trình duyệt thật (DB tạm, đã xoá sau khi chạy)."
+            else:
+                outcomes = [(run.get("checkpoints") or {}).get(source[1]) for run in runs]
             outcomes = [o for o in outcomes if o]
             stopped = [run.get("failure") for run in runs if run.get("failure")]
             if not outcomes and not stopped:
                 return "N/A", "Không có kết quả chạy."
             if outcomes and all(o == "PASS" for o in outcomes) and len(outcomes) == len(runs):
                 return "Pass", f"Đạt {len(outcomes)}/{len(outcomes)} lần chạy trên trình duyệt thật (DB tạm, đã xoá sau khi chạy)."
+            if outcomes and all(o == "NOT_APPLICABLE" for o in outcomes) and len(outcomes) == len(runs):
+                reason = next((d.get("reason") for d in self.checkpoint_details(prefix, source[1]) if d.get("reason")), "")
+                return "N/A", f"Không áp dụng (đã kiểm ở cả {len(outcomes)} lần chạy): {reason}"
             main_run = self.browser.get(kind) or {}
             main_failed = bool(main_run) and ((main_run.get("checkpoints") or {}).get(source[1]) != "PASS")
             if not outcomes:
@@ -383,6 +467,9 @@ class Evidence:
             if not checks:
                 return "N/A", "Không có kết quả chạy."
             failed = [c for c in checks if c.get("result") != "PASS"]
+            if not failed and step.startswith("anonymous-api"):
+                return "Pass", (f"Đạt {len(checks)}/{len(checks)} lần gọi API không token (follow, donate, ví đều 401; hồ sơ công khai không lộ email), "
+                                f"gọi từ trang trên trình duyệt ở 6 tổ hợp {ALL_COMBOS} × 2 lượt.")
             if not failed:
                 return "Pass", f"Đạt {len(checks)}/{len(checks)} lần kiểm ({ALL_COMBOS}, 2 lượt)."
             sample = "; ".join(f"{c['combo']} {c['role']}/{c['step']}: {', '.join(c.get('problems') or [])[:120]}" for c in failed[:3])
@@ -452,7 +539,7 @@ def build_feature(wb: Workbook, feature: Dict[str, Any], ev: Evidence) -> Dict[s
     ws.merge_cells("B5:D7"); ws["B5"] = "Number of"
     for row, label in ((5, "Pass"), (6, "Fail"), (7, "N/A")):
         ws.merge_cells(f"E{row}:F{row}"); ws[f"E{row}"] = label
-        ws.merge_cells(f"G{row}:H{row}"); ws[f"G{row}"] = f'=COUNTIF(AC:AC,"{label}")'
+        ws.merge_cells(f"G{row}:H{row}")
     for row in (5, 6, 7):
         for col in "BCDEFGH":
             style(ws[f"{col}{row}"], fill=YELLOW, align="center" if col in "GH" else "left")
@@ -469,19 +556,29 @@ def build_feature(wb: Workbook, feature: Dict[str, Any], ev: Evidence) -> Dict[s
         for row in (9, 10):
             for col in range(ws[f"{start}9"].column, ws[f"{end}9"].column + 1):
                 style(ws.cell(row=row, column=col), fill=HEADER, bold=True, align="center")
-    ws.merge_cells("B11:AC12"); ws["B11"] = feature["precondition"]
+    ws.merge_cells("B11:AG12"); ws["B11"] = feature["precondition"]
     for row in (11, 12):
-        for col in range(2, 30):
+        for col in range(2, 34):
             style(ws.cell(row=row, column=col), fill=SECTION)
+    # Columns after AC (not in the course template): test type, SRS reference, Fail cause group, evidence link.
+    for col, label, width in EXTRA_COLUMNS:
+        ws.merge_cells(f"{col}9:{col}10"); ws[f"{col}9"] = label
+        ws.column_dimensions[col].width = width
+        for r in (9, 10):
+            style(ws[f"{col}{r}"], fill=HEADER, bold=True, align="center")
     row = 13
     counts = {"Pass": 0, "Fail": 0, "N/A": 0}
     failures = []
     data_rows = []
     for section, rows in feature["sections"]:
-        merge(ws, "B", "AC", row, section, fill=SECTION, bold=True)
+        merge(ws, "B", "AG", row, section, fill=SECTION, bold=True)
         row += 1
         for test_id, objective, steps, expected, data, source in rows:
             result, testing = ev.evaluate(source)
+            # One execution can back two template rows (e.g. SOC_02 and MOD_02): say so instead of counting it silently twice.
+            shared = ev.first_use.setdefault(source, test_id)
+            if shared != test_id and result != "N/A":
+                testing += f" (Cùng lần chạy với {shared}.)"
             counts[result] += 1
             if result == "Fail":
                 failures.append(test_id)
@@ -492,9 +589,29 @@ def build_feature(wb: Workbook, feature: Dict[str, Any], ev: Evidence) -> Dict[s
                 ws[f"{start}{row}"] = value
                 for col in range(ws[f"{start}{row}"].column, ws[f"{end}{row}"].column + 1):
                     style(ws.cell(row=row, column=col), align="center" if start in ("B", "AC") else "left")
+            srs_ids = sorted(set(re.findall(r"TC-[A-Z]+-\d+", objective)) | ({source[1]} if source[0] == "srs" else set()))
+            cause = CAUSES.get(test_id, {}).get("cause", "Chưa phân loại") if result == "Fail" else ""
+            link_target = evidence_target(source, ev)
+            ws["AD" + str(row)] = test_type(source, section)
+            ws["AE" + str(row)] = ", ".join(srs_ids) or "—"
+            ws["AF" + str(row)] = cause or "—"
+            for col in ("AD", "AE", "AF", "AG"):
+                style(ws[f"{col}{row}"], align="center" if col != "AG" else "left")
+            if link_target:
+                ws["AG" + str(row)] = os.path.basename(link_target)
+                ws["AG" + str(row)].hyperlink = link_target
+                ws["AG" + str(row)].font = Font(name=FONT, size=11, color="0563C1", underline="single")
+            else:
+                ws["AG" + str(row)] = "—"
             ws.row_dimensions[row].height = estimate_height([(objective, 26), (steps, 36), (expected, 36), (data, 26), (testing, 44)])
+            ROWS_OUT.append({"sheet": feature["sheet"], "function": feature["function"], "id": test_id, "objective": objective,
+                             "result": result, "testing": testing, "srs": srs_ids, "cause": cause, "evidence": link_target,
+                             "type": test_type(source, section)})
             data_rows.append(row)
             row += 1
+    # Literal counts (formulas without cached values show blank in viewers that do not recalculate).
+    for r, label in ((5, "Pass"), (6, "Fail"), (7, "N/A")):
+        ws[f"G{r}"] = counts[label]
     ws["J3"] = conclusion_text(feature, counts, failures)
     ws["J3"].alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
     if data_rows:
@@ -505,8 +622,14 @@ def build_feature(wb: Workbook, feature: Dict[str, Any], ev: Evidence) -> Dict[s
         ws.conditional_formatting.add(rng, CellIsRule(operator="equal", formula=['"Pass"'], fill=PatternFill("solid", fgColor="C6EFCE")))
         ws.conditional_formatting.add(rng, CellIsRule(operator="equal", formula=['"Fail"'], fill=PatternFill("solid", fgColor="FFC7CE")))
         ws.conditional_formatting.add(rng, CellIsRule(operator="equal", formula=['"N/A"'], fill=PatternFill("solid", fgColor="EDEDED")))
-    ws.freeze_panes = "B11"
+    ws.freeze_panes = "D11"
     ws.sheet_view.zoomScale = 85
+    if data_rows:
+        ws.auto_filter.ref = f"B10:AG{data_rows[-1]}"
+    ws.print_title_rows = "9:10"
+    ws.page_setup.orientation = "landscape"
+    ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
     return counts
 
 
@@ -514,7 +637,8 @@ def conclusion_text(feature: Dict[str, Any], counts: Dict[str, int], failures: L
     total = sum(counts.values())
     text = f"{feature['function']}: {counts['Pass']}/{total} Pass, {counts['Fail']} Fail, {counts['N/A']} N/A."
     if failures:
-        text += f" Fail: {', '.join(failures)} (chi tiết ở cột Testing Result; đều đã đối chiếu với main)."
+        groups = sorted({CAUSES.get(f, {}).get("cause", "Chưa phân loại") for f in failures})
+        text += f" Fail: {', '.join(failures)} ({'; '.join(groups)}; chi tiết ở cột Testing Result và sheet Defects)."
     else:
         text += " Mọi test case đã chạy đều đạt."
     if counts["N/A"]:
@@ -538,14 +662,16 @@ def build_summary(wb: Workbook, features: List[Dict[str, Any]], totals: Dict[str
     row = 8
     for index, feature in enumerate(features, start=1):
         sheet = feature["sheet"]
-        values = [index, f"='{sheet}'!E4", meta["tester"], f"='{sheet}'!G5", f"='{sheet}'!G6", f"='{sheet}'!G7", sheet]
+        t = totals[sheet]
+        values = [index, feature["function"], meta["tester"], t["Pass"], t["Fail"], t["N/A"], sheet]
         for (start, end, _), value in zip(headers, values):
             merge(ws, start, end, row, value, align="center" if start in "BHIJ" else "left")
+        ws[f"K{row}"].hyperlink = f"#'{sheet}'!A1"
+        ws[f"K{row}"].font = Font(name=FONT, size=11, color="0563C1", underline="single")
         row += 1
-    first, last = 8, row - 1
     merge(ws, "B", "G", row, "Total", bold=True, align="right")
-    for col in "HIJ":
-        ws[f"{col}{row}"] = f"=SUM({col}{first}:{col}{last})"
+    for col, key in zip("HIJ", ("Pass", "Fail", "N/A")):
+        ws[f"{col}{row}"] = sum(t[key] for t in totals.values())
         style(ws[f"{col}{row}"], bold=True, align="center")
     merge(ws, "K", "L", row, "", border=True)
     row += 2
@@ -619,6 +745,9 @@ def main() -> int:
     parser.add_argument("--tester", default="Minh Sơn")
     parser.add_argument("--pr-label", default="PR #73", help="name of the change under test, used in the Evaluation text")
     parser.add_argument("--browser-baseline", help="folder with smoke.json / social.json / discovery.json from the same runners on main")
+    parser.add_argument("--unit-summary", help="unit/summary.json of run.ps1 (typecheck, unit and isolated backend tests)")
+    parser.add_argument("--acceptance", help="ci-acceptance/ folder (Studio and Reader maintained browser suites)")
+    parser.add_argument("--causes", help="JSON classifying every Fail (cause group, severity, analysis, proposal)")
     args = parser.parse_args()
     global PR_LABEL
     PR_LABEL = args.pr_label
@@ -635,41 +764,84 @@ def main() -> int:
             if os.path.exists(path):
                 with open(path, encoding="utf-8") as handle:
                     browser[kind] = json.load(handle)
-    ev = Evidence(manifest, baseline_runs, browser)
+    ev = Evidence(manifest, baseline_runs, browser, evidence_root=os.path.dirname(os.path.abspath(args.manifest)))
+    ev.workbook_dir = os.path.dirname(os.path.abspath(args.out))
+    load_causes(args.causes)
     wb = Workbook()
     totals = {}
     for feature in FEATURES:
         totals[feature["sheet"]] = build_feature(wb, feature, ev)
     pass_n = sum(t["Pass"] for t in totals.values()); fail_n = sum(t["Fail"] for t in totals.values()); na_n = sum(t["N/A"] for t in totals.values())
     env = manifest["environment"]
-    on_main, flaky_n, new_n = (ev.fail_origin.count(kind) for kind in ("main", "flaky", "new"))
-    if not fail_n:
-        fail_text = "Không còn test case Fail. "
-    elif ev.browser:
-        fail_text = (f"{on_main} Fail cũng xảy ra khi chạy cùng script trên main {ev.browser_sha}, nên không do {PR_LABEL}: "
-                     "script E2E trình duyệt phía độc giả chưa theo kịp giao diện độc giả mới trên main (đăng nhập về '/', menu mới, nút thích mới). "
-                     + (f"{flaky_n} Fail chập chờn: lỗi ở 1 lượt, lượt còn lại và main đều PASS. " if flaky_n else "")
-                     + (f"{new_n} Fail mới so với main, cần xem lại. " if new_n else ""))
-    elif not new_n:
-        fail_text = f"Toàn bộ Fail đã chạy lại trên main {ev.baseline_sha} và cho cùng kết quả, nên không do {PR_LABEL}: đó là chỗ code lệch SRS. "
-    else:
-        fail_text = "Có Fail không xảy ra trên main: xem cột Evaluation của từng dòng. "
-    fixed_text = (f"{len(ev.fixed)} kiểm tra SRS ({', '.join(sorted(ev.fixed))}) Fail ở mọi lần chạy baseline trên main {ev.baseline_sha} "
-                  "(mã lỗi, giới hạn độ dài, điều kiện số chương, thông báo theo dõi, giới hạn tần suất, fallback AI, gỡ truyện) "
-                  f"và đã được sửa trong {PR_LABEL}. " if ev.fixed else "")
-    comment = (f"Kiểm thử hệ thống theo SRS (docs/SRS) và chương 6.2: {pass_n + fail_n + na_n} test case, {pass_n} Pass, {fail_n} Fail, {na_n} N/A. "
-               f"Mọi kết quả lấy từ lần chạy thật tại {env['git_sha'][:8]} trên môi trường tạm, mỗi script chạy 2 lần; DB dùng chung không đổi. "
-               f"{fail_text}{fixed_text}"
-               "N/A là tính năng chưa triển khai (OAuth, Redis, bình luận inline, FCM, app di động) hoặc cần hạ tầng/LLM không có ở local.")
-    build_summary(wb, FEATURES, totals, ev, {"group": args.group, "project": "Ephurin Novel Platform (StoryCraft)",
-                                             "source": f"github.com/Ephurin/Novel_sharing_platform @ {env['git_sha'][:8]} ({env['git_branch']})",
-                                             "tester": args.tester, "comment": comment})
+    fails = [r for r in ROWS_OUT if r["result"] == "Fail"]
+    by_cause: Dict[str, List[str]] = {}
+    for r in fails:
+        by_cause.setdefault(r["cause"], []).append(r["id"])
+    fail_text = ("Không còn test case Fail. " if not fails else
+                 "Fail theo nhóm nguyên nhân: " + "; ".join(f"{cause}: {', '.join(ids)}" for cause, ids in sorted(by_cause.items())) + ". ")
+    tested = f"{env['git_sha'][:8]} ({env['git_branch']}; origin/main lúc chạy {env['origin_main_sha'][:8]})"
+    comment = (f"Kiểm thử hệ thống theo SRS (docs/SRS, docs/testing/srs-test-cases.md) và chương 6.2: {pass_n + fail_n + na_n} test case, "
+               f"{pass_n} Pass, {fail_n} Fail, {na_n} N/A. Mọi kết quả lấy từ lần chạy thật tại {tested} trên DB tạm ephurin_test_*, "
+               "mỗi script chạy 2 lần; DB dùng chung chỉ được đọc để lấy fingerprint và không đổi. "
+               f"{fail_text}N/A là phần không chạy được ở local (FCM, Redis, LLM thật, Google OAuth, hạ tầng tải/production, app di động) "
+               "hoặc điều khiển đã bị bỏ khỏi giao diện mới; lý do ghi ở từng dòng. Lớp unit và giao diện được bảo trì: sheet Unit_Tests, UI_Acceptance.")
+    meta = {"group": args.group, "project": "Ephurin Novel Platform (StoryCraft)",
+            "source": f"github.com/Ephurin/Novel_sharing_platform @ {tested}", "tester": args.tester, "comment": comment}
+    build_summary(wb, FEATURES, totals, ev, meta)
     build_run_info(wb, ev, baseline_runs)
-    wb.calculation.fullCalcOnLoad = True
-    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    out_dir = ev.workbook_dir
+    unit_rows = extras.load_unit(args.unit_summary, out_dir) if args.unit_summary and os.path.exists(args.unit_summary) else []
+    acceptance = extras.load_acceptance(args.acceptance, out_dir) if args.acceptance and os.path.isdir(args.acceptance) else {"suites": {}}
+    dash_meta = {"sha": tested, "branch": f"{env['git_branch']} / origin/main lúc chạy {env['origin_main_sha'][:8]}",
+                 "when": f"{manifest['started_at']} → {manifest['finished_at']}",
+                 "env": f"{env['os']}; Node {env['node']}; Python {env['python']}; {env['browser']}; PostgreSQL {env['postgres']}; MongoDB {env['mongodb']}"}
+    extras.build_dashboard(wb, totals, FEATURES, dash_meta, unit_rows, acceptance)
+    extras.build_unit_sheet(wb, unit_rows)
+    extras.build_ui_sheet(wb, acceptance)
+    module_of = {f["sheet"]: f["function"] for f in FEATURES}
+    defects = [{"id": r["id"], "srs": ", ".join(r["srs"]) or "—", "module": module_of[r["sheet"]], "actual": r["testing"],
+                "severity": CAUSES.get(r["id"], {}).get("severity", "—"), "cause": r["cause"],
+                "analysis": CAUSES.get(r["id"], {}).get("analysis", ""), "proposal": CAUSES.get(r["id"], {}).get("proposal", ""),
+                "evidence": r["evidence"]} for r in fails]
+    for r in unit_rows:  # a failing unit command is a defect too
+        if r["exit"] != 0:
+            key = f"UNIT:{r['name']}"
+            defects.append({"id": r["name"], "srs": "—", "module": "Unit / tích hợp", "actual": "; ".join(r["failing"]) or f"exit {r['exit']}",
+                            "severity": CAUSES.get(key, {}).get("severity", "—"), "cause": CAUSES.get(key, {}).get("cause", "Chưa phân loại"),
+                            "analysis": CAUSES.get(key, {}).get("analysis", ""), "proposal": CAUSES.get(key, {}).get("proposal", ""),
+                            "evidence": r["log_rel"]})
+    extras.build_defects(wb, defects)
+    by_case: Dict[str, List[Tuple[str, str, str]]] = {}
+    for r in ROWS_OUT:
+        for case in r["srs"]:
+            by_case.setdefault(case, []).append((r["sheet"], r["id"], r["result"]))
+    route_stats = extras.build_traceability(wb, extras.srs_catalogue(repo), by_case, extras.route_inventory(repo),
+                                            extras.runner_coverage(repo), extras.backend_test_index(repo))
+    order = ["Dashboard", "System_Test_Report"] + [f["sheet"] for f in FEATURES] + ["Unit_Tests", "UI_Acceptance", "Defects", "Traceability", "Run_Info"]
+    wb._sheets = [wb[name] for name in order]
+    wb.active = 0
+    os.makedirs(out_dir, exist_ok=True)
     wb.save(args.out)
-    print(json.dumps({"out": args.out, "pass": pass_n, "fail": fail_n, "na": na_n, "sheets": [f["sheet"] for f in FEATURES]}, ensure_ascii=False))
+    unclassified = [d["id"] for d in defects if d["cause"] not in extras.CAUSE_GROUPS]
+    summary = {"out": args.out, "pass": pass_n, "fail": fail_n, "na": na_n, "unit_steps": len(unit_rows),
+               "acceptance_suites": list(acceptance.get("suites", {})), "defects": len(defects), "routes": route_stats,
+               "unclassified": unclassified}
+    with open(os.path.join(out_dir, "workbook-summary.json"), "w", encoding="utf-8") as handle:
+        json.dump({**summary, "rows": ROWS_OUT, "defect_rows": defects, "unit": unit_rows, "acceptance": acceptance}, handle, ensure_ascii=False, indent=1)
+    print(json.dumps(summary, ensure_ascii=False))
+    if unclassified:
+        print(f"Fail chưa phân loại: {', '.join(unclassified)} (bổ sung vào --causes)", file=sys.stderr)
+        return 1
     return 0
+
+
+def load_causes(path: Optional[str]) -> None:
+    """--causes: JSON {test id or 'UNIT:<step>': {cause, severity, analysis, proposal}} written after reading each Fail's log."""
+    if path and os.path.exists(path):
+        with open(path, encoding="utf-8") as handle:
+            CAUSES.update(json.load(handle))
 
 
 if __name__ == "__main__":
