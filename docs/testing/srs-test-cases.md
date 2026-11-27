@@ -49,11 +49,11 @@ Nếu máy có hai MongoDB cùng nghe cổng 27017 (ví dụ dịch vụ MongoDB
 | TC-AUTH-06 | §1, §2.1, §3.2 bước 5 | Đăng nhập đúng | Access token 1 giờ; refresh token trong cookie HttpOnly | SRS |
 | TC-AUTH-07 | §3.2 4a | Sai mật khẩu | `AUTH_003` | SRS |
 | TC-AUTH-08 | §3.2 4b | Tài khoản bị Admin khoá | `AUTH_004` | SRS |
-| TC-AUTH-09 | §3.2 bước 6 | Đăng nhập chuyển về đúng trang theo vai trò | Độc giả → `/reader`, tác giả → `/author`, admin → `/admin` | SMOKE (`*/login`) |
+| TC-AUTH-09 | §3.2 bước 6 | Đăng nhập chuyển về đúng trang theo vai trò | Độc giả → `/` (trang chủ), tác giả → `/sang-tac`, admin → `/quan-tri` (URL tiếng Việt từ PR #224) | SMOKE (`*/login`) |
 | TC-AUTH-10 | §1 Session Management | Refresh token 7 ngày cấp lại access token | Cookie `Max-Age` 604800; `/auth/refresh-token` trả token mới | SRS |
 | TC-AUTH-11 | §1 RBAC, phụ lục A | Độc giả gọi API admin | 403 `AUTH_008` | SRS |
-| TC-AUTH-12 | §3.2 | Đăng xuất | Xoá token, về `/login` | SMOKE (`*/logout`) |
-| TC-AUTH-13 | §3.1 3a | Đăng ký/đăng nhập qua Google/Facebook (OAuth 2.0) | Tạo tài khoản READER | NOT_IMPLEMENTED (màn đăng nhập ghi rõ OAuth chưa nối) |
+| TC-AUTH-12 | §3.2 | Đăng xuất | Xoá token (localStorage và sessionStorage), về `/dang-nhap` | SMOKE (`*/logout`) |
+| TC-AUTH-13 | §3.1 3a | Đăng ký/đăng nhập qua Google/Facebook (OAuth 2.0) | Tạo tài khoản READER | NOT_RUN (Google đã có code và test backend `google-login.postgres.test.ts`; chạy thật cần Google OAuth client; Facebook chưa triển khai) |
 
 ## 3. Reading Experience Service (`reading-experience-service.md`)
 
@@ -85,13 +85,13 @@ Nếu máy có hai MongoDB cùng nghe cổng 27017 (ví dụ dịch vụ MongoDB
 | TC-SOC-05 | §3 (CRUD của người viết) | Sửa và xoá bình luận của mình | Lưu bản sửa; xoá mềm `DELETED` | SOCIAL (Interact-G/H) |
 | TC-SOC-06 | README §3.2 | Sửa/xoá bình luận của người khác | 403 | SRS; BACKEND (Invariant 6) |
 | TC-SOC-07 | §3.1 Pre-condition | Khách gửi bình luận | 401 | SRS |
-| TC-SOC-08 | §1, §3.1 | Bình luận inline theo đoạn (`ParagraphOffset`) | Lưu và hiển thị đúng đoạn | NOT_IMPLEMENTED (chỉ có bình luận chương/truyện) |
+| TC-SOC-08 | §1, §3.1 | Bình luận inline theo đoạn (`ParagraphOffset`) | Lưu và chỉ hiện ở đúng đoạn | SRS |
 | TC-SOC-09 | §1 Denormalized Likes, §3.2 | Like / like trùng / bỏ like | `likesCount` +1; trùng trả 409; bỏ like −1 | SRS; SOCIAL (Interact-B/C) |
 | TC-SOC-10 | §3.2 | Thêm truyện vào kệ sách | Có bản ghi `bookmarks` | DISCOVERY (Reader-C) |
 | TC-SOC-11 | §3.3 | Theo dõi tác giả | Có bản ghi `follows`, số người theo dõi tăng | SRS; SOCIAL (Interact-D) |
 | TC-SOC-12 | §2.1, §3.4 bước 1–3 | Tác giả đăng chương mới | Người theo dõi nhận thông báo `Unread` | SRS |
 | TC-SOC-13 | §2.1, §3.4 bước 4 | Gửi push qua FCM | Thiết bị nhận push | NOT_RUN (không có FCM trong môi trường local) |
-| TC-SOC-14 | §3.4 2a | Tác giả không có người theo dõi | Không tạo thông báo | MANUAL |
+| TC-SOC-14 | §3.4 2a | Tác giả không có người theo dõi đăng chương | Không tạo thông báo `NEW_CHAPTER` | SRS |
 
 ## 5. Novel & Chapter Service (`novel-chapter-service.md`)
 
@@ -107,7 +107,7 @@ Nếu máy có hai MongoDB cùng nghe cổng 27017 (ví dụ dịch vụ MongoDB
 | TC-NOV-08 | §3.2 7a1 | Gửi xuất bản chương chứa từ khoá | `PENDING_MODERATION`, chưa công khai | SRS |
 | TC-NOV-09 | §3.2 7a2 | Admin duyệt chương chờ | `PUBLISHED` | SRS |
 | TC-NOV-10 | §3.2 7a2 (từ chối) | Admin từ chối/yêu cầu sửa chương | Chương không công khai; tác giả nhận lý do | SRS |
-| TC-NOV-11 | §3.3 bước 1–7 | Quản lý nhân vật/timeline, quyền sở hữu | Lưu kèm nguồn; người không sở hữu bị chặn | NOT_RUN (thuộc luồng Writing Copilot, ngoài phạm vi PR #73) |
+| TC-NOV-11 | §3.3 bước 1–7 | Quản lý nhân vật/timeline, quyền sở hữu | Lưu kèm nguồn `AUTHOR_MANUAL`; tác giả khác và độc giả bị chặn | SRS |
 | TC-NOV-12 | README §3.2 (Chapters: Guest R Free) | Khách mở chương VIP | Không nhận nội dung (402) | SRS; SMOKE (khách chỉ đọc chương miễn phí) |
 | TC-NOV-13 | README §3.2 | Độc giả tạo truyện | 403 | SRS |
 | TC-NOV-14 | §2.1, §3.1 bước 3–7 (sửa 2026-11-09, D2) | Truyện đủ 2 chương hợp lệ gửi xuất bản | `PUBLISHED`, công khai | SRS |
@@ -183,3 +183,21 @@ Nếu máy có hai MongoDB cùng nghe cổng 27017 (ví dụ dịch vụ MongoDB
 | TC-UI-06 | §1.1 Module 4–5 | Navbar theo vai trò, đăng xuất qua menu avatar | Đúng mục cho từng vai trò | SMOKE (`*/navigation`, `*/logout`) |
 | TC-UI-07 | §3 (UI) | 375/390/1440px, sáng/tối: không tràn ngang, đúng giao diện, không lỗi | Đạt mọi trang đã kiểm | SMOKE |
 | TC-UI-08 | §1, README §1.2 | App di động React Native cho độc giả | Chạy được luồng đọc | NOT_RUN (thư mục `mobile/` ngoài phạm vi PR #73) |
+
+## 11. Chức năng có code sau danh mục 09/11
+
+So `backend/src/modules/**/*.routes.ts` với các mục trên (2026-11-27) cho thấy các chức năng dưới đây có code nhưng chưa có test case. Nguồn SRS ghi mục gần nhất; nơi SRS chưa mô tả thì ghi theo route. Sheet `Traceability` của workbook kiểm thử liệt kê mọi route kèm test case hoặc lý do chưa test.
+
+| ID | Nguồn | Kiểm tra | Mong đợi | Cách chạy |
+| :--- | :--- | :--- | :--- | :--- |
+| TC-AUTH-14 | auth §3.1 bước 4–6; `POST /auth/register`, `/register/verify` | Đăng ký nhưng nhập sai mã xác nhận email, rồi thử đăng nhập | Mã sai bị từ chối; chưa tạo tài khoản; đăng nhập 401 | SRS |
+| TC-AUTH-15 | `POST /auth/register/cancel` | Huỷ phiên đăng ký từ client khác, rồi từ trình duyệt đã đăng ký; sau đó dùng mã cũ | Client khác bị chặn (`AUTH_EMAIL_BROWSER`); huỷ được từ trình duyệt gốc; mã cũ bị từ chối; không tạo tài khoản | SRS |
+| TC-NOV-15 | novel §3.1 bước 3–7 (D2) | Truyện đủ chương gửi xuất bản lần đầu | `PENDING_MODERATION`, khách nhận 404 cho tới khi Admin duyệt, sau đó công khai | SRS |
+| TC-READ-15 | reading §3.3; `/reading/bookmark-entries/me` | Đánh dấu theo dòng (đoạn, vị trí, trích đoạn) | Lưu và liệt kê được; độc giả khác không thấy; vị trí kết thúc trước vị trí bắt đầu bị từ chối; xoá được | SRS |
+| TC-SOC-15 | interaction §3.1; `/comments/:id/replies`, `/comments/:id/reaction` | Trả lời bình luận, bày tỏ cảm xúc | Trả lời hiện trong luồng; LIKE được ghi; khách bị 401 | SRS |
+| TC-SOC-16 | `/novels/:id/rating`, `/novels/:id/reviews` | Đánh giá truyện 1–10 kèm nhận xét | Lưu và hiện trong danh sách đánh giá; điểm 11 bị 400; tác giả và khách bị chặn; xoá được | SRS |
+| TC-SOC-17 | interaction §3.4; `/novels/:id/follow`, `/novels/:id/notifications` | Bật chuông thông báo truyện rồi tác giả đăng chương mới | Đúng một thông báo cho độc giả (không trùng với thông báo theo dõi tác giả) | SRS |
+| TC-SOC-18 | `/discussions/**` | Diễn đàn: tạo chủ đề, bình luận, thích | Độc giả tạo được; người khác bình luận, thích được; khách chỉ xem (401 khi đăng); không sửa được chủ đề người khác | SRS |
+| TC-ADM-09 | admin §6; `/account/appeal-session`, `/account/appeals`, `/admin/appeals/**` | Kháng nghị quyết định khoá tài khoản | Gửi qua phiên kháng nghị; thông điệp ngắn bị 400; không gửi trùng (409); vào hàng đợi admin; admin ra quyết định không tự xử (403); admin khác chấp nhận thì đăng nhập lại được | SRS |
+
+Ghi chú về quy tắc mới trên main: admin không được tự đảo quyết định của mình (`SANCTION_SELF_REVERSE`). TC-ADM-06 và TC-ADM-09 vì vậy dùng một admin thứ hai, tạo trong DB tạm.

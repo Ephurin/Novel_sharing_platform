@@ -72,6 +72,8 @@ SESSION_ROLE_JS = r"""(() => {
 
 # CommentsSection has no test ids; it is driven by its accessible structure and visible labels.
 CHAPTER_COMMENTS = "section[aria-label='Bình luận chương']"
+# Canonical Vietnamese URLs (web/src/shared/routes.ts, PR #224) and the reader's landing page after login.
+LOGIN_PATH, READER_HOME = "/dang-nhap", "/"
 
 
 class CDPBrowser:
@@ -213,6 +215,56 @@ class CDPBrowser:
                             return item
             await asyncio.sleep(0.3)
         raise TimeoutError(f"Network response matching '{url_pattern}' timed out after {timeout}s")
+
+    def responses(self, url_pattern: str, method: str) -> List[Dict[str, Any]]:
+        """Every response seen since the last clear for this URL pattern and HTTP method, oldest first."""
+        found = []
+        for ev in self.network_events:
+            if ev.get("method") != "Network.responseReceived":
+                continue
+            params = ev.get("params", {})
+            resp = params.get("response", {})
+            request_id = params.get("requestId")
+            if url_pattern in resp.get("url", "") and self.network_requests.get(request_id, {}).get("method") == method:
+                found.append({"requestId": request_id, "url": resp.get("url"), "status": resp.get("status"), "method": method})
+        return found
+
+    async def type_rich_text(self, selector: str, text: str):
+        """Types into a TipTap/ProseMirror editor like a user: focus it, select what is there, insert text via CDP."""
+        await self.evaluate(f"""
+            (() => {{
+                const el = document.querySelector({json.dumps(selector)});
+                if (!el) throw new Error("Editor not found: " + {json.dumps(selector)});
+                el.scrollIntoView({{ block: 'center' }});
+                el.focus();
+                const range = document.createRange();
+                range.selectNodeContents(el);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+            }})()
+        """)
+        await asyncio.sleep(0.2)
+        await self.call("Input.insertText", {"text": text})
+        await asyncio.sleep(0.4)
+
+    async def set_number_input(self, scope_selector: str, label: str, value: str):
+        """Types into the Mantine NumberInput labelled `label` and blurs it, which is when the reader commits the value."""
+        await self.evaluate(f"""
+            (() => {{
+                const scope = document.querySelector({json.dumps(scope_selector)});
+                const root = scope && [...scope.querySelectorAll('.mantine-NumberInput-root')]
+                    .find(r => (r.querySelector('label')?.innerText || '').trim() === {json.dumps(label)});
+                const input = root && root.querySelector('input');
+                if (!input) throw new Error("NumberInput not found: " + {json.dumps(label)});
+                input.focus();
+                Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(input, {json.dumps(value)});
+                input.dispatchEvent(new Event('input', {{ bubbles: true }}));
+                input.dispatchEvent(new Event('change', {{ bubbles: true }}));
+                input.blur();
+            }})()
+        """)
+        await asyncio.sleep(0.6)
 
     async def screenshot(self, filename: str) -> str:
         res = await self.call("Page.captureScreenshot", {"format": "png"})
@@ -369,11 +421,11 @@ def resolve_fixture(pg_url: str) -> Dict[str, Any]:
             cur.execute("SELECT user_id, role FROM users WHERE email = %s", (READER_EMAIL,))
             reader = cur.fetchone()
             assert reader is not None and reader[1] == "READER", f"Seeded reader {READER_EMAIL} missing"
-            cur.execute("SELECT novel_id, title, status, author_id FROM novels WHERE slug = %s", (TARGET_NOVEL_SLUG,))
+            cur.execute("SELECT n.novel_id, n.title, n.status, n.author_id, n.slug, u.public_key FROM novels n JOIN users u ON u.user_id = n.author_id WHERE n.slug = %s", (TARGET_NOVEL_SLUG,))
             novel = cur.fetchone()
             assert novel is not None and novel[2] == "PUBLISHED", f"Seeded novel {TARGET_NOVEL_SLUG} missing or unpublished"
             cur.execute(
-                "SELECT chapter_id, title, status, is_vip FROM chapters WHERE novel_id = %s AND chapter_number = %s",
+                "SELECT chapter_id, title, status, is_vip, slug FROM chapters WHERE novel_id = %s AND chapter_number = %s",
                 (novel[0], TARGET_CHAPTER_NUMBER)
             )
             chapter = cur.fetchone()
@@ -395,6 +447,9 @@ def resolve_fixture(pg_url: str) -> Dict[str, Any]:
         "author_id": author_id,
         "chapter_id": str(chapter[0]),
         "chapter_title": chapter[1],
+        "novel_path": f"/truyen/{novel[4]}",
+        "chapter_path": f"/truyen/{novel[4]}/chuong/{chapter[4]}",
+        "author_path": f"/tac-gia/{novel[5]}",
     }
 
 
@@ -437,61 +492,47 @@ async def run_browser_flow(stack: IsolatedStack, fx: Dict[str, Any], password: s
 
         # Interact-A: log in as READER through the rendered form
         print("\n[Interact-A] Log in as READER via rendered UI form")
-        await browser.navigate(f"{web_url}/login")
-        await browser.wait_for_condition("document.querySelector('input') !== null", 10.0)
+        await browser.navigate(f"{web_url}{LOGIN_PATH}")
+        await browser.wait_for_condition("document.querySelector('input[type=\"password\"]') !== null", 10.0)
         browser.network_events.clear()
         browser.network_requests.clear()
-        await browser.set_input("input[type='text'], input[placeholder*='Email'], input:not([type='password'])", READER_EMAIL)
+        # The form starts with the Đăng nhập/Đăng ký tabs and a "Ghi nhớ" checkbox: use the identifier field and submit button.
+        await browser.set_input("input[autocomplete='username']", READER_EMAIL)
         await browser.set_input("input[type='password']", password)
         await asyncio.sleep(0.3)
-        await browser.click_button_by_text("Login")
+        await browser.click_element("form button[type='submit']")
         login_resp = await browser.wait_for_response("/auth/login", timeout=15.0)
         assert login_resp["status"] == 200, f"Login failed: status={login_resp['status']}"
-        await browser.wait_for_condition("window.location.pathname === '/reader'", 15.0)
+        # Readers land on the home page now (roleHomePath, PR #224).
+        await browser.wait_for_condition(f"window.location.pathname === {json.dumps(READER_HOME)}", 15.0)
         await browser.wait_for_condition(f"{SESSION_ROLE_JS} === 'READER'", 10.0)
         checkpoints["interact_a"] = {
-            "request_id": login_resp["requestId"], "status": login_resp["status"], "destination": "/reader",
+            "request_id": login_resp["requestId"], "status": login_resp["status"], "destination": READER_HOME,
             "role": await browser.evaluate(SESSION_ROLE_JS), "screenshot": await browser.screenshot("interact-a-login.png"),
             "result": "PASS"
         }
 
-        # Interact-B: like the published novel
-        print("\n[Interact-B] Like published novel")
-        await browser.navigate(f"{web_url}/reader/novels/{novel_id}")
-        await browser.wait_for_condition("document.querySelector('[data-testid=\"reader-like-btn\"]') !== null", 10.0)
-        browser.network_events.clear()
-        browser.network_requests.clear()
-        await browser.click_element("[data-testid='reader-like-btn']")
-        like_resp = await browser.wait_for_response(f"/novels/{novel_id}/likes", timeout=15.0)
-        assert like_resp["status"] == 200, f"Like failed: {like_resp}"
-        like_body = json.loads(like_resp["body"]).get("data", {})
-        assert like_body.get("liked") is True, f"Expected liked=true: {like_body}"
-        assert pg_one(pg_url, "SELECT count(*) FROM likes WHERE user_id = %s AND novel_id = %s", (reader_id, novel_id))[0] == 1
-        checkpoints["interact_b"] = {
-            "request_id": like_resp["requestId"], "status": like_resp["status"], "db_like_rows": 1,
-            "response_likes_count": like_body.get("likesCount"), "screenshot": await browser.screenshot("interact-b-like.png"),
-            "result": "PASS"
-        }
+        # Interact-B/C: the reworked novel page has no Like button any more (likeNovel in reader-api.ts has no caller;
+        # the heart button is "Theo dõi truyện"). The like API itself stays covered by SRS TC-SOC-09.
+        reason = ("Giao diện độc giả mới không còn nút Thích truyện (hàm likeNovel trong reader-api.ts không còn nơi gọi; "
+                  "nút trái tim là Theo dõi truyện). API thích/bỏ thích vẫn được kiểm ở TC-SOC-09.")
+        await browser.navigate(f"{web_url}{fx['novel_path']}")
+        await browser.wait_for_condition("document.querySelector('[data-testid=\"reader-follow-novel-btn\"]') !== null", 10.0)
+        like_controls = await browser.evaluate("[...document.querySelectorAll('button')].filter(b => /^(Thích|Bỏ thích)$/.test(b.innerText.trim()) || /reader-(un)?like-btn/.test(b.dataset.testid || '')).length")
+        for key in ("interact_b", "interact_c"):
+            checkpoints[key] = {"result": "NOT_APPLICABLE", "reason": reason, "like_controls_on_page": like_controls,
+                                "screenshot": await browser.screenshot(f"{key.replace('_', '-')}-no-like-button.png")}
+        assert like_controls == 0, f"A like control is back on the novel page ({like_controls}); restore Interact-B/C"
 
-        # Interact-C: unlike
-        print("\n[Interact-C] Unlike published novel")
-        browser.network_events.clear()
-        browser.network_requests.clear()
-        await browser.click_element("[data-testid='reader-unlike-btn']")
-        unlike_resp = await browser.wait_for_response(f"/novels/{novel_id}/likes/me", timeout=15.0)
-        assert unlike_resp["status"] == 200, f"Unlike failed: {unlike_resp}"
-        assert json.loads(unlike_resp["body"]).get("data", {}).get("liked") is False
-        assert pg_one(pg_url, "SELECT count(*) FROM likes WHERE user_id = %s AND novel_id = %s", (reader_id, novel_id))[0] == 0
-        checkpoints["interact_c"] = {
-            "request_id": unlike_resp["requestId"], "status": unlike_resp["status"], "db_like_rows": 0,
-            "screenshot": await browser.screenshot("interact-c-unlike.png"), "result": "PASS"
-        }
-
-        # Interact-D: follow, then unfollow the novel's author
+        # Interact-D: follow, then unfollow the novel's author (the button moved to the author profile page)
         print("\n[Interact-D] Follow and unfollow the author")
+        await browser.navigate(f"{web_url}{fx['author_path']}")
+        # The label shares the button with an icon ligature ("add"/"check"); aria-pressed carries the follow state.
+        follow_button = "[...document.querySelectorAll('button[aria-pressed=\"false\"]')].find(b => b.innerText.trim().endsWith('Theo dõi') && !b.disabled)"
+        await browser.wait_for_condition(f"Boolean({follow_button})", 15.0)
         browser.network_events.clear()
         browser.network_requests.clear()
-        await browser.click_element("[data-testid='reader-follow-btn']")
+        await browser.evaluate(f"{follow_button}.click()")
         follow_resp = await browser.wait_for_response(f"/authors/{author_id}/follow", timeout=15.0)
         assert follow_resp["status"] == 200, f"Follow failed: {follow_resp}"
         assert json.loads(follow_resp["body"]).get("data", {}).get("following") is True
@@ -499,7 +540,9 @@ async def run_browser_flow(stack: IsolatedStack, fx: Dict[str, Any], password: s
         assert pg_one(pg_url, follow_sql, (reader_id, author_id))[0] == 1
         browser.network_events.clear()
         browser.network_requests.clear()
-        await browser.click_element("[data-testid='reader-unfollow-btn']")
+        unfollow_button = "[...document.querySelectorAll('button[aria-pressed=\"true\"]')].find(b => b.innerText.trim().endsWith('Đang theo dõi') && !b.disabled)"
+        await browser.wait_for_condition(f"Boolean({unfollow_button})", 15.0)
+        await browser.evaluate(f"{unfollow_button}.click()")
         unfollow_resp = await browser.wait_for_response(f"/authors/{author_id}/follow", timeout=15.0)
         assert unfollow_resp["status"] == 200, f"Unfollow failed: {unfollow_resp}"
         assert json.loads(unfollow_resp["body"]).get("data", {}).get("following") is False
@@ -512,19 +555,23 @@ async def run_browser_flow(stack: IsolatedStack, fx: Dict[str, Any], password: s
 
         # Interact-E: reading preferences persist across reload
         print("\n[Interact-E] Reading preferences: Georgia, 20, SEPIA, 1.9")
-        await browser.navigate(f"{web_url}/reader/chapters/{chapter_id}")
-        await browser.wait_for_condition("document.querySelector('[data-testid=\"reader-save-preferences-btn\"]') !== null", 10.0)
-        await browser.click_button_by_text("Tùy chỉnh đọc")
-        await browser.wait_for_condition("document.querySelector('.sc-reading-settings[data-state=\"open\"]') !== null", 10.0)
-        await browser.select_mantine_option("[data-testid='reader-pref-font-family']", "Serif")
-        await browser.set_input("[data-testid='reader-pref-font-size']", "20")
-        await browser.select_mantine_option("[data-testid='reader-pref-background']", "Sepia")
-        await browser.set_input("[data-testid='reader-pref-line-height']", "1.9")
+        await browser.navigate(f"{web_url}{fx['chapter_path']}")
+        # Settings open from the reading tool rail into a side panel and save on change (no Save button any more).
+        await browser.wait_for_condition("document.querySelector('button[aria-label=\"Tùy chỉnh đọc\"]') !== null && document.querySelector('.chapter-prose') !== null", 15.0)
+        await browser.click_element("button[aria-label='Tùy chỉnh đọc']")
+        panel = ".sc-reader-tool-panel"
+        await browser.wait_for_condition(f"document.querySelector('{panel} .mantine-NumberInput-root') !== null", 10.0)
         browser.network_events.clear()
         browser.network_requests.clear()
-        await browser.click_element("[data-testid='reader-save-preferences-btn']")
-        pref_save_resp = await browser.wait_for_response("/reading/preferences/me", timeout=15.0)
-        assert pref_save_resp["status"] == 200, f"Preferences save failed: {pref_save_resp}"
+        await browser.select_mantine_option(f"{panel} .mantine-Select-root", "Georgia")
+        await browser.set_number_input(f"{panel}", "Cỡ chữ", "20")
+        await browser.click_element(f"{panel} button[data-reader-background='SEPIA']")
+        await browser.set_number_input(f"{panel}", "Giãn dòng", "1.9")
+        # The last save carries every field; wait until the panel reports it is synced.
+        await browser.wait_for_condition(f"(document.querySelector('{panel} .sc-reader-preference-status')?.innerText || '').includes('Đã lưu tùy chỉnh')", 15.0)
+        saves = browser.responses("/reading/preferences/me", "PUT")
+        assert saves and all(item["status"] == 200 for item in saves), f"Preferences save failed: {saves}"
+        pref_save_resp = saves[-1]
         browser.network_events.clear()
         browser.network_requests.clear()
         await browser.reload(wait_seconds=2.0)
@@ -554,9 +601,10 @@ async def run_browser_flow(stack: IsolatedStack, fx: Dict[str, Any], password: s
         # Interact-F: post a clean comment on the chapter
         print("\n[Interact-F] Create clean comment")
         clean_text = f"E2E clean comment {uuid.uuid4().hex[:8]}"
-        textarea = f"{CHAPTER_COMMENTS} form textarea"
-        await browser.wait_for_condition(f"document.querySelector({json.dumps(textarea)}) !== null", 10.0)
-        await browser.set_input(textarea, clean_text)
+        # The composer is a rich-text editor now (TipTap, contenteditable) instead of a textarea.
+        textarea = f"{CHAPTER_COMMENTS} form.sc-comment-composer [contenteditable='true']"
+        await browser.wait_for_condition(f"document.querySelector({json.dumps(textarea)}) !== null", 15.0)
+        await browser.type_rich_text(textarea, clean_text)
         browser.network_events.clear()
         browser.network_requests.clear()
         await browser.click_button_in(f"{CHAPTER_COMMENTS} form", "Gửi bình luận")
@@ -581,9 +629,9 @@ async def run_browser_flow(stack: IsolatedStack, fx: Dict[str, Any], password: s
         updated_text = f"E2E updated comment {uuid.uuid4().hex[:8]}"
         own_item = f"{thread} article"
         await browser.click_button_in(own_item, "Sửa")
-        edit_box = f"{own_item} form textarea"
+        edit_box = f"{own_item} form [contenteditable='true']"
         await browser.wait_for_condition(f"document.querySelector({json.dumps(edit_box)}) !== null", 10.0)
-        await browser.set_input(edit_box, updated_text)
+        await browser.type_rich_text(edit_box, updated_text)
         browser.network_events.clear()
         browser.network_requests.clear()
         await browser.click_button_in(f"{own_item} form", "Lưu bình luận")
@@ -696,7 +744,8 @@ def main() -> int:
         "failure": failure,
     })
     expected = ["interact_a", "interact_b", "interact_c", "interact_d", "interact_e", "interact_f", "interact_g", "interact_h"]
-    passed = all(evidence["checkpoints"].get(key, {}).get("result") == "PASS" for key in expected)
+    # NOT_APPLICABLE is only written for a control the current UI provably lacks (Interact-B/C, asserted on the page).
+    passed = all(evidence["checkpoints"].get(key, {}).get("result") in ("PASS", "NOT_APPLICABLE") for key in expected)
     if failure is None and passed and stack.teardown_ok and not leftovers and not shared_changes:
         evidence["verdict"] = "PASS"
 
