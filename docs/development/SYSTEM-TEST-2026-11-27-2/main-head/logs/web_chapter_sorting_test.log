@@ -1,0 +1,11 @@
+✔ chapter display sorts use the whole list without mutating publication order (1.4586ms)
+✔ tied metrics fall back to chapter number regardless of API input order (0.1999ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 98.7415
+

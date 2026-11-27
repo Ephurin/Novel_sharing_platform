@@ -1,0 +1,6 @@
+﻿# web-typecheck | cwd=web | npm run typecheck
+
+> ephurin-web@0.1.0 typecheck
+> tsc -b --noEmit
+
+# EXIT=0 SECONDS=13.7

@@ -1,0 +1,96 @@
+▲ [WARNING] "import.meta" is not available with the "iife" output format and will be empty [empty-import-meta]
+
+    src/shared/routes.ts:151:34:
+      151 │ ...onst emitCanonicalLinks = import.meta.env?.VITE_EMIT_CANONICAL...
+          ╵                              ~~~~~~~~~~~
+
+  You need to set the output format to "esm" for "import.meta" to work correctly.
+
+✔ Writing studio preserves insertion selection across assistant focus and async preparation: source (14567.5108ms)
+▲ [WARNING] "import.meta" is not available with the "iife" output format and will be empty [empty-import-meta]
+
+    src/shared/routes.ts:151:34:
+      151 │ ...onst emitCanonicalLinks = import.meta.env?.VITE_EMIT_CANONICAL...
+          ╵                              ~~~~~~~~~~~
+
+  You need to set the output format to "esm" for "import.meta" to work correctly.
+
+✔ Writing studio preserves insertion selection across assistant focus and async preparation: visual (6297.7018ms)
+Author note screenshots: %LOCALAPPDATA%\ephurin-system-test-evidence\studio\author-notes\
+✔ author footnotes survive edits, undo, autosave and reload, then appear to guests only in the published chapter (28233.5304ms)
+▲ [WARNING] "import.meta" is not available with the "iife" output format and will be empty [empty-import-meta]
+
+    src/shared/routes.ts:151:34:
+      151 │ ...onst emitCanonicalLinks = import.meta.env?.VITE_EMIT_CANONICAL...
+          ╵                              ~~~~~~~~~~~
+
+  You need to set the output format to "esm" for "import.meta" to work correctly.
+
+{"profile":{"width":1440,"theme":"light","reduce":false},"enterUndoReload":true,"imeComposition":true,"paste":true,"chapterAccountIsolation":true,"privateNotesIsolation":true,"previewExport":true,"actualTwoTab409":true}
+{"profile":{"width":1440,"theme":"dark","reduce":true},"enterUndoReload":true,"imeComposition":true,"paste":true,"chapterAccountIsolation":true,"privateNotesIsolation":true,"previewExport":true,"actualTwoTab409":true}
+{"profile":{"width":375,"theme":"light","reduce":true},"enterUndoReload":true,"imeComposition":true,"paste":true,"chapterAccountIsolation":true,"privateNotesIsolation":true,"previewExport":true,"actualTwoTab409":true}
+{"profile":{"width":390,"theme":"dark","reduce":false},"enterUndoReload":true,"imeComposition":true,"paste":true,"chapterAccountIsolation":true,"privateNotesIsolation":true,"previewExport":true,"actualTwoTab409":true}
+{"disposableDatabase":"ephurin_test_pr86_browser_cc3b4e9cb2af42f59b4384b398d3f14c","cleanedUp":true}
+✔ S09 real AuthorWritingIde: rich/source durability, IME, notes isolation and two-tab conflicts (63155.7026ms)
+✔ rich serialization preserves source bytes, empty paragraphs and selection boundaries (978.8541ms)
+▲ [WARNING] "import.meta" is not available with the "iife" output format and will be empty [empty-import-meta]
+
+    src/shared/routes.ts:151:34:
+      151 │ ...onst emitCanonicalLinks = import.meta.env?.VITE_EMIT_CANONICAL...
+          ╵                              ~~~~~~~~~~~
+
+  You need to set the output format to "esm" for "import.meta" to work correctly.
+
+✔ Cẩm nang shows approved knowledge, preserves author enrichment and performs a real sync request (3707.7937ms)
+▲ [WARNING] "import.meta" is not available with the "iife" output format and will be empty [empty-import-meta]
+
+    src/shared/routes.ts:151:34:
+      151 │ ...onst emitCanonicalLinks = import.meta.env?.VITE_EMIT_CANONICAL...
+          ╵                              ~~~~~~~~~~~
+
+  You need to set the output format to "esm" for "import.meta" to work correctly.
+
+Layout 1920-light-visual {"mode":"dock","pageX":572.5,"pageWidth":760,"notesX":1569,"workspaceRight":1920}
+Stable Notes: 1920-light-visual
+Layout 1920-dark-visual {"mode":"dock","pageX":572.5,"pageWidth":760,"notesX":1569,"workspaceRight":1920}
+Stable Notes: 1920-dark-visual
+Layout 1600-light-visual {"mode":"dock","pageX":412.5,"pageWidth":760,"notesX":1249,"workspaceRight":1600}
+Stable Notes: 1600-light-visual
+Layout 1600-dark-visual {"mode":"dock","pageX":412.5,"pageWidth":760,"notesX":1249,"workspaceRight":1600}
+Stable Notes: 1600-dark-visual
+Layout 1440-light-visual {"mode":"drawer","pageX":332.5,"pageWidth":760,"notesX":1089,"workspaceRight":1440}
+Stable Notes: 1440-light-visual
+Layout 1440-dark-visual {"mode":"drawer","pageX":332.5,"pageWidth":760,"notesX":1089,"workspaceRight":1440}
+Stable Notes: 1440-dark-visual
+Layout 1280-light-visual {"mode":"drawer","pageX":252.5,"pageWidth":760,"notesX":929,"workspaceRight":1280}
+Stable Notes: 1280-light-visual
+Layout 1280-dark-visual {"mode":"drawer","pageX":252.5,"pageWidth":760,"notesX":929,"workspaceRight":1280}
+Stable Notes: 1280-dark-visual
+Layout 1024-light-visual {"mode":"drawer","pageX":124.5,"pageWidth":760,"notesX":673,"workspaceRight":1024}
+Stable Notes: 1024-light-visual
+Layout 1024-dark-source {"mode":"drawer","pageX":124.5,"pageWidth":760,"notesX":673,"workspaceRight":1024}
+Stable Notes: 1024-dark-source
+Layout 768-light-visual {"mode":"drawer","pageX":16,"pageWidth":721,"notesX":417,"workspaceRight":768}
+Stable Notes: 768-light-visual
+Layout 768-dark-visual {"mode":"drawer","pageX":16,"pageWidth":721,"notesX":417,"workspaceRight":768}
+Stable Notes: 768-dark-visual
+Layout screenshots: %LOCALAPPDATA%\ephurin-system-test-evidence\studio\studio-notes-layout\
+✔ Notes preserve manuscript geometry, wrapping, scroll, selection, history and autosave across responsive layouts (78930.0166ms)
+▲ [WARNING] "import.meta" is not available with the "iife" output format and will be empty [empty-import-meta]
+
+    src/shared/routes.ts:151:34:
+      151 │ ...onst emitCanonicalLinks = import.meta.env?.VITE_EMIT_CANONICAL...
+          ╵                              ~~~~~~~~~~~
+
+  You need to set the output format to "esm" for "import.meta" to work correctly.
+
+Studio polish screenshots: %LOCALAPPDATA%\ephurin-system-test-evidence\studio\studio-polish\
+✔ Studio tooltips, numeric typography, symbols, context scope and always-available reader preview (26180.5839ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 227050.6479

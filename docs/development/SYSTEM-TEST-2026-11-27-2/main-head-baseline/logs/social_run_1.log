@@ -1,0 +1,59 @@
+================================================================================
+GATE READER-SOCIAL-COMMENT-PREFERENCES-E2E (disposable databases)
+================================================================================
+Branch: main  HEAD: 6c81bb18470bf567b933c7dd286f4a3ee34b6787  disposable DB: ephurin_test_social_9fb3fe22a372
+[Stack] Creating disposable databases 'ephurin_test_social_9fb3fe22a372'
+[Stack] backend_db_migrate: npm run db:migrate
+[Stack] backend_db_seed_demo: npm run db:seed:demo
+[Stack] web_production_build: npx vite build --outDir "%TEMP%\ephurin-e2e-2y9yappc\web-dist" --emptyOutDir
+[Stack] Ready: web=http://127.0.0.1:5311 api=http://127.0.0.1:4311/api/v1 db=ephurin_test_social_9fb3fe22a372
+
+[Validation] Running 'web_typecheck': npm run typecheck...
+  Result: PASS (exit=0, time=12.34s)
+
+[Validation] Running 'backend_typecheck': npm run typecheck...
+  Result: PASS (exit=0, time=5.93s)
+
+[Validation] Running 'reader_social_comment_preferences_postgres_test': npx tsx --test --test-reporter=tap src/modules/interactions/reader-social-comment-preferences.postgres.test.ts...
+  Result: PASS (exit=0, time=2.16s)
+
+[Interact-A] Log in as READER via rendered UI form
+  [Browser] Navigating to: http://127.0.0.1:5311/login
+[Stack] Teardown: pg_dropped=True mongo_dropped=True
+
+================================================================================
+  interact_a: NOT RUN
+  interact_b: NOT RUN
+  interact_c: NOT RUN
+  interact_d: NOT RUN
+  interact_e: NOT RUN
+  interact_f: NOT RUN
+  interact_g: NOT RUN
+  interact_h: NOT RUN
+  teardown_ok=True shared_changes=none failure=RuntimeError: JS evaluation error: Error: Button not found with text: Login
+    at <anonymous>:5:33
+    at <anonymous>:8:15
+VERDICT = FAIL  (evidence: %TEMP%\ephurin-e2e\ephurin_test_social_9fb3fe22a372)
+================================================================================
+
+Traceback (most recent call last):
+  File "~\Documents\GitHub\Novel_sharing_platform\scripts\run_reader_social_comment_preferences_e2e.py", line 678, in main
+    asyncio.run(run_browser_flow(stack, fixture, password, evidence, evidence_dir))
+  File "~\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "~\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "~\Documents\GitHub\Novel_sharing_platform\scripts\run_reader_social_comment_preferences_e2e.py", line 447, in run_browser_flow
+    await browser.click_button_by_text("Login")
+  File "~\Documents\GitHub\Novel_sharing_platform\scripts\run_reader_social_comment_preferences_e2e.py", line 254, in click_button_by_text
+    await self.evaluate(f"""
+  File "~\Documents\GitHub\Novel_sharing_platform\scripts\run_reader_social_comment_preferences_e2e.py", line 158, in evaluate
+    raise RuntimeError(f"JS evaluation error: {result.get('description')}")
+RuntimeError: JS evaluation error: Error: Button not found with text: Login
+    at <anonymous>:5:33
+    at <anonymous>:8:15

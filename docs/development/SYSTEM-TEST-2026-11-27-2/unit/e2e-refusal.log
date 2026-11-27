@@ -1,0 +1,17 @@
+﻿# e2e-refusal | cwd=. | %LOCALAPPDATA%\ephurin-test-venv\Scripts\python.exe -m unittest scripts/test_e2e_isolated_stack.py -v
+test_accepts_disposable_target (scripts.test_e2e_isolated_stack.GuardTests.test_accepts_disposable_target) ... ok
+test_refuses_non_local_database_hosts (scripts.test_e2e_isolated_stack.GuardTests.test_refuses_non_local_database_hosts) ... ok
+test_refuses_shared_dev_ports (scripts.test_e2e_isolated_stack.GuardTests.test_refuses_shared_dev_ports) ... ok
+test_refuses_shared_protected_and_foreign_names (scripts.test_e2e_isolated_stack.GuardTests.test_refuses_shared_protected_and_foreign_names) ... ok
+test_refuses_without_explicit_opt_in (scripts.test_e2e_isolated_stack.GuardTests.test_refuses_without_explicit_opt_in) ... ok
+test_ambiguous_localhost_mongo_is_refused (scripts.test_e2e_isolated_stack.RunnerRefusalTests.test_ambiguous_localhost_mongo_is_refused) ... ok
+test_existing_database_is_refused_and_preserved (scripts.test_e2e_isolated_stack.RunnerRefusalTests.test_existing_database_is_refused_and_preserved) ... ok
+test_missing_opt_in_is_refused (scripts.test_e2e_isolated_stack.RunnerRefusalTests.test_missing_opt_in_is_refused) ... ok
+test_shared_default_database_is_refused (scripts.test_e2e_isolated_stack.RunnerRefusalTests.test_shared_default_database_is_refused) ... ok
+test_shared_dev_ports_are_refused (scripts.test_e2e_isolated_stack.RunnerRefusalTests.test_shared_dev_ports_are_refused) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 10 tests in 20.114s
+System.Management.Automation.RemoteException
+OK
+# EXIT=0 SECONDS=21.4

@@ -1,0 +1,3741 @@
+
+> ephurin-backend@0.1.0 test:isolated
+> node scripts/run-isolated-tests.mjs
+
+{"level":30,"time":1795779364440,"pid":18392,"hostname":"<host>","msg":"Applied migration 001_auth_user_wallet.sql"}
+{"level":30,"time":1795779364473,"pid":18392,"hostname":"<host>","msg":"Applied migration 002_novels.sql"}
+{"level":30,"time":1795779364494,"pid":18392,"hostname":"<host>","msg":"Applied migration 003_chapters.sql"}
+{"level":30,"time":1795779364528,"pid":18392,"hostname":"<host>","msg":"Applied migration 004_content_control.sql"}
+{"level":30,"time":1795779364531,"pid":18392,"hostname":"<host>","msg":"Applied migration 005_reports_description.sql"}
+{"level":30,"time":1795779364558,"pid":18392,"hostname":"<host>","msg":"Applied migration 006_reading_interactions.sql"}
+{"level":30,"time":1795779364589,"pid":18392,"hostname":"<host>","msg":"Applied migration 007_wallet_transactions.sql"}
+{"level":30,"time":1795779364645,"pid":18392,"hostname":"<host>","msg":"Applied migration 008_authoring_context.sql"}
+{"level":30,"time":1795779364668,"pid":18392,"hostname":"<host>","msg":"Applied migration 009_chapter_revisions.sql"}
+{"level":30,"time":1795779364683,"pid":18392,"hostname":"<host>","msg":"Applied migration 010_analysis_outbox.sql"}
+{"level":30,"time":1795779364689,"pid":18392,"hostname":"<host>","msg":"Applied migration 011_outbox_claim_token.sql"}
+{"level":30,"time":1795779364699,"pid":18392,"hostname":"<host>","msg":"Applied migration 012_novel_engagement.sql"}
+{"level":30,"time":1795779364707,"pid":18392,"hostname":"<host>","msg":"Applied migration 012_reports_unique_open.sql"}
+{"level":30,"time":1795779364716,"pid":18392,"hostname":"<host>","msg":"Applied migration 013_novel_review_text.sql"}
+{"level":30,"time":1795779364723,"pid":18392,"hostname":"<host>","msg":"Applied migration 014_novel_editorial_metadata.sql"}
+{"level":30,"time":1795779364728,"pid":18392,"hostname":"<host>","msg":"Applied migration 015_author_workflow.sql"}
+{"level":30,"time":1795779364748,"pid":18392,"hostname":"<host>","msg":"Applied migration 016_author_launch_checklist.sql"}
+{"level":30,"time":1795779364760,"pid":18392,"hostname":"<host>","msg":"Applied migration 017_transactional_moderation_evidence.sql"}
+{"level":30,"time":1795779365002,"pid":18392,"hostname":"<host>","msg":"Applied migration 018_admin_operations.sql"}
+{"level":30,"time":1795779365017,"pid":18392,"hostname":"<host>","msg":"Applied migration 019_admin_job_retries.sql"}
+{"level":30,"time":1795779365060,"pid":18392,"hostname":"<host>","msg":"Applied migration 020_story_brain_bible.sql"}
+{"level":30,"time":1795779365073,"pid":18392,"hostname":"<host>","msg":"Applied migration 021_novel_notification_subscriptions.sql"}
+{"level":30,"time":1795779365079,"pid":18392,"hostname":"<host>","msg":"Applied migration 021_story_bible_author_ownership.sql"}
+{"level":30,"time":1795779365094,"pid":18392,"hostname":"<host>","msg":"Applied migration 022_chapter_reads.sql"}
+{"level":30,"time":1795779365100,"pid":18392,"hostname":"<host>","msg":"Applied migration 023_verified_chapter_reads.sql"}
+{"level":30,"time":1795779365113,"pid":18392,"hostname":"<host>","msg":"Applied migration 024_chapter_reader_workspace.sql"}
+{"level":30,"time":1795779365118,"pid":18392,"hostname":"<host>","msg":"Applied migration 025_admin_novel_draft_sync.sql"}
+{"level":30,"time":1795779365178,"pid":18392,"hostname":"<host>","msg":"Applied migration 026_reading_bookmark_entries.sql"}
+{"level":30,"time":1795779365192,"pid":18392,"hostname":"<host>","msg":"Applied migration 027_reading_bookmark_lines.sql"}
+{"level":30,"time":1795779365199,"pid":18392,"hostname":"<host>","msg":"Applied migration 028_social_follow_reverse_index.sql"}
+{"level":30,"time":1795779365204,"pid":18392,"hostname":"<host>","msg":"Applied migration 029_publication_review_source.sql"}
+{"level":30,"time":1795779365225,"pid":18392,"hostname":"<host>","msg":"Applied migration 030_google_sign_in.sql"}
+{"level":30,"time":1795779365248,"pid":18392,"hostname":"<host>","msg":"Applied migration 031_pending_email_registrations.sql"}
+{"level":30,"time":1795779365254,"pid":18392,"hostname":"<host>","msg":"Applied migration 032_registration_confirmation_links.sql"}
+{"level":30,"time":1795779365259,"pid":18392,"hostname":"<host>","msg":"Applied migration 033_pending_registration_channel.sql"}
+{"level":30,"time":1795779365280,"pid":18392,"hostname":"<host>","msg":"Applied migration 034_bound_pending_registrations.sql"}
+{"level":30,"time":1795779365290,"pid":18392,"hostname":"<host>","msg":"Applied migration 035_registration_delivery_mailbox_key.sql"}
+{"level":30,"time":1795779365301,"pid":18392,"hostname":"<host>","msg":"Applied migration 036_accent_insensitive_search.sql"}
+{"level":30,"time":1795779365313,"pid":18392,"hostname":"<host>","msg":"Applied migration 037_chapter_content_published_updated_at.sql"}
+{"level":30,"time":1795779365324,"pid":18392,"hostname":"<host>","msg":"Applied migration 038_discussion_report_targets.sql"}
+{"level":30,"time":1795779365764,"pid":18392,"hostname":"<host>","msg":"Applied migration 039_discussions.sql"}
+{"level":30,"time":1795779365772,"pid":18392,"hostname":"<host>","msg":"Applied migration 040_discussion_feedback_category_label.sql"}
+{"level":30,"time":1795779365784,"pid":18392,"hostname":"<host>","msg":"Applied migration 041_forum_category_curation.sql"}
+{"level":30,"time":1795779365797,"pid":18392,"hostname":"<host>","msg":"Applied migration 042_deposit_session_gateway.sql"}
+{"level":30,"time":1795779365801,"pid":18392,"hostname":"<host>","msg":"Applied migration 042_moderator_role.sql"}
+{"level":30,"time":1795779365807,"pid":18392,"hostname":"<host>","msg":"Applied migration 043_user_access_version.sql"}
+{"level":30,"time":1795779365811,"pid":18392,"hostname":"<host>","msg":"Applied migration 044_chapter_notifications_moderator_capability.sql"}
+{"level":30,"time":1795779365818,"pid":18392,"hostname":"<host>","msg":"Applied migration 045_admin_jobs_notice_sanction_idx.sql"}
+{"level":30,"time":1795779365835,"pid":18392,"hostname":"<host>","msg":"Applied migration 046_moderation_escalations.sql"}
+{"level":30,"time":1795779365839,"pid":18392,"hostname":"<host>","msg":"Applied migration 047_moderation_escalations_hide_action.sql"}
+{"level":30,"time":1795779365850,"pid":18392,"hostname":"<host>","msg":"Applied migration 048_appeal_google_challenge.sql"}
+{"level":30,"time":1795779365866,"pid":18392,"hostname":"<host>","msg":"Applied migration 049_appeal_google_rate_limits.sql"}
+{"level":30,"time":1795779365908,"pid":18392,"hostname":"<host>","msg":"Applied migration 050_novel_selection.sql"}
+{"level":30,"time":1795779365927,"pid":18392,"hostname":"<host>","msg":"Applied migration 051_selection_reconsiderations.sql"}
+{"level":30,"time":1795779365950,"pid":18392,"hostname":"<host>","msg":"Applied migration 052_novel_featured_placements.sql"}
+{"level":30,"time":1795779365960,"pid":18392,"hostname":"<host>","msg":"Applied migration 053_url_identifiers.sql"}
+{"level":30,"time":1795779365977,"pid":18392,"hostname":"<host>","msg":"Applied migration 054_url_identifiers_require_values.sql"}
+{"level":30,"time":1795779365982,"pid":18392,"hostname":"<host>","msg":"Applied migration 055_url_identifiers_validate_values.sql"}
+{"level":30,"time":1795779365986,"pid":18392,"hostname":"<host>","msg":"Applied migration 056_url_identifiers_not_null.sql"}
+{"level":30,"time":1795779366003,"pid":18392,"hostname":"<host>","msg":"Applied migration 057_moderation_review_url_numbers.sql"}
+{"level":30,"time":1795779366005,"pid":18392,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+TAP version 13
+# Subtest: F-06 Regression: Fail-Closed Teardown Mutation Guard
+    # Subtest: F-06.1: Missing opt-in rejects guard and executes ZERO teardown mutations
+    ok 1 - F-06.1: Missing opt-in rejects guard and executes ZERO teardown mutations
+      ---
+      duration_ms: 2.2639
+      type: 'test'
+      ...
+    # Subtest: F-06.2: Forbidden PostgreSQL database name rejects guard and executes ZERO teardown mutations
+    ok 2 - F-06.2: Forbidden PostgreSQL database name rejects guard and executes ZERO teardown mutations
+      ---
+      duration_ms: 0.596
+      type: 'test'
+      ...
+    # Subtest: F-06.3: Forbidden MongoDB database name rejects guard and executes ZERO teardown mutations
+    ok 3 - F-06.3: Forbidden MongoDB database name rejects guard and executes ZERO teardown mutations
+      ---
+      duration_ms: 0.5854
+      type: 'test'
+      ...
+    # Subtest: F-06.4: Expected DB identity mismatch rejects guard and executes ZERO teardown mutations
+    ok 4 - F-06.4: Expected DB identity mismatch rejects guard and executes ZERO teardown mutations
+      ---
+      duration_ms: 0.2547
+      type: 'test'
+      ...
+    # Subtest: F-06.5: Guard query/connection failure rejects guard and executes ZERO teardown mutations
+    ok 5 - F-06.5: Guard query/connection failure rejects guard and executes ZERO teardown mutations
+      ---
+      duration_ms: 0.22
+      type: 'test'
+      ...
+    # Subtest: F-06.6: Positive authorization enables valid lifecycle progression
+    ok 6 - F-06.6: Positive authorization enables valid lifecycle progression
+      ---
+      duration_ms: 0.1836
+      type: 'test'
+      ...
+    1..6
+ok 1 - F-06 Regression: Fail-Closed Teardown Mutation Guard
+  ---
+  duration_ms: 5.3829
+  type: 'suite'
+  ...
+# Subtest: Test Database Isolation Guard Rules (Negative and Positive Contract)
+    # Subtest: Rule 1: Missing external opt-in (EPHURIN_ALLOW_TEST_DB_MUTATIONS != "1") fails closed
+    ok 1 - Rule 1: Missing external opt-in (EPHURIN_ALLOW_TEST_DB_MUTATIONS != "1") fails closed
+      ---
+      duration_ms: 0.9956
+      type: 'test'
+      ...
+    # Subtest: Rule 2: Ambient CI=true does NOT authorize mutations without opt-in
+    ok 2 - Rule 2: Ambient CI=true does NOT authorize mutations without opt-in
+      ---
+      duration_ms: 0.1398
+      type: 'test'
+      ...
+    # Subtest: Rule 3: Ambient NODE_ENV=test does NOT authorize mutations without opt-in
+    ok 3 - Rule 3: Ambient NODE_ENV=test does NOT authorize mutations without opt-in
+      ---
+      duration_ms: 0.1471
+      type: 'test'
+      ...
+    # Subtest: Rule 4: Ambient npm lifecycle script does NOT authorize mutations without opt-in
+    ok 4 - Rule 4: Ambient npm lifecycle script does NOT authorize mutations without opt-in
+      ---
+      duration_ms: 0.1298
+      type: 'test'
+      ...
+    # Subtest: Rule 5: Default PostgreSQL database "ephurin" is REJECTED even with opt-in
+    ok 5 - Rule 5: Default PostgreSQL database "ephurin" is REJECTED even with opt-in
+      ---
+      duration_ms: 0.1564
+      type: 'test'
+      ...
+    # Subtest: Rule 6: Production/system PostgreSQL databases (postgres, template0) are REJECTED even with opt-in
+    ok 6 - Rule 6: Production/system PostgreSQL databases (postgres, template0) are REJECTED even with opt-in
+      ---
+      duration_ms: 0.2105
+      type: 'test'
+      ...
+    # Subtest: Rule 7: Default MongoDB database "ephurin" is REJECTED even with opt-in
+    ok 7 - Rule 7: Default MongoDB database "ephurin" is REJECTED even with opt-in
+      ---
+      duration_ms: 0.1828
+      type: 'test'
+      ...
+    # Subtest: Rule 8: System MongoDB databases (admin, config, local) are REJECTED even with opt-in
+    ok 8 - Rule 8: System MongoDB databases (admin, config, local) are REJECTED even with opt-in
+      ---
+      duration_ms: 0.2474
+      type: 'test'
+      ...
+    # Subtest: Rule 9: Expected test DB name mismatch is REJECTED
+    ok 9 - Rule 9: Expected test DB name mismatch is REJECTED
+      ---
+      duration_ms: 0.2088
+      type: 'test'
+      ...
+    # Subtest: Rule 10: Approved isolated test database with opt-in PASSES
+    ok 10 - Rule 10: Approved isolated test database with opt-in PASSES
+      ---
+      duration_ms: 0.2337
+      type: 'test'
+      ...
+    # Subtest: Rule 11: isAllowedTestDbName helper enforces positive pattern and rejects forbidden names
+    ok 11 - Rule 11: isAllowedTestDbName helper enforces positive pattern and rejects forbidden names
+      ---
+      duration_ms: 0.155
+      type: 'test'
+      ...
+    1..11
+ok 2 - Test Database Isolation Guard Rules (Negative and Positive Contract)
+  ---
+  duration_ms: 4.1153
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779366959,"pid":7236,"hostname":"<host>","msg":"Applied migration 001_auth_user_wallet.sql"}
+# {"level":30,"time":1795779367002,"pid":7236,"hostname":"<host>","msg":"Applied migration 002_novels.sql"}
+# {"level":30,"time":1795779367020,"pid":7236,"hostname":"<host>","msg":"Applied migration 003_chapters.sql"}
+# {"level":30,"time":1795779367055,"pid":7236,"hostname":"<host>","msg":"Applied migration 004_content_control.sql"}
+# {"level":30,"time":1795779367059,"pid":7236,"hostname":"<host>","msg":"Applied migration 005_reports_description.sql"}
+# {"level":30,"time":1795779367087,"pid":7236,"hostname":"<host>","msg":"Applied migration 006_reading_interactions.sql"}
+# {"level":30,"time":1795779367120,"pid":7236,"hostname":"<host>","msg":"Applied migration 007_wallet_transactions.sql"}
+# {"level":30,"time":1795779367168,"pid":7236,"hostname":"<host>","msg":"Applied migration 008_authoring_context.sql"}
+# {"level":30,"time":1795779367185,"pid":7236,"hostname":"<host>","msg":"Applied migration 009_chapter_revisions.sql"}
+# {"level":30,"time":1795779367199,"pid":7236,"hostname":"<host>","msg":"Applied migration 010_analysis_outbox.sql"}
+# {"level":30,"time":1795779367206,"pid":7236,"hostname":"<host>","msg":"Applied migration 011_outbox_claim_token.sql"}
+# {"level":30,"time":1795779367227,"pid":7236,"hostname":"<host>","msg":"Applied migration 012_novel_engagement.sql"}
+# {"level":30,"time":1795779367274,"pid":7236,"hostname":"<host>","msg":"Applied migration 012_reports_unique_open.sql"}
+# {"level":30,"time":1795779367395,"pid":7236,"hostname":"<host>","msg":"Applied migration 013_novel_review_text.sql"}
+# {"level":30,"time":1795779367403,"pid":7236,"hostname":"<host>","msg":"Applied migration 014_novel_editorial_metadata.sql"}
+# {"level":30,"time":1795779367410,"pid":7236,"hostname":"<host>","msg":"Applied migration 015_author_workflow.sql"}
+# {"level":30,"time":1795779367429,"pid":7236,"hostname":"<host>","msg":"Applied migration 016_author_launch_checklist.sql"}
+# {"level":30,"time":1795779367437,"pid":7236,"hostname":"<host>","msg":"Applied migration 017_transactional_moderation_evidence.sql"}
+# {"level":30,"time":1795779367493,"pid":7236,"hostname":"<host>","msg":"Applied migration 018_admin_operations.sql"}
+# {"level":30,"time":1795779367501,"pid":7236,"hostname":"<host>","msg":"Applied migration 019_admin_job_retries.sql"}
+# {"level":30,"time":1795779367516,"pid":7236,"hostname":"<host>","msg":"Applied migration 020_story_brain_bible.sql"}
+# {"level":30,"time":1795779367523,"pid":7236,"hostname":"<host>","msg":"Applied migration 021_novel_notification_subscriptions.sql"}
+# {"level":30,"time":1795779367528,"pid":7236,"hostname":"<host>","msg":"Applied migration 021_story_bible_author_ownership.sql"}
+# {"level":30,"time":1795779367538,"pid":7236,"hostname":"<host>","msg":"Applied migration 022_chapter_reads.sql"}
+# {"level":30,"time":1795779367542,"pid":7236,"hostname":"<host>","msg":"Applied migration 023_verified_chapter_reads.sql"}
+# {"level":30,"time":1795779367550,"pid":7236,"hostname":"<host>","msg":"Applied migration 024_chapter_reader_workspace.sql"}
+# {"level":30,"time":1795779367554,"pid":7236,"hostname":"<host>","msg":"Applied migration 025_admin_novel_draft_sync.sql"}
+# {"level":30,"time":1795779367568,"pid":7236,"hostname":"<host>","msg":"Applied migration 026_reading_bookmark_entries.sql"}
+# {"level":30,"time":1795779367574,"pid":7236,"hostname":"<host>","msg":"Applied migration 027_reading_bookmark_lines.sql"}
+# {"level":30,"time":1795779367580,"pid":7236,"hostname":"<host>","msg":"Applied migration 028_social_follow_reverse_index.sql"}
+# {"level":30,"time":1795779367584,"pid":7236,"hostname":"<host>","msg":"Applied migration 029_publication_review_source.sql"}
+# {"level":30,"time":1795779367597,"pid":7236,"hostname":"<host>","msg":"Applied migration 030_google_sign_in.sql"}
+# {"level":30,"time":1795779367609,"pid":7236,"hostname":"<host>","msg":"Applied migration 031_pending_email_registrations.sql"}
+# {"level":30,"time":1795779367613,"pid":7236,"hostname":"<host>","msg":"Applied migration 032_registration_confirmation_links.sql"}
+# {"level":30,"time":1795779367618,"pid":7236,"hostname":"<host>","msg":"Applied migration 033_pending_registration_channel.sql"}
+# {"level":30,"time":1795779367628,"pid":7236,"hostname":"<host>","msg":"Applied migration 034_bound_pending_registrations.sql"}
+# {"level":30,"time":1795779367633,"pid":7236,"hostname":"<host>","msg":"Applied migration 035_registration_delivery_mailbox_key.sql"}
+# {"level":30,"time":1795779367639,"pid":7236,"hostname":"<host>","msg":"Applied migration 036_accent_insensitive_search.sql"}
+# {"level":30,"time":1795779367643,"pid":7236,"hostname":"<host>","msg":"Applied migration 037_chapter_content_published_updated_at.sql"}
+# {"level":30,"time":1795779367648,"pid":7236,"hostname":"<host>","msg":"Applied migration 038_discussion_report_targets.sql"}
+# {"level":30,"time":1795779367724,"pid":7236,"hostname":"<host>","msg":"Applied migration 039_discussions.sql"}
+# {"level":30,"time":1795779367728,"pid":7236,"hostname":"<host>","msg":"Applied migration 040_discussion_feedback_category_label.sql"}
+# {"level":30,"time":1795779367733,"pid":7236,"hostname":"<host>","msg":"Applied migration 041_forum_category_curation.sql"}
+# {"level":30,"time":1795779367740,"pid":7236,"hostname":"<host>","msg":"Applied migration 042_deposit_session_gateway.sql"}
+# {"level":30,"time":1795779367744,"pid":7236,"hostname":"<host>","msg":"Applied migration 042_moderator_role.sql"}
+# {"level":30,"time":1795779367748,"pid":7236,"hostname":"<host>","msg":"Applied migration 043_user_access_version.sql"}
+# {"level":30,"time":1795779367756,"pid":7236,"hostname":"<host>","msg":"Applied migration 044_chapter_notifications_moderator_capability.sql"}
+# {"level":30,"time":1795779367796,"pid":7236,"hostname":"<host>","msg":"Applied migration 045_admin_jobs_notice_sanction_idx.sql"}
+# {"level":30,"time":1795779367859,"pid":7236,"hostname":"<host>","msg":"Applied migration 046_moderation_escalations.sql"}
+# {"level":30,"time":1795779367863,"pid":7236,"hostname":"<host>","msg":"Applied migration 047_moderation_escalations_hide_action.sql"}
+# {"level":30,"time":1795779367870,"pid":7236,"hostname":"<host>","msg":"Applied migration 048_appeal_google_challenge.sql"}
+# {"level":30,"time":1795779367880,"pid":7236,"hostname":"<host>","msg":"Applied migration 049_appeal_google_rate_limits.sql"}
+# {"level":30,"time":1795779367913,"pid":7236,"hostname":"<host>","msg":"Applied migration 050_novel_selection.sql"}
+# {"level":30,"time":1795779367928,"pid":7236,"hostname":"<host>","msg":"Applied migration 051_selection_reconsiderations.sql"}
+# {"level":30,"time":1795779367948,"pid":7236,"hostname":"<host>","msg":"Applied migration 052_novel_featured_placements.sql"}
+# {"level":30,"time":1795779367998,"pid":7236,"hostname":"<host>","msg":"Applied migration 053_url_identifiers.sql"}
+# {"level":30,"time":1795779368004,"pid":7236,"hostname":"<host>","resource":"chapters","updated":2,"msg":"Backfilled URL identifiers"}
+# {"level":30,"time":1795779368009,"pid":7236,"hostname":"<host>","resource":"discussion topics","updated":1,"msg":"Backfilled URL identifiers"}
+# {"level":30,"time":1795779368014,"pid":7236,"hostname":"<host>","resource":"profiles (bare keys)","updated":1,"msg":"Backfilled URL identifiers"}
+# {"level":30,"time":1795779368019,"pid":7236,"hostname":"<host>","resource":"profiles (remaining keys)","updated":1,"msg":"Backfilled URL identifiers"}
+# {"level":30,"time":1795779368024,"pid":7236,"hostname":"<host>","resource":"novels (invalid slugs)","updated":1,"msg":"Backfilled URL identifiers"}
+# {"level":30,"time":1795779368024,"pid":7236,"hostname":"<host>","mappings":[{"novel_id":"289fd845-1afd-4d72-a9b2-b1fb39590351","old_slug":"di--xa","new_slug":"di-xa"}],"msg":"Replaced invalid legacy novel slugs"}
+# {"level":30,"time":1795779368032,"pid":7236,"hostname":"<host>","msg":"Applied migration 054_url_identifiers_require_values.sql"}
+# {"level":30,"time":1795779368035,"pid":7236,"hostname":"<host>","msg":"Applied migration 055_url_identifiers_validate_values.sql"}
+# {"level":30,"time":1795779368039,"pid":7236,"hostname":"<host>","msg":"Applied migration 056_url_identifiers_not_null.sql"}
+# {"level":30,"time":1795779368058,"pid":7236,"hostname":"<host>","msg":"Applied migration 057_moderation_review_url_numbers.sql"}
+# Subtest: latest migration directly upgrades existing URL-less data
+ok 3 - latest migration directly upgrades existing URL-less data
+  ---
+  duration_ms: 1496.8528
+  type: 'test'
+  ...
+# {"level":30,"time":1795779368407,"pid":7236,"hostname":"<host>","msg":"Applied migration 001_auth_user_wallet.sql"}
+# {"level":30,"time":1795779368440,"pid":7236,"hostname":"<host>","msg":"Applied migration 002_novels.sql"}
+# {"level":30,"time":1795779368457,"pid":7236,"hostname":"<host>","msg":"Applied migration 003_chapters.sql"}
+# {"level":30,"time":1795779368489,"pid":7236,"hostname":"<host>","msg":"Applied migration 004_content_control.sql"}
+# {"level":30,"time":1795779368493,"pid":7236,"hostname":"<host>","msg":"Applied migration 005_reports_description.sql"}
+# {"level":30,"time":1795779368520,"pid":7236,"hostname":"<host>","msg":"Applied migration 006_reading_interactions.sql"}
+# {"level":30,"time":1795779368550,"pid":7236,"hostname":"<host>","msg":"Applied migration 007_wallet_transactions.sql"}
+# {"level":30,"time":1795779368750,"pid":7236,"hostname":"<host>","msg":"Applied migration 008_authoring_context.sql"}
+# {"level":30,"time":1795779368780,"pid":7236,"hostname":"<host>","msg":"Applied migration 009_chapter_revisions.sql"}
+# {"level":30,"time":1795779368806,"pid":7236,"hostname":"<host>","msg":"Applied migration 010_analysis_outbox.sql"}
+# {"level":30,"time":1795779368812,"pid":7236,"hostname":"<host>","msg":"Applied migration 011_outbox_claim_token.sql"}
+# {"level":30,"time":1795779368833,"pid":7236,"hostname":"<host>","msg":"Applied migration 012_novel_engagement.sql"}
+# {"level":30,"time":1795779368842,"pid":7236,"hostname":"<host>","msg":"Applied migration 012_reports_unique_open.sql"}
+# {"level":30,"time":1795779368851,"pid":7236,"hostname":"<host>","msg":"Applied migration 013_novel_review_text.sql"}
+# {"level":30,"time":1795779368870,"pid":7236,"hostname":"<host>","msg":"Applied migration 014_novel_editorial_metadata.sql"}
+# {"level":30,"time":1795779368876,"pid":7236,"hostname":"<host>","msg":"Applied migration 015_author_workflow.sql"}
+# {"level":30,"time":1795779368905,"pid":7236,"hostname":"<host>","msg":"Applied migration 016_author_launch_checklist.sql"}
+# {"level":30,"time":1795779368913,"pid":7236,"hostname":"<host>","msg":"Applied migration 017_transactional_moderation_evidence.sql"}
+# {"level":30,"time":1795779369031,"pid":7236,"hostname":"<host>","msg":"Applied migration 018_admin_operations.sql"}
+# {"level":30,"time":1795779369038,"pid":7236,"hostname":"<host>","msg":"Applied migration 019_admin_job_retries.sql"}
+# {"level":30,"time":1795779369063,"pid":7236,"hostname":"<host>","msg":"Applied migration 020_story_brain_bible.sql"}
+# {"level":30,"time":1795779369082,"pid":7236,"hostname":"<host>","msg":"Applied migration 021_novel_notification_subscriptions.sql"}
+# {"level":30,"time":1795779369086,"pid":7236,"hostname":"<host>","msg":"Applied migration 021_story_bible_author_ownership.sql"}
+# {"level":30,"time":1795779369094,"pid":7236,"hostname":"<host>","msg":"Applied migration 022_chapter_reads.sql"}
+# {"level":30,"time":1795779369098,"pid":7236,"hostname":"<host>","msg":"Applied migration 023_verified_chapter_reads.sql"}
+# {"level":30,"time":1795779369105,"pid":7236,"hostname":"<host>","msg":"Applied migration 024_chapter_reader_workspace.sql"}
+# {"level":30,"time":1795779369121,"pid":7236,"hostname":"<host>","msg":"Applied migration 025_admin_novel_draft_sync.sql"}
+# {"level":30,"time":1795779369146,"pid":7236,"hostname":"<host>","msg":"Applied migration 026_reading_bookmark_entries.sql"}
+# {"level":30,"time":1795779369153,"pid":7236,"hostname":"<host>","msg":"Applied migration 027_reading_bookmark_lines.sql"}
+# {"level":30,"time":1795779369158,"pid":7236,"hostname":"<host>","msg":"Applied migration 028_social_follow_reverse_index.sql"}
+# {"level":30,"time":1795779369162,"pid":7236,"hostname":"<host>","msg":"Applied migration 029_publication_review_source.sql"}
+# {"level":30,"time":1795779369185,"pid":7236,"hostname":"<host>","msg":"Applied migration 030_google_sign_in.sql"}
+# {"level":30,"time":1795779369210,"pid":7236,"hostname":"<host>","msg":"Applied migration 031_pending_email_registrations.sql"}
+# {"level":30,"time":1795779369214,"pid":7236,"hostname":"<host>","msg":"Applied migration 032_registration_confirmation_links.sql"}
+# {"level":30,"time":1795779369217,"pid":7236,"hostname":"<host>","msg":"Applied migration 033_pending_registration_channel.sql"}
+# {"level":30,"time":1795779369228,"pid":7236,"hostname":"<host>","msg":"Applied migration 034_bound_pending_registrations.sql"}
+# {"level":30,"time":1795779369233,"pid":7236,"hostname":"<host>","msg":"Applied migration 035_registration_delivery_mailbox_key.sql"}
+# {"level":30,"time":1795779369238,"pid":7236,"hostname":"<host>","msg":"Applied migration 036_accent_insensitive_search.sql"}
+# {"level":30,"time":1795779369243,"pid":7236,"hostname":"<host>","msg":"Applied migration 037_chapter_content_published_updated_at.sql"}
+# {"level":30,"time":1795779369260,"pid":7236,"hostname":"<host>","msg":"Applied migration 038_discussion_report_targets.sql"}
+# {"level":30,"time":1795779369400,"pid":7236,"hostname":"<host>","msg":"Applied migration 039_discussions.sql"}
+# {"level":30,"time":1795779369405,"pid":7236,"hostname":"<host>","msg":"Applied migration 040_discussion_feedback_category_label.sql"}
+# {"level":30,"time":1795779369409,"pid":7236,"hostname":"<host>","msg":"Applied migration 041_forum_category_curation.sql"}
+# {"level":30,"time":1795779369430,"pid":7236,"hostname":"<host>","msg":"Applied migration 042_deposit_session_gateway.sql"}
+# {"level":30,"time":1795779369434,"pid":7236,"hostname":"<host>","msg":"Applied migration 042_moderator_role.sql"}
+# {"level":30,"time":1795779369437,"pid":7236,"hostname":"<host>","msg":"Applied migration 043_user_access_version.sql"}
+# {"level":30,"time":1795779369441,"pid":7236,"hostname":"<host>","msg":"Applied migration 044_chapter_notifications_moderator_capability.sql"}
+# {"level":30,"time":1795779369447,"pid":7236,"hostname":"<host>","msg":"Applied migration 045_admin_jobs_notice_sanction_idx.sql"}
+# {"level":30,"time":1795779369475,"pid":7236,"hostname":"<host>","msg":"Applied migration 046_moderation_escalations.sql"}
+# {"level":30,"time":1795779369479,"pid":7236,"hostname":"<host>","msg":"Applied migration 047_moderation_escalations_hide_action.sql"}
+# {"level":30,"time":1795779369485,"pid":7236,"hostname":"<host>","msg":"Applied migration 048_appeal_google_challenge.sql"}
+# {"level":30,"time":1795779369510,"pid":7236,"hostname":"<host>","msg":"Applied migration 049_appeal_google_rate_limits.sql"}
+# {"level":30,"time":1795779369574,"pid":7236,"hostname":"<host>","msg":"Applied migration 050_novel_selection.sql"}
+# {"level":30,"time":1795779369603,"pid":7236,"hostname":"<host>","msg":"Applied migration 051_selection_reconsiderations.sql"}
+# {"level":30,"time":1795779369651,"pid":7236,"hostname":"<host>","msg":"Applied migration 052_novel_featured_placements.sql"}
+# {"level":30,"time":1795779369716,"pid":7236,"hostname":"<host>","msg":"Applied migration 053_url_identifiers.sql"}
+# {"level":30,"time":1795779369723,"pid":7236,"hostname":"<host>","resource":"chapters","updated":1,"msg":"Backfilled URL identifiers"}
+# {"level":30,"time":1795779369773,"pid":7236,"hostname":"<host>","resource":"chapters","updated":1,"msg":"Backfilled URL identifiers"}
+# {"level":30,"time":1795779369778,"pid":7236,"hostname":"<host>","resource":"discussion topics","updated":1,"msg":"Backfilled URL identifiers"}
+# {"level":30,"time":1795779369783,"pid":7236,"hostname":"<host>","resource":"profiles (bare keys)","updated":1,"msg":"Backfilled URL identifiers"}
+# {"level":30,"time":1795779369788,"pid":7236,"hostname":"<host>","resource":"profiles (remaining keys)","updated":1,"msg":"Backfilled URL identifiers"}
+# {"level":30,"time":1795779369792,"pid":7236,"hostname":"<host>","resource":"novels (invalid slugs)","updated":1,"msg":"Backfilled URL identifiers"}
+# {"level":30,"time":1795779369792,"pid":7236,"hostname":"<host>","mappings":[{"novel_id":"4461e4b1-32e4-4df7-a40c-7f8a2125a1ff","old_slug":"di--xa","new_slug":"di-xa"}],"msg":"Replaced invalid legacy novel slugs"}
+# {"level":30,"time":1795779369798,"pid":7236,"hostname":"<host>","msg":"Applied migration 054_url_identifiers_require_values.sql"}
+# {"level":30,"time":1795779369802,"pid":7236,"hostname":"<host>","msg":"Applied migration 055_url_identifiers_validate_values.sql"}
+# {"level":30,"time":1795779369806,"pid":7236,"hostname":"<host>","msg":"Applied migration 056_url_identifiers_not_null.sql"}
+# {"level":30,"time":1795779369853,"pid":7236,"hostname":"<host>","msg":"Applied migration 057_moderation_review_url_numbers.sql"}
+# Subtest: URL upgrade resumes with the identifiers already committed
+ok 4 - URL upgrade resumes with the identifiers already committed
+  ---
+  duration_ms: 1637.4089
+  type: 'test'
+  ...
+# Subtest: repeated seeds keep published URL mappings and refuse a foreign slug or chapter position
+ok 5 - repeated seeds keep published URL mappings and refuse a foreign slug or chapter position
+  ---
+  duration_ms: 9721.4538
+  type: 'test'
+  ...
+# Subtest: boundedArray rejects oversized input with a single fatal issue
+ok 6 - boundedArray rejects oversized input with a single fatal issue
+  ---
+  duration_ms: 1.3207
+  type: 'test'
+  ...
+# Subtest: boundedArray keeps normal array semantics within the bound
+ok 7 - boundedArray keeps normal array semantics within the bound
+  ---
+  duration_ms: 1.4768
+  type: 'test'
+  ...
+# Subtest: boundedArray honours min and max
+ok 8 - boundedArray honours min and max
+  ---
+  duration_ms: 0.3074
+  type: 'test'
+  ...
+# Subtest: novel genres reject oversized input before element validation
+ok 9 - novel genres reject oversized input before element validation
+  ---
+  duration_ms: 0.6962
+  type: 'test'
+  ...
+# Subtest: novel create/update tags are bounded and keep defaults
+ok 10 - novel create/update tags are bounded and keep defaults
+  ---
+  duration_ms: 0.5069
+  type: 'test'
+  ...
+# [OutboxProcessor] Event evt-1 (INCREMENTAL_ANALYSIS) failed (attempt 1): AI service returned HTTP 503: {}
+# [OutboxProcessor] Event evt-1 (INCREMENTAL_ANALYSIS) failed (attempt 1): AI service returned HTTP 502: {"detail":"BUDGET_GUARD_DENIED RPM_LIMIT_EXCEEDED retry_after=12"}
+# Subtest: P1 extraction-only outbox authorization boundary
+    # Subtest: successful extraction issues exactly one source-scoped request and no canon decision
+    ok 1 - successful extraction issues exactly one source-scoped request and no canon decision
+      ---
+      duration_ms: 15.3454
+      type: 'test'
+      ...
+    # Subtest: duplicate delivery preserves extraction idempotency key and never invokes accept
+    ok 2 - duplicate delivery preserves extraction idempotency key and never invokes accept
+      ---
+      duration_ms: 0.4709
+      type: 'test'
+      ...
+    # Subtest: interrupted extraction fails explicitly, retry remains extraction-only
+    ok 3 - interrupted extraction fails explicitly, retry remains extraction-only
+      ---
+      duration_ms: 0.6749
+      type: 'test'
+      ...
+    # Subtest: HTTP extraction failure is retryable without accessing pending canon
+    ok 4 - HTTP extraction failure is retryable without accessing pending canon
+      ---
+      duration_ms: 1.1106
+      type: 'test'
+      ...
+    # Subtest: outbox COMPLETED means extraction delivered, not canon accepted
+    ok 5 - outbox COMPLETED means extraction delivered, not canon accepted
+      ---
+      duration_ms: 0.6618
+      type: 'test'
+      ...
+    # Subtest: failed extraction marks FAILED then successful retry completes using claim fences
+    ok 6 - failed extraction marks FAILED then successful retry completes using claim fences
+      ---
+      duration_ms: 1.4067
+      type: 'test'
+      ...
+    # Subtest: \#149: free-tier rate-limit failures back off at least one RPM window
+    ok 7 - \#149: free-tier rate-limit failures back off at least one RPM window
+      ---
+      duration_ms: 0.6564
+      type: 'test'
+      ...
+    # Subtest: incremental analysis skips a revision that is no longer the chapter head
+    ok 8 - incremental analysis skips a revision that is no longer the chapter head
+      ---
+      duration_ms: 0.2495
+      type: 'test'
+      ...
+    # Subtest: incremental analysis waits until the head revision has been unchanged for the quiet period
+    ok 9 - incremental analysis waits until the head revision has been unchanged for the quiet period
+      ---
+      duration_ms: 0.5696
+      type: 'test'
+      ...
+    # Subtest: a deferred event is rescheduled without spending a retry or counting as success
+    ok 10 - a deferred event is rescheduled without spending a retry or counting as success
+      ---
+      duration_ms: 0.2925
+      type: 'test'
+      ...
+    # Subtest: Full auto analyses the head immediately, ignoring the quiet period
+    ok 11 - Full auto analyses the head immediately, ignoring the quiet period
+      ---
+      duration_ms: 0.3776
+      type: 'test'
+      ...
+    1..11
+ok 11 - P1 extraction-only outbox authorization boundary
+  ---
+  duration_ms: 23.2833
+  type: 'suite'
+  ...
+# Subtest: BB3: a chapter archived or deleted after saving is not analysed
+ok 12 - BB3: a chapter archived or deleted after saving is not analysed
+  ---
+  duration_ms: 0.1481
+  type: 'test'
+  ...
+# [OutboxProcessor] AI provider unavailable; analysis paused for 300s
+# [OutboxProcessor] AI provider unavailable; analysis paused for 300s
+# [OutboxProcessor] AI provider unavailable; analysis paused for 600s
+# [OutboxProcessor] AI provider unavailable; analysis paused for 1200s
+# [OutboxProcessor] AI provider unavailable; analysis paused for 1800s
+# [OutboxProcessor] AI provider unavailable; analysis paused for 1800s
+# [OutboxProcessor] Event a (INCREMENTAL_ANALYSIS) failed (attempt 1): AI service returned HTTP 502: {"detail":"PROVIDER_UNAVAILABLE retry_after=60"}
+# [OutboxProcessor] Event b (INCREMENTAL_ANALYSIS) failed (attempt 1): AI service returned HTTP 422: INVALID
+# Subtest: T1: one outage pauses every chapter instead of spending a call per chapter
+ok 13 - T1: one outage pauses every chapter instead of spending a call per chapter
+  ---
+  duration_ms: 2.269
+  type: 'test'
+  ...
+# Subtest: T1: the pause doubles up to a cap while the outage lasts, and success closes it
+ok 14 - T1: the pause doubles up to a cap while the outage lasts, and success closes it
+  ---
+  duration_ms: 0.7522
+  type: 'test'
+  ...
+# Subtest: T2: an outage older than a day fails normally; other errors keep the usual retries
+ok 15 - T2: an outage older than a day fails normally; other errors keep the usual retries
+  ---
+  duration_ms: 0.5599
+  type: 'test'
+  ...
+# Subtest: T1: non-analysis events are not held back by the pause
+ok 16 - T1: non-analysis events are not held back by the pause
+  ---
+  duration_ms: 0.2428
+  type: 'test'
+  ...
+# Subtest: PR-06: account appeals and independent resolution
+    # Subtest: E21-sim: a locked Google-only account verifies, appeals, and nothing else changes
+    ok 1 - E21-sim: a locked Google-only account verifies, appeals, and nothing else changes
+      ---
+      duration_ms: 166.1642
+      type: 'test'
+      ...
+    # Subtest: E21-sim: two API processes share challenge, exchange and verified-subject limits
+    ok 2 - E21-sim: two API processes share challenge, exchange and verified-subject limits
+      ---
+      duration_ms: 1558.6435
+      type: 'test'
+      ...
+    # Subtest: E06: the password session reads own decisions and files one appeal
+    ok 3 - E06: the password session reads own decisions and files one appeal
+      ---
+      duration_ms: 1071.8396
+      type: 'test'
+      ...
+    # Subtest: E07: an independent admin resolves once, inverting or keeping the effect
+    ok 4 - E07: an independent admin resolves once, inverting or keeping the effect
+      ---
+      duration_ms: 148.3259
+      type: 'test'
+      ...
+    # Subtest: E07: a mid-transaction failure keeps the appeal open and leaves no audit or notice
+    ok 5 - E07: a mid-transaction failure keeps the appeal open and leaves no audit or notice
+      ---
+      duration_ms: 17.0574
+      type: 'test'
+      ...
+    # Subtest: E08: open appeals and the original decider block every restore alias
+    ok 6 - E08: open appeals and the original decider block every restore alias
+      ---
+      duration_ms: 655.1209
+      type: 'test'
+      ...
+    # Subtest: E06: the admin queue lists appeals for independent review
+# {"level":30,"time":1795779386026,"pid":31688,"hostname":"<host>","msg":"MongoDB connection closed"}
+    ok 7 - E06: the admin queue lists appeals for independent review
+      ---
+      duration_ms: 9.3141
+      type: 'test'
+      ...
+    1..7
+ok 17 - PR-06: account appeals and independent resolution
+  ---
+  duration_ms: 3716.4548
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779386033,"pid":31688,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: PR74: queue liveness and fail-closed Admin entitlements
+    # Subtest: R74-01 RED regression: a poison first job does not starve a healthy second job
+    ok 1 - R74-01 RED regression: a poison first job does not starve a healthy second job
+      ---
+      duration_ms: 16.9693
+      type: 'test'
+      ...
+    # Subtest: R74-01: poison job reaches quarantine, remains inspectable and can be explicitly retried
+    ok 2 - R74-01: poison job reaches quarantine, remains inspectable and can be explicitly retried
+      ---
+      duration_ms: 172.0994
+      type: 'test'
+      ...
+    # Subtest: R74-01: malformed notification is isolated and does not retry before its due time
+    ok 3 - R74-01: malformed notification is isolated and does not retry before its due time
+      ---
+      duration_ms: 15.6133
+      type: 'test'
+      ...
+    # Subtest: R74-01: concurrent drains and restart after Mongo delivery do not duplicate notifications
+    ok 4 - R74-01: concurrent drains and restart after Mongo delivery do not duplicate notifications
+      ---
+      duration_ms: 605.9781
+      type: 'test'
+      ...
+    # Subtest: R74-02 RED regression: missing entitlement never means SUPER_ADMIN
+    ok 5 - R74-02 RED regression: missing entitlement never means SUPER_ADMIN
+      ---
+      duration_ms: 1.6985
+      type: 'test'
+      ...
+    # Subtest: R74-02 RED regression: missing-row Admin JWT is denied at HTTP authentication
+    ok 6 - R74-02 RED regression: missing-row Admin JWT is denied at HTTP authentication
+      ---
+      duration_ms: 9.3698
+      type: 'test'
+      ...
+    # Subtest: R74-02 RED regression: a scope-less internal context has no content-admin privilege
+    ok 7 - R74-02 RED regression: a scope-less internal context has no content-admin privilege
+      ---
+      duration_ms: 0.2626
+      type: 'test'
+      ...
+    # Subtest: R74-02: promotion and scope demotion take effect with versioned sessions (D04)
+    ok 8 - R74-02: promotion and scope demotion take effect with versioned sessions (D04)
+      ---
+      duration_ms: 46.8005
+      type: 'test'
+      ...
+    # Subtest: R74-02: concurrent changes retain an explicitly entitled last SUPER_ADMIN
+# {"level":30,"time":1795779388486,"pid":22124,"hostname":"<host>","msg":"MongoDB connection closed"}
+    ok 9 - R74-02: concurrent changes retain an explicitly entitled last SUPER_ADMIN
+      ---
+      duration_ms: 16.1167
+      type: 'test'
+      ...
+    1..9
+ok 18 - PR74: queue liveness and fail-closed Admin entitlements
+  ---
+  duration_ms: 1073.3096
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779388493,"pid":22124,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: PR-07: legacy moderator access conversion
+    # Subtest: PR-07: dry-run inventories only matching legacy pairs
+    ok 1 - PR-07: dry-run inventories only matching legacy pairs
+      ---
+      duration_ms: 28.3104
+      type: 'test'
+      ...
+    # Subtest: PR-07: conversion stays blocked while the rollout flag is off
+    ok 2 - PR-07: conversion stays blocked while the rollout flag is off
+      ---
+      duration_ms: 6.1371
+      type: 'test'
+      ...
+    # Subtest: PR-07: two racing conversions converge with one winner and preserved data
+    ok 3 - PR-07: two racing conversions converge with one winner and preserved data
+      ---
+      duration_ms: 19.3622
+      type: 'test'
+      ...
+    # Subtest: PR-07: rerunning the conversion skips converted accounts
+    ok 4 - PR-07: rerunning the conversion skips converted accounts
+      ---
+      duration_ms: 2.8484
+      type: 'test'
+      ...
+    # Subtest: PR-07: a locked legacy account converts while keeping its lock status
+    ok 5 - PR-07: a locked legacy account converts while keeping its lock status
+      ---
+      duration_ms: 11.9765
+      type: 'test'
+      ...
+    # Subtest: PR-07: an explicitly requested non-legacy account goes to reconciliation
+    ok 6 - PR-07: an explicitly requested non-legacy account goes to reconciliation
+      ---
+      duration_ms: 2.2041
+      type: 'test'
+      ...
+    # Subtest: PR-07: rollback restores role, scope and session expectations
+    ok 7 - PR-07: rollback restores role, scope and session expectations
+      ---
+      duration_ms: 12.3302
+      type: 'test'
+      ...
+    # Subtest: PR-07: retry of a verified rollback is a no-op
+    ok 8 - PR-07: retry of a verified rollback is a no-op
+      ---
+      duration_ms: 6.1566
+      type: 'test'
+      ...
+    # Subtest: PR-07: rollback rejects escalation to another scope and a regular grant with the same legacy pair
+    ok 9 - PR-07: rollback rejects escalation to another scope and a regular grant with the same legacy pair
+      ---
+      duration_ms: 24.0074
+      type: 'test'
+      ...
+    # Subtest: PR-07: rollback reconciles a converted account revoked and granted moderator again
+    ok 10 - PR-07: rollback reconciles a converted account revoked and granted moderator again
+      ---
+      duration_ms: 44.9692
+      type: 'test'
+      ...
+    # Subtest: PR-07: rollback reports accounts that no longer hold MODERATOR
+    ok 11 - PR-07: rollback reports accounts that no longer hold MODERATOR
+      ---
+      duration_ms: 6.2088
+      type: 'test'
+      ...
+    # Subtest: PR-07: rollback rejects scopes outside the admin scope family
+    ok 12 - PR-07: rollback rejects scopes outside the admin scope family
+      ---
+      duration_ms: 5.3238
+      type: 'test'
+      ...
+    # Subtest: PR-07: the shared grant command keeps unrelated author data untouched
+    ok 13 - PR-07: the shared grant command keeps unrelated author data untouched
+      ---
+      duration_ms: 9.7706
+      type: 'test'
+      ...
+    # Subtest: PR-07: conversion waits behind a normal access change and reconciles the new scope
+    ok 14 - PR-07: conversion waits behind a normal access change and reconciles the new scope
+      ---
+      duration_ms: 19.6126
+      type: 'test'
+      ...
+# {"level":30,"time":1795779389337,"pid":22396,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+    # Subtest: PR-07: rollback waits behind a normal access change and reconciles the new scope
+    ok 15 - PR-07: rollback waits behind a normal access change and reconciles the new scope
+      ---
+      duration_ms: 29.0715
+      type: 'test'
+      ...
+    1..15
+ok 19 - PR-07: legacy moderator access conversion
+  ---
+  duration_ms: 304.2403
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779389337,"pid":22396,"hostname":"<host>","msg":"MongoDB connection closed"}
+# Subtest: D6: admin novel hide/restore with Mongo draft sync
+    # Subtest: transient Mongo failure: the job retries, converges, repeats are idempotent, unrelated drafts never change
+    ok 1 - transient Mongo failure: the job retries, converges, repeats are idempotent, unrelated drafts never change
+      ---
+      duration_ms: 165.7135
+      type: 'test'
+      ...
+    # Subtest: terminal FAILED job: stays observable, access stays denied, admin manual retry recovers it
+    ok 2 - terminal FAILED job: stays observable, access stays denied, admin manual retry recovers it
+      ---
+      duration_ms: 67.2199
+      type: 'test'
+      ...
+    # Subtest: RESTORE while the HIDE sync is still pending: Mongo ends in the restored state
+    ok 3 - RESTORE while the HIDE sync is still pending: Mongo ends in the restored state
+      ---
+      duration_ms: 52.7823
+      type: 'test'
+      ...
+    # Subtest: an old pending restore job cannot un-hide drafts of a novel that was hidden again
+    ok 4 - an old pending restore job cannot un-hide drafts of a novel that was hidden again
+      ---
+      duration_ms: 99.5738
+      type: 'test'
+      ...
+    # Subtest: legacy sanction without chapterIds: restore guesses nothing
+    ok 5 - legacy sanction without chapterIds: restore guesses nothing
+      ---
+      duration_ms: 48.6146
+      type: 'test'
+      ...
+    # Subtest: removal from before sanctions existed: restore brings back only what the removal hid
+    ok 6 - removal from before sanctions existed: restore brings back only what the removal hid
+      ---
+      duration_ms: 42.0715
+      type: 'test'
+      ...
+    # Subtest: while a novel is hidden nothing inside it can be deleted or sanctioned separately; an earlier chapter sanction survives the novel restore
+    ok 7 - while a novel is hidden nothing inside it can be deleted or sanctioned separately; an earlier chapter sanction survives the novel restore
+      ---
+      duration_ms: 663.2605
+      type: 'test'
+      ...
+# {"level":30,"time":1795779391346,"pid":28924,"hostname":"<host>","msg":"MongoDB connection closed"}
+    1..7
+ok 20 - D6: admin novel hide/restore with Mongo draft sync
+  ---
+  duration_ms: 1190.3515
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779391353,"pid":28924,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: AI Copilot LLM Provider Health Check & Privacy Guard
+    # Subtest: recognizes models with models/ prefix from Google OpenAI endpoint
+    ok 1 - recognizes models with models/ prefix from Google OpenAI endpoint
+      ---
+      duration_ms: 17.5724
+      type: 'test'
+      ...
+    # Subtest: recognizes models without prefix from standard OpenAI endpoint
+    ok 2 - recognizes models without prefix from standard OpenAI endpoint
+      ---
+      duration_ms: 0.6144
+      type: 'test'
+      ...
+    # Subtest: reports ready=false when configured model is absent
+    ok 3 - reports ready=false when configured model is absent
+      ---
+      duration_ms: 0.6263
+      type: 'test'
+      ...
+    # Subtest: deterministic privacy canary: strips character notes and private author notes from outbound prompt
+    ok 4 - deterministic privacy canary: strips character notes and private author notes from outbound prompt
+      ---
+      duration_ms: 1.4207
+      type: 'test'
+      ...
+    # Subtest: fails closed when BUDGET_GUARD_MODE=proxy has invalid or external URL
+    ok 5 - fails closed when BUDGET_GUARD_MODE=proxy has invalid or external URL
+      ---
+      duration_ms: 1.404
+      type: 'test'
+      ...
+    1..5
+ok 21 - AI Copilot LLM Provider Health Check & Privacy Guard
+  ---
+  duration_ms: 22.7956
+  type: 'suite'
+  ...
+# Subtest: Node.js AI Gateway Service (P6.5 Hardening)
+    # Subtest: AIGatewayService forwards headers with tenant, user, and service token
+    ok 1 - AIGatewayService forwards headers with tenant, user, and service token
+      ---
+      duration_ms: 17.2729
+      type: 'test'
+      ...
+    # Subtest: AIGatewayService builds query parameters correctly for context-preview
+    ok 2 - AIGatewayService builds query parameters correctly for context-preview
+      ---
+      duration_ms: 0.6485
+      type: 'test'
+      ...
+    # Subtest: AIGatewayService propagates remote AI errors as AppError with correct status code
+    ok 3 - AIGatewayService propagates remote AI errors as AppError with correct status code
+      ---
+      duration_ms: 0.697
+      type: 'test'
+      ...
+    # Subtest: AIGatewayService maps network connection failures to 502 AI_SERVICE_UNAVAILABLE
+    ok 4 - AIGatewayService maps network connection failures to 502 AI_SERVICE_UNAVAILABLE
+      ---
+      duration_ms: 0.2612
+      type: 'test'
+      ...
+    # Subtest: assertNovelOwnership enforces author access control with 403 FORBIDDEN
+    ok 5 - assertNovelOwnership enforces author access control with 403 FORBIDDEN
+      ---
+      duration_ms: 0.2829
+      type: 'test'
+      ...
+    # Subtest: Canonical chapter cutoff derivation from DB record overrides client cutoff
+    ok 6 - Canonical chapter cutoff derivation from DB record overrides client cutoff
+      ---
+      duration_ms: 0.1393
+      type: 'test'
+      ...
+    # Subtest: Cross-author proposal group resolution enforces 403 FORBIDDEN when novel belongs to another author
+    ok 7 - Cross-author proposal group resolution enforces 403 FORBIDDEN when novel belongs to another author
+      ---
+      duration_ms: 0.488
+      type: 'test'
+      ...
+    # Subtest: Cross-author single proposal resolution enforces 403 FORBIDDEN for reject and edit-and-accept
+    ok 8 - Cross-author single proposal resolution enforces 403 FORBIDDEN for reject and edit-and-accept
+      ---
+      duration_ms: 0.4818
+      type: 'test'
+      ...
+    # Subtest: Cross-author story plan read enforces 403 FORBIDDEN when novel belongs to another author
+    ok 9 - Cross-author story plan read enforces 403 FORBIDDEN when novel belongs to another author
+      ---
+      duration_ms: 0.5234
+      type: 'test'
+      ...
+    # Subtest: Story Brain freshness check fails closed with 503 when AI service is unavailable
+    ok 10 - Story Brain freshness check fails closed with 503 when AI service is unavailable
+      ---
+      duration_ms: 0.3237
+      type: 'test'
+      ...
+    1..10
+ok 22 - Node.js AI Gateway Service (P6.5 Hardening)
+  ---
+  duration_ms: 22.4981
+  type: 'suite'
+  ...
+# Subtest: failed idea resume preserves upstream 409 code instead of success
+ok 23 - failed idea resume preserves upstream 409 code instead of success
+  ---
+  duration_ms: 0.4228
+  type: 'test'
+  ...
+# Subtest: P2-07E AIGatewayService forwards world-rule amendment endpoints correctly
+ok 24 - P2-07E AIGatewayService forwards world-rule amendment endpoints correctly
+  ---
+  duration_ms: 1.0732
+  type: 'test'
+  ...
+# Subtest: P2-07E assertNovelOwnership author access control logic demonstration
+ok 25 - P2-07E assertNovelOwnership author access control logic demonstration
+  ---
+  duration_ms: 0.1736
+  type: 'test'
+  ...
+# Subtest: P2-06A AIGatewayService forwards brainstorming endpoint correctly
+ok 26 - P2-06A AIGatewayService forwards brainstorming endpoint correctly
+  ---
+  duration_ms: 0.3306
+  type: 'test'
+  ...
+# Subtest: AI-PIPE-01B Author Writing IDE & Canonical P1 Loop Contract
+    # Subtest: Checkpoint B1: Manual autosave contract updates chapter draft without creating AI_DRAFT_ACCEPT revision or outbox event
+    ok 1 - Checkpoint B1: Manual autosave contract updates chapter draft without creating AI_DRAFT_ACCEPT revision or outbox event
+      ---
+      duration_ms: 0.6649
+      type: 'test'
+      ...
+    # Subtest: Checkpoint B2: AI generation reject/dismiss leaves canon revision and Story Brain unchanged
+    ok 2 - Checkpoint B2: AI generation reject/dismiss leaves canon revision and Story Brain unchanged
+      ---
+      duration_ms: 0.1498
+      type: 'test'
+      ...
+    # Subtest: Checkpoint B3: Canonical P1 writing generation and accept-draft contract
+    ok 3 - Checkpoint B3: Canonical P1 writing generation and accept-draft contract
+      ---
+      duration_ms: 14.594
+      type: 'test'
+      ...
+    # Subtest: Checkpoint B4: Story Brain closed-loop feedback advances version
+    ok 4 - Checkpoint B4: Story Brain closed-loop feedback advances version
+      ---
+      duration_ms: 0.5425
+      type: 'test'
+      ...
+    # Subtest: Checkpoint C: Story Bible context preview observes updated character/fact constraints
+    ok 5 - Checkpoint C: Story Bible context preview observes updated character/fact constraints
+      ---
+      duration_ms: 0.3982
+      type: 'test'
+      ...
+    1..5
+ok 27 - AI-PIPE-01B Author Writing IDE & Canonical P1 Loop Contract
+  ---
+  duration_ms: 17.4736
+  type: 'suite'
+  ...
+# Subtest: Autonomous Controller Gateway & Contract Tests
+    # Subtest: Cross-author autonomous run access enforces 403 FORBIDDEN
+    ok 1 - Cross-author autonomous run access enforces 403 FORBIDDEN
+      ---
+      duration_ms: 17.6837
+      type: 'test'
+      ...
+    # Subtest: Single-writer conflict returns 409 ACTIVE_RUN_CONFLICT
+    ok 2 - Single-writer conflict returns 409 ACTIVE_RUN_CONFLICT
+      ---
+      duration_ms: 0.5339
+      type: 'test'
+      ...
+    # Subtest: Deterministic quality gate: strict fail-closed on brain freshness and non-empty patch
+    ok 3 - Deterministic quality gate: strict fail-closed on brain freshness and non-empty patch
+      ---
+      duration_ms: 0.2983
+      type: 'test'
+      ...
+    # Subtest: Scoped proposal acceptance: ignores unrelated pending proposals in review queue
+    ok 4 - Scoped proposal acceptance: ignores unrelated pending proposals in review queue
+      ---
+      duration_ms: 0.1889
+      type: 'test'
+      ...
+    # Subtest: Crash recovery: detects already-accepted revision and avoids duplicate acceptDraft
+    ok 5 - Crash recovery: detects already-accepted revision and avoids duplicate acceptDraft
+      ---
+      duration_ms: 0.1282
+      type: 'test'
+      ...
+    # Subtest: Intentional completion gate terminates on terminal objective or all objectives done
+    ok 6 - Intentional completion gate terminates on terminal objective or all objectives done
+      ---
+      duration_ms: 0.1863
+      type: 'test'
+      ...
+    1..6
+ok 28 - Autonomous Controller Gateway & Contract Tests
+  ---
+  duration_ms: 20.1767
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779393698,"pid":29840,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: AX01 mounted Gateway: active owner scope, trusted actor, idempotency and upstream 409
+ok 29 - AX01 mounted Gateway: active owner scope, trusted actor, idempotency and upstream 409
+  ---
+  duration_ms: 80.7037
+  type: 'test'
+  ...
+# Subtest: entity review list keeps only the checkpoint of each chapter head revision
+ok 30 - entity review list keeps only the checkpoint of each chapter head revision
+  ---
+  duration_ms: 1.3891
+  type: 'test'
+  ...
+# Subtest: a re-analysis of the head after Canon moved hides the older checkpoint of that chapter
+ok 31 - a re-analysis of the head after Canon moved hides the older checkpoint of that chapter
+  ---
+  duration_ms: 0.1979
+  type: 'test'
+  ...
+# Subtest: entity review list passes through non-list payloads and legacy rows without chapter scope
+ok 32 - entity review list passes through non-list payloads and legacy rows without chapter scope
+  ---
+  duration_ms: 0.1978
+  type: 'test'
+  ...
+# Subtest: P2 M0 -> genuine Core create/PATCH/revision/outbox -> existing P1 HITL
+ok 33 - P2 M0 -> genuine Core create/PATCH/revision/outbox -> existing P1 HITL # SKIP
+  ---
+  duration_ms: 0.6665
+  type: 'test'
+  ...
+# Subtest: Phase D: Manuscript Import & Canonical Provenance Contract Tests
+    # Subtest: Checkpoint D1: Import never maps chapterId to revision_id
+    ok 1 - Checkpoint D1: Import never maps chapterId to revision_id
+      ---
+      duration_ms: 0.864
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D2: Bootstrap never sends placeholder content_hash
+    ok 2 - Checkpoint D2: Bootstrap never sends placeholder content_hash
+      ---
+      duration_ms: 0.2138
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D3: Canonical revision metadata is preserved per chapter
+    ok 3 - Checkpoint D3: Canonical revision metadata is preserved per chapter
+      ---
+      duration_ms: 0.3122
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D4: Malformed/failed revision provenance blocks bootstrap
+    ok 4 - Checkpoint D4: Malformed/failed revision provenance blocks bootstrap
+      ---
+      duration_ms: 0.5239
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D5: Partial chapter import is reported honestly
+    ok 5 - Checkpoint D5: Partial chapter import is reported honestly
+      ---
+      duration_ms: 0.3039
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D6: Story Brain bootstrap receives revisions in correct narrative order
+    ok 6 - Checkpoint D6: Story Brain bootstrap receives revisions in correct narrative order
+      ---
+      duration_ms: 0.2071
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D7: Proposal accept uses current brain_version
+    ok 7 - Checkpoint D7: Proposal accept uses current brain_version
+      ---
+      duration_ms: 0.1607
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D8: Rejected proposal is not materialized into canon
+    ok 8 - Checkpoint D8: Rejected proposal is not materialized into canon
+      ---
+      duration_ms: 0.669
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D9: Vietnamese Unicode SHA-256 fixture matches backend contract
+    ok 9 - Checkpoint D9: Vietnamese Unicode SHA-256 fixture matches backend contract
+      ---
+      duration_ms: 0.1745
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D10: Requirement A - Ordinary author snapshot creates INCREMENTAL_ANALYSIS outbox
+    ok 10 - Checkpoint D10: Requirement A - Ordinary author snapshot creates INCREMENTAL_ANALYSIS outbox
+      ---
+      duration_ms: 0.2154
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D11: Requirement B - Bootstrap-owned snapshot creates BOOTSTRAP revision without competing generic outbox event
+    ok 11 - Checkpoint D11: Requirement B - Bootstrap-owned snapshot creates BOOTSTRAP revision without competing generic outbox event
+      ---
+      duration_ms: 0.1418
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D12: Requirement C - Single bootstrap analysis lineage prevents duplicate proposal groups
+    ok 12 - Checkpoint D12: Requirement C - Single bootstrap analysis lineage prevents duplicate proposal groups
+      ---
+      duration_ms: 0.1328
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D13: Requirement D - Pre-baseline bootstrap proposals stay review-controlled and un-materialized by generic outbox
+    ok 13 - Checkpoint D13: Requirement D - Pre-baseline bootstrap proposals stay review-controlled and un-materialized by generic outbox
+      ---
+      duration_ms: 0.186
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D14: Requirement E - Rejected bootstrap proposal stays rejected/non-canonical and target is not materialized
+    ok 14 - Checkpoint D14: Requirement E - Rejected bootstrap proposal stays rejected/non-canonical and target is not materialized
+      ---
+      duration_ms: 0.1622
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D15: Requirement F - After baseline activation, normal P1 AI_DRAFT_ACCEPT creates outbox and Story Brain advances
+    ok 15 - Checkpoint D15: Requirement F - After baseline activation, normal P1 AI_DRAFT_ACCEPT creates outbox and Story Brain advances
+      ---
+      duration_ms: 0.1389
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D16: Safety constraint - Active Story Brain rejects subsequent MANUSCRIPT_BOOTSTRAP snapshots
+    ok 16 - Checkpoint D16: Safety constraint - Active Story Brain rejects subsequent MANUSCRIPT_BOOTSTRAP snapshots
+      ---
+      duration_ms: 0.1711
+      type: 'test'
+      ...
+    1..16
+ok 34 - Phase D: Manuscript Import & Canonical Provenance Contract Tests
+  ---
+  duration_ms: 6.2008
+  type: 'suite'
+  ...
+# Subtest: AI-PIPE-01 P1 Node Gateway & Acceptance Flow
+    # Subtest: P1-Gateway: Forward manuscript bootstrap with tenant & service authentication
+    ok 1 - P1-Gateway: Forward manuscript bootstrap with tenant & service authentication
+      ---
+      duration_ms: 14.9875
+      type: 'test'
+      ...
+    # Subtest: P1-Gateway: Context preview derives canonical cutoff and returns Story Brain package
+    ok 2 - P1-Gateway: Context preview derives canonical cutoff and returns Story Brain package
+      ---
+      duration_ms: 0.6523
+      type: 'test'
+      ...
+    # Subtest: P1-Gateway: AI Writing generation creates queued job with pinned brain version
+    ok 3 - P1-Gateway: AI Writing generation creates queued job with pinned brain version
+      ---
+      duration_ms: 0.3869
+      type: 'test'
+      ...
+    # Subtest: P1-Accept: Patch application and content hash update contract
+    ok 4 - P1-Accept: Patch application and content hash update contract
+      ---
+      duration_ms: 0.1666
+      type: 'test'
+      ...
+    # Subtest: P2-Gateway: Forward bootstrap from idea with tenant & service authentication
+    ok 5 - P2-Gateway: Forward bootstrap from idea with tenant & service authentication
+      ---
+      duration_ms: 0.4229
+      type: 'test'
+      ...
+    # Subtest: P2B-Gateway: Forward Story Plan creation, activation, and objective update
+    ok 6 - P2B-Gateway: Forward Story Plan creation, activation, and objective update
+      ---
+      duration_ms: 0.6125
+      type: 'test'
+      ...
+    # Subtest: P2B-Gateway: Non-owner cannot read another novel plan by UUID (403 FORBIDDEN)
+    ok 7 - P2B-Gateway: Non-owner cannot read another novel plan by UUID (403 FORBIDDEN)
+      ---
+      duration_ms: 0.4724
+      type: 'test'
+      ...
+    # Subtest: P1-Gateway: Author operation consistency check forwards with actor/tenant and returns findings
+    ok 8 - P1-Gateway: Author operation consistency check forwards with actor/tenant and returns findings
+      ---
+      duration_ms: 0.447
+      type: 'test'
+      ...
+    1..8
+ok 35 - AI-PIPE-01 P1 Node Gateway & Acceptance Flow
+  ---
+  duration_ms: 19.5202
+  type: 'suite'
+  ...
+# Subtest: live Gateway -> AI -> PostgreSQL: approved memory and revision-bound entity HITL
+ok 36 - live Gateway -> AI -> PostgreSQL: approved memory and revision-bound entity HITL # SKIP
+  ---
+  duration_ms: 0.6926
+  type: 'test'
+  ...
+# Subtest: A16 live Gateway/Python: active bootstrap rejection preserves PG/Mongo and next P1 save/outbox
+ok 37 - A16 live Gateway/Python: active bootstrap rejection preserves PG/Mongo and next P1 save/outbox # SKIP
+  ---
+  duration_ms: 0.6583
+  type: 'test'
+  ...
+# Subtest: setup-v1 live owner Gateway -> Python -> PostgreSQL immutable readback
+ok 38 - setup-v1 live owner Gateway -> Python -> PostgreSQL immutable readback # SKIP
+  ---
+  duration_ms: 0.6635
+  type: 'test'
+  ...
+# Subtest: DB01–DB12 real SQL persistence, review integrity and concurrent admission
+not ok 39 - DB01–DB12 real SQL persistence, review integrity and concurrent admission
+  ---
+  duration_ms: 41.6244
+  type: 'test'
+  location: '~\\Documents\\GitHub\\Novel_sharing_platform\\backend\\src\\modules\\ai\\writing-drafts.postgres.test.ts:1:469'
+  failureType: 'testCodeFailure'
+  error: 'relation "narrative.story_brains" does not exist'
+  code: '42P01'
+  name: 'error'
+  stack: |-
+    ~\Documents\GitHub\Novel_sharing_platform\backend\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async writingRecoveryFixture (~\Documents\GitHub\Novel_sharing_platform\backend\src\modules\ai\writing-drafts.test-fixture.ts:20:3)
+    async TestContext.<anonymous> (~\Documents\GitHub\Novel_sharing_platform\backend\src\modules\ai\writing-drafts.postgres.test.ts:11:13)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# {"level":30,"time":1795779402058,"pid":28860,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: recovery is bounded, actor/tenant scoped and omits prompt/private context
+ok 40 - recovery is bounded, actor/tenant scoped and omits prompt/private context
+  ---
+  duration_ms: 1.9446
+  type: 'test'
+  ...
+# Subtest: newest accepted/dismissed jobs do not resurrect older drafts
+ok 41 - newest accepted/dismissed jobs do not resurrect older drafts
+  ---
+  duration_ms: 0.2793
+  type: 'test'
+  ...
+# Subtest: failed/in-progress/unvalidated jobs are not usable completed drafts
+ok 42 - failed/in-progress/unvalidated jobs are not usable completed drafts
+  ---
+  duration_ms: 0.386
+  type: 'test'
+  ...
+# Subtest: revision, hash, Canon and unsnapshotted manuscript drift are stale
+ok 43 - revision, hash, Canon and unsnapshotted manuscript drift are stale
+  ---
+  duration_ms: 0.4648
+  type: 'test'
+  ...
+# Subtest: dismiss is durable/idempotent and uses chapter writer admission
+ok 44 - dismiss is durable/idempotent and uses chapter writer admission
+  ---
+  duration_ms: 0.6102
+  type: 'test'
+  ...
+# Subtest: accepted and in-progress jobs cannot be dismissed
+ok 45 - accepted and in-progress jobs cannot be dismissed
+  ---
+  duration_ms: 0.7789
+  type: 'test'
+  ...
+# Subtest: cross-user read/discard fail ownership before disclosure or mutation
+ok 46 - cross-user read/discard fail ownership before disclosure or mutation
+  ---
+  duration_ms: 0.7397
+  type: 'test'
+  ...
+# Subtest: controller validates chapter/novel scope and returns no-store for owner
+ok 47 - controller validates chapter/novel scope and returns no-store for owner
+  ---
+  duration_ms: 0.369
+  type: 'test'
+  ...
+# {"level":30,"time":1795779402058,"pid":28860,"hostname":"<host>","msg":"MongoDB connection closed"}
+# Subtest: PR-01: moderator role capability and access-version session contract
+    # Subtest: E09: a session issued before an access change is rejected until re-login
+    ok 1 - E09: a session issued before an access change is rejected until re-login
+      ---
+      duration_ms: 46.5982
+      type: 'test'
+      ...
+    # Subtest: E09: an Admin scope change rejects previously issued sessions
+    ok 2 - E09: an Admin scope change rejects previously issued sessions
+      ---
+      duration_ms: 16.5026
+      type: 'test'
+      ...
+    # Subtest: E09: repeating the same access state does not bump the version
+    ok 3 - E09: repeating the same access state does not bump the version
+      ---
+      duration_ms: 10.9192
+      type: 'test'
+      ...
+    # Subtest: E09: an appeal session is rejected once the access version moves
+    ok 4 - E09: an appeal session is rejected once the access version moves
+      ---
+      duration_ms: 17.3772
+      type: 'test'
+      ...
+    # Subtest: E16: VIP chapters still require the Moderator personal wallet unlock
+    ok 5 - E16: VIP chapters still require the Moderator personal wallet unlock
+      ---
+      duration_ms: 31.618
+      type: 'test'
+      ...
+    # Subtest: E09: a moderator session before revocation stops working after the version moves
+    ok 6 - E09: a moderator session before revocation stops working after the version moves
+      ---
+      duration_ms: 8.4735
+      type: 'test'
+      ...
+    # Subtest: E09: password login during READER to MODERATOR access change discards the stale session
+    ok 7 - E09: password login during READER to MODERATOR access change discards the stale session
+      ---
+      duration_ms: 31.6089
+      type: 'test'
+      ...
+    # Subtest: E09: password login during MODERATOR to READER access change discards the stale session
+    ok 8 - E09: password login during MODERATOR to READER access change discards the stale session
+      ---
+      duration_ms: 58.1371
+      type: 'test'
+      ...
+    # Subtest: E09: refresh racing an access change can only mint an already-stale token
+    ok 9 - E09: refresh racing an access change can only mint an already-stale token
+      ---
+      duration_ms: 20.3161
+      type: 'test'
+      ...
+    # Subtest: E09: the Reader-to-Author transition keeps the existing session mechanism
+    ok 10 - E09: the Reader-to-Author transition keeps the existing session mechanism
+      ---
+      duration_ms: 23.6949
+      type: 'test'
+      ...
+    # Subtest: PR-07: MODERATOR grants stay blocked while the rollout flag is off
+    ok 11 - PR-07: MODERATOR grants stay blocked while the rollout flag is off
+      ---
+      duration_ms: 4.9715
+      type: 'test'
+      ...
+    # Subtest: PR-07: granting MODERATOR to a reader keeps personal scope without session carry-over
+    ok 12 - PR-07: granting MODERATOR to a reader keeps personal scope without session carry-over
+      ---
+      duration_ms: 26.5074
+      type: 'test'
+      ...
+    # Subtest: PR-07: MODERATOR rejects an admin scope payload
+    ok 13 - PR-07: MODERATOR rejects an admin scope payload
+      ---
+      duration_ms: 4.0371
+      type: 'test'
+      ...
+    # Subtest: PR-07: legacy ADMIN scope MODERATOR converts through the shared grant command
+    ok 14 - PR-07: legacy ADMIN scope MODERATOR converts through the shared grant command
+      ---
+      duration_ms: 22.2891
+      type: 'test'
+      ...
+    # Subtest: PR-07: repeating the same MODERATOR state is a no-op
+    ok 15 - PR-07: repeating the same MODERATOR state is a no-op
+      ---
+      duration_ms: 17.6456
+      type: 'test'
+      ...
+    # Subtest: PR-07: revoking MODERATOR requires a valid target role and reason
+    ok 16 - PR-07: revoking MODERATOR requires a valid target role and reason
+      ---
+      duration_ms: 18.3391
+      type: 'test'
+      ...
+    # Subtest: E16: a moderator keeps ordinary reader capabilities on public novels
+    ok 17 - E16: a moderator keeps ordinary reader capabilities on public novels
+      ---
+      duration_ms: 39.7028
+      type: 'test'
+      ...
+    # Subtest: E16: a moderator reads VIP with personal wallet rights and never platform finance
+    ok 18 - E16: a moderator reads VIP with personal wallet rights and never platform finance
+      ---
+      duration_ms: 6.9204
+      type: 'test'
+      ...
+    # Subtest: E17: a moderator keeps Author capability only for owned works
+    ok 19 - E17: a moderator keeps Author capability only for owned works
+      ---
+      duration_ms: 52.8362
+      type: 'test'
+      ...
+    # Subtest: E17: a scheduled moderator chapter still queues for review through the schedule worker
+    ok 20 - E17: a scheduled moderator chapter still queues for review through the schedule worker
+      ---
+      duration_ms: 89.0535
+      type: 'test'
+      ...
+    # Subtest: E17: a moderator uses the personal wallet and earnings scope without platform finance
+    ok 21 - E17: a moderator uses the personal wallet and earnings scope without platform finance
+      ---
+      duration_ms: 12.4621
+      type: 'test'
+      ...
+    # Subtest: E16: following a moderator author page stays reachable and notifies
+    ok 22 - E16: following a moderator author page stays reachable and notifies
+      ---
+      duration_ms: 20.0461
+      type: 'test'
+      ...
+    # Subtest: Reviewer gate: the shared conflict policy blocks involved actors
+    ok 23 - Reviewer gate: the shared conflict policy blocks involved actors
+      ---
+      duration_ms: 0.5667
+      type: 'test'
+      ...
+# {"level":30,"time":1795779404534,"pid":18828,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+    # Subtest: Moderator, selection and placement default to enabled and accept explicit false
+    ok 24 - Moderator, selection and placement default to enabled and accept explicit false
+      ---
+      duration_ms: 311.1878
+      type: 'test'
+      ...
+    1..24
+ok 48 - PR-01: moderator role capability and access-version session contract
+  ---
+  duration_ms: 1116.7576
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779404536,"pid":18828,"hostname":"<host>","msg":"MongoDB connection closed"}
+# Subtest: authentication limits distinguish proxy clients and ignore forged direct headers
+ok 49 - authentication limits distinguish proxy clients and ignore forged direct headers
+  ---
+  duration_ms: 34.7546
+  type: 'test'
+  ...
+# {"level":40,"time":1795779408369,"pid":30684,"hostname":"<host>","msg":"Registration email delivery failed"}
+# {"level":40,"time":1795779408648,"pid":30684,"hostname":"<host>","msg":"Registration email delivery failed"}
+# {"level":40,"time":1795779408958,"pid":30684,"hostname":"<host>","msg":"Registration email delivery failed"}
+# Subtest: password registration offers a browser-bound link and a one-time backup code
+    # Subtest: native signup recovers an expired code with its original app ticket
+    ok 1 - native signup recovers an expired code with its original app ticket
+      ---
+      duration_ms: 562.0674
+      type: 'test'
+      ...
+    # Subtest: signup deadlines and delivery budgets cannot block mailbox-owner recovery
+    ok 2 - signup deadlines and delivery budgets cannot block mailbox-owner recovery
+      ---
+      duration_ms: 1636.5629
+      type: 'test'
+      ...
+    # Subtest: Gmail dot and plus aliases share the signup and resend budget
+    ok 3 - Gmail dot and plus aliases share the signup and resend budget
+      ---
+      duration_ms: 1610.1899
+      type: 'test'
+      ...
+# {"level":30,"time":1795779413311,"pid":30684,"hostname":"<host>","msg":"MongoDB connection closed"}
+    # Subtest: slow SMTP leaves shared database capacity for ordinary API requests
+    ok 4 - slow SMTP leaves shared database capacity for ordinary API requests
+      ---
+      duration_ms: 820.836
+      type: 'test'
+      ...
+    1..4
+ok 50 - password registration offers a browser-bound link and a one-time backup code
+  ---
+  duration_ms: 6985.4532
+  type: 'test'
+  ...
+# {"level":30,"time":1795779413311,"pid":30684,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# {"level":30,"time":1795779415985,"pid":9884,"hostname":"<host>","msg":"MongoDB connection closed"}
+# Subtest: Google sign-in validates the web challenge and links only with the existing password
+ok 51 - Google sign-in validates the web challenge and links only with the existing password
+  ---
+  duration_ms: 1281.9714
+  type: 'test'
+  ...
+# {"level":30,"time":1795779415985,"pid":9884,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: Phase C: Author Publish -> Admin Moderation Lifecycle Invariants
+    # Subtest: Checkpoint 1: Reader/Author cannot access Admin moderation resolve route (403)
+    ok 1 - Checkpoint 1: Reader/Author cannot access Admin moderation resolve route (403)
+      ---
+      duration_ms: 0.8885
+      type: 'test'
+      ...
+    # Subtest: Checkpoint 2 & 4: Submitting novel triggers moderation, returns reviewId, and does not produce duplicate open reviews
+    ok 2 - Checkpoint 2 & 4: Submitting novel triggers moderation, returns reviewId, and does not produce duplicate open reviews
+      ---
+      duration_ms: 89.5903
+      type: 'test'
+      ...
+    # Subtest: Checkpoint 5: An unrelated pending review cannot satisfy approval of target novel
+    ok 3 - Checkpoint 5: An unrelated pending review cannot satisfy approval of target novel
+      ---
+      duration_ms: 38.2034
+      type: 'test'
+      ...
+    # Subtest: Checkpoint 2: Resolving review approves novel; duplicate resolve fails closed with 409
+    ok 4 - Checkpoint 2: Resolving review approves novel; duplicate resolve fails closed with 409
+      ---
+      duration_ms: 16.8045
+      type: 'test'
+      ...
+# {"level":30,"time":1795779416980,"pid":27468,"hostname":"<host>","msg":"MongoDB connection closed"}
+    # Subtest: Checkpoint 3: Already-PUBLISHED novel cannot be resubmitted through normal author publish flow (409)
+    ok 5 - Checkpoint 3: Already-PUBLISHED novel cannot be resubmitted through normal author publish flow (409)
+      ---
+      duration_ms: 2.7979
+      type: 'test'
+      ...
+    1..5
+ok 52 - Phase C: Author Publish -> Admin Moderation Lifecycle Invariants
+  ---
+  duration_ms: 202.4458
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779416981,"pid":27468,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: Phase C: Comment User Report, Admin Moderation, and Notifications Invariants
+    # Subtest: Invariant 1: anonymous POST /reports -> 401
+    ok 1 - Invariant 1: anonymous POST /reports -> 401
+      ---
+      duration_ms: 0.9005
+      type: 'test'
+      ...
+    # Subtest: Invariant 2: non-Admin cannot access/resolve Admin moderation review -> 403
+    ok 2 - Invariant 2: non-Admin cannot access/resolve Admin moderation review -> 403
+      ---
+      duration_ms: 0.2088
+      type: 'test'
+      ...
+    # Subtest: Invariant 3: COMMENT report against nonexistent target fails closed (404)
+    ok 3 - Invariant 3: COMMENT report against nonexistent target fails closed (404)
+      ---
+      duration_ms: 2.8977
+      type: 'test'
+      ...
+    # Subtest: Invariant 4: COMMENT report against deleted target fails closed (404)
+    ok 4 - Invariant 4: COMMENT report against deleted target fails closed (404)
+      ---
+      duration_ms: 5.1127
+      type: 'test'
+      ...
+    # Subtest: Invariant 4b: COMMENT report against PENDING_MODERATION target fails closed (404)
+    ok 5 - Invariant 4b: COMMENT report against PENDING_MODERATION target fails closed (404)
+      ---
+      duration_ms: 3.4255
+      type: 'test'
+      ...
+    # Subtest: Invariant 4c: COMMENT report against REJECTED target fails closed (404)
+    ok 6 - Invariant 4c: COMMENT report against REJECTED target fails closed (404)
+      ---
+      duration_ms: 3.1143
+      type: 'test'
+      ...
+    # Subtest: Invariant 4d: COMMENT report on unpublished chapter/novel fails closed (404)
+    ok 7 - Invariant 4d: COMMENT report on unpublished chapter/novel fails closed (404)
+      ---
+      duration_ms: 4.1268
+      type: 'test'
+      ...
+    # Subtest: Invariant 5: same reporter cannot create multiple unresolved OPEN reports for same comment (409)
+    ok 8 - Invariant 5: same reporter cannot create multiple unresolved OPEN reports for same comment (409)
+      ---
+      duration_ms: 13.7293
+      type: 'test'
+      ...
+    # Subtest: Invariant 5b: concurrent same-reporter duplicate submits resolve to exactly one OPEN report and 409
+    ok 9 - Invariant 5b: concurrent same-reporter duplicate submits resolve to exactly one OPEN report and 409
+      ---
+      duration_ms: 18.5592
+      type: 'test'
+      ...
+    # Subtest: Invariant 6: two distinct reporters on same comment reuse ONE open moderation review and produce reportCount=2
+    ok 10 - Invariant 6: two distinct reporters on same comment reuse ONE open moderation review and produce reportCount=2
+      ---
+      duration_ms: 9.0082
+      type: 'test'
+      ...
+    # Subtest: Invariant 6a: moderation queue rows carry the comment excerpt, report count and main reason
+    ok 11 - Invariant 6a: moderation queue rows carry the comment excerpt, report count and main reason
+      ---
+      duration_ms: 7.541
+      type: 'test'
+      ...
+    # Subtest: Invariant 6b: concurrent distinct reporters on same comment atomically share review
+    ok 12 - Invariant 6b: concurrent distinct reporters on same comment atomically share review
+      ---
+      duration_ms: 12.1907
+      type: 'test'
+      ...
+    # Subtest: Invariant 7: approving USER_REPORT: review -> APPROVED, reports -> RESOLVED, comment -> DELETED
+    ok 13 - Invariant 7: approving USER_REPORT: review -> APPROVED, reports -> RESOLVED, comment -> DELETED
+      ---
+      duration_ms: 40.3893
+      type: 'test'
+      ...
+    # Subtest: Invariant 8: rejecting USER_REPORT: review -> REJECTED, reports -> REJECTED, comment remains APPROVED
+    ok 14 - Invariant 8: rejecting USER_REPORT: review -> REJECTED, reports -> REJECTED, comment remains APPROVED
+      ---
+      duration_ms: 29.0544
+      type: 'test'
+      ...
+    # Subtest: Invariant 9: approve notification types/payloads are correct for owner and reporter
+    ok 15 - Invariant 9: approve notification types/payloads are correct for owner and reporter
+      ---
+      duration_ms: 3.255
+      type: 'test'
+      ...
+    # Subtest: Invariant 10: reject notification types/payloads are correct for owner and reporter
+    ok 16 - Invariant 10: reject notification types/payloads are correct for owner and reporter
+      ---
+      duration_ms: 1.9558
+      type: 'test'
+      ...
+    # Subtest: Invariant 11: duplicate resolve of resolved review -> 409
+    ok 17 - Invariant 11: duplicate resolve of resolved review -> 409
+      ---
+      duration_ms: 4.8792
+      type: 'test'
+      ...
+    # Subtest: Invariant 12: keyword-filter COMMENT moderation semantics remain unchanged
+    ok 18 - Invariant 12: keyword-filter COMMENT moderation semantics remain unchanged
+      ---
+      duration_ms: 31.2372
+      type: 'test'
+      ...
+# {"level":30,"time":1795779418074,"pid":15488,"hostname":"<host>","msg":"MongoDB connection closed"}
+    1..18
+ok 53 - Phase C: Comment User Report, Admin Moderation, and Notifications Invariants
+  ---
+  duration_ms: 315.0669
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779418074,"pid":15488,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: Vietnamese profanity is caught regardless of case and Unicode form
+ok 54 - Vietnamese profanity is caught regardless of case and Unicode form
+  ---
+  duration_ms: 110.7446
+  type: 'test'
+  ...
+# Subtest: only whole words match, so ordinary words are not flagged
+ok 55 - only whole words match, so ordinary words are not flagged
+  ---
+  duration_ms: 17.1787
+  type: 'test'
+  ...
+# Subtest: phrases tolerate extra whitespace between syllables
+ok 56 - phrases tolerate extra whitespace between syllables
+  ---
+  duration_ms: 0.2219
+  type: 'test'
+  ...
+# Subtest: severity decides whether a comment is held
+ok 57 - severity decides whether a comment is held
+  ---
+  duration_ms: 0.2721
+  type: 'test'
+  ...
+# Subtest: admin-defined database rules use the same matcher
+ok 58 - admin-defined database rules use the same matcher
+  ---
+  duration_ms: 0.7414
+  type: 'test'
+  ...
+# Subtest: the keyword file has no duplicates or blank entries
+ok 59 - the keyword file has no duplicates or blank entries
+  ---
+  duration_ms: 0.2503
+  type: 'test'
+  ...
+# Subtest: PR-05: moderation escalations between moderators and Admin
+    # Subtest: D04-B: escalation submission waits for role revocation and creates no proposal
+    ok 1 - D04-B: escalation submission waits for role revocation and creates no proposal
+      ---
+      duration_ms: 96.6768
+      type: 'test'
+      ...
+    # Subtest: propose creates one OPEN escalation and freezes the review for direct resolution
+    ok 2 - propose creates one OPEN escalation and freezes the review for direct resolution
+      ---
+      duration_ms: 62.7799
+      type: 'test'
+      ...
+    # Subtest: repeats converge to the existing row while different content conflicts
+    ok 3 - repeats converge to the existing row while different content conflicts
+      ---
+      duration_ms: 43.0142
+      type: 'test'
+      ...
+    # Subtest: concurrent identical proposals still converge to one row
+    ok 4 - concurrent identical proposals still converge to one row
+      ---
+      duration_ms: 20.8368
+      type: 'test'
+      ...
+    # Subtest: propose validates the review variant, state and actor
+    ok 5 - propose validates the review variant, state and actor
+      ---
+      duration_ms: 60.0216
+      type: 'test'
+      ...
+    # Subtest: the admin queue lists escalations with evidence reference and denies non-admins
+    ok 6 - the admin queue lists escalations with evidence reference and denies non-admins
+      ---
+      duration_ms: 41.4474
+      type: 'test'
+      ...
+    # Subtest: accepting executes the proposal through the shared resolution core
+    ok 7 - accepting executes the proposal through the shared resolution core
+      ---
+      duration_ms: 74.4857
+      type: 'test'
+      ...
+    # Subtest: accepting a DISCUSSION escalation hides the target and records one sanction
+    ok 8 - accepting a DISCUSSION escalation hides the target and records one sanction
+      ---
+      duration_ms: 79.2939
+      type: 'test'
+      ...
+    # Subtest: accepting a DISCUSSION_COMMENT escalation hides the target and records one sanction
+    ok 9 - accepting a DISCUSSION_COMMENT escalation hides the target and records one sanction
+      ---
+      duration_ms: 79.7839
+      type: 'test'
+      ...
+    # Subtest: rejecting returns the report to the queue and only notifies the proposer
+    ok 10 - rejecting returns the report to the queue and only notifies the proposer
+      ---
+      duration_ms: 43.8715
+      type: 'test'
+      ...
+    # Subtest: stronger permission checks: LOCK needs users scope and escalation routes stay admin-only
+    ok 11 - stronger permission checks: LOCK needs users scope and escalation routes stay admin-only
+      ---
+      duration_ms: 43.778
+      type: 'test'
+      ...
+    # Subtest: a late failure rolls the whole escalation decision back
+    ok 12 - a late failure rolls the whole escalation decision back
+      ---
+      duration_ms: 40.234
+      type: 'test'
+      ...
+    # Subtest: competing resolutions mark exactly one winner
+    ok 13 - competing resolutions mark exactly one winner
+      ---
+      duration_ms: 32.2857
+      type: 'test'
+      ...
+    # Subtest: propose racing a direct resolution never leaves an open escalation on a resolved review
+    ok 14 - propose racing a direct resolution never leaves an open escalation on a resolved review
+      ---
+      duration_ms: 15.7421
+      type: 'test'
+      ...
+    # Subtest: admin independence covers the proposer, the target and the reporters
+    ok 15 - admin independence covers the proposer, the target and the reporters
+      ---
+      duration_ms: 47.8707
+      type: 'test'
+      ...
+    # Subtest: the target keeps its protection after a mid-flight role change
+    ok 16 - the target keeps its protection after a mid-flight role change
+      ---
+      duration_ms: 51.9422
+      type: 'test'
+      ...
+    # Subtest: the shared escalation field reaches the review detail for both workspaces
+    ok 17 - the shared escalation field reaches the review detail for both workspaces
+      ---
+      duration_ms: 35.351
+      type: 'test'
+      ...
+    # Subtest: propose requires a reason and a valid action
+    ok 18 - propose requires a reason and a valid action
+      ---
+      duration_ms: 21.2772
+      type: 'test'
+      ...
+    # Subtest: propose stops on a dangling legacy target instead of failing mid-audit
+    ok 19 - propose stops on a dangling legacy target instead of failing mid-audit
+      ---
+      duration_ms: 7.5915
+      type: 'test'
+      ...
+    # Subtest: propose on a previously resolved review stays rejected
+    ok 20 - propose on a previously resolved review stays rejected
+      ---
+      duration_ms: 10.9403
+      type: 'test'
+      ...
+# {"level":30,"time":1795779420687,"pid":20008,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+    # Subtest: a reader abuse report against a moderator flows into an escalation
+    ok 21 - a reader abuse report against a moderator flows into an escalation
+      ---
+      duration_ms: 24.3152
+      type: 'test'
+      ...
+    1..21
+ok 60 - PR-05: moderation escalations between moderators and Admin
+  ---
+  duration_ms: 1009.1904
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779420690,"pid":20008,"hostname":"<host>","msg":"MongoDB connection closed"}
+# Subtest: moderation covers report dedupe, scoped admin review, hide and public visibility
+ok 61 - moderation covers report dedupe, scoped admin review, hide and public visibility # SKIP
+  ---
+  duration_ms: 0.608
+  type: 'test'
+  ...
+# Subtest: accepted forum reports notify the discussion author once and rejections stay silent
+ok 62 - accepted forum reports notify the discussion author once and rejections stay silent # SKIP
+  ---
+  duration_ms: 0.0998
+  type: 'test'
+  ...
+# Subtest: PR-03 moderator discussion operations: reads, single-change commands, move and denials
+ok 63 - PR-03 moderator discussion operations: reads, single-change commands, move and denials # SKIP
+  ---
+  duration_ms: 0.5874
+  type: 'test'
+  ...
+# Subtest: direct discussion moderation hides through one reversible sanction shared with reports
+ok 64 - direct discussion moderation hides through one reversible sanction shared with reports # SKIP
+  ---
+  duration_ms: 0.7855
+  type: 'test'
+  ...
+# Subtest: the two hide paths converge on one sanction: races, achieved report accepts and rollback
+ok 65 - the two hide paths converge on one sanction: races, achieved report accepts and rollback # SKIP
+  ---
+  duration_ms: 0.0954
+  type: 'test'
+  ...
+# Subtest: involved actors are blocked in achieved states and repeated accepted reviews notify the owner once
+ok 66 - involved actors are blocked in achieved states and repeated accepted reviews notify the owner once # SKIP
+  ---
+  duration_ms: 0.0828
+  type: 'test'
+  ...
+# Subtest: discussions use Postgres for public pagination, reply trees, counters and permissions
+ok 67 - discussions use Postgres for public pagination, reply trees, counters and permissions # SKIP
+  ---
+  duration_ms: 0.5775
+  type: 'test'
+  ...
+# Subtest: author launch checklist: scheduled publication, profile metadata, notifications and comment reports
+ok 68 - author launch checklist: scheduled publication, profile metadata, notifications and comment reports # SKIP
+  ---
+  duration_ms: 0.5759
+  type: 'test'
+  ...
+# Subtest: author workflow: draft privacy, conflicts, revisions, idempotent imports, lifecycle and onboarding
+ok 69 - author workflow: draft privacy, conflicts, revisions, idempotent imports, lifecycle and onboarding # SKIP
+  ---
+  duration_ms: 0.5719
+  type: 'test'
+  ...
+# Subtest: novel/chapter comments: permissions, moderation, pagination and isolation
+ok 70 - novel/chapter comments: permissions, moderation, pagination and isolation # SKIP
+  ---
+  duration_ms: 0.6138
+  type: 'test'
+  ...
+# Subtest: private comment HTTP access matrix, snapshots, VIP, anchors, moderation and notification fan-out
+    # Subtest: snapshot roots, server anchors, defaults and privacy
+    ok 1 - snapshot roots, server anchors, defaults and privacy
+      ---
+      duration_ms: 307.5994
+      type: 'test'
+      ...
+    # Subtest: replies inherit root, lost mutual blocks every operation including own reply
+    ok 2 - replies inherit root, lost mutual blocks every operation including own reply
+      ---
+      duration_ms: 199.249
+      type: 'test'
+      ...
+    # Subtest: private media validation and immutable scope
+    ok 3 - private media validation and immutable scope
+      ---
+      duration_ms: 98.1077
+      type: 'test'
+      ...
+    # Subtest: author feedback sent/received and owner reply
+    ok 4 - author feedback sent/received and owner reply
+      ---
+      duration_ms: 190.1067
+      type: 'test'
+      ...
+    # Subtest: VIP/publication rights and permission checks do not create reading events
+    ok 5 - VIP/publication rights and permission checks do not create reading events
+      ---
+      duration_ms: 69.6746
+      type: 'test'
+      ...
+    # Subtest: anchors reattach conservatively, flag-off preserves privacy, fan-out deduplicates
+    ok 6 - anchors reattach conservatively, flag-off preserves privacy, fan-out deduplicates
+      ---
+      duration_ms: 161.6645
+      type: 'test'
+      ...
+    # Subtest: public mentions validate structured ranges and share reply dedup key
+    ok 7 - public mentions validate structured ranges and share reply dedup key
+      ---
+      duration_ms: 54.3557
+      type: 'test'
+      ...
+    # Subtest: public reply focus uses the visible list order, including a viewer’s own media
+    ok 8 - public reply focus uses the visible list order, including a viewer’s own media
+      ---
+      duration_ms: 64.2955
+      type: 'test'
+      ...
+    # Subtest: pending recipients, audited moderation, stale edits and unchanged snapshot
+    ok 9 - pending recipients, audited moderation, stale edits and unchanged snapshot
+      ---
+      duration_ms: 234.9829
+      type: 'test'
+      ...
+    # Subtest: deleting root hides replies even from their writer
+# {"level":30,"time":1795779424836,"pid":19520,"hostname":"<host>","msg":"MongoDB connection closed"}
+    ok 10 - deleting root hides replies even from their writer
+      ---
+      duration_ms: 9.7939
+      type: 'test'
+      ...
+    1..10
+ok 71 - private comment HTTP access matrix, snapshots, VIP, anchors, moderation and notification fan-out
+  ---
+  duration_ms: 1474.2434
+  type: 'test'
+  ...
+# {"level":30,"time":1795779424845,"pid":19520,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: Phase C: Reader Social, Comment, and Preferences Invariants
+    # Subtest: Invariant 1: anonymous like/follow/comment mutations are rejected by auth (401)
+    ok 1 - Invariant 1: anonymous like/follow/comment mutations are rejected by auth (401)
+      ---
+      duration_ms: 0.9189
+      type: 'test'
+      ...
+    # Subtest: Invariant 2: duplicate like -> 409 INTERACTION_001
+    ok 2 - Invariant 2: duplicate like -> 409 INTERACTION_001
+      ---
+      duration_ms: 7.9764
+      type: 'test'
+      ...
+    # Subtest: Invariant 3: unlike without existing like -> 404 INTERACTION_002
+    ok 3 - Invariant 3: unlike without existing like -> 404 INTERACTION_002
+      ---
+      duration_ms: 1.846
+      type: 'test'
+      ...
+    # Subtest: Invariant 4: duplicate follow -> 409 INTERACTION_001
+    ok 4 - Invariant 4: duplicate follow -> 409 INTERACTION_001
+      ---
+      duration_ms: 10.5688
+      type: 'test'
+      ...
+    # Subtest: Invariant 5: unfollow without existing follow -> 404 INTERACTION_002
+    ok 5 - Invariant 5: unfollow without existing follow -> 404 INTERACTION_002
+      ---
+      duration_ms: 2.264
+      type: 'test'
+      ...
+    # Subtest: Invariant 6: reader cannot edit/delete another user's comment -> 403 AUTH_008
+    ok 6 - Invariant 6: reader cannot edit/delete another user's comment -> 403 AUTH_008
+      ---
+      duration_ms: 71.2997
+      type: 'test'
+      ...
+    # Subtest: Invariant 7: clean comment -> APPROVED without moderation review
+    ok 7 - Invariant 7: clean comment -> APPROVED without moderation review
+      ---
+      duration_ms: 26.3945
+      type: 'test'
+      ...
+    # Subtest: Invariant 8: filtered comment -> PENDING_MODERATION with review ID
+    ok 8 - Invariant 8: filtered comment -> PENDING_MODERATION with review ID
+      ---
+      duration_ms: 12.9435
+      type: 'test'
+      ...
+    # Subtest: Invariant 9: commenting on non-reader-visible/non-published chapter must fail closed (404)
+    ok 9 - Invariant 9: commenting on non-reader-visible/non-published chapter must fail closed (404)
+      ---
+      duration_ms: 2.659
+      type: 'test'
+      ...
+    # Subtest: Invariant 10: reading preferences are user-scoped
+    ok 10 - Invariant 10: reading preferences are user-scoped
+      ---
+      duration_ms: 5.5487
+      type: 'test'
+      ...
+# {"level":30,"time":1795779425865,"pid":13472,"hostname":"<host>","msg":"MongoDB connection closed"}
+    1..10
+ok 72 - Phase C: Reader Social, Comment, and Preferences Invariants
+  ---
+  duration_ms: 219.0247
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779425866,"pid":13472,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: an unconfigured backend writes a local file and returns its legacy URL
+ok 73 - an unconfigured backend writes a local file and returns its legacy URL
+  ---
+  duration_ms: 5.509
+  type: 'test'
+  ...
+# Subtest: configured uploads return a Cloudinary URL and a provider failure leaves no local file
+ok 74 - configured uploads return a Cloudinary URL and a provider failure leaves no local file
+  ---
+  duration_ms: 2.6987
+  type: 'test'
+  ...
+# {"mode":"preview","pendingReferences":8,"sources":8}
+# {"mode":"apply","pendingReferences":8,"sources":8}
+# {"source":"https://approved.example/api/v1/media/00000000-0000-0000-0000-000000000001.png","destination":"https://res.cloudinary.com/fixture/image/upload/storycraft/migrated/1de70352918e504b3a08c10650b4bed6f65e7608572355e4564f794e726de953.png","updated":1}
+# {"source":"https://other.example/api/v1/media/00000000-0000-0000-0000-000000000001.png","error":"Source is outside the allowed HTTPS hosts"}
+# {"source":"//other.example/api/v1/media/00000000-0000-0000-0000-000000000001.png","error":"Invalid URL"}
+# {"source":"/\\t/other.example/api/v1/media/00000000-0000-0000-0000-000000000001.png","error":"Invalid URL"}
+# {"source":"http://localhost:8080/api/v1/media/00000000-0000-0000-0000-000000000001.png","destination":"https://res.cloudinary.com/fixture/image/upload/storycraft/migrated/75b08260bd2aefc193805b0b7c484632ae04aa29cc61d75802b21ea2ac1df2e0.png","updated":1}
+# {"source":"/api/v1/media/00000000-0000-0000-0000-000000000001.png","destination":"https://res.cloudinary.com/fixture/image/upload/storycraft/migrated/75b08260bd2aefc193805b0b7c484632ae04aa29cc61d75802b21ea2ac1df2e0.png","updated":1}
+# {"source":"/api/v1/media/00000000-0000-0000-0000-000000000002.png","error":"Legacy image file is missing"}
+# {"source":"https://approved.example/corrupt.png","error":"Cloudinary image checksum does not match the source"}
+# {"sources":8,"updatedReferences":3,"failed":5}
+# {"mode":"apply","pendingReferences":8,"sources":8}
+# {"source":"https://approved.example/api/v1/media/00000000-0000-0000-0000-000000000001.png","destination":"https://res.cloudinary.com/fixture/image/upload/storycraft/migrated/1de70352918e504b3a08c10650b4bed6f65e7608572355e4564f794e726de953.png","updated":1}
+# {"source":"https://other.example/api/v1/media/00000000-0000-0000-0000-000000000001.png","error":"Source is outside the allowed HTTPS hosts"}
+# {"source":"//other.example/api/v1/media/00000000-0000-0000-0000-000000000001.png","error":"Invalid URL"}
+# {"source":"/\\t/other.example/api/v1/media/00000000-0000-0000-0000-000000000001.png","error":"Invalid URL"}
+# {"source":"http://localhost:8080/api/v1/media/00000000-0000-0000-0000-000000000001.png","destination":"https://res.cloudinary.com/fixture/image/upload/storycraft/migrated/75b08260bd2aefc193805b0b7c484632ae04aa29cc61d75802b21ea2ac1df2e0.png","updated":1}
+# {"source":"/api/v1/media/00000000-0000-0000-0000-000000000001.png","destination":"https://res.cloudinary.com/fixture/image/upload/storycraft/migrated/75b08260bd2aefc193805b0b7c484632ae04aa29cc61d75802b21ea2ac1df2e0.png","updated":1}
+# {"source":"/api/v1/media/00000000-0000-0000-0000-000000000002.png","error":"Legacy image file is missing"}
+# {"source":"https://approved.example/corrupt.png","error":"Cloudinary image checksum does not match the source"}
+# {"sources":8,"updatedReferences":3,"failed":5}
+# {"mode":"apply","pendingReferences":0,"sources":0}
+# {"sources":0,"updatedReferences":0,"failed":0}
+# Subtest: migration restricts local sources and preserves references for missing and corrupt images
+ok 75 - migration restricts local sources and preserves references for missing and corrupt images
+  ---
+  duration_ms: 22.9351
+  type: 'test'
+  ...
+# Subtest: image uploads reject HTML, SVG and fake extensions by inspecting bytes
+ok 76 - image uploads reject HTML, SVG and fake extensions by inspecting bytes
+  ---
+  duration_ms: 1.1183
+  type: 'test'
+  ...
+# Subtest: GIPHY validation fails closed for missing, unrated, mismatched and restricted provider metadata
+ok 77 - GIPHY validation fails closed for missing, unrated, mismatched and restricted provider metadata
+  ---
+  duration_ms: 18.2803
+  type: 'test'
+  ...
+# Subtest: media uploads limit attempts by account and expire the fixed window
+ok 78 - media uploads limit attempts by account and expire the fixed window
+  ---
+  duration_ms: 0.6685
+  type: 'test'
+  ...
+# Subtest: PR-02: moderator review queue, variants and independence
+    # Subtest: E02: /moderator/access exposes the operational permission set only to moderators
+    ok 1 - E02: /moderator/access exposes the operational permission set only to moderators
+      ---
+      duration_ms: 33.5491
+      type: 'test'
+      ...
+    # Subtest: E03: the operational routes deny while MODERATOR_ENABLED is off
+    ok 2 - E03: the operational routes deny while MODERATOR_ENABLED is off
+      ---
+      duration_ms: 63.7096
+      type: 'test'
+      ...
+    # Subtest: E03: an author submission lands on the shared pending queue envelope
+    ok 3 - E03: an author submission lands on the shared pending queue envelope
+      ---
+      duration_ms: 101.3982
+      type: 'test'
+      ...
+    # Subtest: E03: review detail returns the target and the bounded owner violation history
+    ok 4 - E03: review detail returns the target and the bounded owner violation history
+      ---
+      duration_ms: 13.3455
+      type: 'test'
+      ...
+    # Subtest: management slugs resolve the same novel and review under the existing role checks
+    ok 5 - management slugs resolve the same novel and review under the existing role checks
+      ---
+      duration_ms: 48.4046
+      type: 'test'
+      ...
+    # Subtest: D01: a moderator cannot resolve a review of their own work
+    ok 6 - D01: a moderator cannot resolve a review of their own work
+      ---
+      duration_ms: 10.1009
+      type: 'test'
+      ...
+    # Subtest: E03: an independent moderator approves the queue entry and the audit names them
+    ok 7 - E03: an independent moderator approves the queue entry and the audit names them
+      ---
+      duration_ms: 28.1223
+      type: 'test'
+      ...
+    # Subtest: E03: two moderators race one entry and exactly one decision wins
+    ok 8 - E03: two moderators race one entry and exactly one decision wins
+      ---
+      duration_ms: 14.4603
+      type: 'test'
+      ...
+    # Subtest: E03: REVISION_REQUIRED demands a reason and leaves the live version untouched
+    ok 9 - E03: REVISION_REQUIRED demands a reason and leaves the live version untouched
+      ---
+      duration_ms: 111.9627
+      type: 'test'
+      ...
+    # Subtest: D04-B: a bumped access version invalidates the stale decision
+    ok 10 - D04-B: a bumped access version invalidates the stale decision
+      ---
+      duration_ms: 14.1585
+      type: 'test'
+      ...
+    # Subtest: E03: a flagged comment resolves through the comment variant and retries stay idempotent
+    ok 11 - E03: a flagged comment resolves through the comment variant and retries stay idempotent
+      ---
+      duration_ms: 53.9357
+      type: 'test'
+      ...
+    # Subtest: E04: a user report warns through the moderator path with a durable sanction
+    ok 12 - E04: a user report warns through the moderator path with a durable sanction
+      ---
+      duration_ms: 43.4746
+      type: 'test'
+      ...
+    # Subtest: E04: duplicate reports from different readers merge into one review
+    ok 13 - E04: duplicate reports from different readers merge into one review
+      ---
+      duration_ms: 23.4216
+      type: 'test'
+      ...
+    # Subtest: E04: moderators cannot LOCK, resolve privileged targets, or decide their own report
+    ok 14 - E04: moderators cannot LOCK, resolve privileged targets, or decide their own report
+      ---
+      duration_ms: 47.4816
+      type: 'test'
+      ...
+    # Subtest: D04-B: publication review waits for role revocation and leaves the decision pending
+    ok 15 - D04-B: publication review waits for role revocation and leaves the decision pending
+      ---
+      duration_ms: 38.5502
+      type: 'test'
+      ...
+    # Subtest: D04-B: a publication decision holding the actor lock commits before revocation
+    ok 16 - D04-B: a publication decision holding the actor lock commits before revocation
+      ---
+      duration_ms: 85.6565
+      type: 'test'
+      ...
+    # Subtest: D04-B: comment review waits for role revocation and preserves the pending comment
+    ok 17 - D04-B: comment review waits for role revocation and preserves the pending comment
+      ---
+      duration_ms: 52.602
+      type: 'test'
+      ...
+    # Subtest: D04-B: account report resolution waits for role revocation and creates no sanction
+    ok 18 - D04-B: account report resolution waits for role revocation and creates no sanction
+      ---
+      duration_ms: 46.9416
+      type: 'test'
+      ...
+    # Subtest: E03: moderator detail views land in the access log
+    ok 19 - E03: moderator detail views land in the access log
+      ---
+      duration_ms: 8.1262
+      type: 'test'
+      ...
+    # Subtest: D01: a moderator cannot decide a reader report inside their own discussion
+    ok 20 - D01: a moderator cannot decide a reader report inside their own discussion
+      ---
+      duration_ms: 42.3493
+      type: 'test'
+      ...
+    # Subtest: D01: a moderator cannot decide reports on comments in their own novel
+    ok 21 - D01: a moderator cannot decide reports on comments in their own novel
+      ---
+      duration_ms: 20.0589
+      type: 'test'
+      ...
+    # Subtest: E04: moderators cannot dismiss reports about privileged accounts
+    ok 22 - E04: moderators cannot dismiss reports about privileged accounts
+      ---
+      duration_ms: 18.0718
+      type: 'test'
+      ...
+    # Subtest: E04: an accepted comment report warns once and notifies everyone once
+    ok 23 - E04: an accepted comment report warns once and notifies everyone once
+      ---
+      duration_ms: 46.7672
+      type: 'test'
+      ...
+    # Subtest: D04-B: a mid-flight account lock fails the decision in the transaction
+    ok 24 - D04-B: a mid-flight account lock fails the decision in the transaction
+      ---
+      duration_ms: 36.5174
+      type: 'test'
+      ...
+    # Subtest: D01: the linked novel author leg blocks a moderator deciding a foreign topic
+    ok 25 - D01: the linked novel author leg blocks a moderator deciding a foreign topic
+      ---
+      duration_ms: 20.0831
+      type: 'test'
+      ...
+    # Subtest: D01: the comment author leg blocks a moderator deciding their own forum comment
+    ok 26 - D01: the comment author leg blocks a moderator deciding their own forum comment
+      ---
+      duration_ms: 17.6526
+      type: 'test'
+      ...
+    # Subtest: D01: a topic-level discussion report hides through the independent moderator
+    ok 27 - D01: a topic-level discussion report hides through the independent moderator
+      ---
+      duration_ms: 34.0922
+      type: 'test'
+      ...
+    # Subtest: E03: an unresolvable target stops the decision for reconciliation
+    ok 28 - E03: an unresolvable target stops the decision for reconciliation
+      ---
+      duration_ms: 22.6069
+      type: 'test'
+      ...
+    # Subtest: E03: filtered comment reviews reject the revision decision
+    ok 29 - E03: filtered comment reviews reject the revision decision
+      ---
+      duration_ms: 23.5461
+      type: 'test'
+      ...
+    # Subtest: D01: the legacy review API requires an independent Admin
+    ok 30 - D01: the legacy review API requires an independent Admin
+      ---
+      duration_ms: 12.7715
+      type: 'test'
+      ...
+    # Subtest: D01: the legacy report API requires an Admin other than the reporter
+    ok 31 - D01: the legacy report API requires an Admin other than the reporter
+      ---
+      duration_ms: 20.6194
+      type: 'test'
+      ...
+# {"level":30,"time":1795779429685,"pid":21776,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+    # Subtest: E09: the admin moderation contract is unchanged on the shared service
+    ok 32 - E09: the admin moderation contract is unchanged on the shared service
+      ---
+      duration_ms: 41.5269
+      type: 'test'
+      ...
+    1..32
+ok 79 - PR-02: moderator review queue, variants and independence
+  ---
+  duration_ms: 1304.3538
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779429689,"pid":21776,"hostname":"<host>","msg":"MongoDB connection closed"}
+# Subtest: PR-10 featured placements
+    # Subtest: E22: UTC windows, boundary priority, independent permission, and idempotent creation
+    ok 1 - E22: UTC windows, boundary priority, independent permission, and idempotent creation
+      ---
+      duration_ms: 145.4421
+      type: 'test'
+      ...
+    # Subtest: E22: overlapping creation and conflicting updates serialize, equal priority does not write
+    ok 2 - E22: overlapping creation and conflicting updates serialize, equal priority does not write
+      ---
+      duration_ms: 71.9365
+      type: 'test'
+      ...
+# {"level":30,"time":1795779431426,"pid":24320,"hostname":"<host>","msg":"MongoDB connection closed"}
+    # Subtest: E13/E14/E22: filter before six, stable order, fresh reads and expiry keeps the label
+    ok 3 - E13/E14/E22: filter before six, stable order, fresh reads and expiry keeps the label
+      ---
+      duration_ms: 108.5471
+      type: 'test'
+      ...
+    1..3
+ok 80 - PR-10 featured placements
+  ---
+  duration_ms: 383.3871
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779431426,"pid":24320,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: PR-08 novel selection
+    # Subtest: E10/E11: eligibility, one nomination per user, one active case and stable idempotency
+    ok 1 - E10/E11: eligibility, one nomination per user, one active case and stable idempotency
+      ---
+      duration_ms: 135.9718
+      type: 'test'
+      ...
+    # Subtest: E11/E12: owner and nominators cannot review, author alone supplements, competing reviewers resolve once
+    ok 2 - E11/E12: owner and nominators cannot review, author alone supplements, competing reviewers resolve once
+      ---
+      duration_ms: 123.2358
+      type: 'test'
+      ...
+    # Subtest: E18: metadata ownership and public free short-story exception are checked at nomination and review
+    ok 3 - E18: metadata ownership and public free short-story exception are checked at nomination and review
+      ---
+      duration_ms: 121.5646
+      type: 'test'
+      ...
+    # Subtest: E13/E14/E19: exact revision reuse, equivalent formatting, same baseline for successive edits, hide and restore
+    ok 4 - E13/E14/E19: exact revision reuse, equivalent formatting, same baseline for successive edits, hide and restore
+      ---
+      duration_ms: 176.3482
+      type: 'test'
+      ...
+    # Subtest: E19: rubric and eligibility are identical with and without AI revision history
+    ok 5 - E19: rubric and eligibility are identical with and without AI revision history
+      ---
+      duration_ms: 82.0575
+      type: 'test'
+      ...
+# {"level":30,"time":1795779433579,"pid":27788,"hostname":"<host>","msg":"MongoDB connection closed"}
+    # Subtest: rejection and revocation enforce the cooldown, while disabling the flag preserves records
+    ok 6 - rejection and revocation enforce the cooldown, while disabling the flag preserves records
+      ---
+      duration_ms: 89.0462
+      type: 'test'
+      ...
+    1..6
+ok 81 - PR-08 novel selection
+  ---
+  duration_ms: 778.2353
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779433580,"pid":27788,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: PR-09: independent selection reconsiderations
+    # Subtest: E20: only the owner can submit and only one submission is saved for a decision
+    ok 1 - E20: only the owner can submit and only one submission is saved for a decision
+      ---
+      duration_ms: 107.038
+      type: 'test'
+      ...
+    # Subtest: E20: UTC deadline includes one microsecond before day 14 and excludes the deadline itself
+    ok 2 - E20: UTC deadline includes one microsecond before day 14 and excludes the deadline itself
+      ---
+      duration_ms: 465.6663
+      type: 'test'
+      ...
+    # Subtest: E20: concurrent requests across novels share three attempts and entries at the 24 hour boundary age out
+    ok 3 - E20: concurrent requests across novels share three attempts and entries at the 24 hour boundary age out
+      ---
+      duration_ms: 54.1348
+      type: 'test'
+      ...
+    # Subtest: E20: original actor remains barred after role change and an independent resolution happens once, even after expiry
+    ok 4 - E20: original actor remains barred after role change and an independent resolution happens once, even after expiry
+      ---
+      duration_ms: 84.735
+      type: 'test'
+      ...
+    # Subtest: an open request blocks a new case, rejection preserves the original and stale or ineligible cases cannot be reopened
+    ok 5 - an open request blocks a new case, rejection preserves the original and stale or ineligible cases cannot be reopened
+      ---
+      duration_ms: 97.5999
+      type: 'test'
+      ...
+# {"level":30,"time":1795779435948,"pid":30988,"hostname":"<host>","msg":"MongoDB connection closed"}
+    # Subtest: rollback pauses new submissions while existing requests remain readable and resolvable
+    ok 6 - rollback pauses new submissions while existing requests remain readable and resolvable
+      ---
+      duration_ms: 44.8438
+      type: 'test'
+      ...
+    1..6
+ok 82 - PR-09: independent selection reconsiderations
+  ---
+  duration_ms: 910.0279
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779435949,"pid":30988,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: Accept Draft Server-to-Server Trust Contract (P0/P1 Hardening)
+    # Subtest: calls authenticated /internal/v1/writing/generations/{id} route with service token and headers
+    ok 1 - calls authenticated /internal/v1/writing/generations/{id} route with service token and headers
+      ---
+      duration_ms: 28.5652
+      type: 'test'
+      ...
+    # Subtest: rejects with 400 NOVEL_MISMATCH if generation novel does not match chapter novel
+    ok 2 - rejects with 400 NOVEL_MISMATCH if generation novel does not match chapter novel
+      ---
+      duration_ms: 5.0734
+      type: 'test'
+      ...
+    # Subtest: rejects raw JSON envelopes even if an old generation claims validation passed
+    ok 3 - rejects raw JSON envelopes even if an old generation claims validation passed
+      ---
+      duration_ms: 5.0303
+      type: 'test'
+      ...
+    # Subtest: rejects with 400 CHAPTER_MISMATCH if generation chapter does not match target chapter
+    ok 4 - rejects with 400 CHAPTER_MISMATCH if generation chapter does not match target chapter
+      ---
+      duration_ms: 4.4982
+      type: 'test'
+      ...
+    # Subtest: rejects with 403 FORBIDDEN if generation belongs to another tenant or actor
+    ok 5 - rejects with 403 FORBIDDEN if generation belongs to another tenant or actor
+      ---
+      duration_ms: 4.345
+      type: 'test'
+      ...
+    # Subtest: rejects with 409 GENERATION_NOT_COMPLETED if generation status is not completed
+    ok 6 - rejects with 409 GENERATION_NOT_COMPLETED if generation status is not completed
+      ---
+      duration_ms: 4.4126
+      type: 'test'
+      ...
+# [OutboxProcessor] Event dcfcbf71-f2cc-4a1f-a0d2-5b918544c65f (INCREMENTAL_ANALYSIS) failed (attempt 1): res.text is not a function
+    # Subtest: rejects with 422 GENERATION_VALIDATION_FAILED if validation_status is not passed
+    ok 7 - rejects with 422 GENERATION_VALIDATION_FAILED if validation_status is not passed
+      ---
+      duration_ms: 4.3955
+      type: 'test'
+      ...
+    # Subtest: dismissed persisted draft cannot be accepted or create a revision/outbox
+    ok 8 - dismissed persisted draft cannot be accepted or create a revision/outbox
+      ---
+      duration_ms: 7.3774
+      type: 'test'
+      ...
+    # Subtest: rejects a failed rewrite insertion without creating a revision, outbox event or draft mutation
+    ok 9 - rejects a failed rewrite insertion without creating a revision, outbox event or draft mutation
+      ---
+      duration_ms: 11.0918
+      type: 'test'
+      ...
+    # Subtest: rejects with 422 INVALID_PATCH if patch structure is missing or malformed
+    ok 10 - rejects with 422 INVALID_PATCH if patch structure is missing or malformed
+      ---
+      duration_ms: 4.5352
+      type: 'test'
+      ...
+    # Subtest: rejects with 409 BRAIN_VERSION_CONFLICT if current Story Brain has advanced beyond generation brain_version_used
+    ok 11 - rejects with 409 BRAIN_VERSION_CONFLICT if current Story Brain has advanced beyond generation brain_version_used
+      ---
+      duration_ms: 4.2982
+      type: 'test'
+      ...
+    # Subtest: rejects with 404 STORY_BRAIN_NOT_FOUND if Story Brain route returns 404 when brain is required
+    ok 12 - rejects with 404 STORY_BRAIN_NOT_FOUND if Story Brain route returns 404 when brain is required
+      ---
+      duration_ms: 4.249
+      type: 'test'
+      ...
+    # Subtest: rejects with 409 OBJECTIVE_INTENT_REQUIRED if P3 controller idempotency_key is malformed
+    ok 13 - rejects with 409 OBJECTIVE_INTENT_REQUIRED if P3 controller idempotency_key is malformed
+      ---
+      duration_ms: 5.2289
+      type: 'test'
+      ...
+    # Subtest: rejects with 409 OBJECTIVE_INTENT_SUPERSEDED if P3 controller intent changed or plan missing
+    ok 14 - rejects with 409 OBJECTIVE_INTENT_SUPERSEDED if P3 controller intent changed or plan missing
+      ---
+      duration_ms: 5.9986
+      type: 'test'
+      ...
+    # Subtest: rejects with 404 BASE_REVISION_NOT_FOUND if base revision does not belong to chapter
+    ok 15 - rejects with 404 BASE_REVISION_NOT_FOUND if base revision does not belong to chapter
+      ---
+      duration_ms: 6.9686
+      type: 'test'
+      ...
+    # Subtest: rejects with 409 STALE_BASE_REVISION if base revision is no longer current latest revision
+    ok 16 - rejects with 409 STALE_BASE_REVISION if base revision is no longer current latest revision
+      ---
+      duration_ms: 6.912
+      type: 'test'
+      ...
+    # Subtest: rejects with 409 CONTENT_HASH_MISMATCH if base revision content hash does not match generation
+    ok 17 - rejects with 409 CONTENT_HASH_MISMATCH if base revision content hash does not match generation
+      ---
+      duration_ms: 8.1575
+      type: 'test'
+      ...
+# {"level":30,"time":1795779437013,"pid":29476,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+    1..17
+ok 83 - Accept Draft Server-to-Server Trust Contract (P0/P1 Hardening)
+  ---
+  duration_ms: 248.8675
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779437015,"pid":29476,"hostname":"<host>","msg":"MongoDB connection closed"}
+# {"level":40,"time":1795779437817,"pid":26860,"hostname":"<host>","chapterId":"chapter-1","error":"AI service down","msg":"Could not close the analysis of an archived or deleted chapter"}
+# Subtest: archiving or deleting a chapter asks the AI service to close its analysis
+ok 84 - archiving or deleting a chapter asks the AI service to close its analysis
+  ---
+  duration_ms: 0.7897
+  type: 'test'
+  ...
+# Subtest: an unreachable AI service does not undo the chapter change
+ok 85 - an unreachable AI service does not undo the chapter change
+  ---
+  duration_ms: 1.1506
+  type: 'test'
+  ...
+# Subtest: Chapter Revisions & Patch Application
+    # Subtest: applyPatchToContent correctly applies insertion at cursor
+    ok 1 - applyPatchToContent correctly applies insertion at cursor
+      ---
+      duration_ms: 0.7194
+      type: 'test'
+      ...
+    # Subtest: applyPatchToContent correctly replaces selection range
+    ok 2 - applyPatchToContent correctly replaces selection range
+      ---
+      duration_ms: 0.1348
+      type: 'test'
+      ...
+    # Subtest: applyPatchToContent handles unicode code points without splitting multi-byte characters
+    ok 3 - applyPatchToContent handles unicode code points without splitting multi-byte characters
+      ---
+      duration_ms: 0.1352
+      type: 'test'
+      ...
+    # Subtest: applyPatchToContent REJECTS out-of-bounds start or end with 422 (no silent clamping)
+    ok 4 - applyPatchToContent REJECTS out-of-bounds start or end with 422 (no silent clamping)
+      ---
+      duration_ms: 0.5423
+      type: 'test'
+      ...
+    # Subtest: applyPatchToContent allows valid boundary edge cases (0 to length)
+    ok 5 - applyPatchToContent allows valid boundary edge cases (0 to length)
+      ---
+      duration_ms: 0.1412
+      type: 'test'
+      ...
+    1..5
+ok 86 - Chapter Revisions & Patch Application
+  ---
+  duration_ms: 2.8496
+  type: 'suite'
+  ...
+# Subtest: controller identity parses full pinned intent and rejects legacy attempts
+ok 87 - controller identity parses full pinned intent and rejects legacy attempts
+  ---
+  duration_ms: 1.6546
+  type: 'test'
+  ...
+# Subtest: intent checks run, plan and objective under row locks and rejects ABA epoch
+ok 88 - intent checks run, plan and objective under row locks and rejects ABA epoch
+  ---
+  duration_ms: 0.4301
+  type: 'test'
+  ...
+# {"level":30,"time":1795779439831,"pid":32408,"hostname":"<host>","msg":"MongoDB connection ready"}
+# {"stage":"fixture_setup","identity":{"postgresDb":"ephurin_test_admin_backend_1795779364009","postgresServerAddr":"172.18.0.2","postgresServerPort":5432,"mongoDb":"ephurin_test_admin_backend_1795779364009","isIsolated":true,"optInVerified":true},"beforeSetup":{"users":[],"novels":[],"chapters":[],"revisions":[],"drafts":[]},"afterSetup":{"users":[{"user_id":"6ad4c2ef-0e88-42c8-a5de-6b7a2d8da14b"}],"novels":[{"novel_id":"9dcff564-af4f-4ceb-98a4-f1ea366164ac"}],"chapters":[{"chapter_id":"0198e198-229f-44ed-b669-6c0327fea4d7","latest_revision_id":"b900ea77-475f-4af5-8c86-976b8c47eae7"},{"chapter_id":"b4b3343a-3333-496f-9486-9955afc4a445","latest_revision_id":"00b9c2b1-06a3-4347-89f1-e851f8ded7cc"},{"chapter_id":"db1358b4-2b4c-4885-b647-3c5900eb4f4f","latest_revision_id":"7d4e109f-1794-4777-8136-45f47384c3b2"}],"revisions":[{"revision_id":"00b9c2b1-06a3-4347-89f1-e851f8ded7cc","parent_revision_id":"cd26fda5-6764-4b31-8e30-583553b5be7a","content_hash":"f182eaac0fa749273a67cf1913daa07fd2d636825873832b967b197ea6113bc2"},{"revision_id":"7d4e109f-1794-4777-8136-45f47384c3b2","parent_revision_id":"f92a84b1-2d18-44bd-b492-217038076ce0","content_hash":"9f826323bd9d02d623ffbc551c8adb5289b986ea20f521620ea2cf02530bbca6"},{"revision_id":"b900ea77-475f-4af5-8c86-976b8c47eae7","parent_revision_id":"ea97753b-7a6e-472c-9add-74cd7fe5be0f","content_hash":"d8d1fe76d9f54ef511a1267e5b8b183858cf27bac3ce4c1c311eb37c60a6ea27"},{"revision_id":"cd26fda5-6764-4b31-8e30-583553b5be7a","parent_revision_id":null,"content_hash":"d070900c891daf9e8d0ddaeb04d17904dcbffcfbf5757146e81a7f98db22ab62"},{"revision_id":"ea97753b-7a6e-472c-9add-74cd7fe5be0f","parent_revision_id":null,"content_hash":"d070900c891daf9e8d0ddaeb04d17904dcbffcfbf5757146e81a7f98db22ab62"},{"revision_id":"f92a84b1-2d18-44bd-b492-217038076ce0","parent_revision_id":null,"content_hash":"d070900c891daf9e8d0ddaeb04d17904dcbffcfbf5757146e81a7f98db22ab62"}],"drafts":[]}}
+# Subtest: Live MongoDB Draft Reconciliation Probe (P6.5 Hardening)
+    # Subtest: Targeted Probe 1: Older draft is cleanly updated by accepted revision
+    ok 1 - Targeted Probe 1: Older draft is cleanly updated by accepted revision
+      ---
+      duration_ms: 21.3999
+      type: 'test'
+      ...
+    # {"probe":1,"latestRevision":"00b9c2b1-06a3-4347-89f1-e851f8ded7cc","parentRevision":"cd26fda5-6764-4b31-8e30-583553b5be7a","draft":{"_id":"6b096b6f214249397f9b2d4c","chapterId":"b4b3343a-3333-496f-9486-9955afc4a445","authorId":"6ad4c2ef-0e88-42c8-a5de-6b7a2d8da14b","autosave":false,"content":"Accepted canonical body 1","createdAt":"2026-11-27T11:37:19.868Z","deletedAt":null,"deletionReason":null,"novelId":"9dcff564-af4f-4ceb-98a4-f1ea366164ac","title":"Reconciliation fixture 1","updatedAt":"2026-11-27T11:37:19.881Z","version":2,"wordCount":4,"lastAcceptedAt":"2026-11-27T11:37:09.581Z","lastAcceptedRevisionId":"00b9c2b1-06a3-4347-89f1-e851f8ded7cc"}}
+    # Subtest: Targeted Probe 2: Newer manual draft edit is NOT overwritten by delayed revision sync
+    ok 2 - Targeted Probe 2: Newer manual draft edit is NOT overwritten by delayed revision sync
+      ---
+      duration_ms: 10.97
+      type: 'test'
+      ...
+    # {"probe":2,"latestRevision":"b900ea77-475f-4af5-8c86-976b8c47eae7","before":{"_id":"6b096b6f214249397f9b2d53","chapterId":"0198e198-229f-44ed-b669-6c0327fea4d7","authorId":"6ad4c2ef-0e88-42c8-a5de-6b7a2d8da14b","autosave":false,"content":"Newer manual edit must survive","createdAt":"2026-11-27T11:37:19.890Z","deletedAt":null,"deletionReason":null,"novelId":"9dcff564-af4f-4ceb-98a4-f1ea366164ac","title":"Reconciliation fixture 2","updatedAt":"2026-11-27T11:37:19.890Z","version":1,"wordCount":4},"after":{"_id":"6b096b6f214249397f9b2d53","chapterId":"0198e198-229f-44ed-b669-6c0327fea4d7","authorId":"6ad4c2ef-0e88-42c8-a5de-6b7a2d8da14b","autosave":false,"content":"Newer manual edit must survive","createdAt":"2026-11-27T11:37:19.890Z","deletedAt":null,"deletionReason":null,"novelId":"9dcff564-af4f-4ceb-98a4-f1ea366164ac","title":"Reconciliation fixture 2","updatedAt":"2026-11-27T11:37:19.890Z","version":1,"wordCount":4},"supersededStatus":"skipped_newer_draft"}
+    # Subtest: Targeted Probe 3: No-draft recovery creates document with trusted ownership and version
+    ok 3 - Targeted Probe 3: No-draft recovery creates document with trusted ownership and version
+      ---
+      duration_ms: 6.8271
+      type: 'test'
+      ...
+    # {"probe":3,"before":null,"latestRevision":"7d4e109f-1794-4777-8136-45f47384c3b2","draft":{"_id":"6b096b6ffd6edabc8cbab56e","novelId":"9dcff564-af4f-4ceb-98a4-f1ea366164ac","chapterId":"db1358b4-2b4c-4885-b647-3c5900eb4f4f","authorId":"6ad4c2ef-0e88-42c8-a5de-6b7a2d8da14b","title":"Reconciliation fixture 3","content":"Accepted canonical body 3","wordCount":4,"version":1,"autosave":false,"lastAcceptedRevisionId":"7d4e109f-1794-4777-8136-45f47384c3b2","lastAcceptedAt":"2026-11-27T11:37:09.581Z","createdAt":"2026-11-27T11:37:19.903Z","updatedAt":"2026-11-27T11:37:19.903Z","deletedAt":null}}
+    # Subtest: Targeted Probe 4: Same applied revision is a no-op, including timestamps
+    ok 4 - Targeted Probe 4: Same applied revision is a no-op, including timestamps
+      ---
+      duration_ms: 5.97
+      type: 'test'
+      ...
+    # {"probe":4,"before":{"_id":"6b096b6f214249397f9b2d4c","chapterId":"b4b3343a-3333-496f-9486-9955afc4a445","authorId":"6ad4c2ef-0e88-42c8-a5de-6b7a2d8da14b","autosave":false,"content":"Accepted canonical body 1","createdAt":"2026-11-27T11:37:19.868Z","deletedAt":null,"deletionReason":null,"novelId":"9dcff564-af4f-4ceb-98a4-f1ea366164ac","title":"Reconciliation fixture 1","updatedAt":"2026-11-27T11:37:19.881Z","version":2,"wordCount":4,"lastAcceptedAt":"2026-11-27T11:37:09.581Z","lastAcceptedRevisionId":"00b9c2b1-06a3-4347-89f1-e851f8ded7cc"},"after":{"_id":"6b096b6f214249397f9b2d4c","chapterId":"b4b3343a-3333-496f-9486-9955afc4a445","authorId":"6ad4c2ef-0e88-42c8-a5de-6b7a2d8da14b","autosave":false,"content":"Accepted canonical body 1","createdAt":"2026-11-27T11:37:19.868Z","deletedAt":null,"deletionReason":null,"novelId":"9dcff564-af4f-4ceb-98a4-f1ea366164ac","title":"Reconciliation fixture 1","updatedAt":"2026-11-27T11:37:19.881Z","version":2,"wordCount":4,"lastAcceptedAt":"2026-11-27T11:37:09.581Z","lastAcceptedRevisionId":"00b9c2b1-06a3-4347-89f1-e851f8ded7cc"}}
+    # Subtest: Targeted Probe 5: Identical prose from a different accepted revision still advances provenance
+    ok 5 - Targeted Probe 5: Identical prose from a different accepted revision still advances provenance
+      ---
+      duration_ms: 8.3244
+      type: 'test'
+      ...
+    # {"probe":5,"before":{"_id":"6b096b6f214249397f9b2d4c","chapterId":"b4b3343a-3333-496f-9486-9955afc4a445","authorId":"6ad4c2ef-0e88-42c8-a5de-6b7a2d8da14b","autosave":false,"content":"Accepted canonical body 1","createdAt":"2026-11-27T11:37:19.868Z","deletedAt":null,"deletionReason":null,"novelId":"9dcff564-af4f-4ceb-98a4-f1ea366164ac","title":"Reconciliation fixture 1","updatedAt":"2026-11-27T11:37:08.581Z","version":2,"wordCount":4,"lastAcceptedAt":"2026-11-27T11:37:09.581Z","lastAcceptedRevisionId":"cd26fda5-6764-4b31-8e30-583553b5be7a"},"after":{"_id":"6b096b6f214249397f9b2d4c","chapterId":"b4b3343a-3333-496f-9486-9955afc4a445","authorId":"6ad4c2ef-0e88-42c8-a5de-6b7a2d8da14b","autosave":false,"content":"Accepted canonical body 1","createdAt":"2026-11-27T11:37:19.868Z","deletedAt":null,"deletionReason":null,"novelId":"9dcff564-af4f-4ceb-98a4-f1ea366164ac","title":"Reconciliation fixture 1","updatedAt":"2026-11-27T11:37:19.917Z","version":3,"wordCount":4,"lastAcceptedAt":"2026-11-27T11:37:09.581Z","lastAcceptedRevisionId":"00b9c2b1-06a3-4347-89f1-e851f8ded7cc"}}
+    # Subtest: Targeted Probe 6: Reusing an old immutable snapshot cannot acquire a new timestamp over a manual draft
+    ok 6 - Targeted Probe 6: Reusing an old immutable snapshot cannot acquire a new timestamp over a manual draft
+      ---
+      duration_ms: 12.3242
+      type: 'test'
+      ...
+    # {"probe":6,"revision":"b900ea77-475f-4af5-8c86-976b8c47eae7","revisionCreatedAt":"2026-11-27T11:37:09.581Z","before":{"_id":"6b096b6f214249397f9b2d53","chapterId":"0198e198-229f-44ed-b669-6c0327fea4d7","authorId":"6ad4c2ef-0e88-42c8-a5de-6b7a2d8da14b","autosave":false,"content":"Newer manual edit must survive","createdAt":"2026-11-27T11:37:19.890Z","deletedAt":null,"deletionReason":null,"novelId":"9dcff564-af4f-4ceb-98a4-f1ea366164ac","title":"Reconciliation fixture 2","updatedAt":"2026-11-27T11:37:19.890Z","version":1,"wordCount":4},"after":{"_id":"6b096b6f214249397f9b2d53","chapterId":"0198e198-229f-44ed-b669-6c0327fea4d7","authorId":"6ad4c2ef-0e88-42c8-a5de-6b7a2d8da14b","autosave":false,"content":"Newer manual edit must survive","createdAt":"2026-11-27T11:37:19.890Z","deletedAt":null,"deletionReason":null,"novelId":"9dcff564-af4f-4ceb-98a4-f1ea366164ac","title":"Reconciliation fixture 2","updatedAt":"2026-11-27T11:37:19.890Z","version":1,"wordCount":4}}
+    # Subtest: Targeted Probe 7: Same prose cannot bypass older timestamp and replace accepted provenance
+    ok 7 - Targeted Probe 7: Same prose cannot bypass older timestamp and replace accepted provenance
+      ---
+      duration_ms: 6.8486
+      type: 'test'
+      ...
+    # {"probe":7,"incoming":{"chapterId":"0198e198-229f-44ed-b669-6c0327fea4d7","novelId":"9dcff564-af4f-4ceb-98a4-f1ea366164ac","authorId":"6ad4c2ef-0e88-42c8-a5de-6b7a2d8da14b","revisionId":"b900ea77-475f-4af5-8c86-976b8c47eae7","title":"Reconciliation fixture 2","content":"Accepted canonical body 2","wordCount":4,"acceptTimestamp":"2026-11-27T11:37:09.581Z"},"before":{"_id":"6b096b6f214249397f9b2d53","chapterId":"0198e198-229f-44ed-b669-6c0327fea4d7","authorId":"6ad4c2ef-0e88-42c8-a5de-6b7a2d8da14b","autosave":false,"content":"Accepted canonical body 2","createdAt":"2026-11-27T11:37:19.890Z","deletedAt":null,"deletionReason":null,"novelId":"9dcff564-af4f-4ceb-98a4-f1ea366164ac","title":"Reconciliation fixture 2","updatedAt":"2026-11-27T11:37:10.581Z","version":1,"wordCount":4,"lastAcceptedAt":"2026-11-27T11:36:59.581Z","lastAcceptedRevisionId":"ea97753b-7a6e-472c-9add-74cd7fe5be0f"},"after":{"_id":"6b096b6f214249397f9b2d53","chapterId":"0198e198-229f-44ed-b669-6c0327fea4d7","authorId":"6ad4c2ef-0e88-42c8-a5de-6b7a2d8da14b","autosave":false,"content":"Accepted canonical body 2","createdAt":"2026-11-27T11:37:19.890Z","deletedAt":null,"deletionReason":null,"novelId":"9dcff564-af4f-4ceb-98a4-f1ea366164ac","title":"Reconciliation fixture 2","updatedAt":"2026-11-27T11:37:10.581Z","version":1,"wordCount":4,"lastAcceptedAt":"2026-11-27T11:36:59.581Z","lastAcceptedRevisionId":"ea97753b-7a6e-472c-9add-74cd7fe5be0f"},"status":"skipped_newer_draft"}
+# {"stage":"fixture_cleanup","beforeCleanup":{"users":[{"user_id":"6ad4c2ef-0e88-42c8-a5de-6b7a2d8da14b"}],"novels":[{"novel_id":"9dcff564-af4f-4ceb-98a4-f1ea366164ac"}],"chapters":[{"chapter_id":"0198e198-229f-44ed-b669-6c0327fea4d7","latest_revision_id":"b900ea77-475f-4af5-8c86-976b8c47eae7"},{"chapter_id":"b4b3343a-3333-496f-9486-9955afc4a445","latest_revision_id":"00b9c2b1-06a3-4347-89f1-e851f8ded7cc"},{"chapter_id":"db1358b4-2b4c-4885-b647-3c5900eb4f4f","latest_revision_id":"7d4e109f-1794-4777-8136-45f47384c3b2"}],"revisions":[{"revision_id":"00b9c2b1-06a3-4347-89f1-e851f8ded7cc","parent_revision_id":"cd26fda5-6764-4b31-8e30-583553b5be7a","content_hash":"f182eaac0fa749273a67cf1913daa07fd2d636825873832b967b197ea6113bc2"},{"revision_id":"7d4e109f-1794-4777-8136-45f47384c3b2","parent_revision_id":"f92a84b1-2d18-44bd-b492-217038076ce0","content_hash":"9f826323bd9d02d623ffbc551c8adb5289b986ea20f521620ea2cf02530bbca6"},{"revision_id":"b900ea77-475f-4af5-8c86-976b8c47eae7","parent_revision_id":"ea97753b-7a6e-472c-9add-74cd7fe5be0f","content_hash":"d8d1fe76d9f54ef511a1267e5b8b183858cf27bac3ce4c1c311eb37c60a6ea27"},{"revision_id":"cd26fda5-6764-4b31-8e30-583553b5be7a","parent_revision_id":null,"content_hash":"d070900c891daf9e8d0ddaeb04d17904dcbffcfbf5757146e81a7f98db22ab62"},{"revision_id":"ea97753b-7a6e-472c-9add-74cd7fe5be0f","parent_revision_id":null,"content_hash":"d070900c891daf9e8d0ddaeb04d17904dcbffcfbf5757146e81a7f98db22ab62"},{"revision_id":"f92a84b1-2d18-44bd-b492-217038076ce0","parent_revision_id":null,"content_hash":"d070900c891daf9e8d0ddaeb04d17904dcbffcfbf5757146e81a7f98db22ab62"}],"drafts":[{"_id":"6b096b6f214249397f9b2d53","chapterId":"0198e198-229f-44ed-b669-6c0327fea4d7","authorId":"6ad4c2ef-0e88-42c8-a5de-6b7a2d8da14b","autosave":false,"content":"Accepted canonical body 2","createdAt":"2026-11-27T11:37:19.890Z","deletedAt":null,"deletionReason":null,"novelId":"9dcff564-af4f-4ceb-98a4-f1ea366164ac","title":"Reconciliation fixture 2","updatedAt":"2026-11-27T11:37:10.581Z","version":1,"wordCount":4,"lastAcceptedAt":"2026-11-27T11:36:59.581Z","lastAcceptedRevisionId":"ea97753b-7a6e-472c-9add-74cd7fe5be0f"},{"_id":"6b096b6f214249397f9b2d4c","chapterId":"b4b3343a-3333-496f-9486-9955afc4a445","authorId":"6ad4c2ef-0e88-42c8-a5de-6b7a2d8da14b","autosave":false,"content":"Accepted canonical body 1","createdAt":"2026-11-27T11:37:19.868Z","deletedAt":null,"deletionReason":null,"novelId":"9dcff564-af4f-4ceb-98a4-f1ea366164ac","title":"Reconciliation fixture 1","updatedAt":"2026-11-27T11:37:19.917Z","version":3,"wordCount":4,"lastAcceptedAt":"2026-11-27T11:37:09.581Z","lastAcceptedRevisionId":"00b9c2b1-06a3-4347-89f1-e851f8ded7cc"},{"_id":"6b096b6ffd6edabc8cbab56e","novelId":"9dcff564-af4f-4ceb-98a4-f1ea366164ac","chapterId":"db1358b4-2b4c-4885-b647-3c5900eb4f4f","authorId":"6ad4c2ef-0e88-42c8-a5de-6b7a2d8da14b","title":"Reconciliation fixture 3","content":"Accepted canonical body 3","wordCount":4,"version":1,"autosave":false,"lastAcceptedRevisionId":"7d4e109f-1794-4777-8136-45f47384c3b2","lastAcceptedAt":"2026-11-27T11:37:09.581Z","createdAt":"2026-11-27T11:37:19.903Z","updatedAt":"2026-11-27T11:37:19.903Z","deletedAt":null}]},"afterCleanup":{"users":[],"novels":[],"chapters":[],"revisions":[],"drafts":[]},"sentinelsPreserved":true}
+# {"level":30,"time":1795779439984,"pid":32408,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+    1..7
+ok 89 - Live MongoDB Draft Reconciliation Probe (P6.5 Hardening)
+  ---
+  duration_ms: 401.8003
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779439986,"pid":32408,"hostname":"<host>","msg":"MongoDB connection closed"}
+# {"level":30,"time":1795779440814,"pid":29368,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: private read boundaries deny before Mongo; controllers require trusted actor
+ok 90 - private read boundaries deny before Mongo; controllers require trusted actor
+  ---
+  duration_ms: 9.559
+  type: 'test'
+  ...
+# {"level":30,"time":1795779440814,"pid":29368,"hostname":"<host>","msg":"MongoDB connection closed"}
+# Subtest: F-07 Fault Injection Matrix: Fixture Lifecycle & Teardown Resilience
+    # Subtest: Matrix 1: Guard fails before setup -> Zero mutations executed
+    ok 1 - Matrix 1: Guard fails before setup -> Zero mutations executed
+      ---
+      duration_ms: 3.5427
+      type: 'test'
+      ...
+    # Subtest: Matrix 2: Failure after first PostgreSQL fixture INSERT -> Owned user cleaned
+    ok 2 - Matrix 2: Failure after first PostgreSQL fixture INSERT -> Owned user cleaned
+      ---
+      duration_ms: 20.6593
+      type: 'test'
+      ...
+    # Subtest: Matrix 3: Failure during PostgreSQL fixture setup -> Partial records cleaned
+    ok 3 - Matrix 3: Failure during PostgreSQL fixture setup -> Partial records cleaned
+      ---
+      duration_ms: 14.7114
+      type: 'test'
+      ...
+    # Subtest: Matrix 4: Failure before Mongo fixture creation -> Safe cleanup of all PG records
+    ok 4 - Matrix 4: Failure before Mongo fixture creation -> Safe cleanup of all PG records
+      ---
+      duration_ms: 45.3024
+      type: 'test'
+      ...
+    # Subtest: Matrix 5: Failure immediately after Mongo insertion -> Mongo record cleaned
+    ok 5 - Matrix 5: Failure immediately after Mongo insertion -> Mongo record cleaned
+      ---
+      duration_ms: 7.0788
+      type: 'test'
+      ...
+    # Subtest: Matrix 6: Failure midway through sentinel creation -> Existing sentinels cleaned, no false corruption
+    ok 6 - Matrix 6: Failure midway through sentinel creation -> Existing sentinels cleaned, no false corruption
+      ---
+      duration_ms: 8.6272
+      type: 'test'
+      ...
+    # Subtest: Matrix 7: Failure during ordinary test execution -> Fixture cleanup still attempted and sentinels preserved
+    ok 7 - Matrix 7: Failure during ordinary test execution -> Fixture cleanup still attempted and sentinels preserved
+      ---
+      duration_ms: 13.911
+      type: 'test'
+      ...
+    # Subtest: Matrix 8: First cleanup operation fails -> Independent cleanup continues; suite surfaces failure
+    ok 8 - Matrix 8: First cleanup operation fails -> Independent cleanup continues; suite surfaces failure
+      ---
+      duration_ms: 21.5345
+      type: 'test'
+      ...
+    # Subtest: Matrix 9: Successful complete run -> Zero residual records across PG and MongoDB
+    ok 9 - Matrix 9: Successful complete run -> Zero residual records across PG and MongoDB
+      ---
+      duration_ms: 50.4241
+      type: 'test'
+      ...
+    # Subtest: Matrix 10: Repeated cleanup with sentinels -> Safe, idempotent, zero residual mutations (P2-A)
+    ok 10 - Matrix 10: Repeated cleanup with sentinels -> Safe, idempotent, zero residual mutations (P2-A)
+      ---
+      duration_ms: 29.1586
+      type: 'test'
+      ...
+    # Subtest: Matrix 11: Per-ID cleanup fault tolerance across multiple IDs in the same group (P2-B)
+    ok 11 - Matrix 11: Per-ID cleanup fault tolerance across multiple IDs in the same group (P2-B)
+      ---
+      duration_ms: 14.6699
+      type: 'test'
+      ...
+    # Subtest: Matrix 12: Sentinel-group per-ID deletion fault tolerance (P2-B)
+    ok 12 - Matrix 12: Sentinel-group per-ID deletion fault tolerance (P2-B)
+      ---
+      duration_ms: 12.1512
+      type: 'test'
+      ...
+    # Subtest: Matrix 13: Recoverable retry following CLEANUP_FAILED restores clean state
+    ok 13 - Matrix 13: Recoverable retry following CLEANUP_FAILED restores clean state
+      ---
+      duration_ms: 7.1634
+      type: 'test'
+      ...
+    # Subtest: Matrix 14: F-09 Mongo draft cleaned when only PostgreSQL chapter registered
+    ok 14 - Matrix 14: F-09 Mongo draft cleaned when only PostgreSQL chapter registered
+      ---
+      duration_ms: 24.438
+      type: 'test'
+      ...
+    # Subtest: Matrix 15: F-09 Mongo draft registered independently of PostgreSQL chapter
+    ok 15 - Matrix 15: F-09 Mongo draft registered independently of PostgreSQL chapter
+      ---
+      duration_ms: 5.4906
+      type: 'test'
+      ...
+    # Subtest: Matrix 16: F-10 PostgreSQL DELETE acknowledged but matching row remains -> Durable readback fails closed
+    ok 16 - Matrix 16: F-10 PostgreSQL DELETE acknowledged but matching row remains -> Durable readback fails closed
+      ---
+      duration_ms: 7.1484
+      type: 'test'
+      ...
+    # Subtest: Matrix 17: F-10 MongoDB delete acknowledged but matching document remains -> Durable readback fails closed
+    ok 17 - Matrix 17: F-10 MongoDB delete acknowledged but matching document remains -> Durable readback fails closed
+      ---
+      duration_ms: 7.3742
+      type: 'test'
+      ...
+    # Subtest: Matrix 18: F-11 Malformed PostgreSQL readback must fail closed and report affected resource
+    ok 18 - Matrix 18: F-11 Malformed PostgreSQL readback must fail closed and report affected resource
+      ---
+      duration_ms: 6.2444
+      type: 'test'
+      ...
+    # Subtest: Matrix 19: F-12 Outbox registration fails closed when novel and chapter are unowned
+    ok 19 - Matrix 19: F-12 Outbox registration fails closed when novel and chapter are unowned
+      ---
+      duration_ms: 21.1213
+      type: 'test'
+      ...
+    # Subtest: Matrix 20: F-12 Persisted outbox fixture cleaned and independently verified with fail-closed readback
+    ok 20 - Matrix 20: F-12 Persisted outbox fixture cleaned and independently verified with fail-closed readback
+      ---
+      duration_ms: 64.3701
+      type: 'test'
+      ...
+    # Subtest: Matrix 21: G-01 Foreign outbox event registered under owned pair survives; cleanup reports ownership mismatch
+    ok 21 - Matrix 21: G-01 Foreign outbox event registered under owned pair survives; cleanup reports ownership mismatch
+      ---
+      duration_ms: 80.1508
+      type: 'test'
+      ...
+    # Subtest: Matrix 22: G-01 Owned novel/chapter pair that is not a real parent relationship fails closed
+    ok 22 - Matrix 22: G-01 Owned novel/chapter pair that is not a real parent relationship fails closed
+      ---
+      duration_ms: 63.6592
+      type: 'test'
+      ...
+    # Subtest: Matrix 23: G-01 Exact event DELETE is scoped by event_id + novel_id + chapter_id; failure retries to CLEANED
+    ok 23 - Matrix 23: G-01 Exact event DELETE is scoped by event_id + novel_id + chapter_id; failure retries to CLEANED
+      ---
+      duration_ms: 42.3783
+      type: 'test'
+      ...
+# {"level":30,"time":1795779442319,"pid":31400,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+    # Subtest: Matrix 24: G-02 Non-decimal / coercible count mutants fail closed on fixture and sentinel readbacks, then recover
+    ok 24 - Matrix 24: G-02 Non-decimal / coercible count mutants fail closed on fixture and sentinel readbacks, then recover
+      ---
+      duration_ms: 376.1645
+      type: 'test'
+      ...
+    # Subtest: Matrix 25: G-02 parseStrictRowCount accepts only safe non-negative integers / canonical decimal strings
+    ok 25 - Matrix 25: G-02 parseStrictRowCount accepts only safe non-negative integers / canonical decimal strings
+      ---
+      duration_ms: 0.9123
+      type: 'test'
+      ...
+    1..25
+ok 91 - F-07 Fault Injection Matrix: Fixture Lifecycle & Teardown Resilience
+  ---
+  duration_ms: 980.9634
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779442321,"pid":31400,"hostname":"<host>","msg":"MongoDB connection closed"}
+# Subtest: internal revision HTTP authorization fails closed before repository access
+    # Subtest: missing/anonymous
+    ok 1 - missing/anonymous
+      ---
+      duration_ms: 24.1309
+      type: 'test'
+      ...
+    # Subtest: missing/arbitrary_Bearer
+    ok 2 - missing/arbitrary_Bearer
+      ---
+      duration_ms: 4.7904
+      type: 'test'
+      ...
+    # Subtest: missing/empty_Bearer
+    ok 3 - missing/empty_Bearer
+      ---
+      duration_ms: 1.9722
+      type: 'test'
+      ...
+    # Subtest: missing/wrong_service_token
+    ok 4 - missing/wrong_service_token
+      ---
+      duration_ms: 1.82
+      type: 'test'
+      ...
+    # Subtest: missing/empty_service_token
+    ok 5 - missing/empty_service_token
+      ---
+      duration_ms: 1.8631
+      type: 'test'
+      ...
+    # Subtest: missing/correct_Bearer
+    ok 6 - missing/correct_Bearer
+      ---
+      duration_ms: 1.6558
+      type: 'test'
+      ...
+    # Subtest: missing/correct_service_header
+    ok 7 - missing/correct_service_header
+      ---
+      duration_ms: 1.4342
+      type: 'test'
+      ...
+    # Subtest: missing/correct_legacy_header
+    ok 8 - missing/correct_legacy_header
+      ---
+      duration_ms: 1.7438
+      type: 'test'
+      ...
+    # Subtest: empty/anonymous
+    ok 9 - empty/anonymous
+      ---
+      duration_ms: 1.7762
+      type: 'test'
+      ...
+    # Subtest: empty/arbitrary_Bearer
+    ok 10 - empty/arbitrary_Bearer
+      ---
+      duration_ms: 1.8109
+      type: 'test'
+      ...
+    # Subtest: empty/empty_Bearer
+    ok 11 - empty/empty_Bearer
+      ---
+      duration_ms: 1.2936
+      type: 'test'
+      ...
+    # Subtest: empty/wrong_service_token
+    ok 12 - empty/wrong_service_token
+      ---
+      duration_ms: 1.1986
+      type: 'test'
+      ...
+    # Subtest: empty/empty_service_token
+    ok 13 - empty/empty_service_token
+      ---
+      duration_ms: 1.1033
+      type: 'test'
+      ...
+    # Subtest: empty/correct_Bearer
+    ok 14 - empty/correct_Bearer
+      ---
+      duration_ms: 1.187
+      type: 'test'
+      ...
+    # Subtest: empty/correct_service_header
+    ok 15 - empty/correct_service_header
+      ---
+      duration_ms: 1.0805
+      type: 'test'
+      ...
+    # Subtest: empty/correct_legacy_header
+    ok 16 - empty/correct_legacy_header
+      ---
+      duration_ms: 1.1054
+      type: 'test'
+      ...
+    # Subtest: whitespace/anonymous
+    ok 17 - whitespace/anonymous
+      ---
+      duration_ms: 1.087
+      type: 'test'
+      ...
+    # Subtest: whitespace/arbitrary_Bearer
+    ok 18 - whitespace/arbitrary_Bearer
+      ---
+      duration_ms: 1.0591
+      type: 'test'
+      ...
+    # Subtest: whitespace/empty_Bearer
+    ok 19 - whitespace/empty_Bearer
+      ---
+      duration_ms: 0.9866
+      type: 'test'
+      ...
+    # Subtest: whitespace/wrong_service_token
+    ok 20 - whitespace/wrong_service_token
+      ---
+      duration_ms: 0.965
+      type: 'test'
+      ...
+    # Subtest: whitespace/empty_service_token
+    ok 21 - whitespace/empty_service_token
+      ---
+      duration_ms: 0.9997
+      type: 'test'
+      ...
+    # Subtest: whitespace/correct_Bearer
+    ok 22 - whitespace/correct_Bearer
+      ---
+      duration_ms: 1.4346
+      type: 'test'
+      ...
+    # Subtest: whitespace/correct_service_header
+    ok 23 - whitespace/correct_service_header
+      ---
+      duration_ms: 1.0464
+      type: 'test'
+      ...
+    # Subtest: whitespace/correct_legacy_header
+    ok 24 - whitespace/correct_legacy_header
+      ---
+      duration_ms: 0.9569
+      type: 'test'
+      ...
+    # Subtest: configured/anonymous
+    ok 25 - configured/anonymous
+      ---
+      duration_ms: 0.9858
+      type: 'test'
+      ...
+    # Subtest: configured/arbitrary_Bearer
+    ok 26 - configured/arbitrary_Bearer
+      ---
+      duration_ms: 0.9879
+      type: 'test'
+      ...
+    # Subtest: configured/empty_Bearer
+    ok 27 - configured/empty_Bearer
+      ---
+      duration_ms: 1.0585
+      type: 'test'
+      ...
+    # Subtest: configured/wrong_service_token
+    ok 28 - configured/wrong_service_token
+      ---
+      duration_ms: 1.0662
+      type: 'test'
+      ...
+    # Subtest: configured/empty_service_token
+    ok 29 - configured/empty_service_token
+      ---
+      duration_ms: 0.953
+      type: 'test'
+      ...
+    # Subtest: configured/correct_Bearer
+    ok 30 - configured/correct_Bearer
+      ---
+      duration_ms: 1.8944
+      type: 'test'
+      ...
+    # Subtest: configured/correct_service_header
+    ok 31 - configured/correct_service_header
+      ---
+      duration_ms: 1.1088
+      type: 'test'
+      ...
+    # Subtest: configured/correct_legacy_header
+    ok 32 - configured/correct_legacy_header
+      ---
+      duration_ms: 4.0665
+      type: 'test'
+      ...
+# {"level":30,"time":1795779443776,"pid":20264,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+    # Subtest: valid token missing revision is 404; invalid token missing revision is 401
+    ok 33 - valid token missing revision is 404; invalid token missing revision is 401
+      ---
+      duration_ms: 1.6867
+      type: 'test'
+      ...
+    1..33
+ok 92 - internal revision HTTP authorization fails closed before repository access
+  ---
+  duration_ms: 85.5042
+  type: 'test'
+  ...
+# {"scenario":"missing opt-in","childExit":1,"calls":{"identity":1,"mongoConnect":0,"mongoClose":1,"pgEnd":2,"writes":[],"reads":[]}}
+# {"scenario":"forbidden PostgreSQL","childExit":1,"calls":{"identity":1,"mongoConnect":0,"mongoClose":1,"pgEnd":2,"writes":[],"reads":[]}}
+# {"scenario":"forbidden MongoDB","childExit":1,"calls":{"identity":1,"mongoConnect":0,"mongoClose":1,"pgEnd":2,"writes":[],"reads":[]}}
+# {"scenario":"PostgreSQL identity mismatch","childExit":1,"calls":{"identity":1,"mongoConnect":0,"mongoClose":1,"pgEnd":2,"writes":[],"reads":[]}}
+# {"scenario":"MongoDB identity mismatch","childExit":1,"calls":{"identity":1,"mongoConnect":0,"mongoClose":1,"pgEnd":2,"writes":[],"reads":[]}}
+# Subtest: Denied live reconciliation teardown: missing opt-in
+ok 93 - Denied live reconciliation teardown: missing opt-in
+  ---
+  duration_ms: 583.3584
+  type: 'test'
+  ...
+# Subtest: Denied live reconciliation teardown: forbidden PostgreSQL
+ok 94 - Denied live reconciliation teardown: forbidden PostgreSQL
+  ---
+  duration_ms: 586.8356
+  type: 'test'
+  ...
+# Subtest: Denied live reconciliation teardown: forbidden MongoDB
+ok 95 - Denied live reconciliation teardown: forbidden MongoDB
+  ---
+  duration_ms: 581.8246
+  type: 'test'
+  ...
+# Subtest: Denied live reconciliation teardown: PostgreSQL identity mismatch
+ok 96 - Denied live reconciliation teardown: PostgreSQL identity mismatch
+  ---
+  duration_ms: 577.6739
+  type: 'test'
+  ...
+# Subtest: Denied live reconciliation teardown: MongoDB identity mismatch
+ok 97 - Denied live reconciliation teardown: MongoDB identity mismatch
+  ---
+  duration_ms: 583.365
+  type: 'test'
+  ...
+# {"level":30,"time":1795779447384,"pid":31440,"hostname":"<host>","msg":"MongoDB connection ready"}
+# Subtest: Live MongoDB Draft Reconciliation Probe (P6.5 Hardening)
+    # Subtest: Targeted Probe 1: Older draft is cleanly updated by accepted revision
+    ok 1 - Targeted Probe 1: Older draft is cleanly updated by accepted revision
+      ---
+      duration_ms: 19.6486
+      type: 'test'
+      ...
+    # Subtest: Targeted Probe 2: Newer manual draft edit is NOT overwritten by delayed revision sync
+    ok 2 - Targeted Probe 2: Newer manual draft edit is NOT overwritten by delayed revision sync
+      ---
+      duration_ms: 5.4587
+      type: 'test'
+      ...
+    # Subtest: Targeted Probe 3: No-draft recovery creates document with non-empty novelId and authorId
+    ok 3 - Targeted Probe 3: No-draft recovery creates document with non-empty novelId and authorId
+      ---
+      duration_ms: 4.61
+      type: 'test'
+      ...
+    # Subtest: Targeted Probe 4: Cleanup removes the recovery fixture and preserves an unrelated draft
+    ok 4 - Targeted Probe 4: Cleanup removes the recovery fixture and preserves an unrelated draft
+      ---
+      duration_ms: 5.8857
+      type: 'test'
+      ...
+# {"level":30,"time":1795779447425,"pid":31440,"hostname":"<host>","msg":"MongoDB connection closed"}
+    1..4
+ok 98 - Live MongoDB Draft Reconciliation Probe (P6.5 Hardening)
+  ---
+  duration_ms: 98.9773
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779447425,"pid":31440,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: novel creation reuses seeded genre names and handles concurrent genre creation
+ok 99 - novel creation reuses seeded genre names and handles concurrent genre creation # SKIP
+  ---
+  duration_ms: 0.5652
+  type: 'test'
+  ...
+# Subtest: PostgreSQL Outbox Multi-Worker Lease Fencing Integration
+    # Subtest: Two concurrent PostgreSQL workers claim queue: exactly one worker claims active token
+    ok 1 - Two concurrent PostgreSQL workers claim queue: exactly one worker claims active token
+      ---
+      duration_ms: 16.0948
+      type: 'test'
+      ...
+    # Subtest: Lease expiry and reclaim: stale worker token affects 0 rows, new active worker completes
+    ok 2 - Lease expiry and reclaim: stale worker token affects 0 rows, new active worker completes
+      ---
+      duration_ms: 15.0624
+      type: 'test'
+      ...
+# {"level":30,"time":1795779447993,"pid":8384,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+    1..2
+ok 100 - PostgreSQL Outbox Multi-Worker Lease Fencing Integration
+  ---
+  duration_ms: 82.6262
+  type: 'suite'
+  ...
+# Subtest: Transactional Outbox & Dual-Write Resilience (P6.5 Hardening)
+    # Subtest: Exponential backoff for outbox retries is bounded by 300s
+    ok 1 - Exponential backoff for outbox retries is bounded by 300s
+      ---
+      duration_ms: 0.6616
+      type: 'test'
+      ...
+    # Subtest: Conditional MongoDB draft reconciliation preserves newer manual draft edits
+    ok 2 - Conditional MongoDB draft reconciliation preserves newer manual draft edits
+      ---
+      duration_ms: 0.219
+      type: 'test'
+      ...
+    # Subtest: Conditional MongoDB draft reconciliation creates new draft if not found
+    ok 3 - Conditional MongoDB draft reconciliation creates new draft if not found
+      ---
+      duration_ms: 0.1883
+      type: 'test'
+      ...
+    # Subtest: Accept-time brain version conflict rejects stale generation
+    ok 4 - Accept-time brain version conflict rejects stale generation
+      ---
+      duration_ms: 0.1538
+      type: 'test'
+      ...
+    # Subtest: Outbox lease concurrency: active PROCESSING event cannot be claimed by concurrent worker
+    ok 5 - Outbox lease concurrency: active PROCESSING event cannot be claimed by concurrent worker
+      ---
+      duration_ms: 0.2268
+      type: 'test'
+      ...
+    # Subtest: Outbox expired lease recovery: crashed worker event is reclaimed after timeout
+    ok 6 - Outbox expired lease recovery: crashed worker event is reclaimed after timeout
+      ---
+      duration_ms: 0.2224
+      type: 'test'
+      ...
+    1..6
+ok 101 - Transactional Outbox & Dual-Write Resilience (P6.5 Hardening)
+  ---
+  duration_ms: 2.8544
+  type: 'suite'
+  ...
+# Subtest: Gate AI-PIPE-01A: PostgreSQL Production Persistence & Idempotency Integration
+    # Subtest: Checkpoint 08: acceptDraft persists chapter_revisions with source_type=AI_DRAFT_ACCEPT in PostgreSQL
+    ok 1 - Checkpoint 08: acceptDraft persists chapter_revisions with source_type=AI_DRAFT_ACCEPT in PostgreSQL
+      ---
+      duration_ms: 28.1822
+      type: 'test'
+      ...
+    # Subtest: Checkpoint 09: chapters.latest_revision_id is updated in PostgreSQL
+    ok 2 - Checkpoint 09: chapters.latest_revision_id is updated in PostgreSQL
+      ---
+      duration_ms: 1.5106
+      type: 'test'
+      ...
+    # Subtest: Checkpoint 10: revision_outbox_events row exists with event_type=INCREMENTAL_ANALYSIS
+    ok 3 - Checkpoint 10: revision_outbox_events row exists with event_type=INCREMENTAL_ANALYSIS
+      ---
+      duration_ms: 1.6199
+      type: 'test'
+      ...
+    # Subtest: Checkpoint 14: acceptDraft is idempotent and returns existing revision without duplicate insertion
+    ok 4 - Checkpoint 14: acceptDraft is idempotent and returns existing revision without duplicate insertion
+      ---
+      duration_ms: 13.2741
+      type: 'test'
+      ...
+    # Subtest: Checkpoint 15: Author-control semantics - unaccepted draft does not alter canonical chapter revision
+    ok 5 - Checkpoint 15: Author-control semantics - unaccepted draft does not alter canonical chapter revision
+      ---
+      duration_ms: 2.5639
+      type: 'test'
+      ...
+# {"level":30,"time":1795779449048,"pid":23088,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+    1..5
+ok 102 - Gate AI-PIPE-01A: PostgreSQL Production Persistence & Idempotency Integration
+  ---
+  duration_ms: 160.1441
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779449050,"pid":23088,"hostname":"<host>","msg":"MongoDB connection closed"}
+# Subtest: an author snapshot of the same body as an accepted AI draft reuses that revision
+ok 103 - an author snapshot of the same body as an accepted AI draft reuses that revision
+  ---
+  duration_ms: 0.6953
+  type: 'test'
+  ...
+# Subtest: changed text, a bootstrap head or no head still creates a revision
+ok 104 - changed text, a bootstrap head or no head still creates a revision
+  ---
+  duration_ms: 0.1287
+  type: 'test'
+  ...
+# Subtest: SRS backend rules
+    # Subtest: AUTH-02: a malformed email on register is AUTH_001; other bad fields stay VALIDATION_001
+    ok 1 - AUTH-02: a malformed email on register is AUTH_001; other bad fields stay VALIDATION_001
+      ---
+      duration_ms: 569.0578
+      type: 'test'
+      ...
+    # Subtest: NOV-02: title must be under 255 characters; a 254-character title gets a valid slug
+    ok 2 - NOV-02: title must be under 255 characters; a 254-character title gets a valid slug
+      ---
+      duration_ms: 8.0227
+      type: 'test'
+      ...
+    # Subtest: NOV-03 (D3): a new synopsis needs 50 characters after trimming
+    ok 3 - NOV-03 (D3): a new synopsis needs 50 characters after trimming
+      ---
+      duration_ms: 0.417
+      type: 'test'
+      ...
+    # Subtest: NOV-03 (D3): creating a project needs no Story Bible setup
+    ok 4 - NOV-03 (D3): creating a project needs no Story Bible setup
+      ---
+      duration_ms: 5.1869
+      type: 'test'
+      ...
+    # Subtest: NOV-03 (D3): an unchanged legacy synopsis does not block other metadata; a changed one must meet the minimum
+    ok 5 - NOV-03 (D3): an unchanged legacy synopsis does not block other metadata; a changed one must meet the minimum
+      ---
+      duration_ms: 15.8274
+      type: 'test'
+      ...
+    # Subtest: NOV-04 (D2): two valid chapters are needed; ARCHIVED, short or over-long-title chapters do not count
+    ok 6 - NOV-04 (D2): two valid chapters are needed; ARCHIVED, short or over-long-title chapters do not count
+      ---
+      duration_ms: 213.4775
+      type: 'test'
+      ...
+    # Subtest: NOV-04 (D2): archiving a chapter while the novel is submitted cannot slip past the rule
+    ok 7 - NOV-04 (D2): archiving a chapter while the novel is submitted cannot slip past the rule
+      ---
+      duration_ms: 311.56
+      type: 'test'
+      ...
+    # Subtest: NOV-04 (D2): a novel that is already PUBLISHED is not held back by the first-publish rule
+    ok 8 - NOV-04 (D2): a novel that is already PUBLISHED is not held back by the first-publish rule
+      ---
+      duration_ms: 33.5646
+      type: 'test'
+      ...
+    # Subtest: clean novel requests are idempotent, private until approval and rechecked before publication
+    ok 9 - clean novel requests are idempotent, private until approval and rechecked before publication
+      ---
+      duration_ms: 88.4062
+      type: 'test'
+      ...
+    # Subtest: chapter decisions apply only the submitted revision and keep the prior public version during review
+    ok 10 - chapter decisions apply only the submitted revision and keep the prior public version during review
+      ---
+      duration_ms: 97.973
+      type: 'test'
+      ...
+    # Subtest: a due chapter waits for admin approval and the schedule tracks the same review
+    ok 11 - a due chapter waits for admin approval and the schedule tracks the same review
+      ---
+      duration_ms: 34.7927
+      type: 'test'
+      ...
+    # Subtest: NOV-06: a chapter under 500 characters is not published
+    ok 12 - NOV-06: a chapter under 500 characters is not published
+      ---
+      duration_ms: 7.8104
+      type: 'test'
+      ...
+    # Subtest: SOC-12: a published chapter reaches each author follower once, without doubling the novel bell (PR \#88)
+    ok 13 - SOC-12: a published chapter reaches each author follower once, without doubling the novel bell (PR \#88)
+      ---
+      duration_ms: 35.5321
+      type: 'test'
+      ...
+    # Subtest: SOC-12: a chapter of a novel that is not public yet notifies nobody
+    ok 14 - SOC-12: a chapter of a novel that is not public yet notifies nobody
+      ---
+      duration_ms: 24.3609
+      type: 'test'
+      ...
+    # Subtest: ADM-03/08: removing a novel hides its chapters and drafts, tells the author, and restore brings back only those
+    ok 15 - ADM-03/08: removing a novel hides its chapters and drafts, tells the author, and restore brings back only those
+      ---
+      duration_ms: 80.5237
+      type: 'test'
+      ...
+    # Subtest: PAY-15: the payment limiter answers 429 RATE_LIMIT_001 with Retry-After once a user exceeds the budget
+    ok 16 - PAY-15: the payment limiter answers 429 RATE_LIMIT_001 with Retry-After once a user exceeds the budget
+      ---
+      duration_ms: 0.3991
+      type: 'test'
+      ...
+    # Subtest: AI-06: without an LLM the copilot answers AI_001 at once instead of a canned suggestion
+    ok 17 - AI-06: without an LLM the copilot answers AI_001 at once instead of a canned suggestion
+      ---
+      duration_ms: 2.8845
+      type: 'test'
+      ...
+# {"level":40,"time":1795779452296,"pid":13624,"hostname":"<host>","reason":"provider_http_503","upstream":"{\\"error\\":\\"down\\"}","msg":"AI provider unavailable"}
+# {"level":40,"time":1795779452815,"pid":13624,"hostname":"<host>","reason":"unreachable","upstream":"fetch failed","msg":"AI provider unavailable"}
+    # Subtest: AI-06: a provider that answers 5xx, hangs past the timeout or is down gives AI_001 with the reason
+    ok 18 - AI-06: a provider that answers 5xx, hangs past the timeout or is down gives AI_001 with the reason
+      ---
+      duration_ms: 523.7372
+      type: 'test'
+      ...
+# {"level":40,"time":1795779452831,"pid":13624,"hostname":"<host>","reason":"provider_http_503","upstream":"{\\"error\\":\\"upstream failed for Authorization: Bearer [redacted]\\",\\"prompt\\":\\"internal prompt text\\"}","msg":"AI provider unavailable"}
+    # Subtest: AI-06 (review P2): what the provider says never reaches the client
+    ok 19 - AI-06 (review P2): what the provider says never reaches the client
+      ---
+      duration_ms: 16.4843
+      type: 'test'
+      ...
+# {"level":30,"time":1795779452902,"pid":13624,"hostname":"<host>","msg":"MongoDB connection closed"}
+    # Subtest: PAY-15 (review P2): the mock webhook counts per deposit session, after validation
+    ok 20 - PAY-15 (review P2): the mock webhook counts per deposit session, after validation
+      ---
+      duration_ms: 66.8565
+      type: 'test'
+      ...
+    1..20
+ok 105 - SRS backend rules
+  ---
+  duration_ms: 2194.9051
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779452911,"pid":13624,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# {"level":30,"time":1795779453791,"pid":21128,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: paywall carries the price, search ignores accents, the author sets the age rating
+ok 106 - paywall carries the price, search ignores accents, the author sets the age rating
+  ---
+  duration_ms: 732.9062
+  type: 'test'
+  ...
+# Subtest: a new chapter reuses the number of a deleted last chapter
+ok 107 - a new chapter reuses the number of a deleted last chapter # SKIP
+  ---
+  duration_ms: 0.613
+  type: 'test'
+  ...
+# Subtest: an author re-analysis closes the failed background analysis of the same revision
+ok 108 - an author re-analysis closes the failed background analysis of the same revision # SKIP
+  ---
+  duration_ms: 0.0968
+  type: 'test'
+  ...
+# {"level":30,"time":1795779454419,"pid":29548,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: chapter reads record successful access, preserve skipped chapters and isolate accounts
+ok 109 - chapter reads record successful access, preserve skipped chapters and isolate accounts
+  ---
+  duration_ms: 327.3273
+  type: 'test'
+  ...
+# Subtest: paragraph anchors preserve source indices and detach ambiguous or changed passages
+ok 110 - paragraph anchors preserve source indices and detach ambiguous or changed passages
+  ---
+  duration_ms: 2.1672
+  type: 'test'
+  ...
+# Subtest: reader catalog, published metadata and unified follow/library state
+ok 111 - reader catalog, published metadata and unified follow/library state # SKIP
+  ---
+  duration_ms: 0.6053
+  type: 'test'
+  ...
+# {"level":30,"time":1795779455098,"pid":11236,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: reader preferences and position bookmarks persist independently with account and content access checks
+ok 112 - reader preferences and position bookmarks persist independently with account and content access checks
+  ---
+  duration_ms: 256.2625
+  type: 'test'
+  ...
+# {"level":30,"time":1795779455532,"pid":25740,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: multiple reading bookmarks preserve legacy positions, pagination, account isolation and chapter access
+ok 113 - multiple reading bookmarks preserve legacy positions, pagination, account isolation and chapter access
+  ---
+  duration_ms: 316.006
+  type: 'test'
+  ...
+# Subtest: Phase C: Reader Discovery and Reading State Invariants
+    # Subtest: Invariant 1: anonymous POST /reading/library/me is rejected by auth (401)
+    ok 1 - Invariant 1: anonymous POST /reading/library/me is rejected by auth (401)
+      ---
+      duration_ms: 0.8587
+      type: 'test'
+      ...
+    # Subtest: Invariant 2: duplicate Add library fails closed with existing conflict contract (409)
+    ok 2 - Invariant 2: duplicate Add library fails closed with existing conflict contract (409)
+      ---
+      duration_ms: 9.0827
+      type: 'test'
+      ...
+    # Subtest: Invariant 3: removing a non-existent bookmark fails with existing not-found contract (404)
+    ok 3 - Invariant 3: removing a non-existent bookmark fails with existing not-found contract (404)
+      ---
+      duration_ms: 3.9315
+      type: 'test'
+      ...
+    # Subtest: Invariant 4: history sync rejects mismatched novelId/chapterId (404)
+    ok 4 - Invariant 4: history sync rejects mismatched novelId/chapterId (404)
+      ---
+      duration_ms: 3.2337
+      type: 'test'
+      ...
+    # Subtest: Invariant 5: history is user-scoped: another reader cannot satisfy/read back the target reader's state as their own
+    ok 5 - Invariant 5: history is user-scoped: another reader cannot satisfy/read back the target reader's state as their own
+      ---
+      duration_ms: 9.7241
+      type: 'test'
+      ...
+    # Subtest: Invariant 6: non-published novel/chapter cannot be used to create accepted reader state (404)
+    ok 6 - Invariant 6: non-published novel/chapter cannot be used to create accepted reader state (404)
+      ---
+      duration_ms: 4.6981
+      type: 'test'
+      ...
+# {"level":30,"time":1795779456236,"pid":3808,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+    1..6
+ok 114 - Phase C: Reader Discovery and Reading State Invariants
+  ---
+  duration_ms: 99.0499
+  type: 'suite'
+  ...
+# Subtest: Story Brain approved memory -> editable Story Bible
+    # Subtest: imports only approved characters, events and relations, preserving manual enrichment and IDs
+    ok 1 - imports only approved characters, events and relations, preserving manual enrichment and IDs
+      ---
+      duration_ms: 65.3879
+      type: 'test'
+      ...
+    # Subtest: does not resurrect deleted profiles; corrected/retired Canon events disappear without deleting manual events
+    ok 2 - does not resurrect deleted profiles; corrected/retired Canon events disappear without deleting manual events
+      ---
+      duration_ms: 44.2442
+      type: 'test'
+      ...
+    # Subtest: a character the author removed from memory leaves the Story Bible (demo walkthrough 2026-11-18)
+    ok 3 - a character the author removed from memory leaves the Story Bible (demo walkthrough 2026-11-18)
+      ---
+      duration_ms: 32.0866
+      type: 'test'
+      ...
+    # Subtest: untouched projected characters and events retract and reappear under their original Bible IDs
+    ok 4 - untouched projected characters and events retract and reappear under their original Bible IDs
+      ---
+      duration_ms: 40.4291
+      type: 'test'
+      ...
+    # Subtest: author-edited character name survives Canon correction, retirement and reappearance
+    ok 5 - author-edited character name survives Canon correction, retirement and reappearance
+      ---
+      duration_ms: 60.1129
+      type: 'test'
+      ...
+    # Subtest: author-edited character role survives Canon correction, retirement and reappearance
+    ok 6 - author-edited character role survives Canon correction, retirement and reappearance
+      ---
+      duration_ms: 59.335
+      type: 'test'
+      ...
+    # Subtest: author-edited character personality survives Canon correction, retirement and reappearance
+    ok 7 - author-edited character personality survives Canon correction, retirement and reappearance
+      ---
+      duration_ms: 57.2604
+      type: 'test'
+      ...
+    # Subtest: author-edited character description survives Canon correction, retirement and reappearance
+    ok 8 - author-edited character description survives Canon correction, retirement and reappearance
+      ---
+      duration_ms: 56.3999
+      type: 'test'
+      ...
+    # Subtest: author-edited character notes survives Canon correction, retirement and reappearance
+    ok 9 - author-edited character notes survives Canon correction, retirement and reappearance
+      ---
+      duration_ms: 56.5045
+      type: 'test'
+      ...
+    # Subtest: author-edited event title survives Canon correction, retirement and reappearance
+    ok 10 - author-edited event title survives Canon correction, retirement and reappearance
+      ---
+      duration_ms: 55.2339
+      type: 'test'
+      ...
+    # Subtest: author-edited event summary survives Canon correction, retirement and reappearance
+    ok 11 - author-edited event summary survives Canon correction, retirement and reappearance
+      ---
+      duration_ms: 54.8963
+      type: 'test'
+      ...
+    # Subtest: author-edited event chapterId survives Canon correction, retirement and reappearance
+    ok 12 - author-edited event chapterId survives Canon correction, retirement and reappearance
+      ---
+      duration_ms: 53.6182
+      type: 'test'
+      ...
+    # Subtest: author-edited event eventOrder survives Canon correction, retirement and reappearance
+    ok 13 - author-edited event eventOrder survives Canon correction, retirement and reappearance
+      ---
+      duration_ms: 53.5858
+      type: 'test'
+      ...
+    # Subtest: author PATCH and GET routes retain enriched rows after Canon withdrawal
+    ok 14 - author PATCH and GET routes retain enriched rows after Canon withdrawal
+      ---
+      duration_ms: 115.0756
+      type: 'test'
+      ...
+    # Subtest: concurrent author edits and Canon retirement keep the author content visible
+    ok 15 - concurrent author edits and Canon retirement keep the author content visible
+      ---
+      duration_ms: 50.1594
+      type: 'test'
+      ...
+    # Subtest: failed author edits do not promote untouched projections
+    ok 16 - failed author edits do not promote untouched projections
+      ---
+      duration_ms: 34.2855
+      type: 'test'
+      ...
+    # Subtest: upgrade repairs previously hidden author edits while keeping untouched projections and tombstones
+    ok 17 - upgrade repairs previously hidden author edits while keeping untouched projections and tombstones
+      ---
+      duration_ms: 57.5814
+      type: 'test'
+      ...
+    # Subtest: rejects mismatched novel snapshots and unauthorized reads before synchronization
+    ok 18 - rejects mismatched novel snapshots and unauthorized reads before synchronization
+      ---
+      duration_ms: 12.5079
+      type: 'test'
+      ...
+    # Subtest: bad imports roll back all rows and the sync checkpoint
+    ok 19 - bad imports roll back all rows and the sync checkpoint
+      ---
+      duration_ms: 15.7287
+      type: 'test'
+      ...
+    # Subtest: explicit identity merge keeps both author biographies and moves manual relationships
+    ok 20 - explicit identity merge keeps both author biographies and moves manual relationships
+      ---
+      duration_ms: 52.0538
+      type: 'test'
+      ...
+# {"level":30,"time":1795779457800,"pid":24192,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+    # Subtest: explicit merge transfers author ownership to an untouched target without leaving a duplicate
+    ok 21 - explicit merge transfers author ownership to an untouched target without leaving a duplicate
+      ---
+      duration_ms: 45.417
+      type: 'test'
+      ...
+    1..21
+ok 115 - Story Brain approved memory -> editable Story Bible
+  ---
+  duration_ms: 1096.5369
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779459410,"pid":15608,"hostname":"<host>","msg":"MongoDB connection closed"}
+# Subtest: account follow HTTP contract, mutual, privacy, pagination and legacy compatibility
+ok 116 - account follow HTTP contract, mutual, privacy, pagination and legacy compatibility
+  ---
+  duration_ms: 264.1968
+  type: 'test'
+  ...
+# {"level":30,"time":1795779459411,"pid":15608,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: author ledger, public profile and project summaries
+ok 117 - author ledger, public profile and project summaries # SKIP
+  ---
+  duration_ms: 0.7603
+  type: 'test'
+  ...
+# Subtest: VNPay sandbox deposits
+    # Subtest: creating a deposit returns a signed sandbox URL priced by the server
+    ok 1 - creating a deposit returns a signed sandbox URL priced by the server
+      ---
+      duration_ms: 870.9969
+      type: 'test'
+      ...
+    # Subtest: Return then IPN: credited once, IPN answers 02, reloading the result page changes nothing
+    ok 2 - Return then IPN: credited once, IPN answers 02, reloading the result page changes nothing
+      ---
+      duration_ms: 37.969
+      type: 'test'
+      ...
+    # Subtest: IPN then Return: credited once
+    ok 3 - IPN then Return: credited once
+      ---
+      duration_ms: 21.8339
+      type: 'test'
+      ...
+    # Subtest: concurrent Return and IPN still credit once
+    ok 4 - concurrent Return and IPN still credit once
+      ---
+      duration_ms: 27.4092
+      type: 'test'
+      ...
+    # Subtest: a signed result for a different amount is refused and the session stays pending
+    ok 5 - a signed result for a different amount is refused and the session stays pending
+      ---
+      duration_ms: 18.7351
+      type: 'test'
+      ...
+    # Subtest: a forged or tampered signature changes nothing
+    ok 6 - a forged or tampered signature changes nothing
+      ---
+      duration_ms: 12.5303
+      type: 'test'
+      ...
+    # Subtest: a cancelled payment fails the session without crediting
+    ok 7 - a cancelled payment fails the session without crediting
+      ---
+      duration_ms: 17.674
+      type: 'test'
+      ...
+    # Subtest: another user relaying the Return URL cannot read it, and the owner's wallet is the one credited
+    ok 8 - another user relaying the Return URL cannot read it, and the owner's wallet is the one credited
+      ---
+      duration_ms: 16.7259
+      type: 'test'
+      ...
+    # Subtest: unknown orders answer 01
+    ok 9 - unknown orders answer 01
+      ---
+      duration_ms: 6.7285
+      type: 'test'
+      ...
+# {"level":30,"time":1795779461202,"pid":32648,"hostname":"<host>","msg":"MongoDB connection closed"}
+    # Subtest: the unauthenticated mock webhook is off under VNPay and can never settle a VNPay session
+    ok 10 - the unauthenticated mock webhook is off under VNPay and can never settle a VNPay session
+      ---
+      duration_ms: 14.4061
+      type: 'test'
+      ...
+    1..10
+ok 118 - VNPay sandbox deposits
+  ---
+  duration_ms: 1085.9648
+  type: 'suite'
+  ...
+# {"level":30,"time":1795779461203,"pid":32648,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: VNPay signing
+    # Subtest: sign data sorts keys and encodes values like the VNPay Node sample
+    ok 1 - sign data sorts keys and encodes values like the VNPay Node sample
+      ---
+      duration_ms: 0.6651
+      type: 'test'
+      ...
+    # Subtest: signature is HMAC-SHA512 hex of the sign data
+    ok 2 - signature is HMAC-SHA512 hex of the sign data
+      ---
+      duration_ms: 0.4006
+      type: 'test'
+      ...
+    # Subtest: payment URL carries the required fields and a valid signature
+    ok 3 - payment URL carries the required fields and a valid signature
+      ---
+      duration_ms: 1.0193
+      type: 'test'
+      ...
+    # Subtest: rejects non-positive or fractional amounts
+    ok 4 - rejects non-positive or fractional amounts
+      ---
+      duration_ms: 0.2837
+      type: 'test'
+      ...
+    1..4
+ok 119 - VNPay signing
+  ---
+  duration_ms: 3.4001
+  type: 'suite'
+  ...
+# Subtest: VNPay callback verification
+    # Subtest: accepts a correctly signed paid callback
+    ok 1 - accepts a correctly signed paid callback
+      ---
+      duration_ms: 0.4501
+      type: 'test'
+      ...
+    # Subtest: rejects a callback whose amount was tampered with
+    ok 2 - rejects a callback whose amount was tampered with
+      ---
+      duration_ms: 0.2217
+      type: 'test'
+      ...
+    # Subtest: rejects a callback signed with another secret
+    ok 3 - rejects a callback signed with another secret
+      ---
+      duration_ms: 0.1919
+      type: 'test'
+      ...
+    # Subtest: rejects missing, malformed or duplicated signature fields
+    ok 4 - rejects missing, malformed or duplicated signature fields
+      ---
+      duration_ms: 0.1894
+      type: 'test'
+      ...
+    # Subtest: ignores non-vnp query fields
+    ok 5 - ignores non-vnp query fields
+      ---
+      duration_ms: 0.1928
+      type: 'test'
+      ...
+    # Subtest: a cancelled payment is signed but not paid
+    ok 6 - a cancelled payment is signed but not paid
+      ---
+      duration_ms: 0.228
+      type: 'test'
+      ...
+    1..6
+ok 120 - VNPay callback verification
+  ---
+  duration_ms: 1.8396
+  type: 'suite'
+  ...
+# Subtest: VNPay field helpers
+    # Subtest: formats dates in Vietnam time across a day boundary
+    ok 1 - formats dates in Vietnam time across a day boundary
+      ---
+      duration_ms: 0.1993
+      type: 'test'
+      ...
+    # Subtest: round-trips deposit session ids through vnp_TxnRef
+    ok 2 - round-trips deposit session ids through vnp_TxnRef
+      ---
+      duration_ms: 0.2084
+      type: 'test'
+      ...
+    # Subtest: strips Vietnamese diacritics and special characters from order info
+    ok 3 - strips Vietnamese diacritics and special characters from order info
+      ---
+      duration_ms: 0.1575
+      type: 'test'
+      ...
+    # Subtest: normalizes client IPs
+    ok 4 - normalizes client IPs
+      ---
+      duration_ms: 0.0828
+      type: 'test'
+      ...
+    1..4
+ok 121 - VNPay field helpers
+  ---
+  duration_ms: 0.8447
+  type: 'suite'
+  ...
+# Subtest: author workspace seed data
+    # Subtest: has the agreed size: 7 authors, 20 readers, 58 novels
+    ok 1 - has the agreed size: 7 authors, 20 readers, 58 novels
+      ---
+      duration_ms: 1.4134
+      type: 'test'
+      ...
+    # Subtest: accounts have unique usernames and emails that fit the schema
+    ok 2 - accounts have unique usernames and emails that fit the schema
+      ---
+      duration_ms: 0.28
+      type: 'test'
+      ...
+    # Subtest: generation is deterministic
+    ok 3 - generation is deterministic
+      ---
+      duration_ms: 38.2043
+      type: 'test'
+      ...
+    # Subtest: covers the novel and chapter states the author pages show
+    ok 4 - covers the novel and chapter states the author pages show
+      ---
+      duration_ms: 0.2439
+      type: 'test'
+      ...
+    # Subtest: novels and chapters fit the schema
+    ok 5 - novels and chapters fit the schema
+      ---
+      duration_ms: 2.898
+      type: 'test'
+      ...
+    # Subtest: story context references existing characters and chapters
+    ok 6 - story context references existing characters and chapters
+      ---
+      duration_ms: 1.1231
+      type: 'test'
+      ...
+    # Subtest: seedUuid is deterministic and UUID-shaped
+    ok 7 - seedUuid is deterministic and UUID-shaped
+      ---
+      duration_ms: 0.4788
+      type: 'test'
+      ...
+    # Subtest: slugify strips Vietnamese diacritics
+    ok 8 - slugify strips Vietnamese diacritics
+      ---
+      duration_ms: 0.6795
+      type: 'test'
+      ...
+    1..8
+ok 122 - author workspace seed data
+  ---
+  duration_ms: 47.1023
+  type: 'suite'
+  ...
+1..122
+# tests 522
+# suites 38
+# pass 502
+# fail 1
+# cancelled 0
+# skipped 19
+# todo 0
+# duration_ms 95456.1511
+{"isolatedDatabase":"ephurin_test_admin_backend_1795779364009","cleanedUp":true,"exitCode":1}
+
