@@ -60,6 +60,7 @@ re_llm = re.compile(r"(ai-copilot|ai-gateway|llm|openai|anthropic|story-brain)",
 POLICY_VERSION = "D1-D7 2026-11-09 (2 chapters, synopsis 50, chapter 500)"
 # The stack's API gets a 3-second LLM timeout, so TC-AI-06 checks AI_001 well within 5 seconds.
 AI_TIMEOUT_MS = 3000
+STUB_SUGGESTION = "Gợi ý SRS: Kael dừng lại trước cổng thành, nhớ lời thề với Elara."
 
 
 class StubLlmProvider:
@@ -71,11 +72,26 @@ class StubLlmProvider:
 
     def __init__(self) -> None:
         self.mode = "error"
+        self.requests: List[Dict[str, Any]] = []  # bodies received in "ok" mode (what the API sent to the model)
         stub = self
 
         class Handler(BaseHTTPRequestHandler):
             def do_POST(self) -> None:  # noqa: N802 - http.server naming
-                self.rfile.read(int(self.headers.get("Content-Length") or 0))
+                raw = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+                if stub.mode == "ok":
+                    # A working OpenAI-compatible model (TC-AI-04): deterministic answer, request kept for inspection.
+                    try:
+                        stub.requests.append(json.loads(raw or b"{}"))
+                    except ValueError:
+                        stub.requests.append({})
+                    body = json.dumps({"choices": [{"index": 0, "finish_reason": "stop",
+                                                    "message": {"role": "assistant", "content": STUB_SUGGESTION}}]}).encode()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
                 if stub.mode == "hang":
                     time.sleep(AI_TIMEOUT_MS / 1000 + 3)
                 body = b'{"error":"provider unavailable (SRS acceptance stub)"}'
@@ -895,6 +911,32 @@ class Suite:
         self.record("TC-ADM-06", "Admin khôi phục truyện đã gỡ: truyện, chương và bản nháp trở lại như trước", restore)
     # AI + PERMISSIONS ----------------------------------------------------------
     def ai_and_permission_cases(self) -> None:
+        def copilot_suggestion():
+            # TC-AI-04 with a working (fake) OpenAI-compatible model: the suggestion comes back, the model receives the
+            # story context (characters of the novel, recent text, the author's instruction), and nothing is written to
+            # the chapter until the author accepts it. A reader is refused.
+            self.llm.mode, self.llm.requests = "ok", []
+            chapter_before = self.author.call("GET", f"/chapters/{self.free_chapter_id}").data or {}
+            instruction = "Viết tiếp đoạn Kael gặp Elara ở cổng thành"
+            response = self.author.call("POST", "/ai/copilot/suggestions", {"novelId": self.novel_id, "chapterId": self.free_chapter_id,
+                                                                            "instruction": instruction, "recentText": "Kael bước qua tàn tro."})
+            sent = self.llm.requests[-1] if self.llm.requests else {}
+            prompt = json.dumps(sent.get("messages", []), ensure_ascii=False)
+            characters = [row[0] for row in self.sql("SELECT name FROM character_profiles WHERE novel_id = %s AND deleted_at IS NULL", (self.novel_id,))]
+            chapter_after = self.author.call("GET", f"/chapters/{self.free_chapter_id}").data or {}
+            same_chapter = (chapter_before.get("content"), chapter_before.get("draftVersion"), (chapter_before.get("draft") or {}).get("version")) == \
+                           (chapter_after.get("content"), chapter_after.get("draftVersion"), (chapter_after.get("draft") or {}).get("version"))
+            reader = self.reader.call("POST", "/ai/copilot/suggestions", {"novelId": self.novel_id, "instruction": instruction})
+            data = response.data or {}
+            ok = (response.status == 200 and data.get("suggestion") == STUB_SUGGESTION and instruction in prompt
+                  and bool(characters) and any(name in prompt for name in characters) and "Kael bước qua tàn tro." in prompt
+                  and same_chapter and reader.status == 403)
+            return ok, {"suggest": response.brief(), "suggestion_matches_model": data.get("suggestion") == STUB_SUGGESTION,
+                        "model_requests": len(self.llm.requests), "instruction_in_prompt": instruction in prompt,
+                        "story_characters_in_prompt": [n for n in characters if n in prompt][:5], "chapter_unchanged": same_chapter,
+                        "reader": reader.brief()}
+        self.record("TC-AI-04", "Writing Copilot (mô hình giả): gợi ý theo ngữ cảnh truyện, không tự ghi vào chương; độc giả bị chặn", copilot_suggestion)
+
         def ai_fallback():
             # The API points at StubLlmProvider: a provider that answers 503, then one that hangs past the
             # timeout, then a closed port. Each must give AI_001 within 5 s, and the author must still save.

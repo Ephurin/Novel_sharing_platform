@@ -164,11 +164,11 @@ Nếu máy có hai MongoDB cùng nghe cổng 27017 (ví dụ dịch vụ MongoDB
 
 | ID | Nguồn SRS | Kiểm tra | Mong đợi | Cách chạy |
 | :--- | :--- | :--- | :--- | :--- |
-| TC-AI-01 | §3.1 | Gợi ý tag và tiêu đề | Danh sách gợi ý; văn bản < 100 từ bị từ chối | NOT_RUN (cần dịch vụ LLM) |
-| TC-AI-02 | §3.2 | Gợi ý thể loại theo Taxonomy | Thể loại hợp lệ | NOT_RUN (cần dịch vụ LLM) |
-| TC-AI-03 | §3.3 | Phân tích văn phong | Báo cáo; chương < 500 từ bị từ chối | NOT_RUN (cần dịch vụ LLM) |
-| TC-AI-04 | §3.4 | Writing Copilot gợi ý theo ngữ cảnh | Gợi ý; chỉ lưu khi tác giả chấp nhận | NOT_RUN (cần dịch vụ LLM) |
-| TC-AI-05 | §3.5 | Kiểm tra nhất quán | Danh sách cảnh báo, không tự sửa | NOT_RUN (cần dịch vụ LLM) |
+| TC-AI-01 | §3.1 | Gợi ý tag và tiêu đề | Danh sách gợi ý; văn bản < 100 từ bị từ chối | NOT_IMPLEMENTED (chưa có API trong backend và ai-service, 2026-11-28) |
+| TC-AI-02 | §3.2 | Gợi ý thể loại theo Taxonomy | Thể loại hợp lệ | NOT_IMPLEMENTED (chưa có API) |
+| TC-AI-03 | §3.3 | Phân tích văn phong | Báo cáo; chương < 500 từ bị từ chối | NOT_IMPLEMENTED (chưa có API) |
+| TC-AI-04 | §3.4 | Writing Copilot gợi ý theo ngữ cảnh, với nhà cung cấp LLM giả trả lời hợp lệ | Gợi ý trả về; chỉ dẫn, nhân vật và đoạn gần nhất được gửi cho mô hình; chương không đổi khi chưa chấp nhận; độc giả 403 | SRS |
+| TC-AI-05 | §3.5 | Kiểm tra nhất quán | Danh sách cảnh báo, không tự sửa | NOT_RUN (đi qua ai-service `story-brains/:id/author-operation`; stack tạm không dựng ai-service) |
 | TC-AI-06 | §1 Fallback, Timeout | Provider LLM giả trả 503, treo quá timeout (API đặt 3 giây), rồi tắt cổng | Cả ba lần trả 503 `AI_001` kèm `details.reason` trong 5 giây; ngay sau đó tác giả vẫn lưu chương được | SRS |
 
 ## 10. Client Applications (`client-applications.md`)

@@ -288,11 +288,11 @@ FEATURES: List[Dict[str, Any]] = [
         "precondition": "Precond: Tác giả reader03 đăng nhập; dịch vụ LLM không chạy trong môi trường tạm.",
         "sections": [
             ("Chức năng", [
-                ("AI_01", "Gợi ý tag và tiêu đề (TC-AI-01)", "—", "Danh sách gợi ý; văn bản < 100 từ bị từ chối", "—", ("na", "Không chạy: cần dịch vụ LLM.")),
-                ("AI_02", "Gợi ý thể loại (TC-AI-02)", "—", "Thể loại hợp lệ theo Taxonomy", "—", ("na", "Không chạy: cần dịch vụ LLM.")),
-                ("AI_03", "Phân tích văn phong (TC-AI-03)", "—", "Có báo cáo; chương < 500 từ bị từ chối", "—", ("na", "Không chạy: cần dịch vụ LLM.")),
-                ("AI_04", "Writing Copilot (TC-AI-04)", "—", "Có gợi ý; chỉ lưu khi tác giả chấp nhận", "—", ("na", "Không chạy: cần dịch vụ LLM.")),
-                ("AI_05", "Kiểm tra nhất quán (TC-AI-05)", "—", "Danh sách cảnh báo, không tự sửa", "—", ("na", "Không chạy: cần dịch vụ LLM.")),
+                ("AI_01", "Gợi ý tag và tiêu đề (TC-AI-01)", "—", "Danh sách gợi ý; văn bản < 100 từ bị từ chối", "—", ("na", "Chưa triển khai: backend và ai-service chưa có API gợi ý tag/tiêu đề.")),
+                ("AI_02", "Gợi ý thể loại (TC-AI-02)", "—", "Thể loại hợp lệ theo Taxonomy", "—", ("na", "Chưa triển khai: backend và ai-service chưa có API gợi ý thể loại.")),
+                ("AI_03", "Phân tích văn phong (TC-AI-03)", "—", "Có báo cáo; chương < 500 từ bị từ chối", "—", ("na", "Chưa triển khai: backend và ai-service chưa có API phân tích văn phong.")),
+                ("AI_04", "Writing Copilot (TC-AI-04)", "1. Nhà cung cấp LLM giả trả lời hợp lệ\n2. Tác giả xin gợi ý cho chương 1\n3. Đọc lại chương\n4. Độc giả xin gợi ý", "Có gợi ý theo ngữ cảnh (chỉ dẫn, nhân vật, đoạn gần nhất gửi cho mô hình); chương không đổi; độc giả 403", "instruction 'Viết tiếp đoạn Kael gặp Elara ở cổng thành'", ("srs", "TC-AI-04")),
+                ("AI_05", "Kiểm tra nhất quán (TC-AI-05)", "—", "Danh sách cảnh báo, không tự sửa", "—", ("na", "Không chạy ở cấp hệ thống: chạy qua ai-service (story-brains/:id/author-operation), stack tạm không dựng ai-service; có test gateway backend và pytest ai-service.")),
                 ("AI_06", "AI không sẵn sàng (TC-AI-06)", "Provider LLM giả trả 503 → treo quá timeout 3 giây → tắt cổng; mỗi lần gọi /ai/copilot/suggestions, sau đó tác giả lưu chương", "Cả ba lần trả 503 AI_001 kèm details.reason trong 5 giây; lưu chương vẫn thành công", "instruction 'Viết tiếp đoạn mở đầu'", ("srs", "TC-AI-06")),
             ]),
         ],
