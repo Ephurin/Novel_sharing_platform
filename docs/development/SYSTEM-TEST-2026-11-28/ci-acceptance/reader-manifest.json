@@ -1,0 +1,142 @@
+{
+  "testedSha": "ded96f39b10c693481c25bf191ca320fc723ef80",
+  "sourceTree": "3fda529106198457293c63d21ffb6a4db38cc1f4",
+  "cleanSource": true,
+  "startedAt": "2026-11-28T16:58:59.072Z",
+  "node": "v24.21.0",
+  "provider": "fake; no live credentials",
+  "browserFiles": [
+    "auth-landing.browser.test.mjs",
+    "comment-notification-links.browser.test.mjs",
+    "moderator-discussions.browser.test.mjs",
+    "moderator-reviews.browser.test.mjs",
+    "moderator-selection-confirmations.browser.test.mjs",
+    "moderator-session.browser.test.mjs",
+    "reader-bookmark-regressions.browser.test.mjs",
+    "reader-catalog-pagination.browser.test.mjs",
+    "reader-catalog.browser.test.mjs",
+    "reader-chapter-workspace.browser.test.mjs",
+    "reader-comment-moderation.browser.test.mjs",
+    "reader-comments.browser.test.mjs",
+    "reader-detail-enhancements.browser.test.mjs",
+    "reader-detail.browser.test.mjs",
+    "reader-discussions-board.browser.test.mjs",
+    "reader-home-accessibility.browser.test.mjs",
+    "reader-home-personalization.browser.test.mjs",
+    "reader-home-recovery.browser.test.mjs",
+    "reader-home.browser.test.mjs",
+    "reader-social-real.browser.test.mjs",
+    "url-role-routes.browser.test.mjs"
+  ],
+  "steps": [
+    {
+      "name": "web-typecheck",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exit": 0,
+      "durationMs": 14346
+    },
+    {
+      "name": "backend-typecheck",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exit": 0,
+      "durationMs": 7160
+    },
+    {
+      "name": "web-build",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "durationMs": 38050
+    },
+    {
+      "name": "reader-postgres",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/run-isolated-tests.mjs",
+        "src/core/database/url-identifiers.postgres.test.ts",
+        "src/modules/reading/chapter-reads.postgres.test.ts",
+        "src/modules/reading/reader-discovery.postgres.test.ts",
+        "src/modules/reading/reading-lifecycle.postgres.test.ts",
+        "src/modules/reading/reader-workspace.postgres.test.ts",
+        "src/modules/reading/reading-bookmark-entries.postgres.test.ts",
+        "src/modules/auth/auth-rate-limit.test.ts",
+        "src/modules/auth/auth-contract.postgres.test.ts",
+        "src/modules/auth/email-registration.postgres.test.ts",
+        "src/modules/auth/google-login.postgres.test.ts",
+        "src/modules/novels/srs-backend-rules.postgres.test.ts",
+        "src/modules/interactions/comments.integration.test.ts",
+        "src/modules/interactions/private-comments.integration.test.ts",
+        "src/modules/users/connections.integration.test.ts",
+        "src/modules/media/media.test.ts",
+        "src/modules/discussions/discussions.postgres.test.ts",
+        "src/modules/discussions/discussions-moderation.postgres.test.ts",
+        "src/modules/discussions/discussions-moderator.postgres.test.ts",
+        "src/modules/discussions/discussions-sanctions.postgres.test.ts",
+        "src/modules/moderator/moderator-reviews.postgres.test.ts",
+        "src/modules/content-control/moderation-escalations.postgres.test.ts",
+        "src/modules/admin/account-appeals.postgres.test.ts",
+        "src/modules/admin/moderator-access-conversion.postgres.test.ts",
+        "src/modules/novel-selection/novel-selection.postgres.test.ts",
+        "src/modules/novel-selection/selection-reconsiderations.postgres.test.ts",
+        "src/modules/novel-selection/novel-featured-placements.postgres.test.ts"
+      ],
+      "exit": 0,
+      "durationMs": 95859
+    },
+    {
+      "name": "reader-browsers",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "tests/auth-landing.browser.test.mjs",
+        "tests/comment-notification-links.browser.test.mjs",
+        "tests/moderator-discussions.browser.test.mjs",
+        "tests/moderator-reviews.browser.test.mjs",
+        "tests/moderator-selection-confirmations.browser.test.mjs",
+        "tests/moderator-session.browser.test.mjs",
+        "tests/reader-bookmark-regressions.browser.test.mjs",
+        "tests/reader-catalog-pagination.browser.test.mjs",
+        "tests/reader-catalog.browser.test.mjs",
+        "tests/reader-chapter-workspace.browser.test.mjs",
+        "tests/reader-comment-moderation.browser.test.mjs",
+        "tests/reader-comments.browser.test.mjs",
+        "tests/reader-detail-enhancements.browser.test.mjs",
+        "tests/reader-detail.browser.test.mjs",
+        "tests/reader-discussions-board.browser.test.mjs",
+        "tests/reader-home-accessibility.browser.test.mjs",
+        "tests/reader-home-personalization.browser.test.mjs",
+        "tests/reader-home-recovery.browser.test.mjs",
+        "tests/reader-home.browser.test.mjs",
+        "tests/reader-social-real.browser.test.mjs",
+        "tests/url-role-routes.browser.test.mjs"
+      ],
+      "exit": 0,
+      "durationMs": 429609
+    },
+    {
+      "name": "reader-contrast",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "tests/contrast.test.mjs"
+      ],
+      "exit": 0,
+      "durationMs": 191
+    }
+  ],
+  "cleanupVerified": true,
+  "passed": true,
+  "finishedAt": "2026-11-28T17:08:44.598Z"
+}

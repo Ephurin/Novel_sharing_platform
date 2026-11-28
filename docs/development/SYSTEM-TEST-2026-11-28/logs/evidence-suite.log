@@ -1,0 +1,47 @@
+﻿# evidence-suite | cwd=. | ~\AppData\Local\ephurin-test-venv\Scripts\python.exe -u scripts/run_e2e_evidence_suite.py --label system-test-2026-11-28 --out docs/development/SYSTEM-TEST-2026-11-28/main-head
+{
+ "os": "Windows 11 (10.0.26200)",
+ "python": "3.12.15",
+ "node": "v24.21.0",
+ "npm": "11.19.0",
+ "browser": "Microsoft Edge 158.0.4370.45 (headless=new, CDP)",
+ "postgres": "16.15 (Debian 16.15-1.pgdg12+2)",
+ "mongodb": "7.0.43",
+ "mongo_base_uri": "mongodb://[::1]:27017",
+ "git_sha": "ded96f39b10c693481c25bf191ca320fc723ef80",
+ "git_branch": "claude/system-test-2026-11-27",
+ "git_dirty_tracked": false,
+ "origin_main_sha": "b1b060f2dc696a4524076d01d734b265336a1ff3"
+}
+[suite] web_typecheck: npm run typecheck
+[suite]   exit=0 seconds=14.6
+[suite] web_unit_tests: node --test tests/contrast.test.mjs tests/color-scheme.test.mjs tests/project-sorting.test.mjs
+[suite]   exit=0 seconds=0.5
+[suite] web_wallet_test: npm run test:wallet
+[suite]   exit=0 seconds=1.2
+[suite] backend_typecheck: npm run typecheck
+[suite]   exit=0 seconds=7.5
+[suite] web_chapter_sorting_test: node --test tests/chapter-sorting.test.mjs
+[suite]   exit=0 seconds=0.4
+[suite] backend_isolated_suite: npm run test:isolated
+[suite]   exit=0 seconds=128.8
+[suite] refusal_tests: "~\AppData\Local\ephurin-test-venv\Scripts\python.exe" -m unittest scripts/test_e2e_isolated_stack.py -v
+[suite]   exit=0 seconds=24.8
+[suite] social_run_1: "~\AppData\Local\ephurin-test-venv\Scripts\python.exe" scripts/run_reader_social_comment_preferences_e2e.py
+[suite]   exit=0 seconds=92.7
+[suite] social_run_2: "~\AppData\Local\ephurin-test-venv\Scripts\python.exe" scripts/run_reader_social_comment_preferences_e2e.py
+[suite]   exit=0 seconds=92.2
+[suite] discovery_run_1: "~\AppData\Local\ephurin-test-venv\Scripts\python.exe" scripts/run_reader_discovery_reading_state_e2e.py
+[suite]   exit=0 seconds=93.6
+[suite] discovery_run_2: "~\AppData\Local\ephurin-test-venv\Scripts\python.exe" scripts/run_reader_discovery_reading_state_e2e.py
+[suite]   exit=0 seconds=92.5
+[suite] smoke_matrix_1: "~\AppData\Local\ephurin-test-venv\Scripts\python.exe" scripts/run_ui_smoke_matrix_e2e.py
+[suite]   exit=0 seconds=239.8
+[suite] smoke_matrix_2: "~\AppData\Local\ephurin-test-venv\Scripts\python.exe" scripts/run_ui_smoke_matrix_e2e.py
+[suite]   exit=0 seconds=242.0
+[suite] srs_acceptance_1: "~\AppData\Local\ephurin-test-venv\Scripts\python.exe" scripts/run_srs_acceptance_e2e.py
+[suite]   exit=0 seconds=125.5
+[suite] srs_acceptance_2: "~\AppData\Local\ephurin-test-venv\Scripts\python.exe" scripts/run_srs_acceptance_e2e.py
+[suite]   exit=0 seconds=131.0
+[suite] manifest written to ~\Documents\GitHub\Novel_sharing_platform\docs\development\SYSTEM-TEST-2026-11-28\main-head
+# EXIT=0 SECONDS=1291.7
