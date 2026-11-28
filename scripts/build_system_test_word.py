@@ -286,7 +286,8 @@ def main() -> int:
     sha, short = env["git_sha"], env["git_sha"][:8]
     # The branch point is the SHA of the baseline run on main (old scripts); origin/main may move during the run.
     baseline_manifest = os.path.join(ev, "main-head-baseline", "manifest.json")
-    base = load(baseline_manifest)["environment"]["git_sha"] if os.path.exists(baseline_manifest) else env["origin_main_sha"]
+    base = (narrative.get("base_sha") or (load(baseline_manifest)["environment"]["git_sha"] if os.path.exists(baseline_manifest)
+                                          else env["origin_main_sha"]))
 
     modules: "OrderedDict[str, Dict[str, Any]]" = OrderedDict()
     for row in rows:
@@ -346,9 +347,10 @@ def main() -> int:
            "(tên dạng ephurin_test_*), dựng API và bản build production của web trên cổng riêng, rồi xoá cơ sở dữ liệu sau khi chạy xong. "
            "Cơ sở dữ liệu dùng chung ephurin chỉ được đọc để lấy dấu vân tay (fingerprint) trước và sau mỗi lần chạy; hai giá trị phải trùng nhau.")
     if env["origin_main_sha"] != base:
-        r.para(f"Commit được kiểm là main {base[:8]} cộng một commit chỉ sửa script kiểm thử và danh mục test case; mã sản phẩm giống hệt main {base[:8]}. "
-               f"Trong lúc chạy, origin/main đã tiến tới {env['origin_main_sha'][:8]}; các thay đổi sau {base[:8]} không nằm trong lần kiểm thử này "
-               + (narrative.get("main_moved", "") or "") )
+        tested = narrative.get("tested_desc") or (f"Commit được kiểm là main {base[:8]} cộng một commit chỉ sửa script kiểm thử và danh mục test case; "
+                                                  f"mã sản phẩm giống hệt main {base[:8]}.")
+        r.para(f"{tested} Trong lúc chạy, origin/main đã tiến tới {env['origin_main_sha'][:8]}; các thay đổi sau {base[:8]} không nằm trong lần kiểm thử này "
+               + (narrative.get("main_moved", "") or ""))
     r.table(t_env, "Môi trường kiểm thử", ["Thành phần", "Giá trị"], [
         ["Mã nguồn", f"{sha} (nhánh {env['git_branch']}, tách từ main {base}); origin/main lúc chạy {env['origin_main_sha']}; thay đổi chưa commit: {env['git_dirty_tracked']}"],
         ["Hệ điều hành", env["os"]],
@@ -384,6 +386,8 @@ def main() -> int:
            "và việc chạy lại không phụ thuộc dữ liệu của lần trước. Trước lần chạy chính, bộ script cũ đã được chạy một lần trên main "
            f"{base[:8]} để làm mốc. Các script giao diện cũ dừng ngay ở bước đăng nhập vì giao diện đã thay đổi, "
            "nên đã được sửa cách tìm phần tử và đường dẫn, còn điều kiện kiểm tra giữ nguyên.")
+    for text in narrative.get("history", []):
+        r.para(text)
 
     # 4 -----------------------------------------------------------------------------
     r.heading("4. Kết quả kiểm thử đơn vị")
@@ -466,18 +470,21 @@ def main() -> int:
 
     # 7 -----------------------------------------------------------------------------
     r.heading("7. Lỗi phát hiện và nguyên nhân")
-    t_def = r.next_table()
-    f_def = r.next_figure()
-    cause_counts = Counter(d["cause"] for d in defects)
-    r.para(f"Bảng {t_def} liệt kê {len(defects)} lỗi (Fail) của lần chạy, mỗi lỗi kèm mức độ, nhóm nguyên nhân và đề xuất xử lý. "
-           f"Phân bố theo nhóm nguyên nhân: " + ", ".join(f"{k}: {v}" for k, v in cause_counts.most_common()) +
-           f" (Hình {f_def}).")
-    r.table(t_def, "Danh sách lỗi phát hiện", ["Mã", "Phân hệ", "Mức độ", "Nhóm nguyên nhân", "Phân tích và đề xuất"],
-            [[d["id"], d["module"], d["severity"], d["cause"], f"{d['analysis']} Đề xuất: {d['proposal']}".strip()] for d in defects],
-            [1.6, 3.0, 1.6, 2.4, 7.4], font_size=9.5)
-    chart = r.chart_causes(defects)
-    if chart:
-        r.figure(f_def, chart, "Số lỗi theo nhóm nguyên nhân", width_cm=11.0)
+    if defects:
+        t_def = r.next_table()
+        f_def = r.next_figure()
+        cause_counts = Counter(d["cause"] for d in defects)
+        r.para(f"Bảng {t_def} liệt kê {len(defects)} lỗi (Fail) của lần chạy, mỗi lỗi kèm mức độ, nhóm nguyên nhân và đề xuất xử lý. "
+               f"Phân bố theo nhóm nguyên nhân: " + ", ".join(f"{k}: {v}" for k, v in cause_counts.most_common()) +
+               f" (Hình {f_def}).")
+        r.table(t_def, "Danh sách lỗi phát hiện", ["Mã", "Phân hệ", "Mức độ", "Nhóm nguyên nhân", "Phân tích và đề xuất"],
+                [[d["id"], d["module"], d["severity"], d["cause"], f"{d['analysis']} Đề xuất: {d['proposal']}".strip()] for d in defects],
+                [1.6, 3.0, 1.6, 2.4, 7.4], font_size=9.5)
+        r.figure(f_def, r.chart_causes(defects), "Số lỗi theo nhóm nguyên nhân", width_cm=11.0)
+    else:
+        r.para("Lần chạy này không có test case Fail và không có lệnh kiểm thử đơn vị nào thất bại, nên không có lỗi mở trong sheet Defects.")
+    for text in narrative.get("fixed", []):
+        r.para(text)
     for extra in narrative.get("observations", []):
         r.para(extra, bold_prefix="Phát hiện thêm ngoài test case: ")
 
