@@ -444,6 +444,30 @@ class Matrix:
                 await asyncio.sleep(1.0)
                 return {"session_role": await self.page.evaluate(SESSION_ROLE_JS)}
             await self.check("admin", "moderation", admin_moderation, f"{ADMIN_HOME}/kiem-duyet")
+
+            async def admin_remove_warning():
+                # TC-ADM-07: "Gỡ truyện" opens a warning dialog; confirming needs a reason; cancelling changes nothing.
+                await self.page.goto(f"{web}/admin/novels/{fx['novel_id']}",
+                                     "[...document.querySelectorAll('button')].some(b => b.innerText.trim() === 'Gỡ truyện')")
+                await self.page.evaluate("[...document.querySelectorAll('button')].find(b => b.innerText.trim() === 'Gỡ truyện').click()")
+                # The page also mounts other (closed) modals, e.g. the chapter preview: pick the dialog by its title.
+                dialog = ("[...document.querySelectorAll('[role=\"dialog\"], .mantine-Modal-content')]"
+                          ".find(d => (d.innerText || '').includes('Xác nhận gỡ truyện'))")
+                await self.page.wait_for(f"({dialog}?.innerText || '').includes('Ẩn truyện và quyền đọc')", 10.0)
+                confirm_disabled = await self.page.evaluate(
+                    f"[...{dialog}.querySelectorAll('button')].find(b => b.innerText.trim() === 'Xác nhận gỡ truyện')?.disabled === true")
+                assert confirm_disabled, "confirm is enabled before a reason is given"
+                await self.page.evaluate(f"[...{dialog}.querySelectorAll('button')].find(b => b.innerText.trim() === 'Hủy bỏ').click()")
+                await self.page.wait_for(f"!{dialog}", 10.0)
+                state = await self.page.evaluate(f"""(async () => {{
+                    const token = localStorage.getItem('ephurin_access_token') ?? sessionStorage.getItem('ephurin_access_token');
+                    const response = await fetch({json.dumps(self.stack.api_url + '/admin/novels/' + fx['novel_id'])}, {{ headers: {{ Authorization: 'Bearer ' + token }} }});
+                    const data = (await response.json()).data || {{}};
+                    return {{ status: response.status, deletedAt: data.deletedAt ?? null }};
+                }})()""")
+                assert state["status"] == 200 and state["deletedAt"] is None, f"novel changed after cancel: {state}"
+                return {"warning_dialog": True, "confirm_disabled_without_reason": True, "after_cancel": state}
+            await self.check("admin", "novel-remove-warning", admin_remove_warning, f"{ADMIN_HOME}/tac-pham/")
             await self.check("admin", "logout", self.logout, LOGIN_PATH)
         finally:
             if self.page:

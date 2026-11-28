@@ -109,6 +109,9 @@ class CDPBrowser:
                 if msg_id and msg_id in self.pending_responses:
                     self.pending_responses[msg_id].set_result(msg)
                 method = msg.get("method", "")
+                if method == "Fetch.requestPaused":
+                    asyncio.create_task(self._answer_paused(msg.get("params", {})))
+                    continue
                 if method == "Network.requestWillBeSent":
                     params = msg.get("params", {})
                     req_id = params.get("requestId")
@@ -215,6 +218,31 @@ class CDPBrowser:
                             return item
             await asyncio.sleep(0.3)
         raise TimeoutError(f"Network response matching '{url_pattern}' timed out after {timeout}s")
+
+    async def fail_requests(self, url_glob: str, method: str, status: int = 500):
+        """Server-error injection: matching requests get `status` from the browser itself; others continue unchanged."""
+        self._fault = (method, status)
+        self.injected_failures = 0
+        await self.call("Fetch.enable", {"patterns": [{"urlPattern": url_glob, "requestStage": "Request"}]})
+
+    async def stop_failing_requests(self):
+        self._fault = None
+        await self.call("Fetch.disable")
+
+    async def _answer_paused(self, params: Dict[str, Any]):
+        fault = getattr(self, "_fault", None)
+        request_id = params.get("requestId")
+        try:
+            if fault and params.get("request", {}).get("method") == fault[0]:
+                self.injected_failures += 1
+                body = base64.b64encode(json.dumps({"success": False, "error": {"code": "SYS_001", "message": "injected"}}).encode()).decode()
+                await self.call("Fetch.fulfillRequest", {"requestId": request_id, "responseCode": fault[1], "body": body,
+                                                         "responseHeaders": [{"name": "Content-Type", "value": "application/json"},
+                                                                             {"name": "Access-Control-Allow-Origin", "value": "*"}]})
+            else:
+                await self.call("Fetch.continueRequest", {"requestId": request_id})
+        except Exception as error:  # the page may have navigated meanwhile
+            print(f"[CDP] paused request not answered: {error}")
 
     def responses(self, url_pattern: str, method: str) -> List[Dict[str, Any]]:
         """Every response seen since the last clear for this URL pattern and HTTP method, oldest first."""
@@ -598,6 +626,32 @@ async def run_browser_flow(stack: IsolatedStack, fx: Dict[str, Any], password: s
             "screenshot": await browser.screenshot("interact-e-preferences.png"), "result": "PASS"
         }
 
+        # Interact-E2 (TC-READ-04): saving preferences fails on the server → the panel says they are not synced,
+        # nothing is written; once the server answers again, "Thử lại" saves the pending value.
+        print("\n[Interact-E2] Preference save failure is reported, then retried")
+        await browser.click_element("button[aria-label='Tùy chỉnh đọc']")
+        await browser.wait_for_condition(f"document.querySelector('{panel} .mantine-NumberInput-root') !== null", 10.0)
+        status_js = f"(document.querySelector('{panel} .sc-reader-preference-status')?.innerText || '')"
+        await browser.fail_requests("*reading/preferences/me*", "PUT", 500)
+        try:
+            await browser.click_element(f"{panel} button[data-reader-background='DARK']")
+            await browser.wait_for_condition(f"{status_js}.includes('Chưa đồng bộ tùy chỉnh')", 15.0)
+            failed_status = await browser.evaluate(status_js)
+            db_during = pg_one(pg_url, "SELECT background FROM reading_preferences WHERE user_id = %s", (reader_id,))[0]
+            injected = browser.injected_failures
+            failure_shot = await browser.screenshot("interact-e2-preferences-not-synced.png")
+        finally:
+            await browser.stop_failing_requests()
+        await browser.click_button_in(f"{panel} .sc-reader-preference-status", "Thử lại")
+        await browser.wait_for_condition(f"{status_js}.includes('Đã lưu tùy chỉnh')", 15.0)
+        db_after = pg_one(pg_url, "SELECT background FROM reading_preferences WHERE user_id = %s", (reader_id,))[0]
+        assert injected >= 1 and db_during == "SEPIA" and db_after == "DARK", f"injected={injected} db_during={db_during} db_after={db_after}"
+        checkpoints["interact_e_fail"] = {
+            "injected_server_errors": injected, "status_while_failing": failed_status.strip(), "db_background_during_failure": db_during,
+            "db_background_after_retry": db_after, "screenshot": failure_shot, "result": "PASS"
+        }
+        await browser.reload(wait_seconds=2.0)
+
         # Interact-F: post a clean comment on the chapter
         print("\n[Interact-F] Create clean comment")
         clean_text = f"E2E clean comment {uuid.uuid4().hex[:8]}"
@@ -743,7 +797,7 @@ def main() -> int:
         "stack_logs": stack.config.work_dir,
         "failure": failure,
     })
-    expected = ["interact_a", "interact_b", "interact_c", "interact_d", "interact_e", "interact_f", "interact_g", "interact_h"]
+    expected = ["interact_a", "interact_b", "interact_c", "interact_d", "interact_e", "interact_e_fail", "interact_f", "interact_g", "interact_h"]
     # NOT_APPLICABLE is only written for a control the current UI provably lacks (Interact-B/C, asserted on the page).
     passed = all(evidence["checkpoints"].get(key, {}).get("result") in ("PASS", "NOT_APPLICABLE") for key in expected)
     if failure is None and passed and stack.teardown_ok and not leftovers and not shared_changes:
@@ -764,8 +818,8 @@ def main() -> int:
 
 def write_report(ev: Dict[str, Any], path: str) -> None:
     rows = "\n".join(
-        f"| Interact-{key[-1].upper()} | {ev['checkpoints'].get(key, {}).get('result', 'NOT RUN')} |"
-        for key in ["interact_a", "interact_b", "interact_c", "interact_d", "interact_e", "interact_f", "interact_g", "interact_h"]
+        f"| Interact-{key.split('_', 1)[1].upper().replace('_FAIL', '2')} | {ev['checkpoints'].get(key, {}).get('result', 'NOT RUN')} |"
+        for key in ["interact_a", "interact_b", "interact_c", "interact_d", "interact_e", "interact_e_fail", "interact_f", "interact_g", "interact_h"]
     )
     validation = "\n".join(f"| `{v['name']}` | `{v['command']}` | {v['exit_code']} | {v['result']} |" for v in ev["validation"])
     report = f"""# READER-SOCIAL-COMMENT-PREFERENCES-E2E: {ev['verdict']}

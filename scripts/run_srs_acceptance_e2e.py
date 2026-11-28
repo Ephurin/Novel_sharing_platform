@@ -703,6 +703,39 @@ class Suite:
             return 400 <= response.status < 500 and after == before, {"response": response.brief(), "balance": [before, after]}
         self.record("TC-PAY-05", "Không đủ Coin thì không mở khoá được và không trừ tiền", unlock_insufficient)
 
+        def unlock_rollback():
+            # Fault injection in the disposable database: the last write of an unlock (chapter_unlocks) fails for one
+            # reader, after the debit, the author credit and the transaction row were already written in the same
+            # transaction. Everything must roll back; without the fault the same unlock then succeeds.
+            if not self.vip_chapter_id:
+                return False, {"error": "seed has no published VIP chapter"}
+            buyer, account = self.new_reader("srs_rollback")
+            _, confirm = deposit(buyer)
+            buyer_id = str(self.sql("SELECT user_id FROM users WHERE email = %s", (account["email"],))[0][0])
+            wallet_id = str(self.sql("SELECT wallet_id FROM wallets WHERE user_id = %s", (buyer_id,))[0][0])
+            self.sql("""CREATE OR REPLACE FUNCTION srs_fail_unlock() RETURNS trigger AS $$
+                        BEGIN IF NEW.user_id = '%s'::uuid THEN RAISE EXCEPTION 'SRS injected failure'; END IF; RETURN NEW; END
+                        $$ LANGUAGE plpgsql""" % buyer_id)
+            self.sql("CREATE TRIGGER srs_fail_unlock BEFORE INSERT ON chapter_unlocks FOR EACH ROW EXECUTE FUNCTION srs_fail_unlock()")
+            try:
+                buyer_before, author_before = balance(buyer), balance(self.author)
+                tx_before = self.sql("SELECT count(*) FROM transactions WHERE wallet_id = %s OR counterparty_wallet_id = %s", (wallet_id, wallet_id))[0][0]
+                failed = buyer.call("POST", f"/chapters/{self.vip_chapter_id}/unlock")
+                buyer_after, author_after = balance(buyer), balance(self.author)
+                tx_after = self.sql("SELECT count(*) FROM transactions WHERE wallet_id = %s OR counterparty_wallet_id = %s", (wallet_id, wallet_id))[0][0]
+                unlocks = self.sql("SELECT count(*) FROM chapter_unlocks WHERE user_id = %s", (buyer_id,))[0][0]
+            finally:
+                self.sql("DROP TRIGGER IF EXISTS srs_fail_unlock ON chapter_unlocks")
+                self.sql("DROP FUNCTION IF EXISTS srs_fail_unlock()")
+            retry = buyer.call("POST", f"/chapters/{self.vip_chapter_id}/unlock")
+            buyer_retry = balance(buyer)[0]
+            ok = (confirm.status == 200 and failed.status >= 500 and buyer_after == buyer_before and author_after == author_before
+                  and tx_after == tx_before and unlocks == 0 and retry.status == 200 and buyer_retry == buyer_before[0] - self.vip_price)
+            return ok, {"injected_failure": failed.brief(), "buyer": [buyer_before[0], buyer_after[0]], "author": [author_before[0], author_after[0]],
+                        "transactions": [tx_before, tx_after], "unlock_rows": unlocks, "retry_without_fault": retry.brief(),
+                        "buyer_after_retry": buyer_retry}
+        self.record("TC-PAY-06", "Lỗi giữa giao dịch mở khoá: rollback toàn bộ, số dư hai bên không đổi; bỏ lỗi thì mở khoá được", unlock_rollback)
+
         def donate_success():
             reader_before, _ = balance(self.reader)
             author_before, _ = balance(self.author)

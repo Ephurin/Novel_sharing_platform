@@ -62,7 +62,7 @@ Nếu máy có hai MongoDB cùng nghe cổng 27017 (ví dụ dịch vụ MongoDB
 | TC-READ-01 | §3.1 bước 1 | Màn đọc chương có bảng tùy chỉnh phông, cỡ chữ, màu nền | Bảng hiển thị đủ | SMOKE (`reader/chapter-prose-*`) |
 | TC-READ-02 | §3.1 bước 2–4 | Đổi tùy chỉnh, lưu, tải lại trang | Giá trị giữ nguyên trong UI và DB | SOCIAL (Interact-E) |
 | TC-READ-03 | §3.1 bước 3 | Nền Sáng/Sepia/Tối áp lên chữ chương | Chữ đọc được, tương phản ≥ 4,5:1 | SMOKE (`reader/chapter-prose-*`) |
-| TC-READ-04 | §3.1 4a | Lưu tùy chỉnh thất bại | Báo cấu hình chưa đồng bộ | MANUAL |
+| TC-READ-04 | §3.1 4a | Lưu tùy chỉnh thất bại (trình duyệt trả 500 cho lần lưu) rồi thử lại | Báo "Chưa đồng bộ tùy chỉnh", DB giữ giá trị cũ; Thử lại thì lưu được | SOCIAL (Interact-E2) |
 | TC-READ-05 | §3.2 bước 1–4 | Tìm theo từ khoá | Trả đúng truyện | SRS; DISCOVERY (Reader-B) |
 | TC-READ-06 | §3.2 bước 2 (alt) | Lọc theo thể loại, không nhập từ khoá | Mọi kết quả đúng thể loại | SRS |
 | TC-READ-07 | §3.2 bước 3 (alt) | Không có kết quả | Danh sách rỗng, không lỗi | SRS |
@@ -121,7 +121,7 @@ Nếu máy có hai MongoDB cùng nghe cổng 27017 (ví dụ dịch vụ MongoDB
 | TC-PAY-03 | §3.1 4a | Mở phiên nạp nhưng không xác nhận | Không cộng Coin | SRS |
 | TC-PAY-04 | §2.2, §3.2 bước 1–6 | Mở khoá chương VIP khi đủ Coin | Độc giả bị trừ, tác giả được cộng, đọc được nội dung | SRS |
 | TC-PAY-05 | §3.2 4a | Mở khoá khi không đủ Coin | Báo lỗi, không trừ tiền | SRS |
-| TC-PAY-06 | §1 Transaction Atomicity, §3.4 4a | Giao dịch lỗi giữa chừng thì rollback | Không đổi số dư | MANUAL (cần chèn lỗi DB) |
+| TC-PAY-06 | §1 Transaction Atomicity, §3.4 4a | Giao dịch mở khoá lỗi ở bước ghi cuối (trigger gây lỗi trong DB tạm) | 5xx; số dư hai bên và số giao dịch không đổi; bỏ lỗi thì mở khoá được | SRS |
 | TC-PAY-07 | §3.4 bước 1–5 | Ủng hộ tác giả | Độc giả −, tác giả +, giao dịch `DONATE` | SRS |
 | TC-PAY-08 | §3.4 3a | Ủng hộ khi không đủ Coin | Báo lỗi | SRS |
 | TC-PAY-09 | §3.4 2a | Ủng hộ số Coin không hợp lệ | 400 | SRS |
@@ -157,7 +157,7 @@ Nếu máy có hai MongoDB cùng nghe cổng 27017 (ví dụ dịch vụ MongoDB
 | TC-ADM-04 | §5 | Người không phải Admin gỡ truyện | `AUTH_008` | SRS |
 | TC-ADM-05 | §5 | Gỡ truyện không tồn tại | `CONTENT_001` | SRS |
 | TC-ADM-06 | §1, §6 (khôi phục được) | Khôi phục truyện đã gỡ | Khách và tác giả đọc lại được như trước khi gỡ; số bản nháp còn hiệu lực bằng lúc trước khi gỡ | SRS |
-| TC-ADM-07 | §4 bước 6, §7 | Hộp thoại cảnh báo trước khi gỡ trên UI | Có cảnh báo | MANUAL |
+| TC-ADM-07 | §4 bước 6, §7 | Hộp thoại cảnh báo trước khi gỡ trên UI | Có cảnh báo; xác nhận cần lý do; huỷ thì truyện không đổi | SMOKE (`admin/novel-remove-warning`) |
 | TC-ADM-08 | §4 bước 8, §7 | Draft Mongo của truyện bị gỡ không còn load trong IDE | `deletedAt` được đặt cho mọi bản nháp của truyện | SRS |
 
 ## 9. AI Intelligence Service (`ai-intelligence-service.md`)
