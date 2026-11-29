@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { preview } from 'vite';
 import { chromium, expect } from '@playwright/test';
 import { mockReadingLocators } from './helpers/reader-locators.mjs';
-import { catalogFilterCheckbox, catalogFilterTrigger } from './helpers/reader-filters.mjs';
+import { catalogFilterCheckbox, catalogFilterTrigger, openCatalogFilters } from './helpers/reader-filters.mjs';
 
 test('reader catalog: cover cards, unified sorting, selectable filters and scroll navigation', { timeout: 120000 }, async () => {
   const output = await readerEvidence('storycraft-reader-catalog-');
@@ -71,6 +71,17 @@ test('reader catalog: cover cards, unified sorting, selectable filters and scrol
           await page.keyboard.press('Escape');
           await expect(catalogFilterTrigger(page)).toBeFocused();
         }
+        await page.goto(`${base}/danh-sach?q=kiem+hiep&sort=title:asc&genre=Fantasy&tag=Magic&status=ONGOING`);
+        const filters = await openCatalogFilters(page);
+        await expect(filters.getByRole('checkbox', { name: 'Fantasy', exact: true })).toBeChecked();
+        await filters.getByRole('button', { name: /Đặt lại bộ lọc/ }).click();
+        await expect.poll(() => [...new URL(page.url()).searchParams.entries()].sort()).toEqual([
+          ['q', 'kiem hiep'], ['sort', 'title:asc']
+        ]);
+        await expect.poll(() => searchParams?.get('q')).toBe('kiem hiep');
+        await expect.poll(() => `${searchParams?.get('sort')}:${searchParams?.get('order')}`).toBe('title:asc');
+        await expect(filters.getByRole('checkbox', { name: 'Fantasy', exact: true })).not.toBeChecked();
+        if (width <= 820) await page.keyboard.press('Escape');
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
         await page.screenshot({ path: path.join(output, `${width}-${theme}-catalog.png`) });
         await page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('link', { name: 'Danh sách truyện', exact: true }).click();

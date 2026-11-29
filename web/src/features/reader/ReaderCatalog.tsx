@@ -80,7 +80,7 @@ export function ReaderCatalog({ publicMode = false }: { publicMode?: boolean }) 
   const waiting = q !== debounced;
   const [sortField, order] = sort.split(':');
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const isMobileViewport = useMediaQuery('(max-width: 820px)');
+  const isMobileViewport = useMediaQuery('(max-width: 820px)', undefined, { getInitialValueInEffect: false });
   const isMobileDrawer = Boolean(isMobileViewport && sidebarOpen);
   const filterTriggerRef = useRef<HTMLButtonElement>(null);
   const sidebarRef = useRef<HTMLElement>(null);
@@ -410,7 +410,7 @@ export function ReaderCatalog({ publicMode = false }: { publicMode?: boolean }) 
             </div>
 
             <div className="sc-catalog-footbar">
-              <button type="button" className="sc-catalog-reset" onClick={reset}>
+              <button type="button" className="sc-catalog-reset" onClick={() => change({ genre: [], tag: [], status: '' })}>
                 ↻ Đặt lại bộ lọc
               </button>
               <button

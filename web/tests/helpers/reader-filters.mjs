@@ -2,10 +2,8 @@ export const catalogFilterTrigger = page => page.getByRole('button', { name: /B�
 
 export async function openCatalogFilters(page) {
   const drawer = page.getByRole('dialog', { name: 'Bộ lọc', exact: true });
-  if (await drawer.isVisible()) return drawer;
-  const trigger = catalogFilterTrigger(page);
-  if (await trigger.isVisible()) {
-    await trigger.click();
+  if (await page.evaluate(() => matchMedia('(max-width: 820px)').matches)) {
+    if (!(await drawer.isVisible())) await catalogFilterTrigger(page).click();
     return drawer;
   }
   return page.getByRole('complementary', { name: 'Bộ lọc truyện', exact: true });

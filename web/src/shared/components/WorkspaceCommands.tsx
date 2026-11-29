@@ -8,6 +8,12 @@ import { AnimatedModal } from './AnimatedModal';
 import { useAuthStore } from '../../features/auth/useAuthStore';
 import './workspace-tools.css';
 
+const WORKSPACE_COMMANDS_EVENT = 'sc:workspace-commands';
+
+export function requestWorkspaceCommands(kind: 'palette' | 'help') {
+  window.dispatchEvent(new CustomEvent(WORKSPACE_COMMANDS_EVENT, { detail: kind }));
+}
+
 export type WorkspaceCommand = { label: string; to?: string; action?: () => void; icon?: string };
 const fold = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
 export function isTyping(target: EventTarget | null) { return target instanceof HTMLElement && !!target.closest('input,textarea,select,[contenteditable="true"],[role="textbox"]'); }
@@ -30,6 +36,16 @@ export function WorkspaceCommands({ commands, author = false }: { commands: Work
   useEffect(() => { if (opened) document.getElementById(`${id}-${Math.min(active, items.length - 1)}`)?.scrollIntoView({ block: 'nearest' }); }, [opened, active, query, items.length, id]);
   const open = () => { setQuery(''); setActive(0); setOpened(true); };
   const run = (item: WorkspaceCommand) => { setOpened(false); if (item.to) navigate(item.to); else item.action?.(); };
+  useEffect(() => {
+    if (!enabled || !author) return;
+    const request = (event: Event) => {
+      if (!(event instanceof CustomEvent)) return;
+      if (event.detail === 'palette') open();
+      if (event.detail === 'help') setHelp(true);
+    };
+    window.addEventListener(WORKSPACE_COMMANDS_EVENT, request);
+    return () => window.removeEventListener(WORKSPACE_COMMANDS_EVENT, request);
+  }, [enabled, author]);
   useEffect(() => {
     if (!enabled) return;
     const keydown = (e: KeyboardEvent) => {

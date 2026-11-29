@@ -3,7 +3,7 @@ import { NotificationBell } from '../../features/notifications/NotificationBell'
 import { readerCollections } from '../../features/reader/ReaderCollectionsLayout';
 import { GlobalSearchDropdown } from './GlobalSearchDropdown';
 import { ThemeControl } from './ThemeControl';
-import { WorkspaceCommands } from './WorkspaceCommands';
+import { WorkspaceCommands, requestWorkspaceCommands } from './WorkspaceCommands';
 import { FocusTrap, useComputedColorScheme, useMantineColorScheme } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { LayoutGroup, motion, useReducedMotion } from 'motion/react';
@@ -381,6 +381,11 @@ export function AuthorNavbar() {
               >
                 Góp ý đã gửi
               </Menu.Item>
+              {isWriter && <>
+                <Menu.Divider />
+                <Menu.Item onClick={() => requestWorkspaceCommands('palette')} leftSection={<span className="material-symbols-outlined" aria-hidden="true">bolt</span>}>Lệnh nhanh</Menu.Item>
+                <Menu.Item onClick={() => requestWorkspaceCommands('help')} leftSection={<span className="material-symbols-outlined" aria-hidden="true">keyboard</span>}>Phím tắt</Menu.Item>
+              </>}
               {phone && <>
                 <Menu.Divider />
                 <Menu.Label>Giao diện</Menu.Label>

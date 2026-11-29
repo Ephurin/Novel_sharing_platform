@@ -201,10 +201,24 @@ test('Author IDE phone layout (C03, V2-06)', { timeout: 300000 }, async t => {
         await expect(page.getByRole('dialog', { name: 'Phím tắt', exact: true })).toBeVisible();
         await page.keyboard.press('Escape');
         await expect(page.getByRole('dialog', { name: 'Phím tắt', exact: true })).toBeHidden();
-        await page.setViewportSize(VIEWPORTS.mobile);
-        await page.getByTestId('shell-avatar-btn').click();
-        await expect(page.getByRole('menuitem', { name: 'Theo hệ thống', exact: true })).toBeVisible();
-        for (const name of ['Lệnh nhanh', 'Phím tắt']) await expect(page.getByRole('menuitem', { name, exact: true })).toHaveCount(0);
+      } finally { await context.close(); }
+    });
+
+    await t.test('authors can open and close workspace commands from the account menu on touch screens', async () => {
+      const { page, context } = await openIde(browser, base, VIEWPORTS.mobile);
+      try {
+        await page.goto(`${base}/sang-tac`);
+        const avatar = page.getByTestId('shell-avatar-btn');
+        for (const name of ['Lệnh nhanh', 'Phím tắt']) {
+          await expect(page.getByRole('button', { name, exact: true })).toHaveCount(0);
+          await avatar.tap();
+          await page.getByRole('menuitem', { name, exact: true }).tap();
+          const dialog = page.getByRole('dialog', { name, exact: true });
+          await expect(dialog).toBeVisible();
+          await dialog.getByRole('button', { name: 'Đóng hộp thoại', exact: true }).tap();
+          await expect(dialog).toBeHidden();
+          await expect(avatar).toBeFocused();
+        }
       } finally { await context.close(); }
     });
   } finally {
