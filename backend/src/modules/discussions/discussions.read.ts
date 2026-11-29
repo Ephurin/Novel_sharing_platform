@@ -154,12 +154,14 @@ export async function getCommunityOverview(): Promise<CommunityOverview> {
  * so the list can mark unread threads without inventing client-side state.
  */
 export async function listTopics(input: TopicListInput, viewerId?: string, viewerKey?: string): Promise<CursorPage<Topic>> {
-  const scope = JSON.stringify(['topics', input.sort, input.category, null, input.q]);
+  const pinnedFirst = input.pinnedFirst !== false;
+  const scope = JSON.stringify(['topics', input.sort, input.category, pinnedFirst ? null : false, input.q]);
   const cursor = parseCursor(input.cursor, scope, input.sort === 'replies');
   const column = topicOrder[input.sort];
+  const pinnedOrder = pinnedFirst ? 't.is_pinned' : 'false';
   const type = input.sort === 'replies' ? 'integer' : 'timestamptz';
   const { rows } = await getPostgresPool().query<PageRow<Topic> & { viewer_viewed: boolean | null }>(
-    `select ${topicDto} as item, ${column}::text as order_key, t.topic_id as id, t.is_pinned as pinned,
+    `select ${topicDto} as item, ${column}::text as order_key, t.topic_id as id, ${pinnedOrder} as pinned,
        case when $8::text is null then null else exists (
          select 1 from discussion_topic_views v
           where v.topic_id = t.topic_id and v.viewer_key = $8::text
@@ -167,8 +169,8 @@ export async function listTopics(input: TopicListInput, viewerId?: string, viewe
      ${topicFrom}
      where ${topicVisible} and ($2::text is null or cat.slug = $2)
        and ($3::text is null or to_tsvector('simple', t.search_document) @@ plainto_tsquery('simple', f_unaccent($3)))
-       and ($4::boolean is null or (t.is_pinned, ${column}, t.topic_id) < ($4, $5::${type}, $6::uuid))
-     order by t.is_pinned desc, ${column} desc, t.topic_id desc limit $7`,
+       and ($4::boolean is null or (${pinnedOrder}, ${column}, t.topic_id) < ($4, $5::${type}, $6::uuid))
+     order by pinned desc, ${column} desc, t.topic_id desc limit $7`,
     [viewerId ?? null, input.category ?? null, input.q ?? null,
       cursor?.pinned ?? null, cursor?.order ?? null, cursor?.id ?? null, input.limit + 1,
       viewerKey ?? null]

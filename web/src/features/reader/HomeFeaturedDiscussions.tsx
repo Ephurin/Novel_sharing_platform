@@ -2,15 +2,18 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { formatNumber } from '../../shared/lib/format-vi';
 import { navigationHref, topicHref } from '../../shared/routes';
-import { listTopics } from '../discussions/discussion-api';
+import { listTopics, type TopicListParams } from '../discussions/discussion-api';
 
-export function HomeFeaturedDiscussions({ visibleCount }: { visibleCount: number }) {
+const HOME_DISCUSSION_LIMIT = 5;
+const HOME_DISCUSSION_FILTERS: TopicListParams = { sort: 'newest', pinnedFirst: false, limit: HOME_DISCUSSION_LIMIT };
+
+export function HomeFeaturedDiscussions() {
   const discussions = useQuery({
-    queryKey: ['home-discussions'],
-    queryFn: () => listTopics({ sort: 'activity', limit: 12 }),
+    queryKey: ['home-discussions', HOME_DISCUSSION_FILTERS],
+    queryFn: () => listTopics(HOME_DISCUSSION_FILTERS),
     staleTime: 60_000
   });
-  const topics = (discussions.data?.items ?? []).slice(0, visibleCount);
+  const topics = (discussions.data?.items ?? []).slice(0, HOME_DISCUSSION_LIMIT);
 
   return (
     <section className="sc-home-panel sc-home-section sc-home-discussions" aria-labelledby="home-discussions-title">

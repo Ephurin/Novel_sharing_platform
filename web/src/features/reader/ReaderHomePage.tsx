@@ -20,6 +20,8 @@ import './reader-home.css';
 
 type FeatureTabKey = 'hot' | 'liked' | 'new';
 
+const HOME_CHAPTER_LIMIT = 5;
+
 const FEATURE_TABS: Array<{ key: FeatureTabKey; label: string }> = [
   { key: 'hot', label: 'Đang hot' },
   { key: 'liked', label: 'Được yêu thích' },
@@ -47,7 +49,6 @@ export function ReaderHomePage() {
   const legacyCatalog = user && user.role !== 'ADMIN' ? '/reader' : '/public';
   const catalogPath = catalogHref(legacyCatalog);
   const [pickingRandom, setPickingRandom] = useState(false);
-  const [chaptersExpanded, setChaptersExpanded] = useState(false);
 
   const homeFilters = useUrlFilters(
     { tab: 'hot' as FeatureTabKey },
@@ -161,18 +162,14 @@ export function ReaderHomePage() {
   }, [latestChaptersQuery.data, latestNovels]);
 
   // The feed is ordered by publication time. Keep its first chapter for each novel.
-  const newestChapterByNovel = useMemo(() => {
+  const chapterUpdateItems = useMemo(() => {
     const chapters = new Map<string, LatestPublishedChapter>();
     for (const entry of latestChapterEntries) {
       if (!chapters.has(entry.novelId)) chapters.set(entry.novelId, entry);
+      if (chapters.size === HOME_CHAPTER_LIMIT) break;
     }
     return [...chapters.values()];
   }, [latestChapterEntries]);
-
-  const chapterUpdateItems = useMemo(() => {
-    const limit = chaptersExpanded ? 12 : 8;
-    return newestChapterByNovel.slice(0, limit);
-  }, [newestChapterByNovel, chaptersExpanded]);
 
   const chapterUpdatesLoading = latestChaptersQuery.isPending && latestQuery.isPending;
   const chapterUpdatesError = latestChaptersQuery.isError && latestQuery.isError && latestChapterEntries.length === 0;
@@ -290,22 +287,12 @@ export function ReaderHomePage() {
                     <span className="material-symbols-outlined sc-home-sec-icon" aria-hidden="true">schedule</span>
                     <h2>Chương mới nhất</h2>
                   </div>
-                  {newestChapterByNovel.length > 8 ? (
-                    <button
-                      type="button"
-                      className="sc-home-sec-link"
-                      onClick={() => setChaptersExpanded(prev => !prev)}
-                    >
-                      {chaptersExpanded ? 'Thu gọn ↑' : 'Xem thêm →'}
-                    </button>
-                  ) : (
-                    <Link className="sc-home-sec-link" to={`${catalogPath}?sort=updatedAt:desc`}>Xem thêm →</Link>
-                  )}
+                  <Link className="sc-home-sec-link" to={`${catalogPath}?sort=updatedAt:desc`}>Xem thêm →</Link>
                 </div>
 
                 {chapterUpdatesLoading ? (
                   <div className="sc-home-chapter-list" aria-busy="true">
-                    {Array.from({ length: 6 }, (_, idx) => (
+                    {Array.from({ length: HOME_CHAPTER_LIMIT }, (_, idx) => (
                       <div key={idx} className="sc-home-chapter-row is-skeleton" aria-hidden="true">
                         <span className="sc-skeleton-block sc-home-chapter-thumb" />
                         <span className="sc-skeleton-block sc-home-chapter-title" style={{ width: '74%', height: 13 }} />
@@ -363,7 +350,7 @@ export function ReaderHomePage() {
                   </div>
                 )}
               </section>
-              <HomeFeaturedDiscussions visibleCount={Math.max(3, chapterUpdateItems.length)} />
+              <HomeFeaturedDiscussions />
             </div>
 
             {/* 4. Truyện nổi bật dạng lưới bìa có tab */}

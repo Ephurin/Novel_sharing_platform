@@ -115,6 +115,7 @@ export type TopicListParams = {  /** Category slug. */
 
   q?: string;
   sort?: TopicSort;
+  pinnedFirst?: boolean;
   cursor?: string;
   limit?: number;
 };
@@ -152,6 +153,7 @@ export async function listTopics(params: TopicListParams = {}): Promise<CursorPa
 
       q: params.q,
       sort: params.sort,
+      pinnedFirst: params.pinnedFirst,
       cursor: params.cursor,
       limit: params.limit
     })
