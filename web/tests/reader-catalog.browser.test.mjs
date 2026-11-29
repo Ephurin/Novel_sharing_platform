@@ -71,6 +71,31 @@ test('reader catalog: cover cards, unified sorting, selectable filters and scrol
           await page.keyboard.press('Escape');
           await expect(catalogFilterTrigger(page)).toBeFocused();
         }
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+        await page.screenshot({ path: path.join(output, `${width}-${theme}-catalog.png`) });
+        await page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('link', { name: 'Danh sách truyện', exact: true }).click();
+        // Clearing the URL filters refetches the catalog. Wait for its final height
+        // before scrolling; a transient skeleton can otherwise clamp scrollY to zero.
+        await expect(page.locator('.sc-catalog-story')).toHaveCount(novels.length);
+        await expect(page.getByRole('region', { name: 'Kết quả truyện' })).toHaveAttribute('aria-busy', 'false');
+        await page.evaluate(() => document.fonts.ready);
+        await page.getByRole('heading', { name: /DANH SÁCH TRUYỆN/i }).click();
+        await expect.poll(() => page.evaluate(() => document.scrollingElement.scrollHeight - innerHeight)).toBeGreaterThan(700);
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+        await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+        await page.mouse.move(width / 2, 700);
+        await page.mouse.wheel(0, 700);
+        await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(600);
+        await expect(page.locator('.sc-navbar')).toHaveClass(/sc-navbar-hidden/);
+        await expect.poll(async () => (await page.locator('.sc-navbar').boundingBox()).y).toBeLessThan(0);
+        await page.mouse.wheel(0, -200);
+        await expect(page.locator('.sc-navbar')).not.toHaveClass(/sc-navbar-hidden/);
+        await expect.poll(async () => (await page.locator('.sc-navbar').boundingBox()).y).toBe(0);
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await card.getByRole('link', { name: `Đọc truyện: ${novels[0].title}`, exact: true }).click();
+        await expect(page).toHaveURL(/\/truyen\/novel-0$/);
+        await expect(page.locator('.sc-navbar')).not.toHaveClass(/sc-navbar-hidden/);
+
         await page.goto(`${base}/danh-sach?q=kiem+hiep&sort=title:asc&genre=Fantasy&tag=Magic&status=ONGOING`);
         const filters = await openCatalogFilters(page);
         await expect(filters.getByRole('checkbox', { name: 'Fantasy', exact: true })).toBeChecked();
@@ -81,29 +106,6 @@ test('reader catalog: cover cards, unified sorting, selectable filters and scrol
         await expect.poll(() => searchParams?.get('q')).toBe('kiem hiep');
         await expect.poll(() => `${searchParams?.get('sort')}:${searchParams?.get('order')}`).toBe('title:asc');
         await expect(filters.getByRole('checkbox', { name: 'Fantasy', exact: true })).not.toBeChecked();
-        if (width <= 820) await page.keyboard.press('Escape');
-        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
-        await page.screenshot({ path: path.join(output, `${width}-${theme}-catalog.png`) });
-        await page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('link', { name: 'Danh sách truyện', exact: true }).click();
-        // Clearing the URL filters refetches the catalog. Wait for its final height
-        // before scrolling; a transient skeleton can otherwise clamp scrollY to zero.
-        await expect(page.locator('.sc-catalog-story')).toHaveCount(novels.length);
-        await expect(page.getByRole('region', { name: 'Kết quả truyện' })).toHaveAttribute('aria-busy', 'false');
-        await page.evaluate(() => document.fonts.ready);
-        await page.getByRole('heading', { name: /DANH SÁCH TRUYỆN/i }).click();
-        await page.evaluate(() => window.scrollTo(0, 0));
-        await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-        await page.evaluate(() => window.scrollTo(0, 700));
-        await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(600);
-        await expect(page.locator('.sc-navbar')).toHaveClass(/sc-navbar-hidden/);
-        await expect.poll(async () => (await page.locator('.sc-navbar').boundingBox()).y).toBeLessThan(0);
-        await page.evaluate(() => window.scrollTo(0, 500));
-        await expect(page.locator('.sc-navbar')).not.toHaveClass(/sc-navbar-hidden/);
-        await expect.poll(async () => (await page.locator('.sc-navbar').boundingBox()).y).toBe(0);
-        await page.evaluate(() => window.scrollTo(0, 0));
-        await card.getByRole('link', { name: `Đọc truyện: ${novels[0].title}`, exact: true }).click();
-        await expect(page).toHaveURL(/\/truyen\/novel-0$/);
-        await expect(page.locator('.sc-navbar')).not.toHaveClass(/sc-navbar-hidden/);
         assert.deepEqual(errors, []);
       } finally { await context.close(); }
     }
