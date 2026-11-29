@@ -1,0 +1,71 @@
+[Stack] Creating disposable databases 'ephurin_test_discovery_da9562d0641d'
+[Stack] backend_db_migrate: npm run db:migrate
+[Stack] backend_db_seed_demo: npm run db:seed:demo
+[Stack] web_production_build: npx vite build --outDir "%TEMP%\ephurin-e2e-9pm3v3cp\web-dist" --emptyOutDir
+[Stack] Ready: web=http://127.0.0.1:5312 api=http://127.0.0.1:4312/api/v1 db=ephurin_test_discovery_da9562d0641d
+================================================================================
+GATE READER-DISCOVERY-READING-STATE-E2E: REAL BROWSER E2E RUNNER
+================================================================================
+Branch: main
+HEAD SHA: 6c81bb18470bf567b933c7dd286f4a3ee34b6787
+Synced Main SHA: 6c81bb18470bf567b933c7dd286f4a3ee34b6787
+
+============================================================
+EXECUTING LOCAL VALIDATION MANIFEST
+============================================================
+
+[Validation] Running 'web_typecheck': npm run typecheck...
+  Result: PASS (exit=0, time=10.3s)
+
+[Validation] Running 'backend_typecheck': npm run typecheck...
+  Result: PASS (exit=0, time=4.79s)
+
+[Validation] Running 'reading_lifecycle_postgres_test': npx tsx --test --test-reporter=tap src/modules/reading/reading-lifecycle.postgres.test.ts...
+  Result: PASS (exit=0, time=1.73s)
+
+[Pre-check] Verifying fixture state for reader04 in the disposable database...
+  Pristine state confirmed: novel='Ashenhold - Sample Story', chapter='Chương 1: Tàn Tro Của Ashenhold', no bookmark or history.
+
+============================================================
+[Reader-A] Log in as READER via rendered UI form
+============================================================
+  [Browser] Navigating to: http://127.0.0.1:5312/login
+[Stack] Teardown: pg_dropped=True mongo_dropped=True
+
+================================================================================
+  reader_a: NOT RUN
+  reader_b: NOT RUN
+  reader_c: NOT RUN
+  reader_d: NOT RUN
+  reader_e: NOT RUN
+  reader_f: NOT RUN
+  reader_g: NOT RUN
+  reader_h: NOT RUN
+  disposable DB: ephurin_test_discovery_da9562d0641d teardown_ok=True shared_changes=none failure=RuntimeError: JS evaluation error: Error: Button not found with text: Login
+    at <anonymous>:5:33
+    at <anonymous>:8:15
+VERDICT = FAIL  (evidence: %TEMP%\ephurin-e2e\ephurin_test_discovery_da9562d0641d)
+================================================================================
+
+Traceback (most recent call last):
+  File "~\Documents\GitHub\Novel_sharing_platform\scripts\run_reader_discovery_reading_state_e2e.py", line 1024, in run
+    evidence = asyncio.run(main())
+               ^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "~\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "~\Documents\GitHub\Novel_sharing_platform\scripts\run_reader_discovery_reading_state_e2e.py", line 489, in main
+    await browser.click_button_by_text("Login")
+  File "~\Documents\GitHub\Novel_sharing_platform\scripts\run_reader_discovery_reading_state_e2e.py", line 260, in click_button_by_text
+    await self.evaluate(f"""
+  File "~\Documents\GitHub\Novel_sharing_platform\scripts\run_reader_discovery_reading_state_e2e.py", line 167, in evaluate
+    raise RuntimeError(f"JS evaluation error: {result.get('description')}")
+RuntimeError: JS evaluation error: Error: Button not found with text: Login
+    at <anonymous>:5:33
+    at <anonymous>:8:15

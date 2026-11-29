@@ -74,6 +74,56 @@ SESSION_ROLE_JS = r"""(() => {
 
 # The add-to-library notice is localized in the StoryCraft reader UI.
 LIBRARY_ADDED_MESSAGES = ["Novel added to your library.", "Đã thêm truyện vào thư viện của bạn."]
+# Canonical Vietnamese URLs (web/src/shared/routes.ts, PR #224). Thư viện and Lịch sử đọc moved into the avatar menu.
+LOGIN_PATH, READER_HOME, SEARCH_PATH, LIBRARY_PATH, HISTORY_PATH = "/dang-nhap", "/", "/tim-kiem", "/thu-vien", "/lich-su"
+PATHS: Dict[str, str] = {}  # novel / chapter, resolved from the seeded slugs in the pre-check
+
+
+async def pointer_click(browser: Any, selector: str) -> None:
+    """Real pointer press/release at the element's centre (Mantine menus ignore element.click())."""
+    await browser.wait_for_condition(f"document.querySelector({json.dumps(selector)}) !== null", 10.0)
+    point = await browser.evaluate(f"""(() => {{
+        const el = document.querySelector({json.dumps(selector)});
+        el.scrollIntoView({{ block: 'center' }});
+        const r = el.getBoundingClientRect();
+        return {{ x: r.left + r.width / 2, y: r.top + r.height / 2 }};
+    }})()""")
+    await asyncio.sleep(0.3)
+    for event_type in ("mousePressed", "mouseReleased"):
+        await browser.call("Input.dispatchMouseEvent", {"type": event_type, "x": point["x"], "y": point["y"], "button": "left", "clickCount": 1})
+
+
+async def open_from_avatar_menu(browser: Any, path: str) -> None:
+    """Thư viện / Lịch sử đọc are reached through the account (avatar) menu of the reader shell now."""
+    await browser.wait_for_condition("document.querySelector(\"[data-testid='shell-avatar-btn']\") !== null", 10.0)
+    # Mantine's menu opens on a real pointer click, not on element.click(): dispatch mouse events through CDP.
+    locate = """(() => {
+        const el = document.querySelector("[data-testid='shell-avatar-btn']");
+        if (!el) return null;
+        window.scrollTo(0, 0);
+        const r = el.getBoundingClientRect();
+        const x = r.left + r.width / 2, y = r.top + r.height / 2;
+        return { x, y, hittable: el.contains(document.elementFromPoint(x, y)) };
+    })()"""
+    point = await browser.evaluate(locate)
+    if not point or not point["hittable"]:
+        # The chapter reader's focus layout covers the header; the account menu is used from the home page.
+        await browser.navigate(f"{WEB_URL}{READER_HOME}")
+        await browser.wait_for_condition("document.querySelector(\"[data-testid='shell-avatar-btn']\") !== null", 10.0)
+        await asyncio.sleep(0.5)
+        point = await browser.evaluate(locate)
+    for event_type in ("mousePressed", "mouseReleased"):
+        await browser.call("Input.dispatchMouseEvent", {"type": event_type, "x": point["x"], "y": point["y"], "button": "left", "clickCount": 1})
+    link = f".sc-account-menu a[href='{path}']"
+    try:
+        await browser.wait_for_condition(f"document.querySelector({json.dumps(link)}) !== null", 10.0)
+    except TimeoutError as error:
+        hit = await browser.evaluate(f"""(() => {{ const el = document.elementFromPoint({point['x']}, {point['y']});
+            return el ? el.tagName + '.' + el.className + ' in ' + (el.closest('header,aside,[role=dialog]')?.className || '-') : null; }})()""")
+        menus = await browser.evaluate("[...document.querySelectorAll('.sc-account-menu a')].map(a => a.getAttribute('href'))")
+        raise TimeoutError(f"{error}\nElement at avatar point: {hit}; account menu links: {menus}") from error
+    await browser.click_element(link)
+    await browser.wait_for_condition(f"window.location.pathname === {json.dumps(path)}", 10.0)
 
 TARGET_NOVEL_ID = "81b923d7-5507-48ea-9a84-5303fd1de5f4"
 TARGET_NOVEL_TITLE = "Ashenhold - Sample Story"
@@ -407,7 +457,7 @@ async def main():
         with conn.cursor() as cur:
             # Verify novel and chapter fixtures
             cur.execute(
-                "SELECT novel_id, title, status FROM novels WHERE novel_id = %s",
+                "SELECT novel_id, title, status, slug FROM novels WHERE novel_id = %s",
                 (TARGET_NOVEL_ID,)
             )
             novel_row = cur.fetchone()
@@ -415,11 +465,14 @@ async def main():
             assert novel_row[2] == "PUBLISHED", f"Novel status is {novel_row[2]}, expected PUBLISHED!"
 
             cur.execute(
-                "SELECT chapter_id, title, status, is_vip FROM chapters WHERE chapter_id = %s",
+                "SELECT chapter_id, title, status, is_vip, slug FROM chapters WHERE chapter_id = %s",
                 (TARGET_CHAPTER_ID,)
             )
             chap_row = cur.fetchone()
             assert chap_row is not None, f"Target chapter {TARGET_CHAPTER_ID} not found!"
+            # Canonical reader URLs (PR #224): /truyen/<novel slug> and /truyen/<novel slug>/chuong/<chapter slug>.
+            PATHS["novel"] = f"/truyen/{novel_row[3]}"
+            PATHS["chapter"] = f"/truyen/{novel_row[3]}/chuong/{chap_row[4]}"
             assert chap_row[2] == "PUBLISHED", f"Chapter status is {chap_row[2]}, expected PUBLISHED!"
             assert chap_row[3] is False, f"Chapter is_vip is {chap_row[3]}, expected False!"
 
@@ -477,24 +530,24 @@ async def main():
         print("\n" + "=" * 60)
         print("[Reader-A] Log in as READER via rendered UI form")
         print("=" * 60)
-        await browser.navigate(f"{WEB_URL}/login")
-        await browser.wait_for_condition("document.querySelector('input') !== null", 10.0)
+        await browser.navigate(f"{WEB_URL}{LOGIN_PATH}")
+        await browser.wait_for_condition("document.querySelector('input[type=\"password\"]') !== null", 10.0)
 
         browser.network_events.clear()
         browser.network_requests.clear()
-        # Set credentials in UI form
-        await browser.set_input("input[type='text'], input[placeholder*='Email'], input:not([type='password'])", READER_EMAIL)
+        # Set credentials in UI form (identifier field and the submit button; the Đăng nhập tab is also a button)
+        await browser.set_input("input[autocomplete='username']", READER_EMAIL)
         await browser.set_input("input[type='password']", READER_PASSWORD)
         await asyncio.sleep(0.3)
-        await browser.click_button_by_text("Login")
+        await browser.click_element("form button[type='submit']")
 
         # Capture POST /api/v1/auth/login
         login_resp = await browser.wait_for_response("/auth/login", timeout=15.0)
         assert login_resp["status"] == 200, f"Login failed: status={login_resp['status']}"
         print(f"  Login response: status={login_resp['status']}, requestId={login_resp['requestId']}")
 
-        # Wait for redirect to /reader
-        await browser.wait_for_condition("window.location.pathname === '/reader'", 15.0)
+        # Readers land on the home page now (roleHomePath, PR #224)
+        await browser.wait_for_condition(f"window.location.pathname === {json.dumps(READER_HOME)}", 15.0)
         await asyncio.sleep(1.0)
 
         # Verify the signed-in role through the shell session hook
@@ -510,7 +563,7 @@ async def main():
             "description": "Reader logs in via rendered UI form at /login",
             "request_id": login_resp["requestId"],
             "status": login_resp["status"],
-            "destination": "/reader",
+            "destination": READER_HOME,
             "user_id": READER_USER_ID,
             "role": "READER",
             "screenshot": img_a,
@@ -523,14 +576,17 @@ async def main():
         print("\n" + "=" * 60)
         print("[Reader-B] Search published novel 'Ashenhold' and open detail")
         print("=" * 60)
-        await browser.wait_for_condition("document.querySelector('[data-testid=\"reader-search-input\"]') !== null", 10.0)
+        # Search lives on its own page now (/tim-kiem): type the keyword and submit.
+        await browser.navigate(f"{WEB_URL}{SEARCH_PATH}")
+        await browser.wait_for_condition("document.querySelector('[data-testid=\"search-page-input\"]') !== null", 10.0)
 
         # Clear events before typing search
         browser.network_events.clear()
         browser.network_requests.clear()
 
         # Type search query into search input
-        await browser.set_input("[data-testid='reader-search-input']", "Ashenhold")
+        await browser.set_input("[data-testid='search-page-input']", "Ashenhold")
+        await browser.click_element("[data-testid='search-page-submit']")
 
         # Wait for /reading/search response that includes target novel
         def search_predicate(item: Dict[str, Any]) -> bool:
@@ -551,8 +607,8 @@ async def main():
         assert matched, f"Novel {TARGET_NOVEL_ID} not found in search results: {search_novels}"
         print(f"  Search response: status=200, matched target novel '{TARGET_NOVEL_TITLE}'.")
 
-        # Wait for novel card and open detail button to render
-        detail_btn_sel = f"[data-testid='novel-open-detail-{TARGET_NOVEL_ID}']"
+        # Wait for the result card's link to the novel page to render
+        detail_btn_sel = f"main [data-testid='novel-open-detail-{TARGET_NOVEL_ID}'], main a[href='{PATHS['novel']}']"
         await browser.wait_for_condition(f"document.querySelector({json.dumps(detail_btn_sel)}) !== null", 10.0)
 
         # Click Open detail
@@ -589,30 +645,23 @@ async def main():
         print("\n" + "=" * 60)
         print("[Reader-C] Click 'Add library', capture POST /reading/library/me & verify DB bookmark")
         print("=" * 60)
-        add_lib_sel = "[data-testid='reader-add-library-btn']"
+        # Readers add a novel to their library with the heart ("Theo dõi truyện"): PUT /novels/:id/follow writes the
+        # bookmarks row (setNovelFollow, novel-engagement.repository.ts). The separate "Thêm vào thư viện" button is gone.
+        add_lib_sel = "[data-testid='reader-follow-novel-btn'][aria-pressed='false']:not([disabled])"
         await browser.wait_for_condition(f"document.querySelector({json.dumps(add_lib_sel)}) !== null", 10.0)
 
         browser.network_events.clear()
         browser.network_requests.clear()
         await browser.click_element(add_lib_sel)
 
-        add_lib_resp = await browser.wait_for_response("/reading/library/me", timeout=15.0)
+        add_lib_resp = await browser.wait_for_response(f"/novels/{TARGET_NOVEL_ID}/follow", timeout=15.0, predicate=lambda item: item["method"] == "PUT")
         assert add_lib_resp["status"] in (200, 201), f"Add to library failed: {add_lib_resp}"
         add_lib_body = json.loads(add_lib_resp["body"])
-        assert add_lib_body.get("data", {}).get("novelId") == TARGET_NOVEL_ID, f"Unexpected body: {add_lib_body}"
+        assert add_lib_body.get("data", {}).get("novelId") == TARGET_NOVEL_ID and add_lib_body["data"].get("isFollowing") is True, f"Unexpected body: {add_lib_body}"
         print(f"  Add library response: status={add_lib_resp['status']}, requestId={add_lib_resp['requestId']}")
 
-        # Verify request payload body
-        if add_lib_resp.get("postData"):
-            post_payload = json.loads(add_lib_resp["postData"])
-            assert post_payload.get("novelId") == TARGET_NOVEL_ID, f"Request postData novelId mismatch: {post_payload}"
-            print(f"  Captured client POST body: {post_payload}")
-
-        # Wait for feedback alert in DOM
-        await browser.wait_for_condition(
-            f"{json.dumps(LIBRARY_ADDED_MESSAGES)}.some(message => document.body.innerText.includes(message))",
-            10.0
-        )
+        # The button reports the new state to assistive technology instead of a toast
+        await browser.wait_for_condition("document.querySelector(\"[data-testid='reader-follow-novel-btn']\")?.getAttribute('aria-pressed') === 'true'", 10.0)
 
         # Correlate in PostgreSQL
         with psycopg.connect(DB_URL) as conn:
@@ -655,12 +704,11 @@ async def main():
         # Navigate via rendered shell navigation
         browser.network_events.clear()
         browser.network_requests.clear()
-        await browser.click_element("a[href='/reader/library']")
-        await browser.wait_for_condition("window.location.pathname === '/reader/library'", 10.0)
+        await open_from_avatar_menu(browser, LIBRARY_PATH)
         await asyncio.sleep(1.0)
 
         # Reload the page
-        print("  Reloading /reader/library page...")
+        print("  Reloading the library page...")
         browser.network_events.clear()
         browser.network_requests.clear()
         await browser.reload(wait_seconds=2.0)
@@ -709,7 +757,7 @@ async def main():
         browser.network_events.clear()
         browser.network_requests.clear()
         await browser.click_element(open_detail_sel)
-        await browser.wait_for_condition(f"window.location.pathname.includes('/reader/novels/{TARGET_NOVEL_ID}')", 10.0)
+        await browser.wait_for_condition(f"window.location.pathname === {json.dumps(PATHS['novel'])}", 10.0)
 
         # Wait for chapter button to render
         read_chap_sel = f"[data-testid='read-chapter-{TARGET_CHAPTER_ID}']"
@@ -826,12 +874,11 @@ async def main():
         # Navigate via rendered shell navigation
         browser.network_events.clear()
         browser.network_requests.clear()
-        await browser.click_element("a[href='/reader/history']")
-        await browser.wait_for_condition("window.location.pathname === '/reader/history'", 10.0)
+        await open_from_avatar_menu(browser, HISTORY_PATH)
         await asyncio.sleep(1.0)
 
         # Reload the page
-        print("  Reloading /reader/history page...")
+        print("  Reloading the history page...")
         browser.network_events.clear()
         browser.network_requests.clear()
         await browser.reload(wait_seconds=2.0)
@@ -865,7 +912,7 @@ async def main():
 
         # Wait for navigation to /reader/chapters/:chapterId
         await browser.wait_for_condition(
-            f"window.location.pathname === '/reader/chapters/{TARGET_CHAPTER_ID}'",
+            f"window.location.pathname === {json.dumps(PATHS['chapter'])}",
             10.0
         )
         await browser.wait_for_condition(
@@ -884,7 +931,7 @@ async def main():
             "status": hist_list_resp["status"],
             "novel_id": TARGET_NOVEL_ID,
             "chapter_id": TARGET_CHAPTER_ID,
-            "destination": f"/reader/chapters/{TARGET_CHAPTER_ID}",
+            "destination": PATHS["chapter"],
             "screenshot": img_g,
             "result": "PASS"
         }
@@ -898,10 +945,10 @@ async def main():
         # Navigate to library
         browser.network_events.clear()
         browser.network_requests.clear()
-        await browser.click_element("a[href='/reader/library']")
-        await browser.wait_for_condition("window.location.pathname === '/reader/library'", 10.0)
+        await open_from_avatar_menu(browser, LIBRARY_PATH)
 
-        # Find Remove button
+        # Find Remove button: it sits in the card's "Tùy chọn khác" menu now
+        await pointer_click(browser, f".sc-library-action-row:has([data-testid='reader-library-read-{TARGET_NOVEL_ID}']) button.sc-library-more")
         remove_btn_sel = f"[data-testid='reader-remove-library-{TARGET_NOVEL_ID}']"
         await browser.wait_for_condition(f"document.querySelector({json.dumps(remove_btn_sel)}) !== null", 10.0)
 
@@ -910,8 +957,9 @@ async def main():
         browser.network_requests.clear()
         await browser.click_element(remove_btn_sel)
 
-        # Capture DELETE /reading/library/me/:novelId
-        remove_resp = await browser.wait_for_response(f"/reading/library/me/{TARGET_NOVEL_ID}", timeout=15.0)
+        # For readers, Remove unfollows the novel (ReaderPage.tsx: followNovel(novelId, false) → DELETE /novels/:id/follow),
+        # which removes the bookmarks row; other roles still call DELETE /reading/library/me/:novelId.
+        remove_resp = await browser.wait_for_response(f"/novels/{TARGET_NOVEL_ID}/follow", timeout=15.0, predicate=lambda item: item["method"] == "DELETE")
         assert remove_resp["status"] in (200, 204), f"Remove bookmark failed: {remove_resp}"
         print(f"  Remove bookmark response: status={remove_resp['status']}, requestId={remove_resp['requestId']}")
 

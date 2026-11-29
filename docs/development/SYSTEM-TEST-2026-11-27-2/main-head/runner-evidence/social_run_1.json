@@ -1,0 +1,168 @@
+{
+  "gate": "READER-SOCIAL-COMMENT-PREFERENCES-E2E",
+  "tested_code_sha": "f9d8ae4e8ce0add8ee0d3abd22e0a9ce8a938d34",
+  "tested_main_sha": "5af72dadf6295857d3778bb8d9af81e4b4314439",
+  "branch": "claude/system-test-2026-11-27",
+  "working_tree_dirty": false,
+  "disposable_database": "ephurin_test_social_1a4b1f4793d6",
+  "web_url": "http://127.0.0.1:5311",
+  "api_url": "http://127.0.0.1:4311/api/v1",
+  "checkpoints": {
+    "interact_a": {
+      "request_id": "17316.58",
+      "status": 200,
+      "destination": "/",
+      "role": "READER",
+      "screenshot": "interact-a-login.png",
+      "result": "PASS"
+    },
+    "interact_b": {
+      "result": "NOT_APPLICABLE",
+      "reason": "Giao diện độc giả mới không còn nút Thích truyện (hàm likeNovel trong reader-api.ts không còn nơi gọi; nút trái tim là Theo dõi truyện). API thích/bỏ thích vẫn được kiểm ở TC-SOC-09.",
+      "like_controls_on_page": 0,
+      "screenshot": "interact-b-no-like-button.png"
+    },
+    "interact_c": {
+      "result": "NOT_APPLICABLE",
+      "reason": "Giao diện độc giả mới không còn nút Thích truyện (hàm likeNovel trong reader-api.ts không còn nơi gọi; nút trái tim là Theo dõi truyện). API thích/bỏ thích vẫn được kiểm ở TC-SOC-09.",
+      "like_controls_on_page": 0,
+      "screenshot": "interact-c-no-like-button.png"
+    },
+    "interact_d": {
+      "follow_request_id": "17316.200",
+      "unfollow_request_id": "17316.202",
+      "db_follow_rows_after_follow": 1,
+      "db_follow_rows_after_unfollow": 0,
+      "screenshot": "interact-d-follow-unfollow.png",
+      "result": "PASS"
+    },
+    "interact_e": {
+      "request_id": "17316.545",
+      "persisted_values": {
+        "fontFamily": "Georgia",
+        "fontSize": 20,
+        "background": "SEPIA",
+        "lineHeight": 1.9,
+        "margin": 24,
+        "textAlign": "LEFT"
+      },
+      "computed_style": {
+        "fontSize": "20px",
+        "lineHeight": "38px",
+        "surfaceBackground": "rgba(0, 0, 0, 0)",
+        "proseColor": "rgb(48, 44, 37)"
+      },
+      "db_row": {
+        "font_family": "Georgia",
+        "font_size": 20,
+        "background": "SEPIA",
+        "line_height": 1.9
+      },
+      "screenshot": "interact-e-preferences.png",
+      "result": "PASS"
+    },
+    "interact_f": {
+      "request_id": "17316.885",
+      "status": 201,
+      "comment_id": "ea0a3939-8efa-475c-ad24-0c67188dad2c",
+      "db_status": "APPROVED",
+      "screenshot": "interact-f-comment-created.png",
+      "result": "PASS"
+    },
+    "interact_g": {
+      "request_id": "17316.887",
+      "status": 200,
+      "comment_id": "ea0a3939-8efa-475c-ad24-0c67188dad2c",
+      "db_content_updated": true,
+      "screenshot": "interact-g-comment-edited.png",
+      "result": "PASS"
+    },
+    "interact_h": {
+      "request_id": "17316.1228",
+      "status": 204,
+      "comment_id": "ea0a3939-8efa-475c-ad24-0c67188dad2c",
+      "db_status": "DELETED",
+      "screenshot": "interact-h-comment-deleted.png",
+      "result": "PASS"
+    }
+  },
+  "validation": [
+    {
+      "name": "web_typecheck",
+      "command": "npm run typecheck",
+      "cwd": "web",
+      "exit_code": 0,
+      "duration_seconds": 10.86,
+      "result": "PASS"
+    },
+    {
+      "name": "backend_typecheck",
+      "command": "npm run typecheck",
+      "cwd": "backend",
+      "exit_code": 0,
+      "duration_seconds": 5.09,
+      "result": "PASS"
+    },
+    {
+      "name": "reader_social_comment_preferences_postgres_test",
+      "command": "npx tsx --test --test-reporter=tap src/modules/interactions/reader-social-comment-preferences.postgres.test.ts",
+      "cwd": "backend",
+      "exit_code": 0,
+      "duration_seconds": 2.17,
+      "result": "PASS",
+      "tests_passed": 10,
+      "tests_failed": 0
+    }
+  ],
+  "verdict": "PASS",
+  "stack_steps": [
+    {
+      "name": "backend_db_migrate",
+      "command": "npm run db:migrate",
+      "cwd": "backend",
+      "exit_code": 0,
+      "duration_seconds": 1.8
+    },
+    {
+      "name": "backend_db_seed_demo",
+      "command": "npm run db:seed:demo",
+      "cwd": "backend",
+      "exit_code": 0,
+      "duration_seconds": 1.5
+    },
+    {
+      "name": "web_production_build",
+      "command": "npx vite build --outDir \"%TEMP%\\ephurin-e2e-9hqn1tf0\\web-dist\" --emptyOutDir",
+      "cwd": "web",
+      "exit_code": 0,
+      "duration_seconds": 18.4
+    }
+  ],
+  "fixture": {
+    "reader_user_id": "a0dfc172-fb2b-45ac-9e9b-49c566cd5ddf",
+    "novel_id": "81b923d7-5507-48ea-9a84-5303fd1de5f4",
+    "novel_title": "Ashenhold - Sample Story",
+    "author_id": "1300ce6a-ddc0-40cb-8024-339347e6683f",
+    "chapter_id": "c660bede-0493-4a46-97f2-6d01c8ddd3db",
+    "chapter_title": "Chương 1: Tàn Tro Của Ashenhold",
+    "novel_path": "/truyen/sample-ashenhold-test-story",
+    "chapter_path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-a0c84053",
+    "author_path": "/tac-gia/reader03"
+  },
+  "db_ownership": {
+    "database": "ephurin_test_social_1a4b1f4793d6",
+    "pg_created_by_run": true,
+    "mongo_created_by_run": true,
+    "pg_dropped": true,
+    "mongo_dropped": true,
+    "errors": [],
+    "backend_connections_to_test_db": 5
+  },
+  "teardown_ok": true,
+  "leftover_disposable_databases": [],
+  "shared_fingerprint_before": "c237ee6b0a56189eed389a69a8d207af3042922684fbabadd296382ae9575b31",
+  "shared_fingerprint_after": "c237ee6b0a56189eed389a69a8d207af3042922684fbabadd296382ae9575b31",
+  "shared_changes": [],
+  "stack_logs": "%TEMP%\\ephurin-e2e-9hqn1tf0",
+  "failure": null
+}

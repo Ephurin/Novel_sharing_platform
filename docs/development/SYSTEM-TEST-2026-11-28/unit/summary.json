@@ -1,0 +1,50 @@
+﻿[
+    {
+        "name":  "web-typecheck",
+        "cwd":  "web",
+        "command":  "npm run typecheck",
+        "exit":  0,
+        "seconds":  14.4,
+        "log":  "docs/development/SYSTEM-TEST-2026-11-28/unit/web-typecheck.log"
+    },
+    {
+        "name":  "backend-typecheck",
+        "cwd":  "backend",
+        "command":  "npm run typecheck",
+        "exit":  0,
+        "seconds":  7.5,
+        "log":  "docs/development/SYSTEM-TEST-2026-11-28/unit/backend-typecheck.log"
+    },
+    {
+        "name":  "web-logic",
+        "cwd":  "web",
+        "command":  "npx tsx --test tests/author-context.test.ts tests/author-notes.test.mjs tests/chapter-sorting.test.mjs tests/color-scheme.test.mjs tests/contrast.test.mjs tests/entity-bulk-review.test.ts tests/entity-casefold-python.test.ts tests/entity-profile.test.ts tests/entity-review-groups.test.ts tests/event-labels.test.ts tests/format-vi.test.mjs tests/live-minor-labels.test.ts tests/live-retest-fixes.test.ts tests/live-retest3-fixes.test.ts tests/manuscript-import-labels.test.ts tests/manuscript-tools.test.mjs tests/p1-author-ide-hitl-integration.test.ts tests/project-sorting.test.mjs tests/studio-polish.test.mjs tests/studio-tools.test.mjs tests/studio-writing-assistance.test.mjs tests/vite-root-casing.test.mjs tests/wallet-earnings.test.mjs",
+        "exit":  0,
+        "seconds":  5.2,
+        "log":  "docs/development/SYSTEM-TEST-2026-11-28/unit/web-logic.log"
+    },
+    {
+        "name":  "backend-isolated",
+        "cwd":  "backend",
+        "command":  "npm run test:isolated",
+        "exit":  0,
+        "seconds":  127.1,
+        "log":  "docs/development/SYSTEM-TEST-2026-11-28/unit/backend-isolated.log"
+    },
+    {
+        "name":  "ai-service-pytest",
+        "cwd":  "ai-service",
+        "command":  "python.exe -m pytest -q -p no:cacheprovider --basetemp %LOCALAPPDATA%\\ephurin-pytest-tmp",
+        "exit":  0,
+        "seconds":  33.1,
+        "log":  "docs/development/SYSTEM-TEST-2026-11-28/unit/ai-service-pytest.log"
+    },
+    {
+        "name":  "e2e-refusal",
+        "cwd":  ".",
+        "command":  "python.exe -m unittest scripts/test_e2e_isolated_stack.py -v",
+        "exit":  0,
+        "seconds":  24.8,
+        "log":  "docs/development/SYSTEM-TEST-2026-11-28/unit/e2e-refusal.log"
+    }
+]

@@ -60,6 +60,7 @@ re_llm = re.compile(r"(ai-copilot|ai-gateway|llm|openai|anthropic|story-brain)",
 POLICY_VERSION = "D1-D7 2026-11-09 (2 chapters, synopsis 50, chapter 500)"
 # The stack's API gets a 3-second LLM timeout, so TC-AI-06 checks AI_001 well within 5 seconds.
 AI_TIMEOUT_MS = 3000
+STUB_SUGGESTION = "Gợi ý SRS: Kael dừng lại trước cổng thành, nhớ lời thề với Elara."
 
 
 class StubLlmProvider:
@@ -71,11 +72,26 @@ class StubLlmProvider:
 
     def __init__(self) -> None:
         self.mode = "error"
+        self.requests: List[Dict[str, Any]] = []  # bodies received in "ok" mode (what the API sent to the model)
         stub = self
 
         class Handler(BaseHTTPRequestHandler):
             def do_POST(self) -> None:  # noqa: N802 - http.server naming
-                self.rfile.read(int(self.headers.get("Content-Length") or 0))
+                raw = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+                if stub.mode == "ok":
+                    # A working OpenAI-compatible model (TC-AI-04): deterministic answer, request kept for inspection.
+                    try:
+                        stub.requests.append(json.loads(raw or b"{}"))
+                    except ValueError:
+                        stub.requests.append({})
+                    body = json.dumps({"choices": [{"index": 0, "finish_reason": "stop",
+                                                    "message": {"role": "assistant", "content": STUB_SUGGESTION}}]}).encode()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
                 if stub.mode == "hang":
                     time.sleep(AI_TIMEOUT_MS / 1000 + 3)
                 body = b'{"error":"provider unavailable (SRS acceptance stub)"}'
@@ -142,8 +158,9 @@ class Client:
         self.token: Optional[str] = None
         self.user: Dict[str, Any] = {}
 
-    def call(self, method: str, path: str, body: Any = None, params: Optional[Dict[str, Any]] = None, auth: bool = True) -> Response:
-        headers = {"Authorization": f"Bearer {self.token}"} if auth and self.token else {}
+    def call(self, method: str, path: str, body: Any = None, params: Optional[Dict[str, Any]] = None, auth: bool = True,
+             headers: Optional[Dict[str, str]] = None) -> Response:
+        headers = {**({"Authorization": f"Bearer {self.token}"} if auth and self.token else {}), **(headers or {})}
         started = time.perf_counter()
         raw = self.http.request(method, self.api + path, json=body, params=params, headers=headers)
         return Response(raw, (time.perf_counter() - started) * 1000)
@@ -702,6 +719,39 @@ class Suite:
             return 400 <= response.status < 500 and after == before, {"response": response.brief(), "balance": [before, after]}
         self.record("TC-PAY-05", "Không đủ Coin thì không mở khoá được và không trừ tiền", unlock_insufficient)
 
+        def unlock_rollback():
+            # Fault injection in the disposable database: the last write of an unlock (chapter_unlocks) fails for one
+            # reader, after the debit, the author credit and the transaction row were already written in the same
+            # transaction. Everything must roll back; without the fault the same unlock then succeeds.
+            if not self.vip_chapter_id:
+                return False, {"error": "seed has no published VIP chapter"}
+            buyer, account = self.new_reader("srs_rollback")
+            _, confirm = deposit(buyer)
+            buyer_id = str(self.sql("SELECT user_id FROM users WHERE email = %s", (account["email"],))[0][0])
+            wallet_id = str(self.sql("SELECT wallet_id FROM wallets WHERE user_id = %s", (buyer_id,))[0][0])
+            self.sql("""CREATE OR REPLACE FUNCTION srs_fail_unlock() RETURNS trigger AS $$
+                        BEGIN IF NEW.user_id = '%s'::uuid THEN RAISE EXCEPTION 'SRS injected failure'; END IF; RETURN NEW; END
+                        $$ LANGUAGE plpgsql""" % buyer_id)
+            self.sql("CREATE TRIGGER srs_fail_unlock BEFORE INSERT ON chapter_unlocks FOR EACH ROW EXECUTE FUNCTION srs_fail_unlock()")
+            try:
+                buyer_before, author_before = balance(buyer), balance(self.author)
+                tx_before = self.sql("SELECT count(*) FROM transactions WHERE wallet_id = %s OR counterparty_wallet_id = %s", (wallet_id, wallet_id))[0][0]
+                failed = buyer.call("POST", f"/chapters/{self.vip_chapter_id}/unlock")
+                buyer_after, author_after = balance(buyer), balance(self.author)
+                tx_after = self.sql("SELECT count(*) FROM transactions WHERE wallet_id = %s OR counterparty_wallet_id = %s", (wallet_id, wallet_id))[0][0]
+                unlocks = self.sql("SELECT count(*) FROM chapter_unlocks WHERE user_id = %s", (buyer_id,))[0][0]
+            finally:
+                self.sql("DROP TRIGGER IF EXISTS srs_fail_unlock ON chapter_unlocks")
+                self.sql("DROP FUNCTION IF EXISTS srs_fail_unlock()")
+            retry = buyer.call("POST", f"/chapters/{self.vip_chapter_id}/unlock")
+            buyer_retry = balance(buyer)[0]
+            ok = (confirm.status == 200 and failed.status >= 500 and buyer_after == buyer_before and author_after == author_before
+                  and tx_after == tx_before and unlocks == 0 and retry.status == 200 and buyer_retry == buyer_before[0] - self.vip_price)
+            return ok, {"injected_failure": failed.brief(), "buyer": [buyer_before[0], buyer_after[0]], "author": [author_before[0], author_after[0]],
+                        "transactions": [tx_before, tx_after], "unlock_rows": unlocks, "retry_without_fault": retry.brief(),
+                        "buyer_after_retry": buyer_retry}
+        self.record("TC-PAY-06", "Lỗi giữa giao dịch mở khoá: rollback toàn bộ, số dư hai bên không đổi; bỏ lỗi thì mở khoá được", unlock_rollback)
+
         def donate_success():
             reader_before, _ = balance(self.reader)
             author_before, _ = balance(self.author)
@@ -847,7 +897,8 @@ class Suite:
         self.record("TC-ADM-05", "Gỡ truyện không tồn tại trả CONTENT_001", remove_missing)
 
         def restore():
-            response = self.admin.call("POST", f"/admin/novels/{removed}/restore", {"reason": "SRS acceptance"})
+            # A different admin than the one who removed the novel (main forbids reversing one's own sanction).
+            response = self.second_admin().call("POST", f"/admin/novels/{removed}/restore", {"reason": "SRS acceptance"})
             restored = self.sql("SELECT deleted_at IS NULL FROM novels WHERE novel_id = %s", (removed,))[0][0]
             expected = self.drafts_live_before
             live_drafts = self.wait(lambda: (lambda n: n if n == expected else None)(
@@ -860,6 +911,32 @@ class Suite:
         self.record("TC-ADM-06", "Admin khôi phục truyện đã gỡ: truyện, chương và bản nháp trở lại như trước", restore)
     # AI + PERMISSIONS ----------------------------------------------------------
     def ai_and_permission_cases(self) -> None:
+        def copilot_suggestion():
+            # TC-AI-04 with a working (fake) OpenAI-compatible model: the suggestion comes back, the model receives the
+            # story context (characters of the novel, recent text, the author's instruction), and nothing is written to
+            # the chapter until the author accepts it. A reader is refused.
+            self.llm.mode, self.llm.requests = "ok", []
+            chapter_before = self.author.call("GET", f"/chapters/{self.free_chapter_id}").data or {}
+            instruction = "Viết tiếp đoạn Kael gặp Elara ở cổng thành"
+            response = self.author.call("POST", "/ai/copilot/suggestions", {"novelId": self.novel_id, "chapterId": self.free_chapter_id,
+                                                                            "instruction": instruction, "recentText": "Kael bước qua tàn tro."})
+            sent = self.llm.requests[-1] if self.llm.requests else {}
+            prompt = json.dumps(sent.get("messages", []), ensure_ascii=False)
+            characters = [row[0] for row in self.sql("SELECT name FROM character_profiles WHERE novel_id = %s AND deleted_at IS NULL", (self.novel_id,))]
+            chapter_after = self.author.call("GET", f"/chapters/{self.free_chapter_id}").data or {}
+            same_chapter = (chapter_before.get("content"), chapter_before.get("draftVersion"), (chapter_before.get("draft") or {}).get("version")) == \
+                           (chapter_after.get("content"), chapter_after.get("draftVersion"), (chapter_after.get("draft") or {}).get("version"))
+            reader = self.reader.call("POST", "/ai/copilot/suggestions", {"novelId": self.novel_id, "instruction": instruction})
+            data = response.data or {}
+            ok = (response.status == 200 and data.get("suggestion") == STUB_SUGGESTION and instruction in prompt
+                  and bool(characters) and any(name in prompt for name in characters) and "Kael bước qua tàn tro." in prompt
+                  and same_chapter and reader.status == 403)
+            return ok, {"suggest": response.brief(), "suggestion_matches_model": data.get("suggestion") == STUB_SUGGESTION,
+                        "model_requests": len(self.llm.requests), "instruction_in_prompt": instruction in prompt,
+                        "story_characters_in_prompt": [n for n in characters if n in prompt][:5], "chapter_unchanged": same_chapter,
+                        "reader": reader.brief()}
+        self.record("TC-AI-04", "Writing Copilot (mô hình giả): gợi ý theo ngữ cảnh truyện, không tự ghi vào chương; độc giả bị chặn", copilot_suggestion)
+
         def ai_fallback():
             # The API points at StubLlmProvider: a provider that answers 503, then one that hangs past the
             # timeout, then a closed port. Each must give AI_001 within 5 s, and the author must still save.
@@ -899,10 +976,317 @@ class Suite:
             return max(samples) < 2000, {"samples_ms": samples}
         self.record("TC-SYS-03", "Danh sách truyện phản hồi dưới 2 giây (local)", novel_list_latency)
 
+        # TC-SYS-05 checks the deployment configuration in the repo: HTTPS on the web server and a database backup.
+        # Uptime 99.9% cannot be measured locally, so it is reported, not asserted.
+        def deployment_config():
+            def read(*parts: str) -> str:
+                path = os.path.join(REPO_ROOT, *parts)
+                return open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+            nginx = read("web", "nginx.conf")
+            compose = read("docker-compose.yml") + read("docker-compose.flash-lite-demo.yml")
+            https = bool(re.search(r"listen\s+443[^;]*ssl", nginx)) and "ssl_certificate" in nginx
+            backup = bool(re.search(r"pg_dump|mongodump|backup", compose, re.IGNORECASE))
+            listens = re.findall(r"listen\s+([^;]+);", nginx)
+            return https and backup, {
+                "nginx_listen": listens, "https_configured": https,
+                "backup_in_compose": backup, "uptime": "không đo được ở local",
+                "files": ["web/nginx.conf", "docker-compose.yml", "docker-compose.flash-lite-demo.yml"],
+            }
+        self.record("TC-SYS-05", "Cấu hình HTTPS và sao lưu cơ sở dữ liệu trong repo", deployment_config)
+
+    # EXTENDED -----------------------------------------------------------------
+    # Chức năng có code nhưng chưa có test case trong danh mục 09/11 (docs/testing/srs-test-cases.md mục 11),
+    # cùng các mục trước đây ghi NOT_IMPLEMENTED/NOT_RUN/MANUAL mà nay đã chạy được (TC-SOC-08, TC-SOC-14, TC-NOV-11).
+    def mail_code(self, email: str) -> Optional[str]:
+        inbox = os.environ.get("EPHURIN_E2E_MAILPIT_URL", "http://localhost:8026").rstrip("/")
+
+        def latest_code():
+            search = httpx.get(f"{inbox}/api/v1/search", params={"query": f"to:{email}"}, timeout=5)
+            search.raise_for_status()
+            for item in search.json().get("messages", []):
+                if item["Subject"] == "Xác nhận tài khoản StoryCraft":
+                    message = httpx.get(f"{inbox}/api/v1/message/{item['ID']}", timeout=5)
+                    message.raise_for_status()
+                    match = re.search(r"Mã dự phòng là (\d{8})", message.json().get("Text", ""))
+                    if match:
+                        return match.group(1)
+            return None
+        return self.wait(latest_code, timeout=10, step=0.25)
+
+    def second_author(self) -> Tuple[Client, Dict[str, str]]:
+        """A fresh account made AUTHOR inside the disposable database (fixture), then logged in again."""
+        if getattr(self, "_second_author", None):
+            return self._second_author
+        _, account = self.new_reader("srs_author2")
+        self.sql("UPDATE users SET role = 'AUTHOR' WHERE email = %s", (account["email"],))
+        client = Client(self.stack.api_url)
+        assert client.login(account["email"], account["password"]).status == 200
+        self._second_author = (client, account)
+        return self._second_author
+
+    def second_admin(self) -> Client:
+        """A second SUPER_ADMIN (fixture in the disposable database). Main forbids an admin from reversing their own
+        sanction (SANCTION_SELF_REVERSE, sanction-guard.ts), so restores and appeal decisions need another admin."""
+        if getattr(self, "_second_admin", None):
+            return self._second_admin
+        _, account = self.new_reader("srs_admin2")
+        user_id = str(self.sql("SELECT user_id FROM users WHERE email = %s", (account["email"],))[0][0])
+        self.sql("UPDATE users SET role = 'ADMIN' WHERE user_id = %s", (user_id,))
+        self.sql("INSERT INTO admin_access (user_id, scope) VALUES (%s, 'SUPER_ADMIN') ON CONFLICT (user_id) DO UPDATE SET scope = 'SUPER_ADMIN'", (user_id,))
+        client = Client(self.stack.api_url)
+        assert client.login(account["email"], account["password"]).status == 200
+        self._second_admin = client
+        return client
+
+    def publish_novel(self, author: Client, title: str, chapters: int = 2) -> Tuple[Optional[str], Dict[str, Any]]:
+        """Creates a novel with valid chapters, submits it, records what a guest sees, then lets the admin approve."""
+        synopsis = "Tóm tắt kiểm thử SRS mở rộng. " * 10
+        long_text = "Nội dung chương đủ dài dùng cho kiểm thử theo SRS. " * 15
+        created = author.call("POST", "/novels", {"title": title, "synopsis": synopsis, "genre": "Fantasy", "tags": []})
+        novel_id = (created.data or {}).get("novelId")
+        for index in range(1, chapters + 1):
+            author.call("POST", f"/novels/{novel_id}/chapters", {"title": f"Chương {index}", "content": long_text})
+        submit = author.call("POST", f"/novels/{novel_id}/submit-publish")
+        status_of = lambda: (self.sql("SELECT status FROM novels WHERE novel_id = %s", (novel_id,)) or [[None]])[0][0]
+        pending = self.wait(lambda: (lambda s: s if s in ("PENDING_MODERATION", "PUBLISHED", "REJECTED") else None)(status_of()), timeout=20) or status_of()
+        guest_before = self.guest.call("GET", f"/reading/novels/{novel_id}").status
+        approved = None
+        if pending == "PENDING_MODERATION":
+            review = self.sql("SELECT review_id FROM moderation_reviews WHERE target_id = %s AND status = 'PENDING' ORDER BY created_at DESC LIMIT 1", (novel_id,))
+            if review:
+                approved = self.admin.call("POST", f"/admin/moderation/reviews/{review[0][0]}/resolve", {"decision": "APPROVED", "reason": "SRS acceptance"})
+        final = self.wait(lambda: (lambda s: s if s == "PUBLISHED" else None)(status_of()), timeout=20) or status_of()
+        return novel_id, {"submit": submit.brief(), "status_after_submit": pending, "guest_before_approval": guest_before,
+                          "admin_approval": approved.brief() if approved else None, "final_status": final,
+                          "guest_after_approval": self.guest.call("GET", f"/reading/novels/{novel_id}").status}
+
+    def publish_chapter(self, author: Client, novel_id: str, title: str) -> Tuple[Optional[str], Optional[str]]:
+        long_text = "Nội dung chương đủ dài dùng cho kiểm thử theo SRS. " * 15
+        created = author.call("POST", f"/novels/{novel_id}/chapters", {"title": title, "content": long_text})
+        chapter_id = (created.data or {}).get("chapterId")
+        author.call("POST", f"/chapters/{chapter_id}/submit-publish")
+        status_of = lambda: (self.sql("SELECT status FROM chapters WHERE chapter_id = %s", (chapter_id,)) or [[None]])[0][0]
+        status = self.wait(lambda: (lambda s: s if s in ("PENDING_MODERATION", "PUBLISHED", "REJECTED") else None)(status_of()), timeout=20) or status_of()
+        if status == "PENDING_MODERATION":
+            review = self.sql("SELECT review_id FROM moderation_reviews WHERE target_id = %s AND status = 'PENDING' ORDER BY created_at DESC LIMIT 1", (chapter_id,))
+            if review:
+                self.admin.call("POST", f"/admin/moderation/reviews/{review[0][0]}/resolve", {"decision": "APPROVED", "reason": "SRS acceptance"})
+            status = self.wait(lambda: (lambda s: s if s == "PUBLISHED" else None)(status_of()), timeout=20) or status_of()
+        return chapter_id, status
+
+    def extended_cases(self) -> None:
+        # AUTH: email verification ----------------------------------------------
+        def wrong_code_rejected():
+            suffix = uuid.uuid4().hex[:8]
+            account = {"email": f"srs_code_{suffix}@gmail.com", "username": f"srs_code_{suffix}", "password": STRONG_PASSWORD}
+            client = Client(self.stack.api_url)
+            pending = client.call("POST", "/auth/register", account, auth=False)
+            registration_id = (pending.data or {}).get("registrationId")
+            real = self.mail_code(account["email"])
+            wrong = "00000000" if real != "00000000" else "11111111"
+            verify = client.call("POST", "/auth/register/verify", {"registrationId": registration_id, "code": wrong}, auth=False)
+            login = Client(self.stack.api_url).call("POST", "/auth/login", {"identifier": account["email"], "password": account["password"]}, auth=False)
+            users = self.sql("SELECT count(*) FROM users WHERE email = %s", (account["email"],))[0][0]
+            ok = pending.status == 202 and bool(real) and 400 <= verify.status < 500 and login.status == 401 and users == 0
+            return ok, {"register": pending.brief(), "mail_code_received": bool(real), "verify_wrong_code": verify.brief(),
+                        "login_before_verify": login.brief(), "users_created": users}
+        self.record("TC-AUTH-14", "Đăng ký chưa xác nhận email: mã sai bị từ chối, chưa tạo tài khoản, chưa đăng nhập được", wrong_code_rejected)
+
+        def cancelled_registration():
+            suffix = uuid.uuid4().hex[:8]
+            account = {"email": f"srs_cancel_{suffix}@gmail.com", "username": f"srs_cancel_{suffix}", "password": STRONG_PASSWORD}
+            client = Client(self.stack.api_url)
+            pending = client.call("POST", "/auth/register", account, auth=False)
+            registration_id = (pending.data or {}).get("registrationId")
+            code = self.mail_code(account["email"])
+            # Cancelling is bound to the browser that began the signup: the web Origin plus the registration cookie.
+            origin = {"Origin": self.stack.web_url.rstrip("/")}
+            foreign = Client(self.stack.api_url).call("POST", "/auth/register/cancel", {"registrationId": registration_id}, auth=False, headers=origin)
+            cancel = client.call("POST", "/auth/register/cancel", {"registrationId": registration_id}, auth=False, headers=origin)
+            verify = client.call("POST", "/auth/register/verify", {"registrationId": registration_id, "code": code or "00000000"}, auth=False)
+            users = self.sql("SELECT count(*) FROM users WHERE email = %s", (account["email"],))[0][0]
+            ok = (pending.status == 202 and bool(code) and foreign.status == 403 and cancel.status in (200, 204)
+                  and 400 <= verify.status < 500 and users == 0)
+            return ok, {"register": pending.brief(), "cancel_from_other_client": foreign.brief(), "cancel": cancel.brief(),
+                        "verify_after_cancel": verify.brief(), "users_created": users}
+        self.record("TC-AUTH-15", "Huỷ phiên đăng ký (chỉ từ trình duyệt đã đăng ký) thì mã xác nhận cũ không còn dùng được", cancelled_registration)
+
+        # NOVEL: final admin approval, story bible ownership -----------------------
+        def first_publish_waits_for_admin():
+            novel_id, detail = self.publish_novel(self.author, f"SRS Approval {uuid.uuid4().hex[:6]}")
+            self.approval_novel = novel_id
+            ok = (detail["status_after_submit"] == "PENDING_MODERATION" and detail["guest_before_approval"] == 404
+                  and detail["admin_approval"] is not None and detail["final_status"] == "PUBLISHED" and detail["guest_after_approval"] == 200)
+            return ok, detail
+        self.record("TC-NOV-15", "Xuất bản lần đầu chờ Admin duyệt: khách chưa thấy truyện cho tới khi được duyệt", first_publish_waits_for_admin)
+
+        def story_bible_ownership():
+            other, _ = self.second_author()
+            own = self.author.call("POST", f"/novels/{self.novel_id}/characters",
+                                   {"name": f"Nhân vật SRS {uuid.uuid4().hex[:4]}", "role": "SUPPORTING", "description": "Nhân vật kiểm thử"})
+            listed = self.author.call("GET", f"/novels/{self.novel_id}/characters")
+            event = self.author.call("POST", f"/novels/{self.novel_id}/timeline-events", {"title": "Sự kiện SRS", "eventOrder": 1, "summary": "Mốc thời gian kiểm thử"})
+            character_id = (own.data or {}).get("characterId") or (own.data or {}).get("id")
+            names = [item.get("name") for item in listed.data or []]
+            source = (own.data or {}).get("source")
+            foreign_list = other.call("GET", f"/novels/{self.novel_id}/characters")
+            foreign_edit = other.call("PATCH", f"/characters/{character_id}", {"name": "Bị sửa trái phép"}) if character_id else None
+            reader_list = self.reader.call("GET", f"/novels/{self.novel_id}/characters")
+            ok = (own.status in (200, 201) and source == "AUTHOR_MANUAL" and (own.data or {}).get("name") in names and event.status in (200, 201)
+                  and foreign_list.status == 403 and foreign_edit is not None and foreign_edit.status in (403, 404) and reader_list.status == 403)
+            return ok, {"create_character": own.brief(), "source": source, "listed": len(names), "create_timeline": event.brief(),
+                        "other_author_list": foreign_list.brief(), "other_author_edit": foreign_edit.brief() if foreign_edit else None,
+                        "reader_list": reader_list.brief()}
+        self.record("TC-NOV-11", "Nhân vật/timeline lưu kèm nguồn; tác giả khác và độc giả bị chặn", story_bible_ownership)
+
+        # READING: line bookmarks ---------------------------------------------------
+        def entry_id(item: Dict[str, Any]) -> Optional[str]:
+            return item.get("bookmarkId") or item.get("id")
+
+        def line_bookmark():
+            body = {"novelId": self.novel_id, "chapterId": self.free_chapter_id, "paragraphIndex": 2, "pageOffset": 0.25,
+                    "excerpt": "Đoạn trích kiểm thử", "startOffset": 10, "endOffset": 42}
+            created = self.reader.call("POST", "/reading/bookmark-entries/me", body)
+            bookmark_id = entry_id(created.data or {})
+            listed = self.reader.call("GET", "/reading/bookmark-entries/me", params={"novelId": self.novel_id})
+            found = any(entry_id(item) == bookmark_id for item in listed.data or [])
+            other = self.reader_b.call("GET", "/reading/bookmark-entries/me", params={"novelId": self.novel_id})
+            leaked = any(entry_id(item) == bookmark_id for item in other.data or [])
+            invalid = self.reader.call("POST", "/reading/bookmark-entries/me", {**body, "startOffset": 50, "endOffset": 40})
+            removed = self.reader.call("DELETE", f"/reading/bookmark-entries/me/{bookmark_id}") if bookmark_id else None
+            after = self.reader.call("GET", "/reading/bookmark-entries/me", params={"novelId": self.novel_id})
+            gone = all(entry_id(item) != bookmark_id for item in after.data or [])
+            ok = created.status == 201 and found and not leaked and invalid.status == 400 and removed is not None and removed.status == 204 and gone
+            return ok, {"create": created.brief(), "listed": found, "visible_to_other_reader": leaked, "end_before_start": invalid.brief(),
+                        "delete": removed.brief() if removed else None, "gone_after_delete": gone}
+        self.record("TC-READ-15", "Đánh dấu theo dòng: lưu vị trí và đoạn trích, chỉ chủ sở hữu thấy, vị trí sai bị từ chối, xoá được", line_bookmark)
+
+        # SOCIAL: paragraph comments, replies, ratings, novel bell, forum -----------
+        def paragraph_comment():
+            text = f"Bình luận theo đoạn SRS {uuid.uuid4().hex[:6]}"
+            created = self.reader.call("POST", f"/chapters/{self.free_chapter_id}/comments", {"content": text, "paragraphOffset": 3})
+            same = self.guest.call("GET", f"/chapters/{self.free_chapter_id}/comments", params={"paragraphOffset": 3, "limit": 100})
+            other = self.guest.call("GET", f"/chapters/{self.free_chapter_id}/comments", params={"paragraphOffset": 7, "limit": 100})
+            in_same = [item for item in same.data or [] if item.get("content") == text]
+            in_other = any(item.get("content") == text for item in other.data or [])
+            self.paragraph_comment_id = (created.data or {}).get("commentId")
+            ok = created.status == 201 and bool(in_same) and in_same[0].get("paragraphOffset") == 3 and not in_other
+            return ok, {"create": created.brief(), "listed_at_paragraph_3": bool(in_same), "listed_at_paragraph_7": in_other,
+                        "paragraph_offset": in_same[0].get("paragraphOffset") if in_same else None}
+        self.record("TC-SOC-08", "Bình luận theo đoạn: lưu ParagraphOffset và chỉ hiện ở đúng đoạn", paragraph_comment)
+
+        def reply_and_reaction():
+            parent = getattr(self, "paragraph_comment_id", None)
+            if not parent:
+                return False, {"error": "no comment from TC-SOC-08"}
+            text = f"Trả lời SRS {uuid.uuid4().hex[:6]}"
+            reply = self.reader_b.call("POST", f"/comments/{parent}/replies", {"content": text})
+            replies = self.guest.call("GET", f"/comments/{parent}/replies")
+            listed = any(item.get("content") == text for item in replies.data or [])
+            like = self.reader_b.call("PUT", f"/comments/{parent}/reaction", {"reaction": "LIKE"})
+            guest_like = self.guest.call("PUT", f"/comments/{parent}/reaction", {"reaction": "LIKE"})
+            ok = reply.status == 201 and listed and like.status == 200 and guest_like.status == 401
+            return ok, {"reply": reply.brief(), "reply_listed": listed, "like": like.brief(), "guest_like": guest_like.brief()}
+        self.record("TC-SOC-15", "Trả lời bình luận và bày tỏ cảm xúc; khách không bày tỏ được", reply_and_reaction)
+
+        def novel_rating():
+            review_text = f"Đánh giá SRS {uuid.uuid4().hex[:6]}"
+            rated = self.reader_b.call("PUT", f"/novels/{self.novel_id}/rating", {"score": 8, "review": review_text})
+            reviews = self.guest.call("GET", f"/novels/{self.novel_id}/reviews", params={"limit": 50})
+            listed = any(review_text in json.dumps(item, ensure_ascii=False) for item in reviews.data or [])
+            out_of_range = self.reader_b.call("PUT", f"/novels/{self.novel_id}/rating", {"score": 11})
+            by_author = self.author.call("PUT", f"/novels/{self.novel_id}/rating", {"score": 10})
+            guest = self.guest.call("PUT", f"/novels/{self.novel_id}/rating", {"score": 5})
+            removed = self.reader_b.call("DELETE", f"/novels/{self.novel_id}/rating")
+            ok = (rated.status == 200 and (rated.data or {}).get("myRating") == 8 and listed and out_of_range.status == 400
+                  and by_author.status == 403 and guest.status == 401 and removed.status == 200 and (removed.data or {}).get("myRating") is None)
+            return ok, {"rate": rated.brief(), "my_rating": (rated.data or {}).get("myRating"), "review_listed": listed,
+                        "score_11": out_of_range.brief(), "author_rates": by_author.brief(), "guest_rates": guest.brief(), "remove": removed.brief()}
+        self.record("TC-SOC-16", "Đánh giá truyện 1–10 kèm nhận xét; ngoài khoảng, tác giả và khách bị từ chối; xoá được", novel_rating)
+
+        def novel_bell():
+            target = getattr(self, "approval_novel", None)
+            if not target:
+                return False, {"error": "no published novel from TC-NOV-15"}
+            follow = self.reader_b.call("PUT", f"/novels/{target}/follow")
+            bell = self.reader_b.call("PUT", f"/novels/{target}/notifications", {"enabled": True})
+            chapter_id, status = self.publish_chapter(self.author, target, "Chương có chuông")
+            notified = self.wait(lambda: [item for item in (self.reader_b.call("GET", "/notifications").data or [])
+                                          if chapter_id and chapter_id in json.dumps(item, default=str)], timeout=25) or []
+            reader_b_id = self.reader_b.user.get("userId") or self.reader_b.user.get("id")
+            rows = self.sql("SELECT count(*) FROM notification_events WHERE user_id = %s AND payload::text LIKE %s",
+                            (reader_b_id, f"%{chapter_id}%"))[0][0] if chapter_id and reader_b_id else -1
+            ok = (follow.status == 200 and bell.status == 200 and (bell.data or {}).get("notificationsEnabled") is True
+                  and status == "PUBLISHED" and len(notified) == 1 and rows == 1)
+            return ok, {"follow": follow.brief(), "bell": bell.brief(), "chapter_status": status, "notifications_for_chapter": len(notified), "events": rows}
+        self.record("TC-SOC-17", "Bật chuông thông báo truyện: chương mới tạo đúng một thông báo cho độc giả", novel_bell)
+
+        def no_followers_no_notification():
+            author, _ = self.second_author()
+            novel_id, detail = self.publish_novel(author, f"SRS Lonely {uuid.uuid4().hex[:6]}")
+            chapter_id, status = self.publish_chapter(author, novel_id, "Chương không ai theo dõi") if novel_id else (None, None)
+            time.sleep(2)
+            rows = self.sql("SELECT count(*) FROM notification_events WHERE type = 'NEW_CHAPTER' AND payload::text LIKE %s",
+                            (f"%{chapter_id}%",))[0][0] if chapter_id else -1
+            return status == "PUBLISHED" and rows == 0, {"novel": detail.get("final_status"), "chapter_status": status, "new_chapter_events": rows}
+        self.record("TC-SOC-14", "Tác giả không có người theo dõi đăng chương: không tạo thông báo chương mới", no_followers_no_notification)
+
+        def forum_topic():
+            categories = self.guest.call("GET", "/discussions/categories")
+            category = next(iter(categories.data or []), {}) if isinstance(categories.data, list) else {}
+            category_id = category.get("categoryId") or category.get("id")
+            title = f"Chủ đề SRS {uuid.uuid4().hex[:6]}"
+            guest_post = self.guest.call("POST", "/discussions", {"title": title, "body": "Khách thử đăng chủ đề.", "categoryId": category_id})
+            created = self.reader.call("POST", "/discussions", {"title": title, "body": "Nội dung chủ đề thảo luận kiểm thử theo SRS, đủ dài để hợp lệ.", "categoryId": category_id})
+            topic_id = (created.data or {}).get("topicId") or (created.data or {}).get("id")
+            detail = self.guest.call("GET", f"/discussions/{topic_id}") if topic_id else None
+            comment = self.reader_b.call("POST", f"/discussions/{topic_id}/comments", {"body": "Bình luận diễn đàn kiểm thử."}) if topic_id else None
+            like = self.reader_b.call("PUT", f"/discussions/{topic_id}/reaction") if topic_id else None
+            foreign_edit = self.reader_b.call("PATCH", f"/discussions/{topic_id}", {"title": "Sửa trái phép"}) if topic_id else None
+            ok = (categories.status == 200 and bool(category_id) and guest_post.status == 401 and created.status in (200, 201)
+                  and detail is not None and detail.status == 200 and comment is not None and comment.status in (200, 201)
+                  and like is not None and like.status == 200 and foreign_edit is not None and foreign_edit.status in (403, 404))
+            return ok, {"categories": categories.brief(), "guest_post": guest_post.brief(), "create": created.brief(),
+                        "guest_reads_topic": detail.brief() if detail else None, "comment": comment.brief() if comment else None,
+                        "like": like.brief() if like else None, "other_reader_edit": foreign_edit.brief() if foreign_edit else None}
+        self.record("TC-SOC-18", "Diễn đàn: độc giả tạo chủ đề, người khác bình luận và thích; khách chỉ xem; không sửa được chủ đề người khác", forum_topic)
+
+        # ADMIN: account appeals ------------------------------------------------------
+        def account_appeal():
+            _, account = self.new_reader("srs_appeal")
+            user_id = str(self.sql("SELECT user_id FROM users WHERE email = %s", (account["email"],))[0][0])
+            lock = self.admin.call("PATCH", f"/admin/users/{user_id}/lock", {"reason": "Khoá để kiểm thử kháng nghị SRS"})
+            login = Client(self.stack.api_url).call("POST", "/auth/login", {"identifier": account["email"], "password": account["password"]}, auth=False)
+            appeal_client = Client(self.stack.api_url)
+            session = appeal_client.call("POST", "/account/appeal-session", {"identifier": account["email"], "password": account["password"]}, auth=False)
+            appeal_client.token = (session.data or {}).get("token")
+            decisions = appeal_client.call("GET", "/account/decisions")
+            audit_id = next((item.get("audit_id") for item in decisions.data or [] if item.get("action") == "LOCK"), None)
+            short = appeal_client.call("POST", "/account/appeals", {"auditId": audit_id, "message": "ngắn"}) if audit_id else None
+            appeal = appeal_client.call("POST", "/account/appeals", {"auditId": audit_id, "message": "Tôi xin kháng nghị quyết định khoá tài khoản này."}) if audit_id else None
+            duplicate = appeal_client.call("POST", "/account/appeals", {"auditId": audit_id, "message": "Gửi lại kháng nghị lần thứ hai."}) if audit_id else None
+            appeal_id = (appeal.data or {}).get("appeal_id") if appeal else None
+            queue = self.admin.call("GET", "/admin/appeals", params={"status": "OPEN", "limit": 50})
+            queued = any(item.get("appeal_id") == appeal_id for item in queue.data or []) if isinstance(queue.data, list) else False
+            self_resolve = self.admin.call("POST", f"/admin/appeals/{appeal_id}/resolve", {"decision": "ACCEPTED", "reason": "Admin đã khoá tự xử"}) if appeal_id else None
+            reader_queue = self.reader.call("GET", "/admin/appeals")
+            other_resolve = self.second_admin().call("POST", f"/admin/appeals/{appeal_id}/resolve", {"decision": "ACCEPTED", "reason": "Chấp nhận kháng nghị SRS"}) if appeal_id else None
+            relogin = Client(self.stack.api_url).call("POST", "/auth/login", {"identifier": account["email"], "password": account["password"]}, auth=False)
+            ok = (lock.status == 200 and login.code == "AUTH_004" and session.status == 200 and bool(audit_id) and short is not None and short.status == 400
+                  and appeal is not None and appeal.status == 201 and duplicate is not None and duplicate.status == 409 and queued
+                  and self_resolve is not None and self_resolve.status == 403 and reader_queue.status == 403
+                  and other_resolve is not None and other_resolve.status == 200 and relogin.status == 200)
+            return ok, {"lock": lock.brief(), "login_locked": login.brief(), "appeal_session": session.brief(), "decision_found": bool(audit_id),
+                        "short_message": short.brief() if short else None, "appeal": appeal.brief() if appeal else None,
+                        "duplicate": duplicate.brief() if duplicate else None, "in_admin_queue": queued,
+                        "same_admin_resolves": self_resolve.brief() if self_resolve else None, "reader_opens_queue": reader_queue.brief(),
+                        "other_admin_accepts": other_resolve.brief() if other_resolve else None, "login_after_accept": relogin.brief()}
+        self.record("TC-ADM-09", "Kháng nghị khoá tài khoản: gửi qua phiên kháng nghị, không gửi trùng; admin khác chấp nhận thì đăng nhập lại được", account_appeal)
+
     def run(self) -> None:
         self.setup()
         for group in (self.auth_cases, self.reading_cases, self.social_cases, self.moderation_cases,
-                      self.novel_cases, self.wallet_cases, self.admin_cases, self.ai_and_permission_cases):
+                      self.novel_cases, self.wallet_cases, self.extended_cases, self.admin_cases, self.ai_and_permission_cases):
             print(f"\n[{group.__name__}]")
             try:
                 group()

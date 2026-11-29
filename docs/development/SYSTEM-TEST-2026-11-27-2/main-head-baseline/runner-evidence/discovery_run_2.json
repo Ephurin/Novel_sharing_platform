@@ -1,0 +1,43 @@
+{
+  "checkpoints": {},
+  "disposable_database": "ephurin_test_discovery_da9562d0641d",
+  "stack_steps": [
+    {
+      "name": "backend_db_migrate",
+      "command": "npm run db:migrate",
+      "cwd": "backend",
+      "exit_code": 0,
+      "duration_seconds": 2.3
+    },
+    {
+      "name": "backend_db_seed_demo",
+      "command": "npm run db:seed:demo",
+      "cwd": "backend",
+      "exit_code": 0,
+      "duration_seconds": 1.4
+    },
+    {
+      "name": "web_production_build",
+      "command": "npx vite build --outDir \"%TEMP%\\ephurin-e2e-9pm3v3cp\\web-dist\" --emptyOutDir",
+      "cwd": "web",
+      "exit_code": 0,
+      "duration_seconds": 17.0
+    }
+  ],
+  "db_ownership": {
+    "database": "ephurin_test_discovery_da9562d0641d",
+    "pg_created_by_run": true,
+    "mongo_created_by_run": true,
+    "pg_dropped": true,
+    "mongo_dropped": true,
+    "errors": [],
+    "backend_connections_to_test_db": 5
+  },
+  "teardown_ok": true,
+  "shared_fingerprint_before": "c237ee6b0a56189eed389a69a8d207af3042922684fbabadd296382ae9575b31",
+  "shared_fingerprint_after": "c237ee6b0a56189eed389a69a8d207af3042922684fbabadd296382ae9575b31",
+  "shared_changes": [],
+  "stack_logs": "%TEMP%\\ephurin-e2e-9pm3v3cp",
+  "failure": "RuntimeError: JS evaluation error: Error: Button not found with text: Login\n    at <anonymous>:5:33\n    at <anonymous>:8:15",
+  "verdict": "FAIL"
+}

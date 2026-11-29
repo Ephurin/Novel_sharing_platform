@@ -1,0 +1,87 @@
+{
+  "gate": "READER-SOCIAL-COMMENT-PREFERENCES-E2E",
+  "tested_code_sha": "6c81bb18470bf567b933c7dd286f4a3ee34b6787",
+  "tested_main_sha": "6c81bb18470bf567b933c7dd286f4a3ee34b6787",
+  "branch": "main",
+  "working_tree_dirty": false,
+  "disposable_database": "ephurin_test_social_d362b7c48a7a",
+  "web_url": "http://127.0.0.1:5311",
+  "api_url": "http://127.0.0.1:4311/api/v1",
+  "checkpoints": {},
+  "validation": [
+    {
+      "name": "web_typecheck",
+      "command": "npm run typecheck",
+      "cwd": "web",
+      "exit_code": 0,
+      "duration_seconds": 12.08,
+      "result": "PASS"
+    },
+    {
+      "name": "backend_typecheck",
+      "command": "npm run typecheck",
+      "cwd": "backend",
+      "exit_code": 0,
+      "duration_seconds": 5.96,
+      "result": "PASS"
+    },
+    {
+      "name": "reader_social_comment_preferences_postgres_test",
+      "command": "npx tsx --test --test-reporter=tap src/modules/interactions/reader-social-comment-preferences.postgres.test.ts",
+      "cwd": "backend",
+      "exit_code": 0,
+      "duration_seconds": 2.12,
+      "result": "PASS",
+      "tests_passed": 10,
+      "tests_failed": 0
+    }
+  ],
+  "verdict": "FAIL",
+  "stack_steps": [
+    {
+      "name": "backend_db_migrate",
+      "command": "npm run db:migrate",
+      "cwd": "backend",
+      "exit_code": 0,
+      "duration_seconds": 2.0
+    },
+    {
+      "name": "backend_db_seed_demo",
+      "command": "npm run db:seed:demo",
+      "cwd": "backend",
+      "exit_code": 0,
+      "duration_seconds": 1.5
+    },
+    {
+      "name": "web_production_build",
+      "command": "npx vite build --outDir \"%TEMP%\\ephurin-e2e-ch6zebka\\web-dist\" --emptyOutDir",
+      "cwd": "web",
+      "exit_code": 0,
+      "duration_seconds": 18.6
+    }
+  ],
+  "fixture": {
+    "reader_user_id": "1ccc0345-0918-4813-94d8-854d93cbf7df",
+    "novel_id": "81b923d7-5507-48ea-9a84-5303fd1de5f4",
+    "novel_title": "Ashenhold - Sample Story",
+    "author_id": "829e18ef-72a7-4f48-a94a-c85a894fb292",
+    "chapter_id": "c660bede-0493-4a46-97f2-6d01c8ddd3db",
+    "chapter_title": "Chương 1: Tàn Tro Của Ashenhold"
+  },
+  "db_ownership": {
+    "database": "ephurin_test_social_d362b7c48a7a",
+    "pg_created_by_run": true,
+    "mongo_created_by_run": true,
+    "pg_dropped": true,
+    "mongo_dropped": true,
+    "errors": [],
+    "backend_connections_to_test_db": 5
+  },
+  "teardown_ok": true,
+  "leftover_disposable_databases": [],
+  "shared_fingerprint_before": "c237ee6b0a56189eed389a69a8d207af3042922684fbabadd296382ae9575b31",
+  "shared_fingerprint_after": "c237ee6b0a56189eed389a69a8d207af3042922684fbabadd296382ae9575b31",
+  "shared_changes": [],
+  "stack_logs": "%TEMP%\\ephurin-e2e-ch6zebka",
+  "failure": "RuntimeError: JS evaluation error: Error: Button not found with text: Login\n    at <anonymous>:5:33\n    at <anonymous>:8:15"
+}

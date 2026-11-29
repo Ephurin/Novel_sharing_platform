@@ -1,0 +1,38 @@
+{
+  "READ_01": {
+    "cause": "Lỗi sản phẩm",
+    "severity": "Thấp",
+    "analysis": "Trong bảng Tùy chỉnh đọc, nút giảm (▼) của các ô số Cỡ chữ, Lề hai bên, Giãn dòng nằm dưới ô nhập thay vì bên trong ô; lặp lại ở cả 6 tổ hợp 375/390/1440 px × sáng/tối và cả 2 lượt (ảnh smoke-*-reader-chapter-prose-*.png). Giá trị vẫn nhập và lưu được (Interact-E của script social Pass).",
+    "proposal": "Sửa CSS cho .mantine-NumberInput-controls trong .sc-reader-tool-panel (chapter-reading-workspace.css / theme/refinements.css) để hai nút chia đôi chiều cao ô; chạy lại smoke reader/chapter-prose-*."
+  },
+  "READ_02": {
+    "cause": "Lỗi sản phẩm",
+    "severity": "Thấp",
+    "analysis": "Cùng lỗi với READ_01, ở nền Tối: nút giảm của các ô số tràn khỏi ô nhập trong bảng Tùy chỉnh đọc.",
+    "proposal": "Như READ_01."
+  },
+  "READ_03": {
+    "cause": "Lỗi sản phẩm",
+    "severity": "Thấp",
+    "analysis": "Cùng lỗi với READ_01, ở nền Sáng.",
+    "proposal": "Như READ_01."
+  },
+  "UI_14": {
+    "cause": "Lỗi sản phẩm",
+    "severity": "Thấp",
+    "analysis": "Smoke toàn bộ 4 vai trò đạt 240/276 lần kiểm; 36 lần không đạt đều là 3 bước reader/chapter-prose-* (lỗi nút của ô số ở READ_01–03) × 6 tổ hợp × 2 lượt. Không có trang nào tràn ngang, sai giao diện sáng/tối hay hiện trạng thái lỗi.",
+    "proposal": "Như READ_01; sau khi sửa, smoke đạt 276/276."
+  },
+  "SYS_07": {
+    "cause": "Môi trường",
+    "severity": "Thấp",
+    "analysis": "Bộ test:isolated của backend: 502 pass, 1 fail, 19 skip. Test fail là writing-drafts.postgres.test.ts (DB01–DB12): fixture cần bảng narrative.story_brains, do migration của ai-service tạo, còn run-isolated-tests.mjs chỉ chạy migration backend nên DB tạm không có schema narrative. Đây không phải lỗi mã sản phẩm.",
+    "proposal": "Cho run-isolated-tests.mjs áp thêm migration narrative của ai-service, hoặc cho test tự bỏ qua kèm lý do khi thiếu schema; đặt sẵn LIVE_FREE_TIER_ENABLED=false và LIVE_UPSTREAM_FORWARDING=false trong script chạy test."
+  },
+  "UNIT:backend-isolated": {
+    "cause": "Môi trường",
+    "severity": "Thấp",
+    "analysis": "Cùng nguyên nhân với SYS_07: writing-drafts.postgres.test.ts cần schema narrative của ai-service mà DB tạm của backend không có. Hai cờ LIVE_FREE_TIER_ENABLED và LIVE_UPSTREAM_FORWARDING đã được đặt false (giá trị an toàn) trong run.ps1 để fixture đi qua bước kiểm tra cờ.",
+    "proposal": "Như SYS_07."
+  }
+}

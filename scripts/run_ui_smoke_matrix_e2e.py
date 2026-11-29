@@ -56,7 +56,11 @@ VIEWPORTS = [(375, 812), (390, 844), (1440, 900)]
 THEMES = ["light", "dark"]
 READER, AUTHOR, ADMIN = "reader04@example.com", "reader03@example.com", "reader02@example.com"
 NOVEL_SLUG = "sample-ashenhold-test-story"
-READER_NAV = ["Khám phá", "Thư viện", "Lịch sử đọc", "Ví xu"]
+# Reader shell after the reader UI rework (#73 → #224): Thư viện/Lịch sử/Ví moved into the avatar menu.
+READER_NAV = ["Trang chủ", "Danh sách truyện", "Thảo luận"]
+# Canonical Vietnamese URLs (web/src/shared/routes.ts, PR #224); legacy /login, /public, /reader... redirect here.
+LOGIN_PATH, CATALOG_PATH, AUTHOR_HOME, ADMIN_HOME = "/dang-nhap", "/danh-sach", "/sang-tac", "/quan-tri"
+LANDING = {"READER": "/", "AUTHOR": AUTHOR_HOME, "ADMIN": ADMIN_HOME}
 
 SESSION_ROLE_JS = r"""(() => {
   const marker = document.querySelector('[data-testid="shell-session"]');
@@ -261,7 +265,8 @@ class Matrix:
         """Calls the API from the page origin, optionally with the stored session token."""
         return await self.page.evaluate(f"""(async () => {{
             const headers = {{ 'content-type': 'application/json' }};
-            const token = localStorage.getItem('ephurin_access_token');
+            // Without "Ghi nhớ đăng nhập" the session lives in sessionStorage (useAuthStore.ts).
+            const token = localStorage.getItem('ephurin_access_token') ?? sessionStorage.getItem('ephurin_access_token');
             if ({json.dumps(token)} && token) headers.Authorization = 'Bearer ' + token;
             const response = await fetch({json.dumps(self.stack.api_url + path)}, {{ method: {json.dumps(method)}, headers, body: {json.dumps(json.dumps(body)) if body else 'undefined'} }});
             let data = null; try {{ data = (await response.json()).data; }} catch (_) {{}}
@@ -270,11 +275,15 @@ class Matrix:
 
     async def login(self, email: str, role: str, landing: str):
         web = self.stack.web_url
-        await self.page.goto(f"{web}/login", "document.querySelector('input[type=\"password\"]') !== null")
-        await self.page.set_input("input:not([type='password'])", email)
+        await self.page.goto(f"{web}{LOGIN_PATH}", "document.querySelector('input[type=\"password\"]') !== null")
+        # The login form now starts with the "Ghi nhớ" checkbox and the Đăng nhập/Đăng ký tabs: target the
+        # identifier field and the submit button themselves (the tab also reads "Đăng nhập").
+        await self.page.set_input("input[autocomplete='username']", email)
         await self.page.set_input("input[type='password']", self.password)
-        await self.page.evaluate("[...document.querySelectorAll('button')].find(b => /login|đăng nhập/i.test(b.innerText)).click()")
-        await self.page.wait_for(f"location.pathname.startsWith({json.dumps(landing)})", 20.0)
+        await self.page.evaluate("document.querySelector('form button[type=\"submit\"]').click()")
+        # Readers land on the home page "/" now, so "/" must match exactly instead of as a prefix.
+        landed = f"location.pathname === '/'" if landing == "/" else f"location.pathname.startsWith({json.dumps(landing)})"
+        await self.page.wait_for(landed, 20.0)
         await self.page.wait_for(f"{SESSION_ROLE_JS} === {json.dumps(role)}", 10.0)
         await asyncio.sleep(0.6)
         return {"session_role": await self.page.evaluate(SESSION_ROLE_JS)}
@@ -287,8 +296,8 @@ class Matrix:
             await self.page.wait_for("document.querySelector(\"[data-testid='shell-logout-btn']\") !== null", 5.0)
             via = f"account menu ({trigger})"
         await self.page.evaluate("document.querySelector(\"[data-testid='shell-logout-btn']\").click()")
-        await self.page.wait_for("location.pathname === '/login'", 10.0)
-        assert await self.page.evaluate("localStorage.getItem('ephurin_access_token') === null"), "token kept after logout"
+        await self.page.wait_for(f"location.pathname === {json.dumps(LOGIN_PATH)}", 10.0)
+        assert await self.page.evaluate("localStorage.getItem('ephurin_access_token') === null && sessionStorage.getItem('ephurin_access_token') === null"), "token kept after logout"
         return {"logout_via": via}
 
     async def nav_labels(self) -> List[str]:
@@ -305,17 +314,20 @@ class Matrix:
             target = next(t for t in httpx.get(f"http://127.0.0.1:{debug_port}/json").json() if t.get("type") == "page")
             self.page = Page(target["webSocketDebuggerUrl"])
             await self.page.connect(width, height, theme)
-            author_path = f"/authors/{fx['author_id']}"
+            # Canonical URLs of the fixture (PR #224): /tac-gia/<public key>, /truyen/<slug>, /truyen/<slug>/chuong/<slug>.
+            author_path = f"/tac-gia/{fx['author_key']}"
+            novel_path = f"/truyen/{fx['novel_slug']}"
+            chapter_path = f"{novel_path}/chuong/{fx['chapter_slug']}"
 
             # Guest
             async def public_library():
-                await self.page.goto(f"{web}/public", "document.querySelector('.sc-global-nav') !== null")
+                await self.page.goto(f"{web}{CATALOG_PATH}", "document.querySelector('.sc-global-nav') !== null")
                 assert await self.page.evaluate("!document.querySelector('[data-testid=\"shell-session\"]')"), "guest has a session marker"
                 return {"nav": await self.nav_labels()}
-            await self.check("guest", "public-library", public_library, "/public")
+            await self.check("guest", "public-library", public_library, CATALOG_PATH)
 
             async def author_from_public_novel():
-                await self.page.goto(f"{web}/public/novels/{fx['novel_id']}", f"document.querySelector('a[href=\"{author_path}\"]') !== null")
+                await self.page.goto(f"{web}{novel_path}", f"document.querySelector('a[href=\"{author_path}\"]') !== null")
                 await self.page.evaluate(f"document.querySelector('a[href=\"{author_path}\"]').click()")
                 return await self.assert_guest_profile(author_path)
             await self.check("guest", "author-from-public-novel", author_from_public_novel, author_path)
@@ -331,11 +343,11 @@ class Matrix:
             await self.check("guest", "author-direct-url", author_direct_url, author_path)
 
             async def public_chapter():
-                await self.page.goto(f"{web}/public/chapters/{fx['chapter_id']}", "document.querySelector('.chapter-prose') !== null")
+                await self.page.goto(f"{web}{chapter_path}", "document.querySelector('.chapter-prose') !== null")
                 prose = await self.page.evaluate(PROSE_CONTRAST_JS)
                 assert prose["textLength"] > 200 and prose["ratio"] >= 4.5, f"prose not readable: {prose}"
                 return {"prose": prose}
-            await self.check("guest", "public-chapter", public_chapter, "/public/chapters/")
+            await self.check("guest", "public-chapter", public_chapter, chapter_path)
 
             async def anonymous_api_negatives():
                 results = {
@@ -352,7 +364,7 @@ class Matrix:
             await self.check("guest", "anonymous-api-negatives", anonymous_api_negatives)
 
             # Reader
-            await self.check("reader", "login", lambda: self.login(READER, "READER", "/reader"), "/reader")
+            await self.check("reader", "login", lambda: self.login(READER, "READER", LANDING["READER"]), LANDING["READER"])
 
             async def reader_nav():
                 labels = await self.nav_labels()
@@ -361,24 +373,28 @@ class Matrix:
             await self.check("reader", "navigation", reader_nav)
 
             async def reader_novel():
-                await self.page.goto(f"{web}/reader/novels/{fx['novel_id']}", "document.querySelector('[data-testid=\"reader-like-btn\"]') !== null")
+                # The novel page lost its Like button; the reader's own action on it is now "Theo dõi truyện".
+                await self.page.goto(f"{web}{novel_path}", "document.querySelector('[data-testid=\"reader-follow-novel-btn\"]') !== null")
                 return {"heading": await self.page.evaluate("document.querySelector('h1')?.innerText")}
-            await self.check("reader", "novel-detail", reader_novel, "/reader/novels/")
+            await self.check("reader", "novel-detail", reader_novel, novel_path)
 
             for background in ["SEPIA", "DARK", "LIGHT"]:
                 async def chapter_prose(background=background):
                     saved = await self.api("PUT", "/reading/preferences/me", token=True,
                                            body={"fontFamily": "Georgia", "fontSize": 18, "background": background, "lineHeight": 1.8})
                     assert saved["status"] == 200, saved
-                    await self.page.goto(f"{web}/reader/chapters/{fx['chapter_id']}", "document.querySelector('.chapter-prose') !== null && document.querySelector('[data-testid=\"reader-save-preferences-btn\"]') !== null")
+                    # Settings now open from the reading tool rail (icon button) into a side panel and save as you change.
+                    await self.page.goto(f"{web}{chapter_path}", "document.querySelector('.chapter-prose') !== null && document.querySelector('button[aria-label=\"Tùy chỉnh đọc\"]') !== null")
                     prose = await self.page.evaluate(PROSE_CONTRAST_JS)
                     assert prose["textLength"] > 200 and prose["ratio"] >= 4.5, f"prose not readable on {background}: {prose}"
-                    await self.page.evaluate("[...document.querySelectorAll('button')].find(button => button.innerText.trim() === 'Tùy chỉnh đọc').click()")
-                    await self.page.wait_for("document.querySelector('.sc-reading-settings[data-state=\"open\"]') !== null")
+                    await self.page.evaluate("document.querySelector('button[aria-label=\"Tùy chỉnh đọc\"]').click()")
+                    await self.page.wait_for("document.querySelector('.sc-reader-tool-panel .mantine-NumberInput-root') !== null")
                     assert await self.page.evaluate(NUMBER_STEPPERS_FIT_JS), "number stepper buttons overflow their field"
-                    await self.page.evaluate("[...document.querySelectorAll('.sc-reading-settings button')].find(button => button.innerText.trim() === 'Đóng').click()")
+                    await self.page.call("Input.dispatchKeyEvent", {"type": "keyDown", "key": "Escape", "code": "Escape", "windowsVirtualKeyCode": 27})
+                    await self.page.call("Input.dispatchKeyEvent", {"type": "keyUp", "key": "Escape", "code": "Escape", "windowsVirtualKeyCode": 27})
+                    await self.page.wait_for("document.querySelector('.sc-reader-tool-panel .mantine-NumberInput-root') === null", 5.0)
                     return {"background": background, "prose": prose}
-                await self.check("reader", f"chapter-prose-{background.lower()}", chapter_prose, "/reader/chapters/")
+                await self.check("reader", f"chapter-prose-{background.lower()}", chapter_prose, chapter_path)
 
             async def reader_author_profile():
                 await self.page.goto(f"{web}{author_path}", "document.querySelector('h1') !== null")
@@ -388,10 +404,10 @@ class Matrix:
                 assert await self.page.evaluate(PROFILE_HEADING_CLEAR_JS), "author name is covered by the profile banner"
                 return {"follow_button": has_follow}
             await self.check("reader", "author-profile", reader_author_profile, author_path)
-            await self.check("reader", "logout", self.logout, "/login")
+            await self.check("reader", "logout", self.logout, LOGIN_PATH)
 
             # Author
-            await self.check("author", "login", lambda: self.login(AUTHOR, "AUTHOR", "/author"), "/author")
+            await self.check("author", "login", lambda: self.login(AUTHOR, "AUTHOR", LANDING["AUTHOR"]), LANDING["AUTHOR"])
 
             async def author_nav():
                 labels = await self.nav_labels()
@@ -400,16 +416,17 @@ class Matrix:
             await self.check("author", "navigation", author_nav)
 
             async def author_workspace():
+                # Legacy /author/novels/:id redirects to /sang-tac/tac-pham/<slug>.
                 await self.page.goto(f"{web}/author/novels/{fx['novel_id']}")
                 await self.page.wait_for(f"document.body.innerText.includes({json.dumps(fx['novel_title'])})")
                 return {}
-            await self.check("author", "novel-workspace", author_workspace, "/author/novels/")
+            await self.check("author", "novel-workspace", author_workspace, f"{AUTHOR_HOME}/tac-pham/")
 
             async def author_ide():
                 await self.page.goto(f"{web}/author/ide?novelId={fx['novel_id']}")
                 await self.page.wait_for("document.querySelector('textarea, [contenteditable=\"true\"]') !== null", 20.0)
                 return {}
-            await self.check("author", "writing-ide", author_ide, "/author/ide")
+            await self.check("author", "writing-ide", author_ide, f"{AUTHOR_HOME}/viet")
 
             async def author_own_profile():
                 await self.page.goto(f"{web}{author_path}", "document.querySelector('h1') !== null")
@@ -417,17 +434,41 @@ class Matrix:
                 assert await self.page.evaluate(PROFILE_HEADING_CLEAR_JS), "author name is covered by the profile banner"
                 return {}
             await self.check("author", "own-public-profile", author_own_profile, author_path)
-            await self.check("author", "logout", self.logout, "/login")
+            await self.check("author", "logout", self.logout, LOGIN_PATH)
 
             # Admin
-            await self.check("admin", "login", lambda: self.login(ADMIN, "ADMIN", "/admin"), "/admin")
+            await self.check("admin", "login", lambda: self.login(ADMIN, "ADMIN", LANDING["ADMIN"]), LANDING["ADMIN"])
 
             async def admin_moderation():
                 await self.page.goto(f"{web}/admin/moderation")
                 await asyncio.sleep(1.0)
                 return {"session_role": await self.page.evaluate(SESSION_ROLE_JS)}
-            await self.check("admin", "moderation", admin_moderation, "/admin")
-            await self.check("admin", "logout", self.logout, "/login")
+            await self.check("admin", "moderation", admin_moderation, f"{ADMIN_HOME}/kiem-duyet")
+
+            async def admin_remove_warning():
+                # TC-ADM-07: "Gỡ truyện" opens a warning dialog; confirming needs a reason; cancelling changes nothing.
+                await self.page.goto(f"{web}/admin/novels/{fx['novel_id']}",
+                                     "[...document.querySelectorAll('button')].some(b => b.innerText.trim() === 'Gỡ truyện')")
+                await self.page.evaluate("[...document.querySelectorAll('button')].find(b => b.innerText.trim() === 'Gỡ truyện').click()")
+                # The page also mounts other (closed) modals, e.g. the chapter preview: pick the dialog by its title.
+                dialog = ("[...document.querySelectorAll('[role=\"dialog\"], .mantine-Modal-content')]"
+                          ".find(d => (d.innerText || '').includes('Xác nhận gỡ truyện'))")
+                await self.page.wait_for(f"({dialog}?.innerText || '').includes('Ẩn truyện và quyền đọc')", 10.0)
+                confirm_disabled = await self.page.evaluate(
+                    f"[...{dialog}.querySelectorAll('button')].find(b => b.innerText.trim() === 'Xác nhận gỡ truyện')?.disabled === true")
+                assert confirm_disabled, "confirm is enabled before a reason is given"
+                await self.page.evaluate(f"[...{dialog}.querySelectorAll('button')].find(b => b.innerText.trim() === 'Hủy bỏ').click()")
+                await self.page.wait_for(f"!{dialog}", 10.0)
+                state = await self.page.evaluate(f"""(async () => {{
+                    const token = localStorage.getItem('ephurin_access_token') ?? sessionStorage.getItem('ephurin_access_token');
+                    const response = await fetch({json.dumps(self.stack.api_url + '/admin/novels/' + fx['novel_id'])}, {{ headers: {{ Authorization: 'Bearer ' + token }} }});
+                    const data = (await response.json()).data || {{}};
+                    return {{ status: response.status, deletedAt: data.deletedAt ?? null }};
+                }})()""")
+                assert state["status"] == 200 and state["deletedAt"] is None, f"novel changed after cancel: {state}"
+                return {"warning_dialog": True, "confirm_disabled_without_reason": True, "after_cancel": state}
+            await self.check("admin", "novel-remove-warning", admin_remove_warning, f"{ADMIN_HOME}/tac-pham/")
+            await self.check("admin", "logout", self.logout, LOGIN_PATH)
         finally:
             if self.page:
                 await self.page.close()
@@ -441,12 +482,13 @@ class Matrix:
             loginCta: document.querySelector('[data-testid="author-profile-login-cta"]')?.getAttribute('href'),
             followButton: [...document.querySelectorAll('button')].some(b => b.innerText.includes('Theo dõi')),
             supportButton: [...document.querySelectorAll('button')].some(b => b.innerText.includes('Ủng hộ')),
-            workLinks: [...new Set([...document.querySelectorAll('main a[href*="/novels/"]')].map(a => a.getAttribute('href')))],
-            token: localStorage.getItem('ephurin_access_token')
+            workLinks: [...new Set([...document.querySelectorAll('main a[href^="/truyen/"], main a[href*="/novels/"]')].map(a => a.getAttribute('href')))],
+            token: localStorage.getItem('ephurin_access_token') ?? sessionStorage.getItem('ephurin_access_token')
         }))()""")
         assert state["heading"] == self.fx["author_name"], f"heading {state['heading']!r}"
-        assert state["loginCta"] == "/login" and not state["followButton"] and not state["supportButton"], state
-        assert state["workLinks"] and all(link.startswith("/public/novels/") for link in state["workLinks"]), state
+        assert state["loginCta"] == LOGIN_PATH and not state["followButton"] and not state["supportButton"], state
+        # Public novel pages are /truyen/<slug> now (were /public/novels/<id>).
+        assert state["workLinks"] and all(link.startswith("/truyen/") for link in state["workLinks"]), state
         assert state["token"] is None, "guest has a token"
         assert await self.page.evaluate(PROFILE_HEADING_CLEAR_JS), "author name is covered by the profile banner"
         return state
@@ -455,17 +497,18 @@ class Matrix:
 def resolve_fixture(pg_url: str) -> Dict[str, str]:
     with psycopg.connect(pg_url) as conn:
         with conn.cursor() as cur:
-            cur.execute("SELECT novel_id, title, author_id FROM novels WHERE slug = %s", (NOVEL_SLUG,))
-            novel_id, title, author_id = cur.fetchone()
-            cur.execute("SELECT chapter_id FROM chapters WHERE novel_id = %s AND chapter_number = 1", (novel_id,))
-            chapter_id = cur.fetchone()[0]
+            cur.execute("SELECT n.novel_id, n.title, n.author_id, n.slug, u.public_key FROM novels n JOIN users u ON u.user_id = n.author_id WHERE n.slug = %s", (NOVEL_SLUG,))
+            novel_id, title, author_id, novel_slug, author_key = cur.fetchone()
+            cur.execute("SELECT chapter_id, slug FROM chapters WHERE novel_id = %s AND chapter_number = 1", (novel_id,))
+            chapter_id, chapter_slug = cur.fetchone()
             cur.execute("SELECT coalesce(p.display_name, u.username) FROM users u JOIN user_profiles p ON p.user_id = u.user_id WHERE u.user_id = %s", (author_id,))
             author_name = cur.fetchone()[0]
             cur.execute("SELECT u.user_id, u.email FROM users u WHERE u.email IN (%s, %s)", (READER, AUTHOR))
             ids = {email: str(user_id) for user_id, email in cur.fetchall()}
             assert ids.get(AUTHOR) == str(author_id), "seeded author is not the novel's author"
     return {"novel_id": str(novel_id), "novel_title": title, "author_id": str(author_id), "author_name": author_name,
-            "chapter_id": str(chapter_id), "reader_id": ids[READER]}
+            "chapter_id": str(chapter_id), "reader_id": ids[READER], "novel_slug": novel_slug, "chapter_slug": chapter_slug,
+            "author_key": author_key}
 
 
 def git_info() -> Dict[str, Any]:
