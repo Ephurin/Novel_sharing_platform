@@ -89,7 +89,8 @@ async function seedNovel(client: PoolClient, novel: SeedNovel, authorId: string)
         novel_id, author_id, title, slug, synopsis, cover_image_url, genre_id, serial_status, status,
         age_rating, published_at, created_at, updated_at
       )
-      values ($1, $2, $3, $4, $5, $6, $7, $8::novel_serial_status, $9::novel_status, $10::age_rating, $11, $12, $13)
+      values ($1, $2, $3, coalesce((select slug from novels where novel_id = $1), $4),
+        $5, $6, $7, $8::novel_serial_status, $9::novel_status, $10::age_rating, $11, $12, $13)
       on conflict (novel_id) do update
       set author_id = excluded.author_id,
           title = excluded.title,

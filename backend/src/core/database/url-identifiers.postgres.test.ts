@@ -11,6 +11,7 @@ import pg from 'pg';
 import { runPostgresMigrations } from './migrate.js';
 import { backfillUrlIdentifiers } from './url-identifiers.js';
 import { isAllowedTestDbName } from './test-db-guard.js';
+import { createNovel as createNovelRow } from '../../modules/novels/novels.repository.js';
 
 const migrations = fileURLToPath(new URL('./migrations/', import.meta.url));
 
@@ -75,6 +76,57 @@ test('fixture URL migration changes only fixed seed IDs and keeps registration k
     const registered = await client.query(`insert into users(email,username)
       values('flower@example.invalid','flower_seed') returning public_key`);
     assert.equal(registered.rows[0]?.public_key, 'flower-seed');
+
+    const profileAlias = 'admin-seed-1';
+    const novelAlias = 'admin-seed-novel-1';
+    const distinctUser = (await client.query(`insert into users(email,username)
+      values('alias-collision@example.invalid','admin__seed_1') returning user_id, public_key`)).rows[0];
+    assert.match(distinctUser.public_key, /^admin-seed-1-[0-9a-f]{8}$/);
+    assert.deepEqual((await client.query(`select resolve_profile_key($1) as old_key,
+      resolve_profile_key('admin-1') as fixture_key, resolve_profile_key($2) as new_key`,
+      [profileAlias, distinctUser.public_key])).rows[0],
+      { old_key: fixtureUser, fixture_key: fixtureUser, new_key: distinctUser.user_id });
+    const reservedProfile = { code: '23505', constraint: 'profile_key_alias_reserved' };
+    const reservedNovel = { code: '23505', constraint: 'novel_slug_alias_reserved' };
+    await assert.rejects(client.query(`insert into users(email,username,public_key)
+      values('explicit@example.invalid','explicit_key',$1)`, [profileAlias]), reservedProfile);
+    await assert.rejects(client.query('update users set public_key=$1 where user_id=$2',
+      [profileAlias, distinctUser.user_id]), reservedProfile);
+    await assert.rejects(client.query('insert into profile_key_aliases values($1,$2)',
+      [distinctUser.public_key, fixtureUser]), reservedProfile);
+
+    const allocation = await client.query("select allocate_url_identifier('novel',null,$1,true) as slug", [novelAlias]);
+    assert.match(allocation.rows[0]?.slug ?? '', /^admin-seed-novel-1-[0-9a-f]{8}$/);
+    const novelInput = { authorId: fixtureUser, title: 'New novel', synopsis: 'Test novel', genreId: null, tags: [] };
+    await client.query('begin');
+    try {
+      assert.equal(await createNovelRow(client, { ...novelInput, slug: novelAlias }), null);
+      const created = await createNovelRow(client, { ...novelInput, slug: allocation.rows[0].slug });
+      assert.ok(created);
+      assert.deepEqual((await client.query(`select resolve_novel_slug($1) as old_slug,
+        resolve_novel_slug($2) as fixture_slug, resolve_novel_slug($3) as new_slug`,
+        [novelAlias, canonicalSlug, created.slug])).rows[0],
+        { old_slug: fixtureNovel, fixture_slug: fixtureNovel, new_slug: created.novelId });
+      await client.query('commit');
+    } catch (error) {
+      await client.query('rollback');
+      throw error;
+    }
+
+    await assert.rejects(client.query(`insert into novels(author_id,title,synopsis,slug)
+      values($1,'Explicit novel','Test novel',$2)`, [fixtureUser, novelAlias]), reservedNovel);
+    await assert.rejects(client.query('update novels set slug=$1 where novel_id=$2',
+      [novelAlias, readerNovels[0]]), reservedNovel);
+    await assert.rejects(client.query('insert into novel_slug_aliases values($1,$2)',
+      [canonicalSlug, readerNovels[0]]), reservedNovel);
+
+    const aliasInFlight = 'historical-novel-slug';
+    await client.query('begin');
+    await client.query('insert into novel_slug_aliases values($1,$2)', [aliasInFlight, fixtureNovel]);
+    const concurrentWrite = assert.rejects(pool.query(`insert into novels(author_id,title,synopsis,slug)
+      values($1,'Concurrent novel','Test novel',$2)`, [fixtureUser, aliasInFlight]), reservedNovel);
+    await client.query('commit');
+    await concurrentWrite;
   } finally {
     client.release();
     await pool.end();
@@ -199,6 +251,9 @@ test('repeated seeds keep published URL mappings and refuse a foreign slug or ch
     const novelId = '451e1280-214c-4500-980b-34b9af0989eb';
     const extraChapter = randomUUID();
     await pool.query("insert into chapters(chapter_id,novel_id,title,chapter_number) values($1,$2,'Independent draft',500)", [extraChapter, novelId]);
+    const ashenholdId = '81b923d7-5507-48ea-9a84-5303fd1de5f4';
+    await pool.query("update novels set slug='ashenhold-canonical' where novel_id=$1", [ashenholdId]);
+    await pool.query("insert into novel_slug_aliases values('sample-ashenhold-test-story',$1)", [ashenholdId]);
     const before = await stableMappings();
     runSuccessfully('seed-sample-stories.ts');
     runSuccessfully('seed-author-workspace.ts');

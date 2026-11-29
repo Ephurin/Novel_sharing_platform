@@ -51,7 +51,9 @@ try {
       const role = i === 0 ? 'ADMIN' : i <= 12 ? 'AUTHOR' : 'READER';
       await client.query(
         `insert into users(user_id,email,username,password_hash,role,status,created_at,public_key)
-         values($1,$2,$3,$4,$5,$6,$7,allocate_url_identifier('profile',null,$8,true)) on conflict do nothing`,
+         values($1,$2,$3,$4,$5,$6,$7,coalesce(
+           (select public_key from users where user_id=$1), allocate_url_identifier('profile',null,$8,true)
+         )) on conflict do nothing`,
         [
           id(`user:${i}`),
           `admin.seed.${i}@example.test`,
@@ -96,7 +98,8 @@ try {
       const status =
         i === 2 ? 'PENDING_MODERATION' : i === 3 ? 'DRAFT' : i === 4 ? 'REJECTED' : 'PUBLISHED';
       await client.query(
-        `insert into novels(novel_id,author_id,title,slug,synopsis,status,serial_status,chapters_count,created_at,deleted_at) values($1,$2,$3,$4,$5,$6,$7,12,$8,$9) on conflict do nothing`,
+        `insert into novels(novel_id,author_id,title,slug,synopsis,status,serial_status,chapters_count,created_at,deleted_at)
+         values($1,$2,$3,coalesce((select slug from novels where novel_id=$1),$4),$5,$6,$7,12,$8,$9) on conflict do nothing`,
         [
           id(`novel:${i}`),
           id(`user:${i}`),

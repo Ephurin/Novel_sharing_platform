@@ -99,7 +99,8 @@ export async function createNovel(
   const result = await client.query(
     `
       insert into novels (author_id, title, slug, synopsis, cover_image_url, genre_id, author_note, story_format, serial_status)
-      values ($1, $2, $3, $4, $5, $6, $7, $8, coalesce($9::novel_serial_status, 'ONGOING'))
+      select $1, $2, $3::varchar, $4, $5, $6, $7, $8, coalesce($9::novel_serial_status, 'ONGOING')
+      where not public_url_alias_is_reserved('novel', $3)
       on conflict (slug) do nothing
       returning *
     `,
