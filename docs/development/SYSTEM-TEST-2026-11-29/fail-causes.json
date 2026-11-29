@@ -1,0 +1,8 @@
+{
+  "SYS_09": {
+    "cause": "Chưa triển khai",
+    "severity": "Trung bình",
+    "analysis": "TC-SYS-05 đọc cấu hình trong repo ở cả 2 lượt: web/nginx.conf chỉ có listen 80, không có listen 443 ssl và ssl_certificate; docker-compose.yml và docker-compose.flash-lite-demo.yml không có dịch vụ sao lưu (pg_dump, mongodump). Uptime 99,9% không đo được ở local nên không được kết luận. Đây là phần triển khai production chưa có, không phải lỗi của chức năng đang chạy.",
+    "proposal": "Khi triển khai thật: thêm server listen 443 ssl kèm chứng chỉ (ví dụ Let's Encrypt) và chuyển hướng 80 sang 443; thêm job sao lưu hằng ngày cho PostgreSQL và MongoDB vào một volume hoặc kho lưu trữ ngoài; đo uptime bằng dịch vụ giám sát. Với bản demo local, ghi rõ giới hạn này trong báo cáo."
+  }
+}

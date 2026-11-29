@@ -1,0 +1,203 @@
+{"level":30,"time":1795942241402,"pid":29328,"hostname":"<host>","msg":"Applied migration 001_auth_user_wallet.sql"}
+{"level":30,"time":1795942241438,"pid":29328,"hostname":"<host>","msg":"Applied migration 002_novels.sql"}
+{"level":30,"time":1795942241454,"pid":29328,"hostname":"<host>","msg":"Applied migration 003_chapters.sql"}
+{"level":30,"time":1795942241489,"pid":29328,"hostname":"<host>","msg":"Applied migration 004_content_control.sql"}
+{"level":30,"time":1795942241493,"pid":29328,"hostname":"<host>","msg":"Applied migration 005_reports_description.sql"}
+{"level":30,"time":1795942241522,"pid":29328,"hostname":"<host>","msg":"Applied migration 006_reading_interactions.sql"}
+{"level":30,"time":1795942241557,"pid":29328,"hostname":"<host>","msg":"Applied migration 007_wallet_transactions.sql"}
+{"level":30,"time":1795942241609,"pid":29328,"hostname":"<host>","msg":"Applied migration 008_authoring_context.sql"}
+{"level":30,"time":1795942241627,"pid":29328,"hostname":"<host>","msg":"Applied migration 009_chapter_revisions.sql"}
+{"level":30,"time":1795942241641,"pid":29328,"hostname":"<host>","msg":"Applied migration 010_analysis_outbox.sql"}
+{"level":30,"time":1795942241648,"pid":29328,"hostname":"<host>","msg":"Applied migration 011_outbox_claim_token.sql"}
+{"level":30,"time":1795942241658,"pid":29328,"hostname":"<host>","msg":"Applied migration 012_novel_engagement.sql"}
+{"level":30,"time":1795942241667,"pid":29328,"hostname":"<host>","msg":"Applied migration 012_reports_unique_open.sql"}
+{"level":30,"time":1795942241676,"pid":29328,"hostname":"<host>","msg":"Applied migration 013_novel_review_text.sql"}
+{"level":30,"time":1795942241683,"pid":29328,"hostname":"<host>","msg":"Applied migration 014_novel_editorial_metadata.sql"}
+{"level":30,"time":1795942241689,"pid":29328,"hostname":"<host>","msg":"Applied migration 015_author_workflow.sql"}
+{"level":30,"time":1795942241708,"pid":29328,"hostname":"<host>","msg":"Applied migration 016_author_launch_checklist.sql"}
+{"level":30,"time":1795942241716,"pid":29328,"hostname":"<host>","msg":"Applied migration 017_transactional_moderation_evidence.sql"}
+{"level":30,"time":1795942241777,"pid":29328,"hostname":"<host>","msg":"Applied migration 018_admin_operations.sql"}
+{"level":30,"time":1795942241785,"pid":29328,"hostname":"<host>","msg":"Applied migration 019_admin_job_retries.sql"}
+{"level":30,"time":1795942241799,"pid":29328,"hostname":"<host>","msg":"Applied migration 020_story_brain_bible.sql"}
+{"level":30,"time":1795942241806,"pid":29328,"hostname":"<host>","msg":"Applied migration 021_novel_notification_subscriptions.sql"}
+{"level":30,"time":1795942241811,"pid":29328,"hostname":"<host>","msg":"Applied migration 021_story_bible_author_ownership.sql"}
+{"level":30,"time":1795942241820,"pid":29328,"hostname":"<host>","msg":"Applied migration 022_chapter_reads.sql"}
+{"level":30,"time":1795942241824,"pid":29328,"hostname":"<host>","msg":"Applied migration 023_verified_chapter_reads.sql"}
+{"level":30,"time":1795942241832,"pid":29328,"hostname":"<host>","msg":"Applied migration 024_chapter_reader_workspace.sql"}
+{"level":30,"time":1795942241836,"pid":29328,"hostname":"<host>","msg":"Applied migration 025_admin_novel_draft_sync.sql"}
+{"level":30,"time":1795942241850,"pid":29328,"hostname":"<host>","msg":"Applied migration 026_reading_bookmark_entries.sql"}
+{"level":30,"time":1795942241857,"pid":29328,"hostname":"<host>","msg":"Applied migration 027_reading_bookmark_lines.sql"}
+{"level":30,"time":1795942241863,"pid":29328,"hostname":"<host>","msg":"Applied migration 028_social_follow_reverse_index.sql"}
+{"level":30,"time":1795942241867,"pid":29328,"hostname":"<host>","msg":"Applied migration 029_publication_review_source.sql"}
+{"level":30,"time":1795942241880,"pid":29328,"hostname":"<host>","msg":"Applied migration 030_google_sign_in.sql"}
+{"level":30,"time":1795942241893,"pid":29328,"hostname":"<host>","msg":"Applied migration 031_pending_email_registrations.sql"}
+{"level":30,"time":1795942241897,"pid":29328,"hostname":"<host>","msg":"Applied migration 032_registration_confirmation_links.sql"}
+{"level":30,"time":1795942241901,"pid":29328,"hostname":"<host>","msg":"Applied migration 033_pending_registration_channel.sql"}
+{"level":30,"time":1795942241912,"pid":29328,"hostname":"<host>","msg":"Applied migration 034_bound_pending_registrations.sql"}
+{"level":30,"time":1795942241918,"pid":29328,"hostname":"<host>","msg":"Applied migration 035_registration_delivery_mailbox_key.sql"}
+{"level":30,"time":1795942241924,"pid":29328,"hostname":"<host>","msg":"Applied migration 036_accent_insensitive_search.sql"}
+{"level":30,"time":1795942241929,"pid":29328,"hostname":"<host>","msg":"Applied migration 037_chapter_content_published_updated_at.sql"}
+{"level":30,"time":1795942241933,"pid":29328,"hostname":"<host>","msg":"Applied migration 038_discussion_report_targets.sql"}
+{"level":30,"time":1795942242003,"pid":29328,"hostname":"<host>","msg":"Applied migration 039_discussions.sql"}
+{"level":30,"time":1795942242007,"pid":29328,"hostname":"<host>","msg":"Applied migration 040_discussion_feedback_category_label.sql"}
+{"level":30,"time":1795942242012,"pid":29328,"hostname":"<host>","msg":"Applied migration 041_forum_category_curation.sql"}
+{"level":30,"time":1795942242019,"pid":29328,"hostname":"<host>","msg":"Applied migration 042_deposit_session_gateway.sql"}
+{"level":30,"time":1795942242024,"pid":29328,"hostname":"<host>","msg":"Applied migration 042_moderator_role.sql"}
+{"level":30,"time":1795942242029,"pid":29328,"hostname":"<host>","msg":"Applied migration 043_user_access_version.sql"}
+{"level":30,"time":1795942242033,"pid":29328,"hostname":"<host>","msg":"Applied migration 044_chapter_notifications_moderator_capability.sql"}
+{"level":30,"time":1795942242039,"pid":29328,"hostname":"<host>","msg":"Applied migration 045_admin_jobs_notice_sanction_idx.sql"}
+{"level":30,"time":1795942242053,"pid":29328,"hostname":"<host>","msg":"Applied migration 046_moderation_escalations.sql"}
+{"level":30,"time":1795942242057,"pid":29328,"hostname":"<host>","msg":"Applied migration 047_moderation_escalations_hide_action.sql"}
+{"level":30,"time":1795942242064,"pid":29328,"hostname":"<host>","msg":"Applied migration 048_appeal_google_challenge.sql"}
+{"level":30,"time":1795942242074,"pid":29328,"hostname":"<host>","msg":"Applied migration 049_appeal_google_rate_limits.sql"}
+{"level":30,"time":1795942242110,"pid":29328,"hostname":"<host>","msg":"Applied migration 050_novel_selection.sql"}
+{"level":30,"time":1795942242126,"pid":29328,"hostname":"<host>","msg":"Applied migration 051_selection_reconsiderations.sql"}
+{"level":30,"time":1795942242148,"pid":29328,"hostname":"<host>","msg":"Applied migration 052_novel_featured_placements.sql"}
+{"level":30,"time":1795942242160,"pid":29328,"hostname":"<host>","msg":"Applied migration 053_url_identifiers.sql"}
+{"level":30,"time":1795942242177,"pid":29328,"hostname":"<host>","msg":"Applied migration 054_url_identifiers_require_values.sql"}
+{"level":30,"time":1795942242181,"pid":29328,"hostname":"<host>","msg":"Applied migration 055_url_identifiers_validate_values.sql"}
+{"level":30,"time":1795942242185,"pid":29328,"hostname":"<host>","msg":"Applied migration 056_url_identifiers_not_null.sql"}
+{"level":30,"time":1795942242205,"pid":29328,"hostname":"<host>","msg":"Applied migration 057_moderation_review_url_numbers.sql"}
+{"level":30,"time":1795942242206,"pid":29328,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_narrative_foundation, Create Narrative Memory foundation tables.
+INFO  [alembic.runtime.migration] Running upgrade 0001_narrative_foundation -> 0002_state_projection, Add confirmed transitions, participants and rebuildable state projections.
+INFO  [alembic.runtime.migration] Running upgrade 0002_state_projection -> 0003_manuscript_bootstrap, Add durable manuscript bootstrap jobs.
+INFO  [alembic.runtime.migration] Running upgrade 0003_manuscript_bootstrap -> 0004_writing_generations, Add durable writing generations.
+INFO  [alembic.runtime.migration] Running upgrade 0004_writing_generations -> 0005_revision_provenance, Add revision provenance and fact chapter number.
+INFO  [alembic.runtime.migration] Running upgrade 0005_revision_provenance -> 0006_fix_revision_provenance, Fix revision provenance schema with revision_id and unique constraint.
+INFO  [alembic.runtime.migration] Running upgrade 0006_fix_revision_provenance -> 0007_semantic_memory_foundation, Add semantic-memory chunk and embedding storage.
+INFO  [alembic.runtime.migration] Running upgrade 0007_semantic_memory_foundation -> 0008_story_plans, Add story_plans and story_plan_objectives storage.
+INFO  [alembic.runtime.migration] Running upgrade 0008_story_plans -> 0009_autonomous_runs
+INFO  [alembic.runtime.migration] Running upgrade 0009_autonomous_runs -> 0010_fact_supersession, Keep fact revision history while projecting only the current source occurrence.
+INFO  [alembic.runtime.migration] Running upgrade 0010_fact_supersession -> 0011_entity_candidate_audit, Persist candidate decisions separately from approved narrative memory.
+INFO  [alembic.runtime.migration] Running upgrade 0011_entity_candidate_audit -> 0012_entity_guidance, Author extraction guidance, kept outside approved narrative memory.
+INFO  [alembic.runtime.migration] Running upgrade 0012_entity_guidance -> 0013_objective_intent, Monotone objective intent epoch for accept-commit fencing.
+INFO  [alembic.runtime.migration] Running upgrade 0013_objective_intent -> 0014_entity_profiles, Additive author profile and private audit ledger (AX-01).
+INFO  [alembic.runtime.migration] Running upgrade 0014_entity_profiles -> 0015_provenance_timestamp, Align provenance timestamp nullability without inventing historical data.
+INFO  [alembic.runtime.migration] Running upgrade 0015_provenance_timestamp -> 0016_entity_profile_audit_timestamp, Require real audit timestamps without rewriting historical audit data.
+INFO  [alembic.runtime.migration] Running upgrade 0016_entity_profile_audit_timestamp -> 0017_plan_edit, Plan receipts and unique active plan; adopt validated ORM-created fresh schema.
+TAP version 13
+# Subtest: Accept Draft Server-to-Server Trust Contract (P0/P1 Hardening)
+    # Subtest: calls authenticated /internal/v1/writing/generations/{id} route with service token and headers
+    ok 1 - calls authenticated /internal/v1/writing/generations/{id} route with service token and headers
+      ---
+      duration_ms: 30.0667
+      type: 'test'
+      ...
+    # Subtest: rejects with 400 NOVEL_MISMATCH if generation novel does not match chapter novel
+    ok 2 - rejects with 400 NOVEL_MISMATCH if generation novel does not match chapter novel
+      ---
+      duration_ms: 5.4627
+      type: 'test'
+      ...
+    # Subtest: rejects raw JSON envelopes even if an old generation claims validation passed
+    ok 3 - rejects raw JSON envelopes even if an old generation claims validation passed
+      ---
+      duration_ms: 5.8069
+      type: 'test'
+      ...
+    # Subtest: rejects with 400 CHAPTER_MISMATCH if generation chapter does not match target chapter
+    ok 4 - rejects with 400 CHAPTER_MISMATCH if generation chapter does not match target chapter
+      ---
+      duration_ms: 4.9028
+      type: 'test'
+      ...
+    # Subtest: rejects with 403 FORBIDDEN if generation belongs to another tenant or actor
+    ok 5 - rejects with 403 FORBIDDEN if generation belongs to another tenant or actor
+      ---
+      duration_ms: 4.616
+      type: 'test'
+      ...
+    # Subtest: rejects with 409 GENERATION_NOT_COMPLETED if generation status is not completed
+    ok 6 - rejects with 409 GENERATION_NOT_COMPLETED if generation status is not completed
+      ---
+      duration_ms: 5.4678
+      type: 'test'
+      ...
+# [OutboxProcessor] Event 9e7a3909-c1a0-4a39-a429-15c03b39a4c2 (INCREMENTAL_ANALYSIS) failed (attempt 1): res.text is not a function
+    # Subtest: rejects with 422 GENERATION_VALIDATION_FAILED if validation_status is not passed
+    ok 7 - rejects with 422 GENERATION_VALIDATION_FAILED if validation_status is not passed
+      ---
+      duration_ms: 4.7245
+      type: 'test'
+      ...
+    # Subtest: dismissed persisted draft cannot be accepted or create a revision/outbox
+    ok 8 - dismissed persisted draft cannot be accepted or create a revision/outbox
+      ---
+      duration_ms: 7.7698
+      type: 'test'
+      ...
+    # Subtest: rejects a failed rewrite insertion without creating a revision, outbox event or draft mutation
+    ok 9 - rejects a failed rewrite insertion without creating a revision, outbox event or draft mutation
+      ---
+      duration_ms: 11.8643
+      type: 'test'
+      ...
+    # Subtest: rejects with 422 INVALID_PATCH if patch structure is missing or malformed
+    ok 10 - rejects with 422 INVALID_PATCH if patch structure is missing or malformed
+      ---
+      duration_ms: 4.976
+      type: 'test'
+      ...
+    # Subtest: rejects with 409 BRAIN_VERSION_CONFLICT if current Story Brain has advanced beyond generation brain_version_used
+    ok 11 - rejects with 409 BRAIN_VERSION_CONFLICT if current Story Brain has advanced beyond generation brain_version_used
+      ---
+      duration_ms: 4.4229
+      type: 'test'
+      ...
+    # Subtest: rejects with 404 STORY_BRAIN_NOT_FOUND if Story Brain route returns 404 when brain is required
+    ok 12 - rejects with 404 STORY_BRAIN_NOT_FOUND if Story Brain route returns 404 when brain is required
+      ---
+      duration_ms: 4.6394
+      type: 'test'
+      ...
+    # Subtest: rejects with 409 OBJECTIVE_INTENT_REQUIRED if P3 controller idempotency_key is malformed
+    ok 13 - rejects with 409 OBJECTIVE_INTENT_REQUIRED if P3 controller idempotency_key is malformed
+      ---
+      duration_ms: 5.3029
+      type: 'test'
+      ...
+    # Subtest: rejects with 409 OBJECTIVE_INTENT_SUPERSEDED if P3 controller intent changed or plan missing
+    ok 14 - rejects with 409 OBJECTIVE_INTENT_SUPERSEDED if P3 controller intent changed or plan missing
+      ---
+      duration_ms: 6.0718
+      type: 'test'
+      ...
+    # Subtest: rejects with 404 BASE_REVISION_NOT_FOUND if base revision does not belong to chapter
+    ok 15 - rejects with 404 BASE_REVISION_NOT_FOUND if base revision does not belong to chapter
+      ---
+      duration_ms: 6.8516
+      type: 'test'
+      ...
+    # Subtest: rejects with 409 STALE_BASE_REVISION if base revision is no longer current latest revision
+    ok 16 - rejects with 409 STALE_BASE_REVISION if base revision is no longer current latest revision
+      ---
+      duration_ms: 7.1445
+      type: 'test'
+      ...
+    # Subtest: rejects with 409 CONTENT_HASH_MISMATCH if base revision content hash does not match generation
+    ok 17 - rejects with 409 CONTENT_HASH_MISMATCH if base revision content hash does not match generation
+      ---
+      duration_ms: 8.1806
+      type: 'test'
+      ...
+# {"level":30,"time":1795942245759,"pid":3640,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+    1..17
+ok 1 - Accept Draft Server-to-Server Trust Contract (P0/P1 Hardening)
+  ---
+  duration_ms: 261.6168
+  type: 'suite'
+  ...
+# {"level":30,"time":1795942245761,"pid":3640,"hostname":"<host>","msg":"MongoDB connection closed"}
+1..1
+# tests 17
+# suites 1
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1200.3717
+{"isolatedDatabase":"ephurin_test_admin_backend_1795942240938","cleanedUp":true,"exitCode":0}
