@@ -727,7 +727,7 @@
   margin-block-start: .9rem;
 }
 
-.forum-page { max-width: var(--sc-content-compact); margin-inline: auto; }
+.forum-page { max-width: var(--sc-content-width); margin-inline: auto; }
 
 /* Secondary community pages and the board header share one strip: same surface,
  * same padding, same action row — the board only adds its mark and swaps the
@@ -895,7 +895,7 @@
 
 /* ── Topic detail ───────────────────────────────────────────────────────── */
 
-.forum-topic, .forum-editor { max-width: var(--sc-content-compact); margin-inline: auto; }
+.forum-topic, .forum-editor { max-width: var(--sc-content-width); margin-inline: auto; }
 
 .forum-breadcrumb {
   display: flex;

@@ -381,6 +381,11 @@ export function AuthorNavbar() {
               >
                 Góp ý đã gửi
               </Menu.Item>
+              {isWriter && <>
+                <Menu.Divider />
+                <Menu.Item onClick={() => requestWorkspaceCommands('palette')} leftSection={<span className="material-symbols-outlined" aria-hidden="true">bolt</span>}>Lệnh nhanh</Menu.Item>
+                <Menu.Item onClick={() => requestWorkspaceCommands('help')} leftSection={<span className="material-symbols-outlined" aria-hidden="true">keyboard</span>}>Phím tắt</Menu.Item>
+              </>}
               {phone && <>
                 <Menu.Divider />
                 <Menu.Label>Giao diện</Menu.Label>
@@ -395,10 +400,6 @@ export function AuthorNavbar() {
                     {label}
                   </Menu.Item>
                 ))}
-                {isWriter && <>
-                  <Menu.Item onClick={() => requestWorkspaceCommands('palette')} leftSection={<span className="material-symbols-outlined" aria-hidden="true">bolt</span>}>Lệnh nhanh</Menu.Item>
-                  <Menu.Item onClick={() => requestWorkspaceCommands('help')} leftSection={<span className="material-symbols-outlined" aria-hidden="true">keyboard</span>}>Phím tắt</Menu.Item>
-                </>}
               </>}
               <Menu.Divider />
               <Menu.Item

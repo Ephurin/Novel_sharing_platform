@@ -99,7 +99,8 @@ export async function createNovel(
   const result = await client.query(
     `
       insert into novels (author_id, title, slug, synopsis, cover_image_url, genre_id, author_note, story_format, serial_status)
-      values ($1, $2, $3, $4, $5, $6, $7, $8, coalesce($9::novel_serial_status, 'ONGOING'))
+      select $1, $2, $3::varchar, $4, $5, $6, $7, $8, coalesce($9::novel_serial_status, 'ONGOING')
+      where not public_url_alias_is_reserved('novel', $3)
       on conflict (slug) do nothing
       returning *
     `,
@@ -131,10 +132,10 @@ export async function findNovelById(novelId: string, client?: PoolClient) {
 
 export async function findManagedNovelReference(reference: string, includeDeleted = false) {
   const uuid = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(reference);
-  const key = uuid ? 'novel_id' : 'slug';
+  const match = uuid ? 'novel_id = $1' : 'novel_id = resolve_novel_slug($1)';
   const result = await getPostgresPool().query<{ novelId: string; slug: string; authorId: string; status: string }>(
     `select novel_id as "novelId", slug, author_id as "authorId", status
-       from novels where ${key} = $1 and ($2 or deleted_at is null)`,
+       from novels where ${match} and ($2 or deleted_at is null)`,
     [reference, includeDeleted]
   );
   return result.rows[0] ?? null;

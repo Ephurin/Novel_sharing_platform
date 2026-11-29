@@ -108,6 +108,7 @@ export type TopicListInput = {
 
   q?: string;
   sort: TopicSort;
+  pinnedFirst?: boolean;
   cursor?: string;
   limit: number;
 };

@@ -12,7 +12,7 @@ import { validateTestDatabaseIsolation } from '../../core/database/test-db-guard
 import { register, resendRegistrationEmail } from './auth.service.js';
 
 type RegistrationResponse = {
-  data: { registrationId: string; email: string; expiresAt: string; resendsRemaining: number; resendAfterSeconds: number; resendToken?: string; accessToken?: string; user?: { userId: string; role: string } };
+  data: { registrationId: string; email: string; expiresAt: string; resendsRemaining: number; resendAfterSeconds: number; resendToken?: string; accessToken?: string; user?: { userId: string; role: string; publicKey: string } };
   error: { code: string };
 };
 
@@ -62,7 +62,7 @@ test('password registration offers a browser-bound link and a one-time backup co
     });
     return { response, body: (response.status === 204 ? null : await response.json()) as RegistrationResponse };
   };
-  const details = { username: 'verify_reader', email: 'verify-reader@gmail.com', password: 'StrongPassword123!' };
+  const details = { username: 'flower_seed', email: 'verify-reader@gmail.com', password: 'StrongPassword123!' };
   assert.equal((await post('/register', { ...details, email: 'verify-reader@gmail.com.example.test' })).body.error.code, 'AUTH_EMAIL_DOMAIN');
   assert.equal(inbox.size, 0);
   const awaiting = await post('/register', details);
@@ -95,12 +95,16 @@ test('password registration offers a browser-bound link and a one-time backup co
   assert.deepEqual(responses.map(({ response }) => response.status).sort(), [201, 400]);
   const confirmed = responses.find(({ response }) => response.status === 201)!;
   assert.equal(confirmed.body.data.user?.role, 'READER');
+  assert.equal(confirmed.body.data.user?.publicKey, 'flower-seed');
   assert.ok(confirmed.body.data.accessToken);
   assert.match(confirmed.response.headers.get('set-cookie') ?? '', /HttpOnly/i);
   assert.equal((await post('/login', { identifier: email, password: details.password })).response.status, 200);
   assert.equal((await post('/register', details)).body.error.code, 'USER_005');
 
-  const linkDetails = { ...details, username: 'verify_link', email: 'verify-link@gmail.com' };
+  const confirmedUserId = confirmed.body.data.user?.userId;
+  assert.ok(confirmedUserId);
+  await pool.query('insert into profile_key_aliases(public_key,user_id) values($1,$2)', ['admin-seed-1', confirmedUserId]);
+  const linkDetails = { ...details, username: 'admin__seed_1', email: 'verify-link@gmail.com' };
   const linkPending = await post('/register', linkDetails);
   assert.equal(linkPending.response.status, 202);
   const linkCookie = linkPending.response.headers.get('set-cookie')?.split(';')[0];
@@ -127,6 +131,8 @@ test('password registration offers a browser-bound link and a one-time backup co
   const linked = await post('/register/verify-link', { token }, headers);
   assert.equal(linked.response.status, 201);
   assert.equal(linked.body.data.user?.role, 'READER');
+  assert.match(linked.body.data.user?.publicKey ?? '', /^admin-seed-1-[0-9a-f]{8}$/);
+  assert.equal((await pool.query("select resolve_profile_key('admin-seed-1') as owner")).rows[0]?.owner, confirmedUserId);
   assert.equal((await post('/login', { identifier: linkDetails.email, password: linkDetails.password })).response.status, 200);
   assert.equal((await post('/register/verify-link', { token }, headers)).body.error.code, 'AUTH_EMAIL_LINK');
   assert.equal((await post('/register/verify', { registrationId: linkPending.body.data.registrationId, code: backupCode })).body.error.code, 'AUTH_EMAIL_CODE');

@@ -271,7 +271,7 @@ test(`${scenario} first chapter through the real Gateway`, {
     await h.step('Chapter editor saves an immutable author revision and starts P1', async () => {
       await go(/viết/i);
       await page.getByRole('button', { name: /Tạo bản nháp chương mới/ }).click();
-      const editor = page.locator('textarea.sc-manuscript');
+      const editor = page.locator('[data-studio-rich-editor]');
       const content = scenario === 'S4' ? 'bác sĩ Minh gặp tài xế Minh. Minh mở hồ sơ.' : 'Minh gặp Minh. lan.';
       const saved = page.waitForResponse(res =>
         /\/api\/v1\/chapters\/[^/?]+$/.test(res.url()) && res.request().method() === 'PATCH');
@@ -406,7 +406,7 @@ test(`${scenario} first chapter through the real Gateway`, {
         await page.goto(`${h.origin}/author/ide?novelId=${novelId}&chapterId=${chapter.chapterId}`);
         const save = page.waitForResponse(r => r.url().endsWith(`/chapters/${chapter.chapterId}`) &&
           r.request().method() === 'PATCH');
-        await page.locator('textarea.sc-manuscript').fill(content);
+        await page.locator('[data-studio-rich-editor]').fill(content);
         const response = await save;
         assert.equal(response.status(), 200);
         const { data: saved } = await response.json();

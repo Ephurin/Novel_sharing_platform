@@ -1,6 +1,6 @@
 // Author IDE phone layout (review findings C03 + V2-06).
 // Runs against the local web/dist build (`npm run build` first) with mocked API responses and measures
-// geometry with getBoundingClientRect, elementFromPoint and scrollWidth at 1440x900, 768x1024 and 390x844.
+// geometry with getBoundingClientRect, elementFromPoint and scrollWidth across desktop, tablet and phone.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -9,7 +9,7 @@ import { preview } from 'vite';
 import { chromium, expect } from '@playwright/test';
 import { readerEvidence } from './reader-browser-evidence.mjs';
 
-const VIEWPORTS = { desktop: { width: 1440, height: 900 }, tablet: { width: 768, height: 1024 }, mobile: { width: 390, height: 844 } };
+const VIEWPORTS = { wide: { width: 1920, height: 900 }, desktop: { width: 1440, height: 900 }, tablet: { width: 768, height: 1024 }, mobile: { width: 390, height: 844 } };
 const now = '2026-11-20T10:00:00.000Z';
 const author = { userId: 'u-author', publicKey: 'tac-gia', email: 'author@example.invalid', username: 'tacgia', displayName: 'Tác giả Thử', avatarUrl: null, role: 'AUTHOR', status: 'ACTIVE' };
 const novel = { novelId: 'novel-1', authorId: 'u-author', title: 'Mùa Hạ Không Tên', slug: null, synopsis: 'Một câu chuyện thử nghiệm bố cục.', genres: ['Fantasy'], genre: 'Fantasy', coverImageUrl: null, status: 'DRAFT', serialStatus: 'ONGOING', ageRating: 'EVERYONE', chaptersCount: 2, publishedChaptersCount: 0, createdAt: now, updatedAt: now };
@@ -46,6 +46,8 @@ async function openIde(browser, base, viewport) {
   await page.goto(`${base}/sang-tac/viet?novelId=novel-1&chapterId=chapter-1`);
   const title = page.getByRole('textbox', { name: 'Tiêu đề chương', exact: true });
   await expect(title).toHaveValue(longTitle, { timeout: 20000 });
+  await expect(page.getByRole('textbox', { name: 'Nội dung bản thảo', exact: true })).toBeEditable();
+  await expect(page.getByRole('button', { name: 'Ký hiệu định dạng', exact: true })).toHaveCount(0);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(400);
   return { page, context, errors, title };
@@ -96,8 +98,9 @@ const toolbarRows = controls => {
 
 test('Author IDE phone layout (C03, V2-06)', { timeout: 300000 }, async t => {
   const output = await readerEvidence('ide-mobile-layout-');
-  const server = await preview({ root: fileURLToPath(new URL('../', import.meta.url)), preview: { host: '127.0.0.1', port: 0 } });
-  const base = `http://127.0.0.1:${server.httpServer.address().port}`;
+  const previewUrl = process.env.STORYCRAFT_IDE_PREVIEW_URL;
+  const server = previewUrl ? null : await preview({ root: fileURLToPath(new URL('../', import.meta.url)), preview: { host: '127.0.0.1', port: 0 } });
+  const base = previewUrl || `http://127.0.0.1:${server.httpServer.address().port}`;
   const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome' });
   const shot = (page, name) => page.screenshot({ path: path.join(output, `${name}.png`) });
   try {
@@ -155,7 +158,7 @@ test('Author IDE phone layout (C03, V2-06)', { timeout: 300000 }, async t => {
       } finally { await context.close(); }
     });
 
-    for (const [size, viewport] of [['tablet', VIEWPORTS.tablet], ['desktop', VIEWPORTS.desktop]]) {
+    for (const [size, viewport] of [['tablet', VIEWPORTS.tablet], ['desktop', VIEWPORTS.desktop], ['wide', VIEWPORTS.wide]]) {
       await t.test(`${size} ${viewport.width}x${viewport.height}: layout keeps the full toolbars`, async () => {
         const { page, context, errors, title } = await openIde(browser, base, viewport);
         try {
@@ -167,14 +170,60 @@ test('Author IDE phone layout (C03, V2-06)', { timeout: 300000 }, async t => {
           await expect(page.getByRole('button', { name: 'Căn trái', exact: true })).toBeVisible();
           await expect(page.getByRole('button', { name: 'Giao diện', exact: true })).toBeVisible();
           await expect(page.getByRole('button', { name: 'Chế độ tập trung', exact: true })).toBeVisible();
+          if (size !== 'tablet') {
+            const count = page.locator('.sc-studio-word-count');
+            await expect(count).toBeVisible();
+            await expect(count).toHaveAttribute('title', '90 từ');
+            await expect(count).not.toContainText('phút');
+            const endGap = await page.locator('.sc-studio-toolbar').evaluate(toolbar => {
+              const cluster = toolbar.querySelector('.sc-studio-tool-cluster');
+              return toolbar.getBoundingClientRect().right - cluster.getBoundingClientRect().right - parseFloat(getComputedStyle(toolbar).paddingRight);
+            });
+            assert.ok(Math.abs(endGap) <= 2, `toolbar cluster is ${endGap}px away from the right padding`);
+          }
           await noPageOverflow(page, size);
           assert.deepEqual(errors, [], `${size}: page errors`);
         } finally { await context.close(); }
       });
     }
+
+    await t.test('author navigation keeps keyboard access with the two buttons removed', async () => {
+      const { page, context } = await openIde(browser, base, VIEWPORTS.desktop);
+      try {
+        await page.goto(`${base}/sang-tac`);
+        await expect(page.getByTestId('shell-avatar-btn')).toBeVisible();
+        for (const name of ['Lệnh nhanh', 'Phím tắt']) await expect(page.getByRole('button', { name, exact: true })).toHaveCount(0);
+        await page.keyboard.press('Control+k');
+        await expect(page.getByRole('dialog', { name: 'Lệnh nhanh', exact: true })).toBeVisible();
+        await page.keyboard.press('Escape');
+        await expect(page.getByRole('dialog', { name: 'Lệnh nhanh', exact: true })).toBeHidden();
+        await page.keyboard.press('?');
+        await expect(page.getByRole('dialog', { name: 'Phím tắt', exact: true })).toBeVisible();
+        await page.keyboard.press('Escape');
+        await expect(page.getByRole('dialog', { name: 'Phím tắt', exact: true })).toBeHidden();
+      } finally { await context.close(); }
+    });
+
+    await t.test('authors can open and close workspace commands from the account menu on touch screens', async () => {
+      const { page, context } = await openIde(browser, base, VIEWPORTS.mobile);
+      try {
+        await page.goto(`${base}/sang-tac`);
+        const avatar = page.getByTestId('shell-avatar-btn');
+        for (const name of ['Lệnh nhanh', 'Phím tắt']) {
+          await expect(page.getByRole('button', { name, exact: true })).toHaveCount(0);
+          await avatar.tap();
+          await page.getByRole('menuitem', { name, exact: true }).tap();
+          const dialog = page.getByRole('dialog', { name, exact: true });
+          await expect(dialog).toBeVisible();
+          await dialog.getByRole('button', { name: 'Đóng hộp thoại', exact: true }).tap();
+          await expect(dialog).toBeHidden();
+          await expect(avatar).toBeFocused();
+        }
+      } finally { await context.close(); }
+    });
   } finally {
     await browser.close();
-    await server.close();
+    await server?.close();
     console.log(`IDE mobile layout screenshots: ${output}`);
   }
 });

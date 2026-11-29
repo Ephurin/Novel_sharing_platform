@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { preview } from 'vite';
 import { chromium, expect } from '@playwright/test';
 import { mockReadingLocators } from './helpers/reader-locators.mjs';
-import { facetCheckbox, facetTrigger, filterBar, statusRadio } from './helpers/reader-filters.mjs';
+import { catalogFilterCheckbox, openCatalogFilters } from './helpers/reader-filters.mjs';
 
 test('catalog paginates real totals, remembers filters and exposes quick previews for guests and readers', { timeout: 150000 }, async () => {
   const output = await readerEvidence('storycraft-catalog-pagination-');
@@ -60,10 +60,10 @@ test('catalog paginates real totals, remembers filters and exposes quick preview
         await expect(page).toHaveURL(/page=3/);
         await page.locator('#reader-sort').selectOption('title:asc');
         await expect.poll(() => searches.at(-1)?.get('page')).toBe('1');
-        await (await facetCheckbox(page, 'Thể loại', 'Fantasy')).check();
-        await (await facetCheckbox(page, 'Thể loại', 'Cultivation')).check();
-        await (await facetCheckbox(page, 'Thẻ', 'Magic')).check();
-        await (await facetCheckbox(page, 'Thẻ', 'Adventure')).check();
+        await (await catalogFilterCheckbox(page, 'Fantasy')).check();
+        await (await catalogFilterCheckbox(page, 'Cultivation')).check();
+        await (await catalogFilterCheckbox(page, 'Magic')).check();
+        await (await catalogFilterCheckbox(page, 'Adventure')).check();
         await expect(page.locator('.sc-catalog-title-count')).toHaveText('(8)');
         await expect(page.locator('.sc-catalog-story')).toHaveCount(8);
         assert.deepEqual(searches.at(-1).getAll('genres'), ['Fantasy', 'Cultivation']);
@@ -71,11 +71,12 @@ test('catalog paginates real totals, remembers filters and exposes quick preview
         await page.reload();
         await expect(page.locator('.sc-catalog-story')).toHaveCount(8);
         await expect(page.locator('#reader-sort')).toHaveValue('title:asc');
-        await expect((await facetCheckbox(page, 'Thể loại', 'Fantasy'))).toBeChecked();
-        await expect((await facetCheckbox(page, 'Thể loại', 'Cultivation'))).toBeChecked();
-        await expect((await facetCheckbox(page, 'Thẻ', 'Magic'))).toBeChecked();
-        await expect((await facetCheckbox(page, 'Thẻ', 'Adventure'))).toBeChecked();
-        await filterBar(page).getByRole('button', { name: /Đặt lại bộ lọc/ }).click();
+        await expect((await catalogFilterCheckbox(page, 'Fantasy'))).toBeChecked();
+        await expect((await catalogFilterCheckbox(page, 'Cultivation'))).toBeChecked();
+        await expect((await catalogFilterCheckbox(page, 'Magic'))).toBeChecked();
+        await expect((await catalogFilterCheckbox(page, 'Adventure'))).toBeChecked();
+        await (await openCatalogFilters(page)).getByRole('button', { name: /Đặt lại bộ lọc/ }).click();
+        if (width <= 820) await page.keyboard.press('Escape');
         await expect(page.locator('.sc-catalog-story')).toHaveCount(20);
         await expect(page.locator('.sc-catalog-title-count')).toHaveText('(47)');
         await page.goto(`${base}${catalog}?q=none`);

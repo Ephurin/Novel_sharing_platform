@@ -46,6 +46,7 @@ export const listTopicsSchema = z.object({
 
     q: z.string().trim().min(1).max(120).optional(),
     sort: topicSortSchema,
+    pinnedFirst: z.enum(['true', 'false']).transform(value => value === 'true').optional(),
     cursor: cursorSchema.optional(),
     limit: limitSchema
   })

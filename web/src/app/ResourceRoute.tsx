@@ -147,14 +147,18 @@ export function ResourceRoute({ kind, legacy = false, legacyId, suffix = '', pri
     queryKey: queryKey(kind, parts, legacy),
     queryFn: async ({ signal }) => {
       const resource = await locateResource(kind, parts, legacy, signal);
-      if (legacy) queryClient.setQueryData(queryKey(kind, resource.canonicalParams, false), resource);
+      if (legacy || parts.some((part, index) => part !== resource.canonicalParams[index])) {
+        queryClient.setQueryData(queryKey(kind, resource.canonicalParams, false), resource);
+      }
       return resource;
     },
     staleTime: 30_000,
     retry: false
   });
 
-  const canonical = !legacy && !privatePage && query.data ? query.data.path + suffix : undefined;
+  const resource = query.data;
+  const redirect = resource && (legacy || parts.some((part, index) => part !== resource.canonicalParams[index]));
+  const canonical = resource && !redirect && !privatePage ? resource.path + suffix : undefined;
   useEffect(() => {
     if (!canonical) return;
     const link = document.createElement('link');
@@ -169,6 +173,6 @@ export function ResourceRoute({ kind, legacy = false, legacyId, suffix = '', pri
     if ((kind === 'novel' || kind === 'chapter') && isReaderNotFound(query.error)) return <ReaderNotFound kind={kind} />;
     return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
   }
-  if (legacy) return <UrlRedirect pathname={query.data.path + suffix} />;
+  if (redirect) return <UrlRedirect pathname={query.data.path + suffix} />;
   return <ResourceContext.Provider value={query.data}>{children}</ResourceContext.Provider>;
 }

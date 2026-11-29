@@ -266,7 +266,7 @@ async function seedStory(story: StorySeed, authorId: string) {
     await client.query('begin');
 
     const genreId = await upsertGenre(story.genre);
-    const existingSlug = await client.query('select 1 from novels where slug = $1 and novel_id <> $2', [story.slug, story.novelId]);
+    const existingSlug = await client.query('select 1 where resolve_novel_slug($1) <> $2::uuid', [story.slug, story.novelId]);
     if (existingSlug.rowCount) throw new Error(`Fixture URL ${story.slug} belongs to a different novel`);
     const novelResult = await client.query(
       `
@@ -274,7 +274,8 @@ async function seedStory(story: StorySeed, authorId: string) {
           novel_id, author_id, title, slug, synopsis, genre_id, serial_status, status,
           age_rating, chapters_count, published_at, updated_at
         )
-        values ($1, $2, $3, $4, $5, $6, 'ONGOING', 'PUBLISHED', 'TEEN', 0, now(), now())
+        values ($1, $2, $3, coalesce((select slug from novels where novel_id = $1), $4),
+          $5, $6, 'ONGOING', 'PUBLISHED', 'TEEN', 0, now(), now())
         on conflict (novel_id) do update
         set author_id = excluded.author_id,
             title = excluded.title,

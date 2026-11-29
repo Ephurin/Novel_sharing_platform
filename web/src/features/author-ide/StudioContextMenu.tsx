@@ -12,11 +12,13 @@ export function StudioContextMenu({ children, editor, disabled, apply, onError, 
   const captured = useRef({ text: '', start: 0, end: 0 }), acted = useRef(false);
   const noteFocus = useRef(false), [hasSelection, setHasSelection] = useState(false);
   const alive = useRef(true);
+  const editLocked = useRef(disabled);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  useEffect(() => { editLocked.current = disabled; }, [disabled]);
   const capture = () => { const el = editor.current; if (el) { captured.current = { text: el.value, start: el.selectionStart, end: el.selectionEnd }; setHasSelection(el.selectionEnd > el.selectionStart); } acted.current = false; noteFocus.current = false; };
   const replace = (value: string) => {
     const { text, start, end } = captured.current;
-    if (!alive.current || disabled || !editor.current || editor.current.readOnly) return;
+    if (!alive.current || editLocked.current || !editor.current) return;
     if (editor.current.value !== text) { onError('Bản thảo đã thay đổi. Hãy chọn lại đoạn cần sửa.'); return; }
     if (!value && editor.current.hidden) { const next = transformStudioRange(text, start, end, 'delete'); apply(next.text, next.start, next.end); }
     else apply(text.slice(0, start) + value + text.slice(end), start + value.length, start + value.length);
@@ -43,7 +45,7 @@ export function StudioContextMenu({ children, editor, disabled, apply, onError, 
       {onLookup && item('Tra cứu trong cẩm nang', '', () => { const {text,start,end} = captured.current; noteFocus.current = true; onLookup(selectedStudioText(text, start, end)); }, !hasSelection)}
       {onAi && item('Hỏi AI về vùng chọn', '', () => { const el = editor.current; if (!el) return; el.setSelectionRange(captured.current.start, captured.current.end); noteFocus.current = true; onAi(); }, disabled || !hasSelection)}
       <ContextMenu.Separator className="sc-animated-menu-divider" />
-      {item('Xóa định dạng vùng chọn', 'Ctrl+\\', () => { const {text,start,end} = captured.current; if (!editor.current || editor.current.value !== text || editor.current.readOnly) return; const next = transformStudioRange(text, start, end, 'clear'); apply(next.text, next.start, next.end); }, disabled || !hasSelection)}
+      {item('Xóa định dạng vùng chọn', 'Ctrl+\\', () => { const {text,start,end} = captured.current; if (disabled || !editor.current || editor.current.value !== text) return; const next = transformStudioRange(text, start, end, 'clear'); apply(next.text, next.start, next.end); }, disabled || !hasSelection)}
       {item('Chọn tất cả bản thảo', 'Ctrl+A', () => { const el = editor.current; if (el) revealStudioSelection(el, 0, el.value.length); })}
     </ContextMenu.Content></ContextMenu.Portal>
   </ContextMenu.Root>;

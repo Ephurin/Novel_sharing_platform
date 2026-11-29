@@ -133,7 +133,7 @@ async function chapter(h, api, author, id, number, content) {
   await h.page.addInitScript(token => localStorage.setItem('ephurin_access_token', token), author.token);
   await h.page.goto(`${h.origin}/author/ide?novelId=${id}&chapterId=${draft.chapterId}`);
   const saved = h.page.waitForResponse(r => r.url().endsWith(`/chapters/${draft.chapterId}`) && r.request().method() === 'PATCH');
-  await h.page.locator('textarea.sc-manuscript').fill(content);
+  await h.page.locator('[data-studio-rich-editor]').fill(content);
   const response = await saved;
   assert.equal(response.status(), 200);
   const { data } = await response.json();

@@ -1,22 +1,26 @@
 import { catalogHref, chapterHref, novelHref } from '../../shared/routes';
-import { formatDateTime, formatNumber } from '../../shared/lib/format-vi';
+import { formatDateTime } from '../../shared/lib/format-vi';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthorNavbar } from '../../shared/components/AuthorTheme';
 import { useAuthStore } from '../auth/useAuthStore';
+import { chapterTitleWithoutNumber } from '../novels/chapter-title';
 import { getRandomPublishedNovel, listLatestPublishedChapters, searchPublishedNovelPage, type LatestPublishedChapter, type ReaderNovel } from './reader-api';
 import { useListScroll, useUrlFilters } from '../../shared/components/WorkspacePreferences';
 import { ContinueReading } from './HomePersonalization';
 import { HomeNovelCover } from './HomeNovelCover';
 import { NovelQuickPreview } from './HomeEnhancements';
 import { HomeSidebar } from './HomeSidebar';
+import { HomeFeaturedDiscussions } from './HomeFeaturedDiscussions';
 import { HomeLowerSections } from './HomeLowerSections';
 import { FeaturedSelectionsShelf } from './FeaturedSelectionsShelf';
 import booksTeaArt from '../../assets/home-books-tea.png';
 import './reader-home.css';
 
 type FeatureTabKey = 'hot' | 'liked' | 'new';
+
+const HOME_CHAPTER_LIMIT = 5;
 
 const FEATURE_TABS: Array<{ key: FeatureTabKey; label: string }> = [
   { key: 'hot', label: 'Đang hot' },
@@ -45,7 +49,6 @@ export function ReaderHomePage() {
   const legacyCatalog = user && user.role !== 'ADMIN' ? '/reader' : '/public';
   const catalogPath = catalogHref(legacyCatalog);
   const [pickingRandom, setPickingRandom] = useState(false);
-  const [chaptersExpanded, setChaptersExpanded] = useState(false);
 
   const homeFilters = useUrlFilters(
     { tab: 'hot' as FeatureTabKey },
@@ -158,21 +161,15 @@ export function ReaderHomePage() {
     return fallback;
   }, [latestChaptersQuery.data, latestNovels]);
 
-  // UI-18: one row per novel; a burst of chapters reads "N chương mới" instead of repeating the novel.
-  const groupedChapterEntries = useMemo(() => {
-    const groups = new Map<string, LatestPublishedChapter & { newCount: number }>();
-    for (const entry of latestChapterEntries) {
-      const existing = groups.get(entry.novelId);
-      if (existing) existing.newCount += 1;
-      else groups.set(entry.novelId, { ...entry, newCount: 1 });
-    }
-    return [...groups.values()];
-  }, [latestChapterEntries]);
-
+  // The feed is ordered by publication time. Keep its first chapter for each novel.
   const chapterUpdateItems = useMemo(() => {
-    const limit = chaptersExpanded ? 12 : 8;
-    return groupedChapterEntries.slice(0, limit);
-  }, [groupedChapterEntries, chaptersExpanded]);
+    const chapters = new Map<string, LatestPublishedChapter>();
+    for (const entry of latestChapterEntries) {
+      if (!chapters.has(entry.novelId)) chapters.set(entry.novelId, entry);
+      if (chapters.size === HOME_CHAPTER_LIMIT) break;
+    }
+    return [...chapters.values()];
+  }, [latestChapterEntries]);
 
   const chapterUpdatesLoading = latestChaptersQuery.isPending && latestQuery.isPending;
   const chapterUpdatesError = latestChaptersQuery.isError && latestQuery.isError && latestChapterEntries.length === 0;
@@ -283,87 +280,78 @@ export function ReaderHomePage() {
             {/* 2. Đọc tiếp (chỉ hiện với người đã đăng nhập) */}
             <ContinueReading catalogNovelsMap={catalogNovelsMap} catalogPath={catalogPath} />
 
-            {/* 3. Chương mới cập nhật (full width cột chính, lấy trực tiếp theo thứ tự published_at của chương) */}
-            <section className="sc-home-panel sc-home-section" aria-label="Chương mới cập nhật">
-              <div className="sc-home-sec-head">
-                <div className="sc-home-sec-left">
-                  <span className="material-symbols-outlined sc-home-sec-icon" aria-hidden="true">schedule</span>
-                  <h2>Chương mới cập nhật</h2>
-                </div>
-                {groupedChapterEntries.length > 8 ? (
-                  <button
-                    type="button"
-                    className="sc-home-sec-link"
-                    onClick={() => setChaptersExpanded(prev => !prev)}
-                  >
-                    {chaptersExpanded ? 'Thu gọn ↑' : 'Xem thêm →'}
-                  </button>
-                ) : (
+            <div className="sc-home-paired">
+              <section className="sc-home-panel sc-home-section" aria-label="Chương mới nhất">
+                <div className="sc-home-sec-head">
+                  <div className="sc-home-sec-left">
+                    <span className="material-symbols-outlined sc-home-sec-icon" aria-hidden="true">schedule</span>
+                    <h2>Chương mới nhất</h2>
+                  </div>
                   <Link className="sc-home-sec-link" to={`${catalogPath}?sort=updatedAt:desc`}>Xem thêm →</Link>
-                )}
-              </div>
+                </div>
 
-              {chapterUpdatesLoading ? (
-                <div className="sc-home-chapter-list" aria-busy="true">
-                  {Array.from({ length: 6 }, (_, idx) => (
-                    <div key={idx} className="sc-home-chapter-row is-skeleton" aria-hidden="true">
-                      <span className="sc-skeleton-block sc-home-chapter-thumb" />
-                      <span className="sc-skeleton-block" style={{ width: '74%', height: 13 }} />
-                      <span className="sc-skeleton-block sc-home-chapter-sub" style={{ width: '62%', height: 12 }} />
-                      <span className="sc-skeleton-block" style={{ width: 64, height: 22, borderRadius: 999 }} />
-                      <span className="sc-skeleton-block" style={{ width: 52, height: 11 }} />
-                    </div>
-                  ))}
-                </div>
-              ) : chapterUpdatesError ? (
-                <div className="sc-home-inline-notice" role="alert">
-                  <span>Chưa tải được danh sách chương mới.</span>
-                  <button type="button" onClick={() => { void latestChaptersQuery.refetch(); void latestQuery.refetch(); }}>Thử lại</button>
-                </div>
-              ) : chapterUpdateItems.length === 0 ? (
-                <div className="sc-home-empty-block">
-                  <p>Chưa có chương mới nào được xuất bản.</p>
-                </div>
-              ) : (
-                <div className="sc-home-chapter-list">
-                  {chapterUpdateItems.map(item => {
-                    const target = chapterHref(item, legacyCatalog);
-                    const badgeLabel = `Chương ${item.chapterNumber}`;
-                    const countLabel = item.newCount > 1 ? `${formatNumber(item.newCount)} chương mới` : badgeLabel;
-                    const cleanChapterTitle = item.title?.trim() ?? '';
-                    const coverNovel = {
-                      novelId: item.novelId,
-                      title: item.novelTitle,
-                      coverImageUrl: item.coverImageUrl,
-                      genre: item.genre,
-                      genres: item.genres,
-                    };
-                    return (
-                      <Link
-                        key={item.chapterId}
-                        className="sc-home-chapter-row"
-                        to={target}
-                        title={cleanChapterTitle ? `${item.novelTitle} — ${cleanChapterTitle}` : item.novelTitle}
-                      >
-                        <span className="sc-home-chapter-thumb">
-                          <HomeNovelCover novel={coverNovel} size="thumb" />
-                        </span>
-                        <strong className="sc-home-chapter-title">{item.novelTitle}</strong>
-                        <span className="sc-home-chapter-sub">{cleanChapterTitle || badgeLabel}</span>
-                        <span className="sc-home-chapter-badge">{countLabel}</span>
-                        <time
-                          className="sc-home-chapter-time"
-                          dateTime={item.publishedAt ?? undefined}
-                          title={item.publishedAt ? formatDateTime(item.publishedAt) : undefined}
+                {chapterUpdatesLoading ? (
+                  <div className="sc-home-chapter-list" aria-busy="true">
+                    {Array.from({ length: HOME_CHAPTER_LIMIT }, (_, idx) => (
+                      <div key={idx} className="sc-home-chapter-row is-skeleton" aria-hidden="true">
+                        <span className="sc-skeleton-block sc-home-chapter-thumb" />
+                        <span className="sc-skeleton-block sc-home-chapter-title" style={{ width: '74%', height: 13 }} />
+                        <span className="sc-skeleton-block sc-home-chapter-sub" style={{ width: '62%', height: 12 }} />
+                        <span className="sc-skeleton-block sc-home-chapter-badge-skeleton" style={{ width: 64, height: 22, borderRadius: 999 }} />
+                        <span className="sc-skeleton-block sc-home-chapter-time-skeleton" style={{ width: 52, height: 11 }} />
+                      </div>
+                    ))}
+                  </div>
+                ) : chapterUpdatesError ? (
+                  <div className="sc-home-inline-notice" role="alert">
+                    <span>Chưa tải được danh sách chương mới.</span>
+                    <button type="button" onClick={() => { void latestChaptersQuery.refetch(); void latestQuery.refetch(); }}>Thử lại</button>
+                  </div>
+                ) : chapterUpdateItems.length === 0 ? (
+                  <div className="sc-home-empty-block">
+                    <p>Chưa có chương mới nào được xuất bản.</p>
+                  </div>
+                ) : (
+                  <div className="sc-home-chapter-list">
+                    {chapterUpdateItems.map(item => {
+                      const target = chapterHref(item, legacyCatalog);
+                      const badgeLabel = `Chương ${item.chapterNumber}`;
+                      const cleanChapterTitle = chapterTitleWithoutNumber(item.title);
+                      const coverNovel = {
+                        novelId: item.novelId,
+                        title: item.novelTitle,
+                        coverImageUrl: item.coverImageUrl,
+                        genre: item.genre,
+                        genres: item.genres,
+                      };
+                      return (
+                        <Link
+                          key={item.chapterId}
+                          className="sc-home-chapter-row"
+                          to={target}
+                          title={cleanChapterTitle ? `${item.novelTitle} — ${cleanChapterTitle}` : item.novelTitle}
                         >
-                          {formatDateTime(item.publishedAt, 'relative')}
-                        </time>
-                      </Link>
-                    );
-                  })}
-                </div>
-              )}
-            </section>
+                          <span className="sc-home-chapter-thumb">
+                            <HomeNovelCover novel={coverNovel} size="thumb" />
+                          </span>
+                          <strong className="sc-home-chapter-title">{item.novelTitle}</strong>
+                          <span className="sc-home-chapter-sub">{cleanChapterTitle}</span>
+                          <span className="sc-home-chapter-badge">{badgeLabel}</span>
+                          <time
+                            className="sc-home-chapter-time"
+                            dateTime={item.publishedAt ?? undefined}
+                            title={item.publishedAt ? formatDateTime(item.publishedAt) : undefined}
+                          >
+                            {formatDateTime(item.publishedAt, 'relative')}
+                          </time>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+              <HomeFeaturedDiscussions />
+            </div>
 
             {/* 4. Truyện nổi bật dạng lưới bìa có tab */}
             <section className="sc-home-panel sc-home-section" id="featured-novels" aria-label="Truyện nổi bật">

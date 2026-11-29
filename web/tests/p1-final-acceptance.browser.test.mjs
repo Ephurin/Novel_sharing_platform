@@ -32,7 +32,7 @@ test('Real production Author IDE: mandatory S09–S11 and cross-feature acceptan
       await assertActualMaterialGlyph(h);
       await until(async () => await f.editor().inputValue() === 'bản thảo ban đầu.', 'Initial draft did not finish loading');
       const before = await f.chapterState(x.first), start = h.requests.length;
-      await f.editor().focus(); await f.editor().press('ControlOrMeta+A'); await f.editor().press('A'); await f.editor().press('ControlOrMeta+Z');
+      await f.richEditor().focus(); await f.richEditor().press('ControlOrMeta+A'); await f.richEditor().press('A'); await f.richEditor().press('ControlOrMeta+Z');
       assert.equal(await f.editor().inputValue(), before.draft.content);
       await page.waitForTimeout(1500);
       assert.equal(h.requests.slice(start).filter(r => r.method === 'PATCH' && r.path.endsWith('/chapters/' + x.first)).length, 0);
@@ -50,9 +50,9 @@ test('Real production Author IDE: mandatory S09–S11 and cross-feature acceptan
         assert.equal(response.status(), 200); arrived(); await held; await route.fulfill({ response });
       });
       try {
-        await f.editor().fill('bản nháp nối tiếp a.'); await committed;
+        await f.richEditor().fill('bản nháp nối tiếp a.'); await committed;
         const mid = await f.changed(x.first, 'bản nháp nối tiếp a.', before);
-        await f.editor().fill('bản nháp nối tiếp b.'); await page.waitForTimeout(1500);
+        await f.richEditor().fill('bản nháp nối tiếp b.'); await page.waitForTimeout(1500);
         assert.equal((await f.chapterState(x.first)).draft.content, 'bản nháp nối tiếp a.');
         const response = f.patchResponse(x.first); release(); assert.equal((await response).status(), 200);
         await f.changed(x.first, 'bản nháp nối tiếp b.', mid);
@@ -64,19 +64,19 @@ test('Real production Author IDE: mandatory S09–S11 and cross-feature acceptan
       await h.api('PATCH', `/chapters/${x.first}`, { content: 'bản máy chủ từ phiên thứ hai.', expectedVersion: before.draft.version, autosave: true }, x.a.token);
       const server = await f.changed(x.first, 'bản máy chủ từ phiên thứ hai.', before);
       const stale = f.patchResponse(x.first);
-      await f.editor().fill('bản đang viết cần giữ lại.'); assert.equal((await stale).status(), 409);
+      await f.richEditor().fill('bản đang viết cần giữ lại.'); assert.equal((await stale).status(), 409);
       await page.getByText('Có thay đổi từ phiên khác.', { exact: false }).waitFor();
       assert.equal(await f.editor().inputValue(), 'bản đang viết cần giữ lại.'); assert.deepEqual(await f.chapterState(x.first), server);
       await h.snapshot('G2-409-server-and-local-buffer', x.owned); await h.shot('s09-409-recovery');
       await page.getByRole('button', { name: 'Tải bản máy chủ', exact: true }).click();
       await page.getByRole('button', { name: 'Xác nhận tải bản máy chủ', exact: true }).click();
       await until(async () => await f.editor().inputValue() === 'bản máy chủ từ phiên thứ hai.', 'Server draft did not reload after conflict recovery');
-      const saved = f.patchResponse(x.first); await f.editor().fill('bản được lưu sau phục hồi.'); assert.equal((await saved).status(), 200);
+      const saved = f.patchResponse(x.first); await f.richEditor().fill('bản được lưu sau phục hồi.'); assert.equal((await saved).status(), 200);
       await f.changed(x.first, 'bản được lưu sau phục hồi.', server);
     });
     await h.step('G2: switch chapter while dirty, flush only the old chapter', async () => {
       const before = await f.chapterState(x.first), other = await f.chapterState(x.second);
-      await f.editor().fill('bản cần lưu khi đổi chương.');
+      await f.richEditor().fill('bản cần lưu khi đổi chương.');
       await page.getByRole('button', { name: /Chapter Beta/ }).click();
       await page.getByRole('button', { name: 'Lưu và rời trang', exact: true }).click();
       await page.waitForURL(new RegExp('chapterId=' + x.second));
@@ -86,7 +86,7 @@ test('Real production Author IDE: mandatory S09–S11 and cross-feature acceptan
     });
     await h.step('G2: novel navigation before debounce cannot write the next context', async () => {
       const before = await f.chapterState(x.second);
-      await f.editor().fill('nội dung chưa lưu thuộc chương beta.'); f.leave(); await page.goto(f.ide(x.novelOther));
+      await f.richEditor().fill('nội dung chưa lưu thuộc chương beta.'); f.leave(); await page.goto(f.ide(x.novelOther));
       await until(async () => await f.editor().inputValue() === 'bản thảo tác phẩm khác.', 'Novel switch copied old draft');
       await page.waitForTimeout(1500); assert.deepEqual(await f.chapterState(x.second), before);
       await h.snapshot('G2-pending-novel-navigation', x.owned);
@@ -95,7 +95,7 @@ test('Real production Author IDE: mandatory S09–S11 and cross-feature acceptan
       await page.goto(f.ide(x.novelA, x.first));
       await until(async () => await f.editor().inputValue() === 'bản cần lưu khi đổi chương.', 'Owned chapter did not finish reloading');
       const before = await f.chapterState(x.first);
-      await f.editor().fill('riêng tư chưa gửi của tác giả a.'); f.leave(); await f.login(x.b);
+      await f.richEditor().fill('riêng tư chưa gửi của tác giả a.'); f.leave(); await f.login(x.b);
       await page.goto(h.origin + '/author/ide');
       await until(async () => await f.editor().inputValue() === 'bản thảo tác giả khác.', 'Account B restored account A context');
       assert.ok(!(await page.textContent('body')).includes('P1 primary manuscript'));

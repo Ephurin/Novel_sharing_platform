@@ -140,7 +140,8 @@ test('author/admin motion preserves filters, actions, values and reader role exc
         await expect(page.getByRole('option',{name:'Viết tiếp · Tác phẩm 2',exact:true})).toBeVisible();
         await expect(page.getByRole('option',{name:'Cẩm nang · Tác phẩm 2',exact:true})).toBeVisible();
         await page.keyboard.press('Escape');
-        await page.getByRole('button',{name:'Phím tắt',exact:true}).click();await expect(page.getByRole('dialog',{name:'Phím tắt'})).toBeVisible();await page.keyboard.press('Escape');
+        await expect(page.getByRole('button',{name:'Phím tắt',exact:true})).toHaveCount(0);
+        await expect(page.getByRole('button',{name:'Lệnh nhanh',exact:true})).toHaveCount(0);
         const png=await page.evaluate(()=>{const canvas=document.createElement('canvas');canvas.width=300;canvas.height=150;const c=canvas.getContext('2d');c.fillStyle='#ff0000';c.fillRect(0,0,100,150);c.fillStyle='#00ff00';c.fillRect(100,0,100,150);c.fillStyle='#0000ff';c.fillRect(200,0,100,150);return canvas.toDataURL('image/png').split(',')[1];});
         await page.getByRole('button',{name:/Tạo tác phẩm mới/}).click();
         await page.locator('input[type="file"]').setInputFiles({name:'cover.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { chromium } from '@playwright/test';
 
-for (const mode of ['source', 'visual']) test('Writing studio preserves insertion selection across assistant focus and async preparation: ' + mode, { timeout: 90000 }, async () => {
+for (const mode of ['source', 'visual']) test('Writing studio preserves insertion selection across assistant focus and async preparation: ' + 'legacy preference ' + mode, { timeout: 90000 }, async () => {
   const bundle = await build({
     entryPoints: [fileURLToPath(new URL('fixtures/author-ide-fixture.tsx', import.meta.url))],
     bundle: true, write: false, outfile: 'app.js', format: 'iife', jsx: 'automatic',
@@ -58,24 +58,24 @@ for (const mode of ['source', 'visual']) test('Writing studio preserves insertio
     });
     await page.goto('http://127.0.0.1:' + server.address().port);
     const editor = page.locator('textarea.sc-manuscript');
-    const surface = mode === 'visual' ? page.locator('[data-studio-rich-editor]') : editor;
+    const surface = page.locator('[data-studio-rich-editor]');
     await page.waitForFunction(expected => document.querySelector('textarea.sc-manuscript')?.value === expected, initial);
     await page.getByRole('button', { name: /Trợ lý viết/ }).click();
     for (const [start, end] of [[initial.indexOf('Đoạn'), initial.indexOf('Đoạn')], [0, 0], [3, 9]]) {
       const before = content;
       await surface.focus();
-      await editor.evaluate((el, range) => { if(el.hidden)el.dispatchEvent(new CustomEvent('studio-select-source',{detail:{start:range[0],end:range[1]},cancelable:true}));else el.setSelectionRange(...range); el.dispatchEvent(new Event('select', { bubbles: true })); }, [start, end]);
+      await editor.evaluate((el, range) => { el.dispatchEvent(new CustomEvent('studio-select-source',{detail:{start:range[0],end:range[1]},cancelable:true}));}, [start, end]);
       const focusStyle = await surface.evaluate(el => ({ outline: getComputedStyle(el).outlineStyle, shadow: getComputedStyle(el).boxShadow }));
       assert.deepEqual(focusStyle, { outline: 'none', shadow: 'none' });
       await page.getByRole('button', { name: 'Viết tiếp', exact: true }).click();
       // Move the DOM selection while async preparation is pending: request must use the captured position.
-      await editor.evaluate(el => {if(el.hidden)el.dispatchEvent(new CustomEvent('studio-select-source',{detail:{start:el.value.length,end:el.value.length},cancelable:true}));else el.setSelectionRange(el.value.length, el.value.length);});
+      await editor.evaluate(el => {el.dispatchEvent(new CustomEvent('studio-select-source',{detail:{start:el.value.length,end:el.value.length},cancelable:true}));});
       await page.getByRole('button', { name: 'Chấp nhận bản thảo', exact: true }).waitFor();
       assert.deepEqual(selection, { start: Array.from(before.slice(0, start)).length, end: Array.from(before.slice(0, end)).length, cursor: Array.from(before.slice(0, end)).length });
       await page.getByRole('button', { name: 'Chấp nhận bản thảo', exact: true }).click();
       await page.waitForFunction(expected => {
         const el = document.querySelector('textarea.sc-manuscript');
-        return el.value === expected.content && el.selectionStart === expected.caret && (el.hidden ? document.activeElement?.matches('[data-studio-rich-editor]') : document.activeElement === el) && !el.readOnly;
+        return el.value === expected.content && el.selectionStart === expected.caret && document.activeElement?.matches('[data-studio-rich-editor][contenteditable="true"]');
       }, { content: before.slice(0, end) + replacement + before.slice(end), caret: end + replacement.length });
       assert.equal(await editor.inputValue(), before.slice(0, end) + replacement + before.slice(end));
     }

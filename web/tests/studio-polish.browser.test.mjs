@@ -19,7 +19,7 @@ test('Studio tooltips, numeric typography, symbols, context scope and always-ava
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome', headless: true });
   try {
-    for (const profile of [{ width: 1440, dark: false, mode: 'visual' }, { width: 1280, dark: true, mode: 'source' }, { width: 390, dark: true, mode: 'visual' }]) {
+    for (const profile of [{ width: 1440, dark: false }, { width: 1280, dark: true }, { width: 390, dark: true }]) {
       const context = await browser.newContext({ viewport: { width: profile.width, height: 1000 }, reducedMotion: profile.dark ? 'reduce' : 'no-preference' });
       const page = await context.newPage(), errors = [];
       page.on('pageerror', error => errors.push(error.message));
@@ -27,7 +27,7 @@ test('Studio tooltips, numeric typography, symbols, context scope and always-ava
       const nameEnd = 'Anh Hùng Goblin'.length;
       let saved = initial, version = 1;
       const chapter = () => ({ chapterId: 'chapter-1', novelId: 'novel-1', title: 'Chương thử', chapterNumber: 1, status: 'DRAFT', content: saved, isVip: false, priceCoins: 0, draftVersion: version, draft: { content: saved, title: 'Chương thử', version } });
-      await page.addInitScript(mode => { window.testConfig = { accounts: [{ token: 'fixture', userId: 'author-1', novelId: 'novel-1', chapterIds: ['chapter-1'] }] }; localStorage.setItem('storycraft-studio-editor-mode', mode); }, profile.mode);
+      await page.addInitScript(() => { window.testConfig = { accounts: [{ token: 'fixture', userId: 'author-1', novelId: 'novel-1', chapterIds: ['chapter-1'] }] }; });
       await page.route('**/api/v1/**', async route => {
         const url = new URL(route.request().url()); let data = [];
         if (url.pathname.endsWith('/novels/me')) data = [{ novelId: 'novel-1', title: 'Truyện thử' }];
@@ -36,11 +36,11 @@ test('Studio tooltips, numeric typography, symbols, context scope and always-ava
         else if (url.pathname.endsWith('/chapters/chapter-1')) { if (route.request().method() === 'PATCH') { const body = route.request().postDataJSON(); assert.equal(body.expectedVersion, version); saved = body.content; version++; } data = chapter(); }
         await route.fulfill({ json: { data, meta: { totalPages: 1 } } });
       });
-      const name = `${profile.width}-${profile.mode}`;
+      const name = `${profile.width}`;
       try {
         await page.goto('http://127.0.0.1:' + server.address().port); await page.evaluate(() => document.fonts.ready);
         if (profile.dark) await page.evaluate(() => window.setTheme('dark'));
-        const canonical = page.locator('textarea.sc-manuscript'), editor = profile.mode === 'visual' ? page.locator('[data-studio-rich-editor]') : canonical;
+        const canonical = page.locator('textarea.sc-manuscript'), editor = page.locator('[data-studio-rich-editor]');
         await expect(canonical).toHaveValue(initial);
         const commands = page.getByRole('toolbar', { name: 'Công cụ bản thảo', exact: true });
         await commands.getByRole('button', { name: 'Xem trước như độc giả', exact: true }).click();
@@ -66,7 +66,7 @@ test('Studio tooltips, numeric typography, symbols, context scope and always-ava
         await expect(page.locator('html')).toHaveAttribute('data-theme', profile.dark ? 'dark' : 'light');
         await openMore(); await expect(font).toHaveValue('22'); await expect(spacing).toHaveValue('2.35'); await expect(editor).toHaveCSS('font-size', '22px'); await closeMore();
 
-        const select = async (start, end) => canonical.evaluate((el, range) => { if (el.hidden) el.dispatchEvent(new CustomEvent('studio-select-source', { detail: { ...range, scroll: false }, cancelable: true })); else { el.focus(); el.setSelectionRange(range.start, range.end); el.dispatchEvent(new Event('select', { bubbles: true })); } }, { start, end });
+        const select = async (start, end) => canonical.evaluate((el, range) => { el.dispatchEvent(new CustomEvent('studio-select-source', { detail: { ...range, scroll: false }, cancelable: true })); }, { start, end });
         await select(0, nameEnd);
         const tools = page.getByRole('toolbar', { name: 'Công cụ vùng chọn', exact: true });
         for (const [button, label] of [['In đậm vùng chọn', 'In đậm'], ['In nghiêng vùng chọn', 'In nghiêng'], ['Gạch chân vùng chọn', 'Gạch chân'], ['Ghi chú vùng chọn', 'Ghi chú riêng'], ['Chú thích vùng chọn cho độc giả', 'Chú thích cho độc giả'], ['Đánh dấu vùng chọn', 'Đánh dấu đoạn'], ['Tra cứu vùng chọn trong cẩm nang', 'Tra cứu cẩm nang'], ['Hỏi AI về vùng chọn', 'Hỏi AI về vùng chọn']]) {

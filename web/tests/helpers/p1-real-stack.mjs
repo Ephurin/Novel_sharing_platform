@@ -153,9 +153,6 @@ export async function createHarness() {
     if (url.origin === origin || url.protocol === 'data:' || url.protocol === 'blob:') return route.continue();
     blockedExternal.push({ host: url.host, path: url.pathname }); return route.abort('blockedbyclient');
   });
-  // These suites drive the plain-text manuscript (textarea.sc-manuscript). Since the visual editor
-  // became the Writer default, start every page in "Ký hiệu định dạng" (source) mode.
-  await context.addInitScript(() => { try { localStorage.setItem('storycraft-studio-editor-mode', 'source'); } catch {} });
   await context.tracing.start({ screenshots: true, snapshots: true, sources: true });
   context.on('page', page => {
     page.on('pageerror', error => browserErrors.push(error.message));

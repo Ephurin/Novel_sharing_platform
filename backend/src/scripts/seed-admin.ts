@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { env } from '../core/config/env.js';
+import { slugify } from '../core/utils/slug.js';
 import { getPostgresPool, disconnectPostgres } from '../core/database/postgres.js';
 import { getMongoDatabase, disconnectMongo } from '../core/database/mongo.js';
 
@@ -49,7 +50,10 @@ try {
     for (let i = 0; i < 25; i++) {
       const role = i === 0 ? 'ADMIN' : i <= 12 ? 'AUTHOR' : 'READER';
       await client.query(
-        `insert into users(user_id,email,username,password_hash,role,status,created_at) values($1,$2,$3,$4,$5,$6,$7) on conflict do nothing`,
+        `insert into users(user_id,email,username,password_hash,role,status,created_at,public_key)
+         values($1,$2,$3,$4,$5,$6,$7,coalesce(
+           (select public_key from users where user_id=$1), allocate_url_identifier('profile',null,$8,true)
+         )) on conflict do nothing`,
         [
           id(`user:${i}`),
           `admin.seed.${i}@example.test`,
@@ -57,7 +61,8 @@ try {
           password,
           role,
           i === 5 || i === 18 ? 'LOCKED' : 'ACTIVE',
-          ago(i % 12)
+          ago(i % 12),
+          i === 0 ? 'admin' : `admin-${i}`
         ]
       );
       await client.query(
@@ -93,12 +98,13 @@ try {
       const status =
         i === 2 ? 'PENDING_MODERATION' : i === 3 ? 'DRAFT' : i === 4 ? 'REJECTED' : 'PUBLISHED';
       await client.query(
-        `insert into novels(novel_id,author_id,title,slug,synopsis,status,serial_status,chapters_count,created_at,deleted_at) values($1,$2,$3,$4,$5,$6,$7,12,$8,$9) on conflict do nothing`,
+        `insert into novels(novel_id,author_id,title,slug,synopsis,status,serial_status,chapters_count,created_at,deleted_at)
+         values($1,$2,$3,coalesce((select slug from novels where novel_id=$1),$4),$5,$6,$7,12,$8,$9) on conflict do nothing`,
         [
           id(`novel:${i}`),
           id(`user:${i}`),
           titles[i - 1],
-          `admin-seed-novel-${i}`,
+          `${slugify(titles[i - 1].replace(/[đĐ]/g, 'd'))}-${id(`novel:${i}`).slice(0, 8)}`,
           `${titles[i - 1]} kể về những con người tìm lại hướng đi qua những đổi thay của cuộc sống.\n\nĐây là truyện seed để kiểm tra danh sách, chi tiết, kiểm duyệt và khôi phục trong môi trường phát triển.`,
           status,
           i % 3 === 0 ? 'COMPLETED' : 'ONGOING',

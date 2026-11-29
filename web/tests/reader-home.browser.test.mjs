@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { preview } from 'vite';
 import { chromium, expect } from '@playwright/test';
-import { facetCheckbox, facetTrigger, filterBar, statusRadio } from './helpers/reader-filters.mjs';
+import { catalogFilterCheckbox } from './helpers/reader-filters.mjs';
 
 test('public homepage keeps root URL, uses live catalog sections and links guests/readers to their catalog', { timeout: 180000 }, async () => {
   const output = await readerEvidence('storycraft-reader-home-');
@@ -51,6 +51,14 @@ test('public homepage keeps root URL, uses live catalog sections and links guest
     genre: novels[index].genre,
     genres: novels[index].genres
   }));
+  latestChapters.splice(1, 0, {
+    ...latestChapters[0],
+    chapterId: 'older-chapter-same-novel',
+    chapterSlug: 'chuong-cu',
+    chapterNumber: 12,
+    title: 'Chương 12: Trước ngày trở về',
+    publishedAt: '2026-11-01T09:00:00Z'
+  });
 
   try {
     for (const role of ['GUEST', 'READER']) for (const width of [1440, 1024, 768, 375]) for (const theme of ['light', 'dark']) {
@@ -71,6 +79,17 @@ test('public homepage keeps root URL, uses live catalog sections and links guest
         let data = [];
         if (url.pathname.endsWith('/auth/me')) {
           data = { userId: 'reader-1', username: 'reader', email: 'reader@example.invalid', role: 'READER', status: 'ACTIVE' };
+        } else if (url.pathname.endsWith('/discussions')) {
+          data = {
+            items: Array.from({ length: 12 }, (_, index) => ({
+              topicId: `topic-${index}`,
+              topicSlug: index === 0 ? 'doc-cung-nhau' : `chu-de-${index}`,
+              title: index === 0 ? 'Đọc cùng nhau' : `Chủ đề ${index}`,
+              category: { name: 'Góc độc giả' },
+              replyCount: 3
+            })),
+            nextCursor: null
+          };
         } else if (url.pathname.endsWith('/reading/filters')) {
           data = { genres: ['Fantasy', 'Đời thường'], tags: ['Phiêu lưu'] };
         } else if (url.pathname.endsWith('/reading/chapters/latest')) {
@@ -90,19 +109,39 @@ test('public homepage keeps root URL, uses live catalog sections and links guest
       });
       try {
         const catalog = '/danh-sach';
+        const discussionsRequest = page.waitForRequest(request => new URL(request.url()).pathname.endsWith('/api/v1/discussions'));
         await page.goto(base);
+        const discussionsQuery = new URL((await discussionsRequest).url()).searchParams;
+        assert.equal(discussionsQuery.get('limit'), '5');
+        assert.equal(discussionsQuery.get('sort'), 'newest');
+        assert.equal(discussionsQuery.get('pinnedFirst'), 'false');
+        const discussions = page.getByRole('region', { name: 'Thảo luận nổi bật' });
+        await expect(discussions.getByRole('link', { name: /Đọc cùng nhau/ }))
+          .toHaveAttribute('href', '/thao-luan/doc-cung-nhau');
+        const chaptersPanel = page.getByRole('region', { name: 'Chương mới nhất' });
+        await expect(discussions.locator('li strong')).toHaveText(['Đọc cùng nhau', 'Chủ đề 1', 'Chủ đề 2', 'Chủ đề 3', 'Chủ đề 4']);
+        const discussionsBounds = await discussions.boundingBox();
+        const chaptersBounds = await chaptersPanel.boundingBox();
+        if (width === 1440) {
+          assert.equal(discussionsBounds.y, chaptersBounds.y);
+          assert.ok(discussionsBounds.x > chaptersBounds.x + chaptersBounds.width);
+        } else {
+          assert.ok(discussionsBounds.y >= chaptersBounds.y + chaptersBounds.height);
+        }
         await expect(page).toHaveURL(`${base}/`);
         await expect(page.getByRole('heading', { name: 'Góc đọc truyện', exact: true })).toBeVisible();
-        await expect(page.getByRole('region', { name: 'Thảo luận nổi bật', exact: true })).toHaveCount(0);
 
-        const chaptersSection = page.getByRole('region', { name: 'Chương mới cập nhật', exact: true });
-        await expect(chaptersSection.locator('.sc-home-chapter-row')).toHaveCount(8);
+        const chaptersSection = page.getByRole('region', { name: 'Chương mới nhất', exact: true });
+        await expect(chaptersSection.locator('.sc-home-chapter-title')).toHaveText(novels.slice(0, 5).map(novel => novel.title));
+        await expect(chaptersSection.locator('.sc-home-chapter-badge')).toHaveText(['Chương 13', ...Array(4).fill('Chương 12')]);
         await expect(chaptersSection.locator('.sc-home-chapter-row').first()).toHaveAttribute('href', '/truyen/hanh-trinh-0/chuong/chuong-moi-0');
         if (width >= 1024) {
-          await expect(chaptersSection.locator('.sc-home-chapter-row').first()).toContainText('Chương 13: Ngày trở về');
+          await expect(chaptersSection.locator('.sc-home-chapter-row').first()).toContainText('Ngày trở về');
         }
-        await chaptersSection.getByRole('button', { name: 'Xem thêm →', exact: true }).click();
-        await expect(chaptersSection.locator('.sc-home-chapter-row')).toHaveCount(10);
+        await expect(chaptersSection.getByRole('link', { name: 'Xem thêm →', exact: true }))
+          .toHaveAttribute('href', `${catalog}?sort=updatedAt:desc`);
+        await expect(discussions.getByRole('link', { name: 'Xem diễn đàn →', exact: true }))
+          .toHaveAttribute('href', '/thao-luan');
 
         const featuredSection = page.getByRole('region', { name: 'Truyện nổi bật', exact: true });
         await expect(featuredSection.locator('.sc-home-featured-card')).toHaveCount(12);
@@ -148,7 +187,7 @@ test('public homepage keeps root URL, uses live catalog sections and links guest
         if (width === 1440 && theme === 'light') {
           await journeyCard.click();
           await expect(page).toHaveURL(`${base}${catalog}?tag=${encodeURIComponent('Phiêu lưu')}&sort=views:desc`);
-          await expect(await facetCheckbox(page, 'Thẻ', 'Phiêu lưu')).toBeChecked();
+          await expect(await catalogFilterCheckbox(page, 'Phiêu lưu')).toBeChecked();
           await page.goto(base);
 
           // Random button must pick from the dedicated full-catalog endpoint (including novels outside top lists).

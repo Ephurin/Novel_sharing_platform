@@ -8,8 +8,12 @@ import { AnimatedModal } from './AnimatedModal';
 import { useAuthStore } from '../../features/auth/useAuthStore';
 import './workspace-tools.css';
 
-export const WORKSPACE_COMMANDS_EVENT = 'sc:workspace-commands';
-export function requestWorkspaceCommands(kind: 'palette' | 'help') { window.dispatchEvent(new CustomEvent(WORKSPACE_COMMANDS_EVENT, { detail: kind })); }
+const WORKSPACE_COMMANDS_EVENT = 'sc:workspace-commands';
+
+export function requestWorkspaceCommands(kind: 'palette' | 'help') {
+  window.dispatchEvent(new CustomEvent(WORKSPACE_COMMANDS_EVENT, { detail: kind }));
+}
+
 export type WorkspaceCommand = { label: string; to?: string; action?: () => void; icon?: string };
 const fold = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
 export function isTyping(target: EventTarget | null) { return target instanceof HTMLElement && !!target.closest('input,textarea,select,[contenteditable="true"],[role="textbox"]'); }
@@ -32,13 +36,16 @@ export function WorkspaceCommands({ commands, author = false }: { commands: Work
   useEffect(() => { if (opened) document.getElementById(`${id}-${Math.min(active, items.length - 1)}`)?.scrollIntoView({ block: 'nearest' }); }, [opened, active, query, items.length, id]);
   const open = () => { setQuery(''); setActive(0); setOpened(true); };
   const run = (item: WorkspaceCommand) => { setOpened(false); if (item.to) navigate(item.to); else item.action?.(); };
-  // C05: on phones the command and shortcut buttons live in the account menu, which opens them through this event.
   useEffect(() => {
-    if (!enabled) return;
-    const request = (event: Event) => { if ((event as CustomEvent<string>).detail === 'help') setHelp(true); else open(); };
+    if (!enabled || !author) return;
+    const request = (event: Event) => {
+      if (!(event instanceof CustomEvent)) return;
+      if (event.detail === 'palette') open();
+      if (event.detail === 'help') setHelp(true);
+    };
     window.addEventListener(WORKSPACE_COMMANDS_EVENT, request);
     return () => window.removeEventListener(WORKSPACE_COMMANDS_EVENT, request);
-  }, [enabled]);
+  }, [enabled, author]);
   useEffect(() => {
     if (!enabled) return;
     const keydown = (e: KeyboardEvent) => {
@@ -51,9 +58,11 @@ export function WorkspaceCommands({ commands, author = false }: { commands: Work
     document.addEventListener('keydown', keydown); return () => document.removeEventListener('keydown', keydown);
   }, [enabled, author]);
   if (!enabled) return null;
-  return <div className="sc-workspace-tools">
-    <button type="button" onClick={open} aria-label="Lệnh nhanh" title="Lệnh nhanh (Ctrl + K)"><span className="material-symbols-outlined" aria-hidden="true">bolt</span></button>
-    <button type="button" onClick={() => setHelp(true)} aria-label="Phím tắt" title="Phím tắt (?)"><span className="material-symbols-outlined" aria-hidden="true">keyboard</span></button>
+  return <>
+    {!author && <div className="sc-workspace-tools">
+      <button type="button" onClick={open} aria-label="Lệnh nhanh" title="Lệnh nhanh (Ctrl + K)"><span className="material-symbols-outlined" aria-hidden="true">bolt</span></button>
+      <button type="button" onClick={() => setHelp(true)} aria-label="Phím tắt" title="Phím tắt (?)"><span className="material-symbols-outlined" aria-hidden="true">keyboard</span></button>
+    </div>}
     <AnimatedModal opened={opened} onClose={() => setOpened(false)} title="Lệnh nhanh" centered>
       <input className="sc-command-input" aria-label="Tìm lệnh" role="combobox" aria-expanded="true" aria-controls={`${id}-list`} aria-autocomplete="list" aria-activedescendant={items.length ? `${id}-${Math.min(active, items.length - 1)}` : undefined} value={query}
         onChange={e => { setQuery(e.target.value); setActive(0); }} onKeyDown={e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setActive(index => (index + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % Math.max(1, items.length)); } if (e.key === 'Enter' && items.length) { e.preventDefault(); run(items[Math.min(active, items.length - 1)]); } }} />
@@ -68,5 +77,5 @@ export function WorkspaceCommands({ commands, author = false }: { commands: Work
       <dl><dt>Ctrl / Cmd + K</dt><dd>Mở lệnh nhanh</dd><dt>?</dt><dd>Xem phím tắt</dd>{author && <><dt>/</dt><dd>Focus ô tìm kiếm tác phẩm</dd><dt>N</dt><dd>Tạo tác phẩm mới</dd></>}<dt>Esc</dt><dd>Đóng hộp thoại</dd></dl>
       <p className="sc-command-help">Phím tắt điều hướng không chạy khi bạn đang nhập văn bản hoặc mở hộp thoại khác.</p>
     </AnimatedModal>
-  </div>;
+  </>;
 }

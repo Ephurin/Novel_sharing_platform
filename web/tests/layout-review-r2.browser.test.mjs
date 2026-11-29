@@ -262,7 +262,9 @@ test('UI review round 2 layout regressions', { timeout: 420000 }, async t => {
               assert.equal(await header.locator('.sc-workspace-tools button:visible').count(), 0, `${label}: shortcut buttons belong in the account menu`);
               await header.locator('[data-testid="shell-avatar-btn"]').click();
               await expect(page.getByRole('menuitem', { name: 'Tối', exact: true })).toBeVisible();
-              if (role !== 'READER') await expect(page.getByRole('menuitem', { name: 'Lệnh nhanh', exact: true })).toBeVisible();
+              for (const name of ['Lệnh nhanh', 'Phím tắt']) {
+                await expect(page.getByRole('menuitem', { name, exact: true })).toHaveCount(role === 'READER' ? 0 : 1);
+              }
               await page.keyboard.press('Escape');
             }
             await noPageOverflow(page, label);

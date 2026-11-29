@@ -4,6 +4,7 @@ import { until, hash } from './p1-real-stack.mjs';
 export function fixtures(h) {
   const { api, sql, page } = h;
   const editor = () => page.locator('textarea.sc-manuscript');
+  const richEditor = () => page.locator('[data-studio-rich-editor]');
   const ide = (novel, chapter) => `${h.origin}/author/ide?novelId=${novel}${chapter ? '&chapterId=' + chapter : ''}`;
   const login = async (account, { alreadyOnLogin = false } = {}) => {
     if (!alreadyOnLogin) await page.goto(h.origin + '/login');
@@ -74,5 +75,5 @@ export function fixtures(h) {
     assert.deepEqual(memory.entities, []); assert.deepEqual(memory.events, []); assert.equal(memory.brain_version, 1);
     return { a, b, novelA, novelOther, novelB, first, second, foreign, owned: [novelA, novelOther, novelB] };
   }
-  return { seed, login, chapterState, changed, patchResponse, leave, editor, ide };
+  return { seed, login, chapterState, changed, patchResponse, leave, editor, richEditor, ide };
 }

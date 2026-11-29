@@ -35,7 +35,7 @@ export async function entityAcceptance(h, f, x) {
     assert.equal((await recovered).status(), 200);
     await f.changed(x.first, 'riêng tư chưa gửi của tác giả a.', beforeRecovery);
     const before = await f.chapterState(x.first), saved = f.patchResponse(x.first);
-    await f.editor().fill(text); assert.equal((await saved).status(), 200);
+    await f.richEditor().fill(text); assert.equal((await saved).status(), 200);
     const state = await f.changed(x.first, text, before);
     x.analysisRevision = state.chapter.latest_revision_id;
     initial = await until(async () => (await reviews()).find(r => r.revision_id === x.analysisRevision), 'No checkpoint for the saved immutable revision');

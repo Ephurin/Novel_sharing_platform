@@ -37,7 +37,7 @@ export async function findProfileLocator(publicKey: string, author: boolean) {
   const result = await getPostgresPool().query<{ userId: string; publicKey: string }>(
     `select u.user_id as "userId", u.public_key as "publicKey"
      from users u join user_profiles p using(user_id)
-     where u.public_key = $1 and u.status = 'ACTIVE' and u.deleted_at is null
+     where u.user_id = resolve_profile_key($1) and u.status = 'ACTIVE' and u.deleted_at is null
      and (not $2 or u.role in ('AUTHOR', 'ADMIN', 'MODERATOR'))`,
     [publicKey, author]
   );

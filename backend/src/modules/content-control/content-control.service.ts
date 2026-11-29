@@ -380,12 +380,15 @@ export async function listModerationReviews(input: ListReviewsInput) {
 }
 
 export async function getModerationReview(reference: string, auth?: AuthContext, bySlug = false) {
-  const number = bySlug ? Number(reference.split('--').at(-1)) : 0;
+  const [novelSlug, numberSegment] = bySlug ? reference.split('--') : [];
+  const number = Number(numberSegment);
   const review = bySlug
-    ? number > 0 && number <= 2_147_483_647 && await findReviewForRead({ urlNumber: number })
+    ? novelSlug && number > 0 && number <= 2_147_483_647
+      && reference === `${novelSlug}--${number}`
+      && await findReviewForRead({ urlNumber: number, novelSlug })
     : await findReviewForRead({ reviewId: reference });
 
-  if (!review || (bySlug && reviewSlug(review) !== reference)) {
+  if (!review) {
     throw new AppError(404, 'ADMIN_001', 'Review item not found');
   }
 

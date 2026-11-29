@@ -26,7 +26,7 @@ test('Studio workbench: undo, literal replacements, formatting, notes, scenes, e
       const initial = savedContent;
       const chapter = () => ({ chapterId: 'chapter-1', novelId: 'novel-1', title: 'Chương thử', chapterNumber: 1, status: 'DRAFT', content: savedContent, isVip: false, priceCoins: 0, draftVersion: version, draft: { content: savedContent, title: 'Chương thử', version } });
       const otherChapter = { chapterId: 'chapter-2', novelId: 'novel-1', title: 'Chương thứ hai', chapterNumber: 2, status: 'DRAFT', content: 'Nội dung của chương khác.', isVip: false, priceCoins: 0, draftVersion: 1 };
-      await page.addInitScript(() => { if (!localStorage.getItem('storycraft-studio-editor-mode')) localStorage.setItem('storycraft-studio-editor-mode', 'source'); window.testConfig = { accounts: [{ token: 'fixture-token', userId: 'author-1', novelId: 'novel-1', chapterIds: ['chapter-1','chapter-2'] }] }; });
+      await page.addInitScript(() => { window.testConfig = { accounts: [{ token: 'fixture-token', userId: 'author-1', novelId: 'novel-1', chapterIds: ['chapter-1','chapter-2'] }] }; });
       await page.route('**/api/v1/**', async route => {
         const url = new URL(route.request().url()), method = route.request().method(); let data = [];
         if (url.pathname.endsWith('/novels/me')) data = [{ novelId: 'novel-1', title: 'Truyện thử' }];
@@ -45,7 +45,8 @@ test('Studio workbench: undo, literal replacements, formatting, notes, scenes, e
       });
       try {
         await page.goto('http://127.0.0.1:' + server.address().port);
-        const editor = page.getByRole('textbox', { name: 'Nội dung bản thảo', exact: true });
+        const editor = page.locator('textarea.sc-manuscript');
+        const rich = page.getByRole('textbox', { name: 'Nội dung bản thảo', exact: true });
         await expect(editor).toHaveValue(initial);
         // Phones keep chapter settings in the "Thêm" sheet (C03/V2-06).
         if (mobile) await page.getByRole('button',{name:'Thêm',exact:true}).click();
@@ -56,7 +57,7 @@ test('Studio workbench: undo, literal replacements, formatting, notes, scenes, e
         await expect(page.getByRole('dialog',{name:'Lên lịch xuất bản chương',exact:true})).toBeVisible();await page.keyboard.press('Escape');
         if (!mobile) { await page.screenshot({path:path.join(output,'compact-desktop.png')});assert.ok(await page.locator('.sc-studio-command-row').evaluate(el => el.getBoundingClientRect().height <= 48));assert.ok(await page.locator('.sc-format-toolbar').evaluate(el => el.getBoundingClientRect().height <= 56)); }
         if (mobile) await page.evaluate(() => window.setTheme('dark'));
-        await editor.focus(); await page.keyboard.press('Control+f');
+        await rich.focus(); await page.keyboard.press('Control+f');
         await expect(page.getByRole('textbox', { name: 'Tìm trong bản thảo', exact: true })).toBeFocused();
         await expect(page.getByRole('textbox', { name: 'Thay bằng', exact: true })).toHaveCount(0);
         await page.getByRole('button', { name: 'Chỉnh sửa', exact: true }).click();await page.getByRole('menuitem', { name: 'Thay thế', exact: true }).click();
@@ -68,17 +69,17 @@ test('Studio workbench: undo, literal replacements, formatting, notes, scenes, e
         await expect(editor).toHaveValue(replaced);
         await page.getByRole('button', { name: 'Hoàn tác nội dung', exact: true }).click();await expect(editor).toHaveValue(initial);
         await page.getByRole('button', { name: 'Làm lại nội dung', exact: true }).click();await expect(editor).toHaveValue(replaced);
-        await editor.focus();await page.keyboard.press('Control+z');await expect(editor).toHaveValue(initial);
+        await rich.focus();await page.keyboard.press('Control+z');await expect(editor).toHaveValue(initial);
         await page.keyboard.press('Control+Shift+z');await expect(editor).toHaveValue(replaced);
         await page.getByRole('button', { name: 'Đóng công cụ', exact: true }).click();
-        await editor.evaluate(el => { el.focus(); el.setSelectionRange(0, 2); el.dispatchEvent(new Event('select', { bubbles: true })); });
+        await editor.evaluate(el => { el.dispatchEvent(new CustomEvent('studio-select-source', { detail: { start: 0, end: 2 }, cancelable: true })); });
         await page.keyboard.press('Control+b');await expect(editor).toHaveValue('**$&**' + replaced.slice(2));
         await page.keyboard.press('Control+b');await expect(editor).toHaveValue(replaced);
         await page.keyboard.press('Control+b');await expect(editor).toHaveValue('**$&**' + replaced.slice(2));
         await page.getByRole('button', { name: 'Xem', exact: true }).click();await page.getByRole('menuitem', { name: 'Xem bản định dạng', exact: true }).click();
         await expect(page.getByRole('dialog', { name: 'Xem bản định dạng' }).locator('strong').first()).toHaveText('$&');
         await page.keyboard.press('Escape');
-        await editor.fill('**Đậm**\n\n<script>window.studioInjected=true</script>');
+        await rich.fill('**Đậm**\n\n<script>window.studioInjected=true</script>');
         await page.getByRole('button', { name: 'Xem', exact: true }).click();await page.getByRole('menuitem', { name: 'Xem bản định dạng', exact: true }).click();
         await expect(page.getByRole('dialog', { name: 'Xem bản định dạng' }).locator('script')).toHaveCount(0);
         assert.equal(await page.evaluate(() => window.studioInjected), undefined);
@@ -87,7 +88,7 @@ test('Studio workbench: undo, literal replacements, formatting, notes, scenes, e
         const htmlDownloadEvent = page.waitForEvent('download');await page.getByRole('menuitem', { name: 'Tải bản định dạng HTML', exact: true }).click();
         const htmlText = await readFile(await (await htmlDownloadEvent).path(), 'utf8');
         assert.ok(htmlText.includes('&lt;script&gt;'));assert.ok(!htmlText.includes('<script>'));
-        await editor.focus();await page.keyboard.press('Control+z');
+        await rich.focus();await page.keyboard.press('Control+z');
         await expect(editor).toHaveValue('**$&**' + replaced.slice(2));
         await page.getByRole('button', { name: 'Xem', exact: true }).click();await page.getByRole('menuitem', { name: 'Cảnh (2)', exact: true }).click();
         await page.locator('.sc-studio-scene-list button').nth(1).click();
@@ -104,7 +105,7 @@ test('Studio workbench: undo, literal replacements, formatting, notes, scenes, e
         assert.match(downloaded.suggestedFilename(), /\.txt$/);
         const plainExport = await readFile(await downloaded.path(), 'utf8');
         assert.ok(plainExport.includes('$& gặp Bình.'));assert.ok(plainExport.includes('Cảnh hai'));assert.ok(!plainExport.includes('**'));
-        await editor.focus();await page.keyboard.press('Control+s');
+        await rich.focus();await page.keyboard.press('Control+s');
         await expect.poll(() => savedContent).toBe('**$&**' + replaced.slice(2));
         await expect.poll(() => page.evaluate(() => localStorage.getItem('storycraft-draft:author-1:chapter-1'))).toBe(null);
         if (mobile) await page.getByTitle('Đóng/Mở thanh danh sách chương', { exact: true }).click();
@@ -115,7 +116,9 @@ test('Studio workbench: undo, literal replacements, formatting, notes, scenes, e
         if (mobile) await page.getByTitle('Đóng/Mở thanh danh sách chương', {exact:true}).click();
         await page.locator('.sc-studio-sidebar').getByText('Chương thử', { exact: true }).click();await expect(editor).toHaveValue('**$&**' + replaced.slice(2));
         if (mobile) await page.getByTitle('Đóng/Mở thanh danh sách chương', { exact: true }).click();
-        await context.setOffline(true);await editor.fill('Bản thảo ngoại tuyến 🌙.');
+        await context.setOffline(true);
+        await rich.press('Control+a');await rich.press('Control+Backslash');
+        await rich.fill('Bản thảo ngoại tuyến 🌙.');
         await expect(page.getByText('Ngoại tuyến · kiểm tra trạng thái lưu trước khi rời trang', { exact: true })).toBeVisible();
         await expect.poll(() => page.evaluate(() => localStorage.getItem('storycraft-draft:author-1:chapter-1'))).toContain('Bản thảo ngoại tuyến');
         await new Promise(resolve => setTimeout(resolve, 1600));await context.setOffline(false);
@@ -126,8 +129,7 @@ test('Studio workbench: undo, literal replacements, formatting, notes, scenes, e
         await page.getByRole('button', { name: 'Ghi chú', exact: true }).click();await page.getByRole('tab', {name:'Sổ tay chương',exact:true}).click();await expect(page.getByRole('textbox', { name: 'Ghi chú riêng', exact: true })).toHaveValue('Nhớ giữ bí mật nhân vật 🌙.');
         await page.getByRole('button', { name: 'Đóng công cụ', exact: true }).click();
         await page.screenshot({ path: path.join(output, `${mobile ? 'mobile-dark' : 'desktop-light'}-writing.png`) });
-        await page.getByRole('button', { name: 'Soạn thảo', exact: true }).click();
-        const rich = page.locator('[data-studio-rich-editor]'), canonical = page.locator('textarea.sc-manuscript');
+        const canonical = editor;
         await rich.fill('An gặp **Bình**.');
         await canonical.evaluate(el => { const start=el.value.indexOf('Bình');el.dispatchEvent(new CustomEvent('studio-select-source',{detail:{start,end:start+4},cancelable:true})); });
         await page.getByRole('button',{name:'Chỉnh sửa',exact:true}).click();await page.getByRole('menuitem',{name:'Đổi vùng chọn thành CHỮ HOA',exact:true}).click();
@@ -204,8 +206,8 @@ test('Studio workbench: undo, literal replacements, formatting, notes, scenes, e
         await expect(page.getByRole('dialog', { name: 'Xuất bản thảo', exact: true })).toBeVisible();
         await page.getByRole('combobox', { name: 'Định dạng xuất', exact: true }).selectOption('txt');
         const chosenDownload = page.waitForEvent('download');await page.getByRole('button', { name: 'Xuất tệp', exact: true }).click();assert.match((await chosenDownload).suggestedFilename(), /\.txt$/);
-        await page.getByRole('button', { name: 'Ký hiệu định dạng', exact: true }).click();
-        conflict = true;await editor.fill('Bản đang sửa khi có xung đột');await editor.focus();await page.keyboard.press('Control+s');
+        await rich.press('Control+a');await rich.press('Control+Backslash');
+        conflict = true;await rich.fill('Bản đang sửa khi có xung đột');await rich.focus();await page.keyboard.press('Control+s');
         await expect(page.getByText('Có thay đổi từ phiên khác.', { exact: false })).toBeVisible();
         await expect(editor).toHaveValue('Bản đang sửa khi có xung đột');assert.notEqual(savedContent, 'Bản đang sửa khi có xung đột');
         await page.screenshot({ path: path.join(output, `${mobile ? 'mobile-dark' : 'desktop-light'}-studio.png`) });
