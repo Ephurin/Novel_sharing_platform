@@ -88,3 +88,7 @@ backend/local-seeds/
 !backend/src/modules/media/
 !backend/src/modules/media/**
 backend/uploads/
+
+# Production deploy (docker-compose.prod.yml)
+/backups/
+deploy/certs/*.pem
