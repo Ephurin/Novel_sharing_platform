@@ -19,18 +19,17 @@ test('Studio selection tools, reference lookup, pinned notes, publishing checks 
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve)); let browser;
   try {
     browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome', headless: true });
-    for (const profile of [{ width: 1920, dark: false, source: false }, { width: 1280, dark: true, source: true }, { width: 390, dark: true, source: false }]) {
+    for (const profile of [{ width: 1920, dark: false }, { width: 1280, dark: true }, { width: 390, dark: true }]) {
       const context = await browser.newContext({ viewport: { width: profile.width, height: 1000 }, reducedMotion: profile.dark ? 'reduce' : 'no-preference' });
       const page = await context.newPage(), errors = []; page.on('pageerror', error => errors.push(error.message));
       let value = 'An 🌙 gặp Bình dưới ánh trăng.\n\n---\n\nAn bước vào căn nhà cũ.', version = 1, accepts = 0, generations = 0;
       const initial = value, replacement = 'An 🌟';
       const chapter = () => ({ chapterId: 'chapter-1', novelId: 'novel-1', title: 'Chương thử', chapterNumber: 1, status: 'DRAFT', content: value, isVip: false, priceCoins: 0, draftVersion: version, draft: { content: value, title: 'Chương thử', version } });
       const job = { job_id: 'job-1', chapter_id: 'chapter-1', status: 'completed', validation_status: 'passed', validations: [], patch: { start: 0, end: 4, replacement }, draft: replacement };
-      await page.addInitScript(source => {
+      await page.addInitScript(() => {
         window.testConfig = { accounts: [{ token: 'fixture-token', userId: 'author-1', novelId: 'novel-1', chapterIds: ['chapter-1'] }] };
-        localStorage.setItem('storycraft-studio-editor-mode', source ? 'source' : 'visual');
         Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => { if (window.clipboardDenied) throw new Error('Denied'); window.copiedText = text; } } });
-      }, profile.source);
+      });
       await page.route('**/api/v1/**', async route => {
         const pathname = new URL(route.request().url()).pathname, method = route.request().method(); let data = [];
         if (pathname.endsWith('/novels/me')) data = [{ novelId: 'novel-1', title: 'Truyện thử' }];
@@ -42,18 +41,18 @@ test('Studio selection tools, reference lookup, pinned notes, publishing checks 
         else if (pathname.endsWith('/revisions/snapshot')) data = { revisionId: 'rev-1', contentHash: 'hash-1', content: value };
         else if (pathname.endsWith('/revisions/accept-draft')) { accepts++; value = replacement + value.slice(5); version++; data = {}; }
         else if (pathname.endsWith('/revisions')) data = [{ revisionId: 'rev-1', contentHash: 'hash-1', content: value, createdAt: '2026-11-01T08:00:00Z', wordCount: 20 }];
-        else if (pathname.endsWith('/ai/writing/generations')) { generations++; data = job; }
+        else if (pathname.endsWith('/ai/writing/generations')) { if (method === 'POST') { generations++; data = job; } else data = { job: generations ? job : null }; }
         else if (pathname.endsWith('/ai/jobs/job-1')) data = job;
         else if (pathname.includes('context-preview')) data = { brain_version: 1 };
         await route.fulfill({ json: { data, meta: { totalPages: 1 } } });
       });
-      const name = `${profile.width}-${profile.source ? 'source' : 'visual'}-${profile.dark ? 'dark' : 'light'}`;
+      const name = `${profile.width}-${profile.dark ? 'dark' : 'light'}`;
       try {
         await page.goto('http://127.0.0.1:' + server.address().port);
         await page.evaluate(() => document.fonts.ready); if (profile.dark) await page.evaluate(() => window.setTheme('dark'));
-        const canonical = page.locator('textarea.sc-manuscript'), rich = page.locator('[data-studio-rich-editor]'), editor = profile.source ? canonical : rich;
+        const canonical = page.locator('textarea.sc-manuscript'), editor = page.locator('[data-studio-rich-editor]');
         await expect(canonical).toHaveValue(initial);
-        const select = async () => { await canonical.evaluate(el => { if (el.hidden) el.dispatchEvent(new CustomEvent('studio-select-source', { detail: { start: 0, end: 2, scroll: false }, cancelable: true })); else { el.focus(); el.setSelectionRange(0, 2); el.dispatchEvent(new Event('select', { bubbles: true })); } }); };
+        const select = async () => { await canonical.evaluate(el => { el.dispatchEvent(new CustomEvent('studio-select-source', { detail: { start: 0, end: 2, scroll: false }, cancelable: true })); }); };
         const geometry = () => page.locator('.sc-manuscript-page').boundingBox();
         const before = await geometry(); await select();
         const toolbar = page.getByRole('toolbar', { name: 'Công cụ vùng chọn', exact: true }); await expect(toolbar).toBeVisible(); await expect(toolbar).toHaveCSS('opacity','1');

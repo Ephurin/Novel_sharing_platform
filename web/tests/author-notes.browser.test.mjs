@@ -13,7 +13,7 @@ test('author footnotes survive edits, undo, autosave and reload, then appear to 
   const base = process.env.AUTHOR_NOTES_TEST_BASE_URL || `http://127.0.0.1:${server.httpServer.address().port}`;
   const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome', headless: true });
   try {
-    for (const profile of [{ width: 1440, theme: 'light', mode: 'visual' }, { width: 375, theme: 'dark', mode: 'visual' }, { width: 390, theme: 'dark', mode: 'source' }]) {
+    for (const profile of [{ width: 1440, theme: 'light' }, { width: 375, theme: 'dark' }, { width: 390, theme: 'dark' }]) {
       // A chapter must reach 500 characters before it can be published (SRS D1); the notes flow below ends in a real publish.
       const initial = '“Huynh cứ yên tâm”, nàng khẽ nói.\n\nMột câu chuyện mới bắt đầu.\n\n' + 'Gió chiều thổi qua sân, lá vàng rơi chậm trên bậc đá cũ trước hiên nhà. '.repeat(8).trim();
       assert.ok(initial.length >= 500, 'the fixture chapter is long enough to publish');
@@ -46,15 +46,14 @@ test('author footnotes survive edits, undo, autosave and reload, then appear to 
       await context.tracing.start({ screenshots: true, snapshots: true });
       const page = await context.newPage(), errors = [];
       page.on('pageerror', error => errors.push(error.message));
-      await page.addInitScript(profile => { localStorage.setItem('ephurin_access_token', 'fixture-token'); localStorage.setItem('storycraft-theme', profile.theme); localStorage.setItem('storycraft-studio-editor-mode', profile.mode); }, profile);
+      await page.addInitScript(profile => { localStorage.setItem('ephurin_access_token', 'fixture-token'); localStorage.setItem('storycraft-theme', profile.theme); }, profile);
       await page.route('**/api/v1/**', routeApi);
       try {
         await page.goto(`${base}/author/ide?novelId=novel-1&chapterId=chapter-1`);
         const canonical = page.locator('textarea.sc-manuscript'), rich = page.locator('[data-studio-rich-editor]');
         await expect(canonical).toHaveValue(initial);
         const select = async (start, end) => canonical.evaluate((el, range) => {
-          if (el.hidden) el.dispatchEvent(new CustomEvent('studio-select-source', { detail: { ...range, scroll: false }, cancelable: true }));
-          else { el.focus(); el.setSelectionRange(range.start, range.end); el.dispatchEvent(new Event('select', { bubbles: true })); }
+          el.dispatchEvent(new CustomEvent('studio-select-source', { detail: { ...range, scroll: false }, cancelable: true }));
         }, { start, end });
         await select(1, 6);
         const selectionTools = page.getByRole('toolbar', { name: 'Công cụ vùng chọn', exact: true });
@@ -65,19 +64,17 @@ test('author footnotes survive edits, undo, autosave and reload, then appear to 
         await notes.getByRole('button', { name: 'Lưu chú thích', exact: true }).click();
         await expect(canonical).toHaveValue(/\[\^author-/);
         const withNote = await canonical.inputValue();
-        await (profile.mode === 'source' ? canonical : rich).focus();
+        await rich.focus();
         await page.keyboard.press('Control+z'); await expect(canonical).toHaveValue(initial);
         await page.keyboard.press('Control+Shift+z'); await expect(canonical).toHaveValue(withNote);
         await page.keyboard.press('Control+s'); await expect.poll(() => saved).toBe(withNote);
         await expect(notes.getByRole('status', { name: 'Trạng thái công khai chú thích', exact: true })).toContainText('hãy gửi duyệt phiên bản mới');
         await expect(notes.getByText('Chưa có trên bản công khai', { exact: true })).toBeVisible();
         const id = /\[\^(author-[\w-]+)\]/.exec(saved)[1];
-        if (profile.mode === 'visual') {
-          await expect(rich.locator('.sc-rich-author-note-ref')).toHaveText('[1]');
-          await select(0, 0); await page.keyboard.type('Lời dẫn. '); await page.keyboard.press('Control+s');
-          await expect.poll(() => saved.startsWith('Lời dẫn. ')).toBe(true);
-          assert.ok(saved.includes(`[^${id}]:`), 'typing in the rich editor preserves the serialized note');
-        }
+        await expect(rich.locator('.sc-rich-author-note-ref')).toHaveText('[1]');
+        await select(0, 0); await page.keyboard.type('Lời dẫn. '); await page.keyboard.press('Control+s');
+        await expect.poll(() => saved.startsWith('Lời dẫn. ')).toBe(true);
+        assert.ok(saved.includes(`[^${id}]:`), 'typing in the rich editor preserves the serialized note');
         await page.reload(); await expect(canonical).toHaveValue(saved);
         await page.getByRole('button', { name: 'Ghi chú', exact: true }).click();
         await notes.getByRole('tab', { name: 'Cho độc giả', exact: true }).click();
@@ -89,16 +86,17 @@ test('author footnotes survive edits, undo, autosave and reload, then appear to 
         const editedNote = await canonical.inputValue();
         await notes.getByRole('button', { name: 'Xóa chú thích', exact: true }).click();
         await expect(canonical).not.toHaveValue(/\[\^author-/);
-        await (profile.mode === 'source' ? canonical : rich).focus();
+        await rich.focus();
         await page.keyboard.press('Control+z'); await expect(canonical).toHaveValue(editedNote);
         await page.keyboard.press('Control+s'); await expect.poll(() => saved).toBe(editedNote);
-        if (profile.mode === 'source') {
-          await canonical.fill(saved.replace(`[^${id}]`, ''));
-          await expect(notes.getByRole('heading', { name: 'Chú thích chưa gắn vào lời văn', exact: true })).toBeVisible();
-          await select(1, 6);
-          await notes.getByRole('button', { name: 'Gắn vào vùng chọn / dòng hiện tại', exact: true }).click();
-          await page.keyboard.press('Control+s'); await expect.poll(() => saved.includes(`[^${id}]”`) || saved.includes(`[^${id}] `)).toBe(true);
-        }
+        const reference = `[^${id}]`;
+        const referenceStart = saved.indexOf(reference);
+        await select(referenceStart, referenceStart + reference.length);
+        await rich.press('Delete');
+        await expect(notes.getByRole('heading', { name: 'Chú thích chưa gắn vào lời văn', exact: true })).toBeVisible();
+        await select(referenceStart - 5, referenceStart);
+        await notes.getByRole('button', { name: 'Gắn vào vùng chọn / dòng hiện tại', exact: true }).click();
+        await page.keyboard.press('Control+s'); await expect.poll(() => saved.indexOf(reference)).toBe(referenceStart);
         await page.screenshot({ path: path.join(output, `${profile.width}-studio.png`) });
         await notes.getByRole('button', { name: 'Xem trước như độc giả', exact: true }).click();
         const preview = page.getByRole('dialog', { name: 'Xem bản định dạng', exact: true });

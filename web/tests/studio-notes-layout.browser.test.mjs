@@ -21,14 +21,14 @@ test('Notes preserve manuscript geometry, wrapping, scroll, selection, history a
     browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome', headless: true });
     const widths = process.env.STUDIO_LAYOUT_WIDTHS ? process.env.STUDIO_LAYOUT_WIDTHS.split(',').map(Number) : [1920, 1600, 1440, 1280, 1024, 768];
     for (const width of widths) for (const dark of [false, true]) {
-      const sourceMode = width === 1024 && dark, reduced = width === 768;
+      const reduced = width === 768;
       const context = await browser.newContext({ viewport: { width, height: 1000 }, reducedMotion: reduced ? 'reduce' : 'no-preference' });
       const page = await context.newPage(), errors = []; page.on('pageerror', error => errors.push(error.message));
       const initial = Array.from({length:70}, (_,i) => `Đoạn ${i+1}. Ánh trăng soi xuống con đường vắng. An và Bình dừng lại, lắng nghe tiếng gió qua rừng cây. Một câu chuyện mới đang chờ ở phía trước.`).join('\n\n');
       let saved = initial, version = 1, patches = 0;
       const chapter = () => ({chapterId:'chapter-1',novelId:'novel-1',title:'Chương thử',chapterNumber:1,status:'DRAFT',content:saved,isVip:false,priceCoins:0,draftVersion:version,draft:{content:saved,title:'Chương thử',version}});
       const second = {chapterId:'chapter-2',novelId:'novel-1',title:'Chương khác',chapterNumber:2,status:'DRAFT',content:'Nội dung chương khác.',isVip:false,priceCoins:0,draftVersion:1};
-      await page.addInitScript(({sourceMode}) => {localStorage.setItem('storycraft-studio-editor-mode',sourceMode?'source':'visual');window.testConfig={accounts:[{token:'fixture-token',userId:'author-1',novelId:'novel-1',chapterIds:['chapter-1','chapter-2']}]};},{sourceMode});
+      await page.addInitScript(() => {window.testConfig={accounts:[{token:'fixture-token',userId:'author-1',novelId:'novel-1',chapterIds:['chapter-1','chapter-2']}]};});
       await page.route('**/api/v1/**', async route => {
         const url = new URL(route.request().url()); let data=[];
         if(url.pathname.endsWith('/novels/me')) data=[{novelId:'novel-1',title:'Truyện thử'}];
@@ -40,11 +40,11 @@ test('Notes preserve manuscript geometry, wrapping, scroll, selection, history a
         } else if(url.pathname.endsWith('/chapters/chapter-2')) data=second;
         await route.fulfill({json:{data,meta:{totalPages:1}}});
       });
-      const name = `${width}-${dark?'dark':'light'}-${sourceMode?'source':'visual'}`;
+      const name = `${width}-${dark?'dark':'light'}`;
       try {
         await page.goto('http://127.0.0.1:'+server.address().port);await page.evaluate(()=>document.fonts.ready);
         if(dark) await page.evaluate(()=>window.setTheme('dark'));
-        const canonical=page.locator('textarea.sc-manuscript'), editor=sourceMode?canonical:page.locator('[data-studio-rich-editor]'), viewport=page.locator('.sc-editor-workspace');
+        const canonical=page.locator('textarea.sc-manuscript'), editor=page.locator('[data-studio-rich-editor]'), viewport=page.locator('.sc-editor-workspace');
         await expect(canonical).toHaveValue(initial);
         if(width===1440 && !dark) {
           await page.getByTitle('Đổi kiểu chữ (7 phông chữ Việt hóa)',{exact:true}).click();
@@ -53,8 +53,7 @@ test('Notes preserve manuscript geometry, wrapping, scroll, selection, history a
           await expect(page.getByRole('menuitem',{name:/2.15x/})).toBeVisible();await page.getByRole('menuitem',{name:/2.15x/}).click();
         }
         const edited=initial+'\n\nĐoạn vừa chỉnh sửa.';await editor.fill(edited);await page.keyboard.press('Control+s');await expect.poll(()=>saved).toBe(edited);
-        await canonical.evaluate(el=>{const start=el.value.indexOf('Đoạn 30.');if(el.hidden) el.dispatchEvent(new CustomEvent('studio-select-source',{detail:{start,end:start+8},cancelable:true}));else{el.focus();el.setSelectionRange(start,start+8);el.dispatchEvent(new Event('select',{bubbles:true}));}});
-        if(sourceMode) await viewport.evaluate(el=>{el.scrollTop=3000;});
+        await canonical.evaluate(el=>{const start=el.value.indexOf('Đoạn 30.');el.dispatchEvent(new CustomEvent('studio-select-source',{detail:{start,end:start+8},cancelable:true}));});
         await viewport.evaluate(el=>{el.scrollTop+=80;});
         await editor.evaluate(el=>{window.layoutEditor=el;});
         const geometry=()=>page.evaluate(()=>{
@@ -89,7 +88,7 @@ test('Notes preserve manuscript geometry, wrapping, scroll, selection, history a
         if(reduced) await expect(notes).toHaveCSS('transition-duration','0s');
         await page.getByRole('tab',{name:'Sổ tay chương',exact:true}).click();await page.getByRole('textbox',{name:'Ghi chú riêng',exact:true}).fill('Ý tưởng riêng cho chương một.');
         await page.screenshot({path:path.join(output,`${name}-open.png`)});
-        await page.getByRole('button',{name:'Đóng công cụ',exact:true}).click();await expect(notes).toBeHidden();await expect(editor).toBeFocused();await checkStable();if(!sourceMode) assert.equal(await page.evaluate(()=>getSelection().toString()),'Đoạn 30.');
+        await page.getByRole('button',{name:'Đóng công cụ',exact:true}).click();await expect(notes).toBeHidden();await expect(editor).toBeFocused();await checkStable();assert.equal(await page.evaluate(()=>getSelection().toString()),'Đoạn 30.');
         assert.equal(patches,beforePatches,'Toggling Notes must not edit or autosave the manuscript');
         await page.getByTitle('Đóng/Mở thanh danh sách chương',{exact:true}).click();await checkStable();
         await page.getByTitle('Đóng/Mở thanh danh sách chương',{exact:true}).click();await checkStable();

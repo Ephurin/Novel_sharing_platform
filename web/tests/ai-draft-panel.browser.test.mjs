@@ -33,7 +33,6 @@ const job = (id, status, draft) => ({ job_id: id, novel_id: 'novel-1', chapter_i
 async function open(browser, url, handle) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.addInitScript(() => {
-    localStorage.setItem('storycraft-studio-editor-mode', 'source');
     window.testConfig = { accounts: [{ token: 'test', userId: 'author-1', novelId: 'novel-1', chapterIds: ['chapter-1'] }] };
   });
   await page.route('**/api/v1/**', async route => {

@@ -185,7 +185,7 @@ test('Real AuthorWritingIde: editor typing, autosave, S10 consistency checking &
       return route.fallback();
     });
 
-    await page.addInitScript(cfg => { localStorage.setItem('storycraft-studio-editor-mode', 'source'); window.testConfig = cfg; }, config);
+    await page.addInitScript(cfg => { window.testConfig = cfg; }, config);
     const origin = 'http://127.0.0.1:' + server.address().port;
     await page.goto(origin);
 
@@ -193,7 +193,8 @@ test('Real AuthorWritingIde: editor typing, autosave, S10 consistency checking &
 
     // 1. Verify Real AuthorWritingIde Initial State
     const textarea = page.locator('textarea.sc-manuscript');
-    await textarea.waitFor({ timeout: 15000 });
+    const liveEditor = page.locator('[data-studio-rich-editor]');
+    await liveEditor.waitFor({ timeout: 15000 });
     await page.waitForFunction(() => document.querySelector('textarea.sc-manuscript')?.value === 'B');
     assert.equal(await textarea.inputValue(), 'B');
 
@@ -215,10 +216,10 @@ test('Real AuthorWritingIde: editor typing, autosave, S10 consistency checking &
     };
     page.on('request', patchListener);
 
-    await textarea.focus();
-    await textarea.press('ControlOrMeta+A');
-    await textarea.press('A');
-    await textarea.press('ControlOrMeta+Z');
+    await liveEditor.focus();
+    await liveEditor.press('ControlOrMeta+A');
+    await liveEditor.press('A');
+    await liveEditor.press('ControlOrMeta+Z');
     assert.equal(await textarea.inputValue(), 'B');
     await page.waitForTimeout(1400);
     assert.equal(patchCount, 0, 'Zero PATCH requests dispatched for rapid Undo B->A->B');
@@ -228,8 +229,8 @@ test('Real AuthorWritingIde: editor typing, autosave, S10 consistency checking &
 
     // 2. S10: Contradictory Detail Injection & Detection (MOCKED_UI_PASS)
     const contradictionText = 'Bản thảo mới: Trần Vân đã hy sinh tại đại chiến năm xưa, để lại bí tịch thất truyền.';
-    await textarea.focus();
-    await textarea.fill(contradictionText);
+    await liveEditor.focus();
+    await liveEditor.fill(contradictionText);
 
     // Wait for autosave to complete
     await page.waitForTimeout(1500);
@@ -261,8 +262,8 @@ test('Real AuthorWritingIde: editor typing, autosave, S10 consistency checking &
 
     // 3. S10 Remediation: Fix Contradiction & Re-check
     const remediatedText = 'Bản thảo mới: Trần Vân vẫn còn sống uy nghiêm tại đại chiến năm xưa, trao lại bí tịch cho hậu nhân.';
-    await textarea.focus();
-    await textarea.fill(remediatedText);
+    await liveEditor.focus();
+    await liveEditor.fill(remediatedText);
 
     // Wait for autosave to complete
     await page.waitForTimeout(1500);
@@ -287,8 +288,7 @@ test('Real AuthorWritingIde: editor typing, autosave, S10 consistency checking &
 
     // S11a: Real browser reload (page.reload())
     await page.reload();
-    const reloadedAfterRealReload = page.locator('textarea.sc-manuscript');
-    await reloadedAfterRealReload.waitFor({ timeout: 15000 });
+    await liveEditor.waitFor({ timeout: 15000 });
     await page.waitForFunction(
       expected => document.querySelector('textarea.sc-manuscript')?.value === expected,
       remediatedText,
@@ -299,8 +299,7 @@ test('Real AuthorWritingIde: editor typing, autosave, S10 consistency checking &
     await page.evaluate(() => window.remount());
 
     // Wait for reloaded IDE editor
-    const reloadedTextarea = page.locator('textarea.sc-manuscript');
-    await reloadedTextarea.waitFor({ timeout: 15000 });
+    await liveEditor.waitFor({ timeout: 15000 });
 
     // Verify remediated content persisted across reload and remount
     await page.waitForFunction(
@@ -311,8 +310,8 @@ test('Real AuthorWritingIde: editor typing, autosave, S10 consistency checking &
 
     // Continue writing additional prose
     const continuationProse = remediatedText + '\n\nTrời quang đãng, toàn bộ đệ tử môn phái đều nghiêm trang lắng nghe giáo huấn.';
-    await reloadedTextarea.focus();
-    await reloadedTextarea.fill(continuationProse);
+    await liveEditor.focus();
+    await liveEditor.fill(continuationProse);
 
     // Wait for autosave
     await page.waitForTimeout(1500);
@@ -342,10 +341,10 @@ test('Real AuthorWritingIde: editor typing, autosave, S10 consistency checking &
       return route.fallback();
     });
 
-    await reloadedTextarea.focus();
-    await reloadedTextarea.fill('in-flight A prose');
+    await liveEditor.focus();
+    await liveEditor.fill('in-flight A prose');
     await startedPromise;
-    await reloadedTextarea.fill('in-flight B prose final');
+    await liveEditor.fill('in-flight B prose final');
     releaseFlight();
     await page.waitForTimeout(1500);
     await page.getByText(/Đã lưu/i).first().waitFor({ timeout: 10000 });
@@ -368,8 +367,8 @@ test('Real AuthorWritingIde: editor typing, autosave, S10 consistency checking &
     assert.equal(remoteWinner.status, 200);
 
     // Local tab types conflict edit
-    await reloadedTextarea.focus();
-    await reloadedTextarea.fill('Local conflict edit prose');
+    await liveEditor.focus();
+    await liveEditor.fill('Local conflict edit prose');
     await page.waitForTimeout(1500);
 
     // Server authoritative readback confirms remote winner is intact in DB
@@ -415,16 +414,15 @@ test('Real AuthorWritingIde: editor typing, autosave, S10 consistency checking &
       [config.accounts[0].userId, chapterId]
     );
     await page.evaluate(() => window.remount());
-    const finalEditor = page.locator('textarea.sc-manuscript');
-    await finalEditor.waitFor({ timeout: 15000 });
+    await liveEditor.waitFor({ timeout: 15000 });
     await page.waitForFunction(
       () => document.querySelector('textarea.sc-manuscript')?.value === 'Remote second-tab winner prose',
       null,
       { timeout: 10000 }
     );
-    await finalEditor.focus();
+    await liveEditor.focus();
     const unsavedBeforeLogout = 'Bản nháp chưa lưu trước khi hết phiên đăng nhập (UX-02 verification).';
-    await finalEditor.fill(unsavedBeforeLogout);
+    await liveEditor.fill(unsavedBeforeLogout);
 
     // Immediately trigger session expiry / logout before the 1200ms autosave debounce fires
     await page.evaluate(() => window.logout());
@@ -448,7 +446,7 @@ test('Real AuthorWritingIde: editor typing, autosave, S10 consistency checking &
       [config.accounts[1], config.accounts[1].novelId, config.accounts[1].chapterIds[0]]
     );
     const author2Editor = page.locator('textarea.sc-manuscript');
-    await author2Editor.waitFor({ timeout: 15000 });
+    await liveEditor.waitFor({ timeout: 15000 });
     await page.waitForFunction(
       () => document.querySelector('textarea.sc-manuscript')?.value === 'B',
       null,

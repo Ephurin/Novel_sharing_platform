@@ -83,7 +83,7 @@ export async function canonAcceptance(h, f, x) {
     await page.keyboard.press('Escape'); await page.getByRole('dialog').waitFor({ state: 'hidden' });
     const before = await f.chapterState(x.first), saved = f.patchResponse(x.first);
     x.latestDraft = x.entities.text + '\nlan đã chết.';
-    await f.editor().fill(x.latestDraft); assert.equal((await saved).status(), 200);
+    await f.richEditor().fill(x.latestDraft); assert.equal((await saved).status(), 200);
     const updated = await f.changed(x.first, x.latestDraft, before); x.consistencyRevision = updated.chapter.latest_revision_id;
     await page.getByTestId('btn-story-brain').click(); await page.getByRole('tab', { name: /^Sự kiện/ }).click();
     const baseline = await h.snapshot('S10-before-consistency-check', x.owned);

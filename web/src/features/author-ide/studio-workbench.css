@@ -101,9 +101,6 @@ html:has(.sc-writing-studio) { scrollbar-gutter: auto; overflow: hidden; }
 .sc-rich-manuscript { min-height: 520px; white-space: pre-wrap; overflow-wrap: break-word; cursor: text; user-select: text; outline: none !important; box-shadow: none !important; }
 .sc-rich-manuscript strong { font-weight: 700; }
 .sc-rich-manuscript em { font-style: italic; }
-.sc-studio-editor-mode { display: flex; gap: 8px; margin-bottom: 8px; text-indent: 0; }
-.sc-studio-editor-mode button { border: 0; border-radius: 6px; background: transparent; color: var(--sc-text-muted); font: 500 12px/18px var(--sc-font); padding: 6px 10px; cursor: pointer; }
-.sc-studio-editor-mode button[aria-pressed="true"] { color: var(--sc-primary-text); background: var(--sc-primary-soft); }
 .sc-passage-notes { margin-top: 12px; border-top: 1px solid var(--sc-border); padding-top: 12px; }
 .sc-passage-note { margin: 12px 0; padding: 12px; border: 1px solid var(--sc-border); border-radius: 8px; }
 .sc-passage-note blockquote { margin: 0 0 8px; padding-left: 12px; border-left: 3px solid var(--sc-primary); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; max-height: 80px; overflow-y: auto; }
@@ -193,9 +190,9 @@ html:has(.sc-writing-studio) { scrollbar-gutter: auto; overflow: hidden; }
 .sc-writing-goal-summary { display: grid; grid-template-columns: 18px minmax(0,1fr); gap: 8px; margin-top: 16px; font: 500 13px/20px var(--sc-font); }
 .sc-writing-goal-summary .sc-task-progress { grid-column: 1/-1; }
 .sc-studio-scene-list button[aria-current="true"] { background: var(--sc-primary-soft); color: var(--sc-primary-text); box-shadow: inset 3px 0 var(--sc-primary); }
-.sc-studio-note-tabs button, .sc-studio-editor-mode button { transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease; }
+.sc-studio-note-tabs button { transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease; }
 @media(max-width:600px) { .sc-reference-filters, .sc-text-comparison { grid-template-columns: minmax(0,1fr); } .sc-studio-selection-tools button { min-width: 32px; min-height: 36px; } }
-@media(prefers-reduced-motion:reduce) { .sc-studio-note-tabs button, .sc-studio-editor-mode button { transition: none; } }
+@media(prefers-reduced-motion:reduce) { .sc-studio-note-tabs button { transition: none; } }
 @media(prefers-reduced-motion:reduce) { .sc-studio-notes-sidebar { transition: none; } }
 @media(max-width:600px) { .sc-studio-workbench-bar { padding-inline: 8px; } .sc-studio-tool-panel { max-height: 34dvh; } .sc-studio-tool-row label:has(input:not([type="checkbox"])) { width: 100%; } .sc-studio-tool-panel input:not([type="checkbox"]) { width: 100%; } }
 /* UI-13: "Trợ lý viết ▾" split button — the two halves share one outline. */
@@ -207,7 +204,7 @@ html:has(.sc-writing-studio) { scrollbar-gutter: auto; overflow: hidden; }
 @media (max-width: 767px) {
   .sc-author-theme .sc-writing-studio .sc-studio-toolbar { flex-wrap: nowrap; align-items: center; gap: 8px; padding-block: 6px; }
   .sc-author-theme .sc-writing-studio .sc-studio-toolbar > div:first-child { flex: 1 1 auto; gap: 6px; }
-  .sc-author-theme .sc-writing-studio .sc-studio-toolbar-center { order: 0; width: auto; flex: 0 0 auto; margin-inline: 0; }
+  .sc-author-theme .sc-writing-studio .sc-studio-toolbar-actions { order: 0; width: auto; flex: 0 0 auto; margin-inline: 0; }
   .sc-author-theme .sc-writing-studio .sc-studio-tool-cluster { padding: 2px 4px; gap: 2px; }
   .sc-author-theme .sc-writing-studio .sc-studio-cluster-btn { min-width: 32px; height: 32px; min-height: 32px; padding: 0 6px; }
   /* The back arrow already leads to the novel, so phones keep only the chapter crumb. */
@@ -226,7 +223,6 @@ html:has(.sc-writing-studio) { scrollbar-gutter: auto; overflow: hidden; }
   .sc-studio-more-btn:hover, .sc-studio-more-btn[aria-expanded="true"] { background: var(--sc-primary-soft); color: var(--sc-primary-text); }
   .sc-writing-studio .sc-manuscript-page { margin-top: 12px; }
   .sc-author-theme .sc-writing-studio textarea.sc-chapter-title { display: block; min-height: 32px; font-size: 22px; line-height: 30px; resize: none; overflow: hidden; field-sizing: content; }
-  .sc-studio-editor-mode button { min-height: 32px; }
 }
 /* The sheet is portalled outside .sc-writing-studio, so it carries its own copies of the control styles. */
 .sc-studio-more { display: grid; gap: 16px; }

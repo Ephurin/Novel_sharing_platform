@@ -11,7 +11,7 @@ import { chromium, expect } from '@playwright/test';
 import { isolatedIdeServer } from './helpers/isolated-ide-server.mjs';
 import { evidenceDirectory, sanitizedTrace } from './helpers/evidence-output.mjs';
 
-test('S09 real AuthorWritingIde: rich/source durability, IME, notes isolation and two-tab conflicts', { skip: process.env.RUN_DRAFT_BROWSER_TESTS !== '1', timeout: 300000 }, async () => {
+test('S09 real AuthorWritingIde: rich manuscript durability, IME, notes isolation and two-tab conflicts', { skip: process.env.RUN_DRAFT_BROWSER_TESTS !== '1', timeout: 300000 }, async () => {
   const fixture = await isolatedIdeServer(), { config, readback } = fixture;
   const evidence = await evidenceDirectory('rich-manuscript-durability');
   let server, browser;
@@ -34,7 +34,7 @@ test('S09 real AuthorWritingIde: rich/source durability, IME, notes isolation an
       await seed(first, chapter, initial); await seed(first, otherChapter, 'Chương khác.'); await seed(second, second.chapterIds[0], 'Tài khoản khác.');
       const context = await browser.newContext({ viewport: { width: profile.width, height: 1000 }, reducedMotion: profile.reduce ? 'reduce' : 'no-preference' });
       await context.tracing.start({ screenshots: true, snapshots: true });
-      await context.addInitScript(config => { window.testConfig = config; localStorage.setItem('storycraft-studio-editor-mode', 'visual'); }, config);
+      await context.addInitScript(config => { window.testConfig = config; localStorage.setItem('storycraft-studio-editor-mode', 'source'); }, config);
       const page = await context.newPage(), errors = []; page.on('pageerror', error => errors.push(error.message));
       const canonical = page.locator('textarea.sc-manuscript'), rich = page.locator('[data-studio-rich-editor]');
       const save = async expected => { await rich.press('Control+s'); await expect.poll(async () => (await readback(chapter)).draft.content).toBe(expected); };
@@ -48,8 +48,8 @@ test('S09 real AuthorWritingIde: rich/source durability, IME, notes isolation an
         await rich.press('Control+z'); await expect(canonical).toHaveValue(initial + '\n'); await expect.poll(position).toEqual([initial.length + 1, initial.length + 1]);
         await rich.press('Control+Shift+z'); await expect(canonical).toHaveValue(initial + '\n\n'); await expect.poll(position).toEqual([initial.length + 2, initial.length + 2]);
         await page.keyboard.insertText('Một đoạn mới.'); const expected = initial + '\n\nMột đoạn mới.'; await expect(canonical).toHaveValue(expected); await save(expected);
-        await select(2, 7); await page.getByRole('button', { name: 'Ký hiệu định dạng', exact: true }).click(); await expect(canonical).toBeVisible(); await expect.poll(position).toEqual([2,7]);
-        await page.getByRole('button', { name: 'Soạn thảo', exact: true }).click(); await expect(rich).toBeFocused(); await expect(canonical).toHaveValue(expected); assert.equal(await page.evaluate(() => getSelection().toString()), expected.slice(2,7));
+        await select(2, 7); await expect(page.getByRole('button', { name: 'Ký hiệu định dạng', exact: true })).toHaveCount(0); await expect(canonical).toBeHidden(); await expect.poll(position).toEqual([2,7]);
+        await expect(rich).toBeFocused(); await expect(canonical).toHaveValue(expected); assert.equal(await page.evaluate(() => getSelection().toString()), expected.slice(2,7));
         await select(expected.length); await page.waitForTimeout(500); await page.reload(); await expect(canonical).toHaveValue(expected); await expect.poll(position).toEqual([expected.length, expected.length]);
 
         // Real Chromium composition events: no partial composition is sent to autosave.

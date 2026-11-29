@@ -1,6 +1,12 @@
-// UI-13: story planning is opened from the "Trợ lý viết ▾" menu and left through "Quay lại bản thảo".
 export async function openPlanning(page) {
-  await page.getByRole('button', { name: 'Thêm lệnh trợ lý viết', exact: true }).click();
+  const commands = page.getByRole('button', { name: 'Thêm lệnh trợ lý viết', exact: true });
+  const firstChapterPlanning = page.getByRole('button', { name: 'Lập kế hoạch truyện trước', exact: true });
+  await commands.or(firstChapterPlanning).first().waitFor();
+  if (await firstChapterPlanning.isVisible()) {
+    await firstChapterPlanning.click();
+    return;
+  }
+  await commands.click();
   await page.getByRole('menuitem', { name: 'Lập kế hoạch truyện', exact: true }).click();
 }
 

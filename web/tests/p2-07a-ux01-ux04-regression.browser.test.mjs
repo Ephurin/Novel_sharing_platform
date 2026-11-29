@@ -319,7 +319,6 @@ test('P2-07A Regression: UX-01 Mobile Sidebar pointer safety & UX-04 Zero-chapte
 
     const zeroChapterPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     // The redesigned Studio defaults to the rich editor; source mode keeps the canonical textarea visible for typing.
-    await zeroChapterPage.addInitScript(() => { try { localStorage.setItem('storycraft-studio-editor-mode', 'source'); } catch {} });
     await setupMocks(zeroChapterPage);
 
     await zeroChapterPage.goto(origin + 'author/ide?novelId=' + A, { waitUntil: 'domcontentloaded', timeout: 90000 });
@@ -347,7 +346,7 @@ test('P2-07A Regression: UX-01 Mobile Sidebar pointer safety & UX-04 Zero-chapte
     await expect(createFirstChapterBtn).toBeVisible();
 
     // Verify textarea is NOT rendered while in empty state
-    await expect(zeroChapterPage.locator('.sc-manuscript')).toBeHidden();
+    await expect(zeroChapterPage.locator('[data-studio-rich-editor]')).toBeHidden();
     await zeroChapterPage.screenshot({ path: join(out, 'ux04-zero-chapters-empty-state.png') });
     console.log('✓ UX-04: Empty state explaining zero chapters rendered cleanly with CTA button!');
 
@@ -382,15 +381,15 @@ test('P2-07A Regression: UX-01 Mobile Sidebar pointer safety & UX-04 Zero-chapte
     // 3.6 Verify Empty State disappears and manuscript editor is loaded for Chapter 1
     await expect(emptyState).toBeHidden();
     const titleInput = zeroChapterPage.getByPlaceholder('Đặt tiêu đề chương tại đây...');
-    const contentTextarea = zeroChapterPage.getByPlaceholder('Bắt đầu câu từ chương truyện của bạn tại đây...');
+    const manuscript = zeroChapterPage.getByRole('textbox', { name: 'Nội dung bản thảo', exact: true });
 
     await expect(titleInput).toBeVisible();
-    await expect(contentTextarea).toBeVisible();
-    await expect(contentTextarea).not.toHaveAttribute('readonly');
+    await expect(manuscript).toBeVisible();
+    await expect(manuscript).toBeEditable();
 
     // Author can type directly into Chapter 1
     await titleInput.fill('Chương 1: Đại Hội Khởi Đầu');
-    await contentTextarea.fill('Mặt trời vừa lên khỏi ngọn núi An Thành, tiếng chuông vang vọng khắp nơi.');
+    await manuscript.fill('Mặt trời vừa lên khỏi ngọn núi An Thành, tiếng chuông vang vọng khắp nơi.');
 
     await zeroChapterPage.screenshot({ path: join(out, 'ux04-chapter-created-and-writable.png') });
     console.log('✓ UX-04: Chapter 1 created via existing API and editor is fully unlocked for writing!');

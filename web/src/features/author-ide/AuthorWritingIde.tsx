@@ -14,7 +14,7 @@ import { Breadcrumbs } from '../../shared/components/Breadcrumbs';
 import { authorHomeCrumb, navigationLabels } from '../../shared/components/navigation';
 import { AnimatedTooltip } from '../../shared/components/AnimatedTooltip';
 import { useStudioHistory } from './useStudioHistory';
-import { readingTimeLabel, revealStudioSelection } from './studio-tools';
+import { revealStudioSelection } from './studio-tools';
 import { RichManuscriptEditor } from './RichManuscriptEditor';
 import { StudioContextMenu } from './StudioContextMenu';
 import { StudioSelectionTools } from './StudioSelectionTools';
@@ -258,7 +258,6 @@ export function AuthorWritingIde() {
   const titleRef = useRef<HTMLTextAreaElement>(null);
   const [focusMode, setFocusMode] = useState(false);
   const [formatToolbarVisible, setFormatToolbarVisible] = useState(true);
-  const [visualEditor, setVisualEditor] = useState(() => readEditorSetting('storycraft-studio-editor-mode') !== 'source');
   const [exportOpen, setExportOpen] = useState(false);
   const [referenceQuery, setReferenceQuery] = useState<string | null>(null);
   const [novelSearchOpen, setNovelSearchOpen] = useState(false);
@@ -549,52 +548,17 @@ export function AuthorWritingIde() {
     }
   }, [chapterQuery.data, activeChapterId, user?.userId]);
 
-  // The outer workspace scrolls; the manuscript and textarea keep their full height.
-  const adjustHeight = () => {
-    const el = editorRef.current;
-    if (!el || el.hidden) return;
-    const viewport = el.closest<HTMLElement>('.sc-editor-workspace');
-    const scrollTop = viewport?.scrollTop ?? 0;
-    el.style.height = 'auto';
-    el.style.height = `${Math.max(520, Math.ceil(el.scrollHeight) + 2)}px`;
-    if (viewport) viewport.scrollTop = scrollTop;
-  };
-
-  useEffect(() => {
-    adjustHeight();
-  }, [content, fontOption, fontSize, lineHeight, textAlign, paragraphIndent]);
-
   useLayoutEffect(() => {
     const caret = acceptedCaretRef.current;
     if (!caret || isAcceptingAi) return;
     acceptedCaretRef.current = null;
     const editor = editorRef.current;
     if (!editor || caret.scope !== activeDraftScope) return;
-    adjustHeight();
     revealStudioSelection(editor, caret.position, caret.position);
     rememberEditorSelection();
     const viewport = editor.closest<HTMLElement>('.sc-editor-workspace');
     if (viewport) viewport.scrollTop = caret.scrollTop;
   }, [content, isAcceptingAi, activeDraftScope]);
-
-  useEffect(() => {
-    const editor = editorRef.current;
-    let width = -1;
-    const observer = new ResizeObserver(entries => {
-      const nextWidth = entries[0]?.contentRect.width ?? 0;
-      if (Math.abs(nextWidth - width) < 1) return;
-      width = nextWidth;
-      adjustHeight();
-    });
-    if (editor) observer.observe(editor);
-    window.addEventListener('resize', adjustHeight);
-    document.fonts.addEventListener('loadingdone', adjustHeight);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', adjustHeight);
-      document.fonts.removeEventListener('loadingdone', adjustHeight);
-    };
-  }, []);
 
   // Persist formatting preferences in localStorage
   useEffect(() => {
@@ -729,12 +693,6 @@ export function AuthorWritingIde() {
   }, [aiDrawerOpen]);
   const studioHistory = useStudioHistory(activeDraftScope, content, studioReady, handleContentChange);
   const studioCaret = useRef<{ scope: string; start: number; end: number; text: string } | null>(null);
-  const changeEditorMode = (visual: boolean) => {
-    if (visual === visualEditor) return;
-    const editor = editorRef.current;
-    if (editor) studioCaret.current = { scope: activeDraftScope, start: editor.selectionStart, end: editor.selectionEnd, text: content };
-    setVisualEditor(visual); writeEditorSetting('storycraft-studio-editor-mode', visual ? 'visual' : 'source');
-  };
   const applyStudioEdit = (value: string, start: number, end: number) => {
     if (!studioReady || isAcceptingAi) return;
     studioCaret.current = { scope: activeDraftScope, start, end, text: value };
@@ -747,13 +705,12 @@ export function AuthorWritingIde() {
     const entry = redo ? studioHistory.redo() : studioHistory.undo();
     if (entry) studioCaret.current = { scope: activeDraftScope, start: entry.start, end: entry.end, text: entry.text };
   };
-  const rememberStudioSelection = () => { rememberEditorSelection(); const editor = editorRef.current; if (editor) studioHistory.remember(editor.selectionStart, editor.selectionEnd); };
   useLayoutEffect(() => {
     const caret = studioCaret.current;
     if (caret && caret.scope === activeDraftScope && caret.text === content && editorRef.current && studioReady) {
-      studioCaret.current = null; adjustHeight(); revealStudioSelection(editorRef.current, caret.start, caret.end); rememberEditorSelection();
+      studioCaret.current = null; revealStudioSelection(editorRef.current, caret.start, caret.end); rememberEditorSelection();
     } else if (caret?.scope !== activeDraftScope) studioCaret.current = null;
-  }, [content, activeDraftScope, studioReady, visualEditor]);
+  }, [content, activeDraftScope, studioReady]);
 
   const handleAccessChange = (mode: AccessMode) => {
     if (isAcceptingAi) return;
@@ -1041,7 +998,6 @@ export function AuthorWritingIde() {
     return trimmed.split(/\s+/).filter(Boolean).length;
   }, [content]);
 
-  const readTime = readingTimeLabel(wordCount);
   const contentLength = content.trim().length;
   const titleReady = title.trim().length > 0 && title.length <= CHAPTER_TITLE_MAX;
   const contentReady = contentLength >= CHAPTER_CONTENT_MIN;
@@ -1433,16 +1389,14 @@ export function AuthorWritingIde() {
           {!planning && <SaveStatus className="inline-flex shrink-0" status={activeChapterId && chapterQuery.data && loadedChapter.current === activeDraftScope ? autosaveStatus : 'idle'} dirty={persistence.dirty} savedAt={lastSavedTime} />}
         </div>
 
-        {/* Center: Stats, Theme & Studio Tools (one cohesive group) */}
-        <div className="sc-studio-toolbar-center">
+        {/* Right: Word count and Studio tools */}
+        <div className="sc-studio-toolbar-actions">
         {!planning && (
           <div className="sc-studio-tool-cluster">
             {/* Word Count */}
-            <div className="sc-studio-word-count hidden lg:flex" title={`${wordCount.toLocaleString('vi-VN')} từ • ${readTime}`}>
+            <div className="sc-studio-word-count hidden lg:flex" title={`${wordCount.toLocaleString('vi-VN')} từ`}>
               <span className="material-symbols-outlined text-body text-stone-400" aria-hidden="true">description</span>
               <span style={{ fontVariantNumeric: 'tabular-nums' }}><NumberFlow value={wordCount} locales="vi-VN" /> từ</span>
-              <span className="text-stone-300 hidden 2xl:inline">•</span>
-              <span className="hidden 2xl:inline">{readTime}</span>
             </div>
             <span className="sc-studio-cluster-divider hidden lg:block" aria-hidden="true" />
 
@@ -1799,40 +1753,13 @@ export function AuthorWritingIde() {
               />}
             </div>
 
-            {/* Prose Editor Textarea: Auto-grow without internal scrollbar */}
             <StudioContextMenu key={activeDraftScope} editor={editorRef} disabled={!studioReady || isAcceptingAi} apply={applyStudioEdit} onError={message => showToast(message, 'error')} onLookup={setReferenceQuery} onAi={() => { rememberEditorSelection(); openAiDrawer(true); }} onCopied={() => showToast('Đã sao chép vùng chọn.')}><div className="sc-manuscript-input w-full min-h-[500px]">
-              <div className="sc-studio-editor-mode" role="group" aria-label="Chế độ soạn thảo"><button type="button" aria-pressed={visualEditor} onMouseDown={event => event.preventDefault()} onClick={() => changeEditorMode(true)}>Soạn thảo</button><button type="button" aria-pressed={!visualEditor} onMouseDown={event => event.preventDefault()} onClick={() => changeEditorMode(false)}>Ký hiệu định dạng</button></div>
-              {visualEditor && <RichManuscriptEditor value={content} source={editorRef} disabled={!studioReady || isAcceptingAi}
+              <RichManuscriptEditor value={content} source={editorRef} disabled={!studioReady || isAcceptingAi}
                 style={{ fontFamily: currentFontConfig.fontFamily, fontSize: `${fontSize}px`, lineHeight, textAlign, textIndent: paragraphIndent ? '2.5rem' : '0' }}
                 onChange={(next, start, end) => { syncInlineFormats(next, start, end); studioHistory.edit(next, start, end, true); }} onSelection={(start, end) => { editorSelectionRef.current = { scope: activeDraftScope, start, end }; syncInlineFormats(content, start, end); studioHistory.remember(start, end); }}
-                onKeyDown={e => { if (e.nativeEvent.isComposing || !(e.ctrlKey || e.metaKey) || isAcceptingAi) return; const key = e.key.toLowerCase(); if (['b','i','u'].includes(key)) { e.preventDefault(); if (key === 'b') wrapSelection('**'); else if (key === 'i') wrapSelection('*'); else wrapSelection('<u>', '</u>'); } }} />}
-              <textarea
-                ref={editorRef}
-                hidden={visualEditor}
-                readOnly={isAcceptingAi || !chapterQuery.data || loadedChapter.current !== activeDraftScope}
-                value={content}
-                onChange={(e) => studioHistory.edit(e.target.value, e.currentTarget.selectionStart, e.currentTarget.selectionEnd, true)}
-                onBeforeInput={e => studioHistory.remember(e.currentTarget.selectionStart, e.currentTarget.selectionEnd)}
-                onSelect={rememberStudioSelection}
-                onClick={rememberStudioSelection}
-                onKeyUp={rememberStudioSelection}
-                onBlur={rememberStudioSelection}
-                onKeyDown={e => { if (e.nativeEvent.isComposing || !(e.ctrlKey || e.metaKey) || isAcceptingAi) return; const key = e.key.toLowerCase(); if (['b','i','u'].includes(key)) { e.preventDefault(); if (key === 'b') wrapSelection('**'); else if (key === 'i') wrapSelection('*'); else wrapSelection('<u>', '</u>'); } }}
-                aria-label="Nội dung bản thảo"
-                spellCheck
-                placeholder="Bắt đầu câu từ chương truyện của bạn tại đây..."
-                style={{
-                  overflow: 'hidden',
-                  resize: 'none',
-                  minHeight: '520px',
-                  fontFamily: currentFontConfig.fontFamily,
-                  fontSize: `${fontSize}px`,
-                  lineHeight: lineHeight,
-                  textAlign: textAlign,
-                  textIndent: paragraphIndent ? '2.5rem' : '0'
-                }}
-                className="sc-manuscript w-full border-none p-0 text-stone-800 bg-transparent focus:ring-0 focus:outline-none placeholder-stone-300 selection:bg-primary-100 selection:text-primary-900"
-              />
+                onKeyDown={e => { if (e.nativeEvent.isComposing || !(e.ctrlKey || e.metaKey) || isAcceptingAi) return; const key = e.key.toLowerCase(); if (['b','i','u'].includes(key)) { e.preventDefault(); if (key === 'b') wrapSelection('**'); else if (key === 'i') wrapSelection('*'); else wrapSelection('<u>', '</u>'); } }} />
+              {/* The manuscript tools use this element for source offsets and selection events. */}
+              <textarea ref={editorRef} hidden readOnly value={content} className="sc-manuscript" />
             </div></StudioContextMenu>
           </article>
             </>
@@ -2277,7 +2204,7 @@ export function AuthorWritingIde() {
               <div className="flex justify-between">
                 <span className="text-stone-500">Độ dài:</span>
                 <span className="font-medium text-stone-800">
-                  {formatNumber(wordCount)} từ ({readTime} đọc)
+                  {formatNumber(wordCount)} từ
                 </span>
               </div>
               <div className="flex justify-between items-center pt-1 border-t border-stone-200/60">
