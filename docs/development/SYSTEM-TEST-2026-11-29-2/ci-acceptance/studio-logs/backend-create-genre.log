@@ -1,0 +1,98 @@
+{"level":30,"time":1795950368335,"pid":22164,"hostname":"<host>","msg":"Applied migration 001_auth_user_wallet.sql"}
+{"level":30,"time":1795950368367,"pid":22164,"hostname":"<host>","msg":"Applied migration 002_novels.sql"}
+{"level":30,"time":1795950368382,"pid":22164,"hostname":"<host>","msg":"Applied migration 003_chapters.sql"}
+{"level":30,"time":1795950368414,"pid":22164,"hostname":"<host>","msg":"Applied migration 004_content_control.sql"}
+{"level":30,"time":1795950368419,"pid":22164,"hostname":"<host>","msg":"Applied migration 005_reports_description.sql"}
+{"level":30,"time":1795950368444,"pid":22164,"hostname":"<host>","msg":"Applied migration 006_reading_interactions.sql"}
+{"level":30,"time":1795950368473,"pid":22164,"hostname":"<host>","msg":"Applied migration 007_wallet_transactions.sql"}
+{"level":30,"time":1795950368519,"pid":22164,"hostname":"<host>","msg":"Applied migration 008_authoring_context.sql"}
+{"level":30,"time":1795950368536,"pid":22164,"hostname":"<host>","msg":"Applied migration 009_chapter_revisions.sql"}
+{"level":30,"time":1795950368549,"pid":22164,"hostname":"<host>","msg":"Applied migration 010_analysis_outbox.sql"}
+{"level":30,"time":1795950368555,"pid":22164,"hostname":"<host>","msg":"Applied migration 011_outbox_claim_token.sql"}
+{"level":30,"time":1795950368564,"pid":22164,"hostname":"<host>","msg":"Applied migration 012_novel_engagement.sql"}
+{"level":30,"time":1795950368573,"pid":22164,"hostname":"<host>","msg":"Applied migration 012_reports_unique_open.sql"}
+{"level":30,"time":1795950368581,"pid":22164,"hostname":"<host>","msg":"Applied migration 013_novel_review_text.sql"}
+{"level":30,"time":1795950368588,"pid":22164,"hostname":"<host>","msg":"Applied migration 014_novel_editorial_metadata.sql"}
+{"level":30,"time":1795950368594,"pid":22164,"hostname":"<host>","msg":"Applied migration 015_author_workflow.sql"}
+{"level":30,"time":1795950368611,"pid":22164,"hostname":"<host>","msg":"Applied migration 016_author_launch_checklist.sql"}
+{"level":30,"time":1795950368619,"pid":22164,"hostname":"<host>","msg":"Applied migration 017_transactional_moderation_evidence.sql"}
+{"level":30,"time":1795950368675,"pid":22164,"hostname":"<host>","msg":"Applied migration 018_admin_operations.sql"}
+{"level":30,"time":1795950368682,"pid":22164,"hostname":"<host>","msg":"Applied migration 019_admin_job_retries.sql"}
+{"level":30,"time":1795950368695,"pid":22164,"hostname":"<host>","msg":"Applied migration 020_story_brain_bible.sql"}
+{"level":30,"time":1795950368705,"pid":22164,"hostname":"<host>","msg":"Applied migration 021_novel_notification_subscriptions.sql"}
+{"level":30,"time":1795950368709,"pid":22164,"hostname":"<host>","msg":"Applied migration 021_story_bible_author_ownership.sql"}
+{"level":30,"time":1795950368719,"pid":22164,"hostname":"<host>","msg":"Applied migration 022_chapter_reads.sql"}
+{"level":30,"time":1795950368724,"pid":22164,"hostname":"<host>","msg":"Applied migration 023_verified_chapter_reads.sql"}
+{"level":30,"time":1795950368733,"pid":22164,"hostname":"<host>","msg":"Applied migration 024_chapter_reader_workspace.sql"}
+{"level":30,"time":1795950368737,"pid":22164,"hostname":"<host>","msg":"Applied migration 025_admin_novel_draft_sync.sql"}
+{"level":30,"time":1795950368750,"pid":22164,"hostname":"<host>","msg":"Applied migration 026_reading_bookmark_entries.sql"}
+{"level":30,"time":1795950368756,"pid":22164,"hostname":"<host>","msg":"Applied migration 027_reading_bookmark_lines.sql"}
+{"level":30,"time":1795950368762,"pid":22164,"hostname":"<host>","msg":"Applied migration 028_social_follow_reverse_index.sql"}
+{"level":30,"time":1795950368766,"pid":22164,"hostname":"<host>","msg":"Applied migration 029_publication_review_source.sql"}
+{"level":30,"time":1795950368777,"pid":22164,"hostname":"<host>","msg":"Applied migration 030_google_sign_in.sql"}
+{"level":30,"time":1795950368789,"pid":22164,"hostname":"<host>","msg":"Applied migration 031_pending_email_registrations.sql"}
+{"level":30,"time":1795950368793,"pid":22164,"hostname":"<host>","msg":"Applied migration 032_registration_confirmation_links.sql"}
+{"level":30,"time":1795950368798,"pid":22164,"hostname":"<host>","msg":"Applied migration 033_pending_registration_channel.sql"}
+{"level":30,"time":1795950368808,"pid":22164,"hostname":"<host>","msg":"Applied migration 034_bound_pending_registrations.sql"}
+{"level":30,"time":1795950368814,"pid":22164,"hostname":"<host>","msg":"Applied migration 035_registration_delivery_mailbox_key.sql"}
+{"level":30,"time":1795950368819,"pid":22164,"hostname":"<host>","msg":"Applied migration 036_accent_insensitive_search.sql"}
+{"level":30,"time":1795950368824,"pid":22164,"hostname":"<host>","msg":"Applied migration 037_chapter_content_published_updated_at.sql"}
+{"level":30,"time":1795950368828,"pid":22164,"hostname":"<host>","msg":"Applied migration 038_discussion_report_targets.sql"}
+{"level":30,"time":1795950368893,"pid":22164,"hostname":"<host>","msg":"Applied migration 039_discussions.sql"}
+{"level":30,"time":1795950368897,"pid":22164,"hostname":"<host>","msg":"Applied migration 040_discussion_feedback_category_label.sql"}
+{"level":30,"time":1795950368903,"pid":22164,"hostname":"<host>","msg":"Applied migration 041_forum_category_curation.sql"}
+{"level":30,"time":1795950368911,"pid":22164,"hostname":"<host>","msg":"Applied migration 042_deposit_session_gateway.sql"}
+{"level":30,"time":1795950368915,"pid":22164,"hostname":"<host>","msg":"Applied migration 042_moderator_role.sql"}
+{"level":30,"time":1795950368919,"pid":22164,"hostname":"<host>","msg":"Applied migration 043_user_access_version.sql"}
+{"level":30,"time":1795950368924,"pid":22164,"hostname":"<host>","msg":"Applied migration 044_chapter_notifications_moderator_capability.sql"}
+{"level":30,"time":1795950368930,"pid":22164,"hostname":"<host>","msg":"Applied migration 045_admin_jobs_notice_sanction_idx.sql"}
+{"level":30,"time":1795950368943,"pid":22164,"hostname":"<host>","msg":"Applied migration 046_moderation_escalations.sql"}
+{"level":30,"time":1795950368947,"pid":22164,"hostname":"<host>","msg":"Applied migration 047_moderation_escalations_hide_action.sql"}
+{"level":30,"time":1795950368954,"pid":22164,"hostname":"<host>","msg":"Applied migration 048_appeal_google_challenge.sql"}
+{"level":30,"time":1795950368964,"pid":22164,"hostname":"<host>","msg":"Applied migration 049_appeal_google_rate_limits.sql"}
+{"level":30,"time":1795950368997,"pid":22164,"hostname":"<host>","msg":"Applied migration 050_novel_selection.sql"}
+{"level":30,"time":1795950369012,"pid":22164,"hostname":"<host>","msg":"Applied migration 051_selection_reconsiderations.sql"}
+{"level":30,"time":1795950369034,"pid":22164,"hostname":"<host>","msg":"Applied migration 052_novel_featured_placements.sql"}
+{"level":30,"time":1795950369045,"pid":22164,"hostname":"<host>","msg":"Applied migration 053_url_identifiers.sql"}
+{"level":30,"time":1795950369062,"pid":22164,"hostname":"<host>","msg":"Applied migration 054_url_identifiers_require_values.sql"}
+{"level":30,"time":1795950369066,"pid":22164,"hostname":"<host>","msg":"Applied migration 055_url_identifiers_validate_values.sql"}
+{"level":30,"time":1795950369070,"pid":22164,"hostname":"<host>","msg":"Applied migration 056_url_identifiers_not_null.sql"}
+{"level":30,"time":1795950369088,"pid":22164,"hostname":"<host>","msg":"Applied migration 057_moderation_review_url_numbers.sql"}
+{"level":30,"time":1795950369090,"pid":22164,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_narrative_foundation, Create Narrative Memory foundation tables.
+INFO  [alembic.runtime.migration] Running upgrade 0001_narrative_foundation -> 0002_state_projection, Add confirmed transitions, participants and rebuildable state projections.
+INFO  [alembic.runtime.migration] Running upgrade 0002_state_projection -> 0003_manuscript_bootstrap, Add durable manuscript bootstrap jobs.
+INFO  [alembic.runtime.migration] Running upgrade 0003_manuscript_bootstrap -> 0004_writing_generations, Add durable writing generations.
+INFO  [alembic.runtime.migration] Running upgrade 0004_writing_generations -> 0005_revision_provenance, Add revision provenance and fact chapter number.
+INFO  [alembic.runtime.migration] Running upgrade 0005_revision_provenance -> 0006_fix_revision_provenance, Fix revision provenance schema with revision_id and unique constraint.
+INFO  [alembic.runtime.migration] Running upgrade 0006_fix_revision_provenance -> 0007_semantic_memory_foundation, Add semantic-memory chunk and embedding storage.
+INFO  [alembic.runtime.migration] Running upgrade 0007_semantic_memory_foundation -> 0008_story_plans, Add story_plans and story_plan_objectives storage.
+INFO  [alembic.runtime.migration] Running upgrade 0008_story_plans -> 0009_autonomous_runs
+INFO  [alembic.runtime.migration] Running upgrade 0009_autonomous_runs -> 0010_fact_supersession, Keep fact revision history while projecting only the current source occurrence.
+INFO  [alembic.runtime.migration] Running upgrade 0010_fact_supersession -> 0011_entity_candidate_audit, Persist candidate decisions separately from approved narrative memory.
+INFO  [alembic.runtime.migration] Running upgrade 0011_entity_candidate_audit -> 0012_entity_guidance, Author extraction guidance, kept outside approved narrative memory.
+INFO  [alembic.runtime.migration] Running upgrade 0012_entity_guidance -> 0013_objective_intent, Monotone objective intent epoch for accept-commit fencing.
+INFO  [alembic.runtime.migration] Running upgrade 0013_objective_intent -> 0014_entity_profiles, Additive author profile and private audit ledger (AX-01).
+INFO  [alembic.runtime.migration] Running upgrade 0014_entity_profiles -> 0015_provenance_timestamp, Align provenance timestamp nullability without inventing historical data.
+INFO  [alembic.runtime.migration] Running upgrade 0015_provenance_timestamp -> 0016_entity_profile_audit_timestamp, Require real audit timestamps without rewriting historical audit data.
+INFO  [alembic.runtime.migration] Running upgrade 0016_entity_profile_audit_timestamp -> 0017_plan_edit, Plan receipts and unique active plan; adopt validated ORM-created fresh schema.
+TAP version 13
+# {"level":30,"time":1795950373678,"pid":9680,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+# Subtest: novel creation reuses seeded genre names and handles concurrent genre creation
+ok 1 - novel creation reuses seeded genre names and handles concurrent genre creation
+  ---
+  duration_ms: 2102.4763
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2410.4028
+{"isolatedDatabase":"ephurin_test_admin_backend_1795950367873","cleanedUp":true,"exitCode":0}

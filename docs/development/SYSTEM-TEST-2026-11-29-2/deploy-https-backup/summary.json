@@ -1,0 +1,146 @@
+{
+  "tested_sha": "b966bd54213a7a18b9b8abdb73579bd57568eee2",
+  "started": "2026-11-29T18:19:19+07:00",
+  "finished": "2026-11-29T18:19:35+07:00",
+  "images": {
+    "web": "novel_sharing_platform-web:latest",
+    "backend_stub": "novel_sharing_platform-backend:latest",
+    "postgres": "pgvector/pgvector:pg16",
+    "mongo": "mongo:7"
+  },
+  "passed": 9,
+  "total": 9,
+  "checks": [
+    {
+      "id": "HTTPS-01",
+      "title": "nginx -t chấp nhận web/nginx.https.conf",
+      "status": "PASS",
+      "detail": {
+        "nginx_t": [
+          "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok",
+          "nginx: configuration file /etc/nginx/nginx.conf test is successful"
+        ],
+        "version": "nginx version: nginx/1.27.5"
+      }
+    },
+    {
+      "id": "HTTPS-02",
+      "title": "HTTP cổng 80 chuyển hướng 301 sang HTTPS, giữ đường dẫn",
+      "status": "PASS",
+      "detail": {
+        "status": 301,
+        "location": "https://localhost/novels?page=2"
+      }
+    },
+    {
+      "id": "HTTPS-03",
+      "title": "Đường dẫn ACME của Let's Encrypt vẫn trả qua HTTP",
+      "status": "PASS",
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "id": "HTTPS-04",
+      "title": "TLS 1.3 và 1.2, chứng chỉ hợp lệ, HTTP/2",
+      "status": "PASS",
+      "detail": {
+        "negotiated": "TLSv1.3",
+        "alpn": "h2",
+        "tls1_2_client": "TLSv1.2",
+        "certificate_verified": true
+      }
+    },
+    {
+      "id": "HTTPS-05",
+      "title": "Trang web qua HTTPS (fallback SPA) có header HSTS",
+      "status": "PASS",
+      "detail": {
+        "status": 200,
+        "hsts": "max-age=31536000",
+        "spa_fallback": true,
+        "coop": "same-origin-allow-popups"
+      }
+    },
+    {
+      "id": "HTTPS-06",
+      "title": "/api/v1 qua HTTPS tới backend, X-Forwarded-Proto=https",
+      "status": "PASS",
+      "detail": {
+        "status": 200,
+        "backend_saw": {
+          "stub": "backend",
+          "url": "/api/v1/health",
+          "forwardedProto": "https"
+        },
+        "hsts": "max-age=31536000"
+      }
+    },
+    {
+      "id": "BACKUP-01",
+      "title": "Sao lưu PostgreSQL bằng backup-postgres.sh, khôi phục ra DB tạm, nội dung trùng nguồn",
+      "status": "PASS",
+      "detail": {
+        "backup": {
+          "exit": 0,
+          "files": [
+            "ephurin-20261129T111928Z.dump"
+          ],
+          "stdout": [
+            "postgres backup written: /backups/postgres/ephurin-20261129T111928Z.dump (662730 bytes)",
+            "/backups/postgres/ephurin-20000101T000000Z.dump"
+          ]
+        },
+        "stale_deleted": true,
+        "no_partial_file": true,
+        "dump_bytes": 662730,
+        "restore_exit": 0,
+        "restored_db": "ephurin_test_restore_pg_20261129181927",
+        "tables": 57,
+        "rows": 4392,
+        "content_equal_to_source": true,
+        "restored_db_dropped": true
+      }
+    },
+    {
+      "id": "BACKUP-02",
+      "title": "Sao lưu MongoDB bằng backup-mongo.sh, khôi phục ra DB tạm, nội dung trùng nguồn",
+      "status": "PASS",
+      "detail": {
+        "backup": {
+          "exit": 0,
+          "files": [
+            "ephurin-20261129T111933Z.archive.gz"
+          ],
+          "stdout": [
+            "mongo backup written: /backups/mongo/ephurin-20261129T111933Z.archive.gz (4238 bytes)",
+            "/backups/mongo/ephurin-20000101T000000Z.archive.gz"
+          ]
+        },
+        "stale_deleted": true,
+        "no_partial_file": true,
+        "archive_bytes": 4238,
+        "restore_exit": 0,
+        "restored_db": "ephurin_test_restore_mongo_20261129181927",
+        "collections": 5,
+        "documents": 41,
+        "content_equal_to_source": true,
+        "restored_db_dropped": true
+      }
+    },
+    {
+      "id": "SAFETY-01",
+      "title": "Fingerprint DB dùng chung không đổi",
+      "status": "PASS",
+      "detail": {
+        "before": "c237ee6b0a56189eed389a69a8d207af3042922684fbabadd296382ae9575b31",
+        "after": "c237ee6b0a56189eed389a69a8d207af3042922684fbabadd296382ae9575b31",
+        "changed": []
+      }
+    }
+  ],
+  "not_covered": [
+    "Uptime 99.9%: cần giám sát bên ngoài trên tên miền thật",
+    "Chứng chỉ thật của Let's Encrypt: cần tên miền công khai; ở đây dùng chứng chỉ tự ký"
+  ]
+}

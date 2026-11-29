@@ -1,0 +1,65 @@
+================================================================================
+GATE READER-SOCIAL-COMMENT-PREFERENCES-E2E (disposable databases)
+================================================================================
+Branch: claude/sys09-https-backup  HEAD: b966bd54213a7a18b9b8abdb73579bd57568eee2  disposable DB: ephurin_test_social_a8780a2e7667
+[Stack] Creating disposable databases 'ephurin_test_social_a8780a2e7667'
+[Stack] backend_db_migrate: npm run db:migrate
+[Stack] backend_db_seed_demo: npm run db:seed:demo
+[Stack] web_production_build: npx vite build --outDir "%TEMP%\ephurin-e2e-56pcfaot\web-dist" --emptyOutDir
+[Stack] Ready: web=http://127.0.0.1:5311 api=http://127.0.0.1:4311/api/v1 db=ephurin_test_social_a8780a2e7667
+
+[Validation] Running 'web_typecheck': npm run typecheck...
+  Result: PASS (exit=0, time=10.3s)
+
+[Validation] Running 'backend_typecheck': npm run typecheck...
+  Result: PASS (exit=0, time=4.9s)
+
+[Validation] Running 'reader_social_comment_preferences_postgres_test': npx tsx --test --test-reporter=tap src/modules/interactions/reader-social-comment-preferences.postgres.test.ts...
+  Result: PASS (exit=0, time=2.05s)
+
+[Interact-A] Log in as READER via rendered UI form
+  [Browser] Navigating to: http://127.0.0.1:5311/dang-nhap
+  [Artifact] Saved screenshot: %TEMP%\ephurin-e2e\ephurin_test_social_a8780a2e7667\interact-a-login.png
+  [Browser] Navigating to: http://127.0.0.1:5311/truyen/sample-ashenhold-test-story
+  [Artifact] Saved screenshot: %TEMP%\ephurin-e2e\ephurin_test_social_a8780a2e7667\interact-b-no-like-button.png
+  [Artifact] Saved screenshot: %TEMP%\ephurin-e2e\ephurin_test_social_a8780a2e7667\interact-c-no-like-button.png
+
+[Interact-D] Follow and unfollow the author
+  [Browser] Navigating to: http://127.0.0.1:5311/tac-gia/reader03
+  [Artifact] Saved screenshot: %TEMP%\ephurin-e2e\ephurin_test_social_a8780a2e7667\interact-d-follow-unfollow.png
+
+[Interact-E] Reading preferences: Georgia, 20, SEPIA, 1.9
+  [Browser] Navigating to: http://127.0.0.1:5311/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-7ada760a
+  [Browser] Reloading page...
+  [Artifact] Saved screenshot: %TEMP%\ephurin-e2e\ephurin_test_social_a8780a2e7667\interact-e-preferences.png
+
+[Interact-E2] Preference save failure is reported, then retried
+  [Artifact] Saved screenshot: %TEMP%\ephurin-e2e\ephurin_test_social_a8780a2e7667\interact-e2-preferences-not-synced.png
+  [Browser] Reloading page...
+
+[Interact-F] Create clean comment
+  [Artifact] Saved screenshot: %TEMP%\ephurin-e2e\ephurin_test_social_a8780a2e7667\interact-f-comment-created.png
+
+[Interact-G] Edit own comment
+  [Browser] Reloading page...
+  [Artifact] Saved screenshot: %TEMP%\ephurin-e2e\ephurin_test_social_a8780a2e7667\interact-g-comment-edited.png
+
+[Interact-H] Delete own comment
+  [Browser] Reloading page...
+  [Artifact] Saved screenshot: %TEMP%\ephurin-e2e\ephurin_test_social_a8780a2e7667\interact-h-comment-deleted.png
+[Stack] Teardown: pg_dropped=True mongo_dropped=True
+
+================================================================================
+  interact_a: PASS
+  interact_b: NOT_APPLICABLE
+  interact_c: NOT_APPLICABLE
+  interact_d: PASS
+  interact_e: PASS
+  interact_e_fail: PASS
+  interact_f: PASS
+  interact_g: PASS
+  interact_h: PASS
+  teardown_ok=True shared_changes=none failure=none
+VERDICT = PASS  (evidence: %TEMP%\ephurin-e2e\ephurin_test_social_a8780a2e7667)
+================================================================================
+

@@ -1,0 +1,165 @@
+[Stack] Creating disposable databases 'ephurin_test_discovery_f4183abe86cd'
+[Stack] backend_db_migrate: npm run db:migrate
+[Stack] backend_db_seed_demo: npm run db:seed:demo
+[Stack] web_production_build: npx vite build --outDir "%TEMP%\ephurin-e2e-xa9ry33e\web-dist" --emptyOutDir
+[Stack] Ready: web=http://127.0.0.1:5312 api=http://127.0.0.1:4312/api/v1 db=ephurin_test_discovery_f4183abe86cd
+================================================================================
+GATE READER-DISCOVERY-READING-STATE-E2E: REAL BROWSER E2E RUNNER
+================================================================================
+Branch: claude/sys09-https-backup
+HEAD SHA: b966bd54213a7a18b9b8abdb73579bd57568eee2
+Synced Main SHA: b1b060f2dc696a4524076d01d734b265336a1ff3
+
+============================================================
+EXECUTING LOCAL VALIDATION MANIFEST
+============================================================
+
+[Validation] Running 'web_typecheck': npm run typecheck...
+  Result: PASS (exit=0, time=10.2s)
+
+[Validation] Running 'backend_typecheck': npm run typecheck...
+  Result: PASS (exit=0, time=4.88s)
+
+[Validation] Running 'reading_lifecycle_postgres_test': npx tsx --test --test-reporter=tap src/modules/reading/reading-lifecycle.postgres.test.ts...
+  Result: PASS (exit=0, time=1.75s)
+
+[Pre-check] Verifying fixture state for reader04 in the disposable database...
+  Pristine state confirmed: novel='Ashenhold - Sample Story', chapter='Chương 1: Tàn Tro Của Ashenhold', no bookmark or history.
+
+============================================================
+[Reader-A] Log in as READER via rendered UI form
+============================================================
+  [Browser] Navigating to: http://127.0.0.1:5312/dang-nhap
+  Login response: status=200, requestId=9508.58
+  [Artifact] Saved screenshot: %TEMP%\ephurin-e2e\ephurin_test_discovery_f4183abe86cd\reader-a-login.png
+
+============================================================
+[Reader-B] Search published novel 'Ashenhold' and open detail
+============================================================
+  [Browser] Navigating to: http://127.0.0.1:5312/tim-kiem
+  Search response: status=200, matched target novel 'Ashenhold - Sample Story'.
+  [Artifact] Saved screenshot: %TEMP%\ephurin-e2e\ephurin_test_discovery_f4183abe86cd\reader-b-search-detail.png
+
+============================================================
+[Reader-C] Click 'Add library', capture POST /reading/library/me & verify DB bookmark
+============================================================
+  Add library response: status=200, requestId=9508.147
+  DB bookmark verified: {'user_id': 'bc58ca8a-c6d2-4e49-83b0-d73dfb2c4432', 'novel_id': '81b923d7-5507-48ea-9a84-5303fd1de5f4', 'created_at': '2026-11-29T10:51:43.931106+00:00', 'active_bookmark_count': 1}
+  [Artifact] Saved screenshot: %TEMP%\ephurin-e2e\ephurin_test_discovery_f4183abe86cd\reader-c-add-library.png
+
+============================================================
+[Reader-D] Navigate to /reader/library, reload, verify persisted novel
+============================================================
+  Reloading the library page...
+  [Browser] Reloading page...
+  Library reload GET response: status=200, contains target novel.
+  [Artifact] Saved screenshot: %TEMP%\ephurin-e2e\ephurin_test_discovery_f4183abe86cd\reader-d-library-persisted.png
+
+============================================================
+[Reader-E] Open exact free chapter, verify GET response & content
+============================================================
+  Chapter response: status=200, isVip=False, content length=3561
+  [Artifact] Saved screenshot: %TEMP%\ephurin-e2e\ephurin_test_discovery_f4183abe86cd\reader-e-chapter-reading.png
+
+============================================================
+[Reader-F] Verify auto-synced history: PUT /reading/history/me & DB proof
+============================================================
+  History sync response: status=200, requestId=9508.499
+  Captured client PUT history body: {'novelId': '81b923d7-5507-48ea-9a84-5303fd1de5f4', 'chapterId': 'c660bede-0493-4a46-97f2-6d01c8ddd3db', 'paragraphIndex': 0, 'pageOffset': 0}
+  DB reading history verified: {'user_id': 'bc58ca8a-c6d2-4e49-83b0-d73dfb2c4432', 'novel_id': '81b923d7-5507-48ea-9a84-5303fd1de5f4', 'chapter_id': 'c660bede-0493-4a46-97f2-6d01c8ddd3db', 'paragraph_index': 0, 'page_offset': 0.0, 'read_at': '2026-11-29T10:51:48.004024+00:00', 'updated_at': '2026-11-29T10:51:48.004024+00:00', 'active_history_count': 1}
+  [Artifact] Saved screenshot: %TEMP%\ephurin-e2e\ephurin_test_discovery_f4183abe86cd\reader-f-history-sync.png
+
+============================================================
+[Reader-G] Navigate to /reader/history, reload, verify & click Continue
+============================================================
+  [Browser] Navigating to: http://127.0.0.1:5312/
+  Reloading the history page...
+  [Browser] Reloading page...
+  History list GET response: status=200, matched target novel and chapter.
+  Continue returned to exact chapter; chapter rendered cleanly.
+  [Artifact] Saved screenshot: %TEMP%\ephurin-e2e\ephurin_test_discovery_f4183abe86cd\reader-g-history-continue.png
+
+============================================================
+[Reader-H] Return to /reader/library, click Remove, verify absence in DOM & DB
+============================================================
+  [Browser] Navigating to: http://127.0.0.1:5312/
+  Remove bookmark response: status=200, requestId=9508.998
+  Reloading /reader/library to verify absence...
+  [Browser] Reloading page...
+  DB bookmark removal & history retention verified: {'user_id': 'bc58ca8a-c6d2-4e49-83b0-d73dfb2c4432', 'novel_id': '81b923d7-5507-48ea-9a84-5303fd1de5f4', 'bookmark_row_count': 0, 'reading_history_retained_count': 1}
+  [Artifact] Saved screenshot: %TEMP%\ephurin-e2e\ephurin_test_discovery_f4183abe86cd\reader-h-library-removed.png
+
+============================================================
+[Phase C Negative Suite] Executing PostgreSQL reading lifecycle invariants...
+============================================================
+Exit code: 0
+TAP version 13
+# Subtest: Phase C: Reader Discovery and Reading State Invariants
+    # Subtest: Invariant 1: anonymous POST /reading/library/me is rejected by auth (401)
+    ok 1 - Invariant 1: anonymous POST /reading/library/me is rejected by auth (401)
+      ---
+      duration_ms: 0.8545
+      type: 'test'
+      ...
+    # Subtest: Invariant 2: duplicate Add library fails closed with existing conflict contract (409)
+    ok 2 - Invariant 2: duplicate Add library fails closed with existing conflict contract (409)
+      ---
+      duration_ms: 8.5626
+      type: 'test'
+      ...
+    # Subtest: Invariant 3: removing a non-existent bookmark fails with existing not-found contract (404)
+    ok 3 - Invariant 3: removing a non-existent bookmark fails with existing not-found contract (404)
+      ---
+      duration_ms: 4.264
+      type: 'test'
+      ...
+    # Subtest: Invariant 4: history sync rejects mismatched novelId/chapterId (404)
+    ok 4 - Invariant 4: history sync rejects mismatched novelId/chapterId (404)
+      ---
+      duration_ms: 3.0044
+      type: 'test'
+      ...
+    # Subtest: Invariant 5: history is user-scoped: another reader cannot satisfy/read back the target reader's state as their own
+    ok 5 - Invariant 5: history is user-scoped: another reader cannot satisfy/read back the target reader's state as their own
+      ---
+      duration_ms: 9.802
+      type: 'test'
+      ...
+    # Subtest: Invariant 6: non-published novel/chapter cannot be used to create accepted reader state (404)
+    ok 6 - Invariant 6: non-published novel/chapter cannot be used to create accepted reader state (404)
+      ---
+      duration_ms: 4.3826
+      type: 'test'
+      ...
+# {"level":30,"time":1795949522590,"pid":19892,"hostname":"<host>","msg":"PostgreSQL connection closed"}
+    1..6
+ok 1 - Phase C: Reader Discovery and Reading State Invariants
+  ---
+  duration_ms: 96.1018
+  type: 'suite'
+  ...
+1..1
+# tests 6
+# suites 1
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 706.2079
+
+[Stack] Teardown: pg_dropped=True mongo_dropped=True
+
+================================================================================
+  reader_a: PASS
+  reader_b: PASS
+  reader_c: PASS
+  reader_d: PASS
+  reader_e: PASS
+  reader_f: PASS
+  reader_g: PASS
+  reader_h: PASS
+  disposable DB: ephurin_test_discovery_f4183abe86cd teardown_ok=True shared_changes=none failure=none
+VERDICT = READER_DISCOVERY_READING_STATE_PASS  (evidence: %TEMP%\ephurin-e2e\ephurin_test_discovery_f4183abe86cd)
+================================================================================
+

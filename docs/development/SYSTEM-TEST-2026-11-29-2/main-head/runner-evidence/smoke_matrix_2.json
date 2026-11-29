@@ -1,0 +1,2011 @@
+{
+  "gate": "UI-SMOKE-MATRIX",
+  "tested_code_sha": "b966bd54213a7a18b9b8abdb73579bd57568eee2",
+  "branch": "claude/sys09-https-backup",
+  "working_tree_dirty": false,
+  "disposable_database": "ephurin_test_smoke_8312d16efdbe",
+  "stack_steps": [
+    {
+      "name": "backend_db_migrate",
+      "command": "npm run db:migrate",
+      "cwd": "backend",
+      "exit_code": 0,
+      "duration_seconds": 1.8
+    },
+    {
+      "name": "backend_db_seed_demo",
+      "command": "npm run db:seed:demo",
+      "cwd": "backend",
+      "exit_code": 0,
+      "duration_seconds": 1.4
+    },
+    {
+      "name": "web_production_build",
+      "command": "npx vite build --outDir \"%TEMP%\\ephurin-e2e-msuvu0rs\\web-dist\" --emptyOutDir",
+      "cwd": "web",
+      "exit_code": 0,
+      "duration_seconds": 18.3
+    }
+  ],
+  "db_ownership": {
+    "database": "ephurin_test_smoke_8312d16efdbe",
+    "pg_created_by_run": true,
+    "mongo_created_by_run": true,
+    "pg_dropped": true,
+    "mongo_dropped": true,
+    "errors": [],
+    "backend_connections_to_test_db": 5
+  },
+  "teardown_ok": true,
+  "shared_fingerprint_before": "c237ee6b0a56189eed389a69a8d207af3042922684fbabadd296382ae9575b31",
+  "shared_fingerprint_after": "c237ee6b0a56189eed389a69a8d207af3042922684fbabadd296382ae9575b31",
+  "shared_changes": [],
+  "failure": null,
+  "checks_total": 144,
+  "checks_failed": 0,
+  "results": [
+    {
+      "combo": "375-light",
+      "role": "guest",
+      "step": "public-library",
+      "path": "/danh-sach",
+      "detail": {
+        "nav": [
+          "Trang chủ",
+          "Danh sách truyện",
+          "Thảo luận"
+        ]
+      },
+      "result": "PASS",
+      "screenshot": "375-light-guest-public-library.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "guest",
+      "step": "author-from-public-novel",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "heading": "Reader 03 Author",
+        "loginCta": "/dang-nhap",
+        "followButton": false,
+        "supportButton": false,
+        "workLinks": [
+          "/truyen/sample-thanh-van-test-story",
+          "/truyen/sample-ashenhold-test-story"
+        ],
+        "token": null
+      },
+      "result": "PASS",
+      "screenshot": "375-light-guest-author-from-public-novel.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "guest",
+      "step": "author-after-reload",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "heading": "Reader 03 Author",
+        "loginCta": "/dang-nhap",
+        "followButton": false,
+        "supportButton": false,
+        "workLinks": [
+          "/truyen/sample-thanh-van-test-story",
+          "/truyen/sample-ashenhold-test-story"
+        ],
+        "token": null
+      },
+      "result": "PASS",
+      "screenshot": "375-light-guest-author-after-reload.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "guest",
+      "step": "author-direct-url",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "heading": "Reader 03 Author",
+        "loginCta": "/dang-nhap",
+        "followButton": false,
+        "supportButton": false,
+        "workLinks": [
+          "/truyen/sample-thanh-van-test-story",
+          "/truyen/sample-ashenhold-test-story"
+        ],
+        "token": null
+      },
+      "result": "PASS",
+      "screenshot": "375-light-guest-author-direct-url.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "guest",
+      "step": "public-chapter",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "prose": {
+          "ratio": 13.03,
+          "color": "rgb(41, 45, 43)",
+          "background": "rgb(248, 247, 244)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "375-light-guest-public-chapter.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "guest",
+      "step": "anonymous-api-negatives",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "follow": 401,
+        "donate": 401,
+        "wallet": 401,
+        "profile": 200,
+        "reader_profile": 404
+      },
+      "result": "PASS",
+      "screenshot": "375-light-guest-anonymous-api-negatives.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "reader",
+      "step": "login",
+      "path": "/",
+      "detail": {
+        "session_role": "READER"
+      },
+      "result": "PASS",
+      "screenshot": "375-light-reader-login.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "reader",
+      "step": "navigation",
+      "path": "/",
+      "detail": {
+        "nav": [
+          "Trang chủ",
+          "Danh sách truyện",
+          "Thảo luận"
+        ]
+      },
+      "result": "PASS",
+      "screenshot": "375-light-reader-navigation.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "reader",
+      "step": "novel-detail",
+      "path": "/truyen/sample-ashenhold-test-story",
+      "detail": {
+        "heading": "Ashenhold - Sample Story"
+      },
+      "result": "PASS",
+      "screenshot": "375-light-reader-novel-detail.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "reader",
+      "step": "chapter-prose-sepia",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "background": "SEPIA",
+        "prose": {
+          "ratio": 11.17,
+          "color": "rgb(48, 44, 37)",
+          "background": "rgb(238, 230, 211)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "375-light-reader-chapter-prose-sepia.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "reader",
+      "step": "chapter-prose-dark",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "background": "DARK",
+        "prose": {
+          "ratio": 13.13,
+          "color": "rgb(238, 233, 225)",
+          "background": "rgb(36, 34, 31)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "375-light-reader-chapter-prose-dark.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "reader",
+      "step": "chapter-prose-light",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "background": "LIGHT",
+        "prose": {
+          "ratio": 13.03,
+          "color": "rgb(41, 45, 43)",
+          "background": "rgb(248, 247, 244)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "375-light-reader-chapter-prose-light.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "reader",
+      "step": "author-profile",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "follow_button": true
+      },
+      "result": "PASS",
+      "screenshot": "375-light-reader-author-profile.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "reader",
+      "step": "logout",
+      "path": "/dang-nhap",
+      "detail": {
+        "logout_via": "account menu ([data-testid='shell-avatar-btn'])"
+      },
+      "result": "PASS",
+      "screenshot": "375-light-reader-logout.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "author",
+      "step": "login",
+      "path": "/sang-tac",
+      "detail": {
+        "session_role": "AUTHOR"
+      },
+      "result": "PASS",
+      "screenshot": "375-light-author-login.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "author",
+      "step": "navigation",
+      "path": "/sang-tac",
+      "detail": {
+        "nav": [
+          "Tác phẩm",
+          "Danh sách truyện",
+          "Thảo luận",
+          "Trang tác giả"
+        ]
+      },
+      "result": "PASS",
+      "screenshot": "375-light-author-navigation.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "author",
+      "step": "novel-workspace",
+      "path": "/sang-tac/tac-pham/sample-ashenhold-test-story",
+      "detail": {},
+      "result": "PASS",
+      "screenshot": "375-light-author-novel-workspace.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "author",
+      "step": "writing-ide",
+      "path": "/sang-tac/viet",
+      "detail": {},
+      "result": "PASS",
+      "screenshot": "375-light-author-writing-ide.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "author",
+      "step": "own-public-profile",
+      "path": "/tac-gia/reader03",
+      "detail": {},
+      "result": "PASS",
+      "screenshot": "375-light-author-own-public-profile.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "author",
+      "step": "logout",
+      "path": "/dang-nhap",
+      "detail": {
+        "logout_via": "account menu ([data-testid='shell-avatar-btn'])"
+      },
+      "result": "PASS",
+      "screenshot": "375-light-author-logout.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "admin",
+      "step": "login",
+      "path": "/quan-tri",
+      "detail": {
+        "session_role": "ADMIN"
+      },
+      "result": "PASS",
+      "screenshot": "375-light-admin-login.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "admin",
+      "step": "moderation",
+      "path": "/quan-tri/kiem-duyet",
+      "detail": {
+        "session_role": "ADMIN"
+      },
+      "result": "PASS",
+      "screenshot": "375-light-admin-moderation.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "admin",
+      "step": "novel-remove-warning",
+      "path": "/quan-tri/tac-pham/sample-ashenhold-test-story",
+      "detail": {
+        "warning_dialog": true,
+        "confirm_disabled_without_reason": true,
+        "after_cancel": {
+          "status": 200,
+          "deletedAt": null
+        }
+      },
+      "result": "PASS",
+      "screenshot": "375-light-admin-novel-remove-warning.png"
+    },
+    {
+      "combo": "375-light",
+      "role": "admin",
+      "step": "logout",
+      "path": "/dang-nhap",
+      "detail": {
+        "logout_via": "account menu (.admin-account-button)"
+      },
+      "result": "PASS",
+      "screenshot": "375-light-admin-logout.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "guest",
+      "step": "public-library",
+      "path": "/danh-sach",
+      "detail": {
+        "nav": [
+          "Trang chủ",
+          "Danh sách truyện",
+          "Thảo luận"
+        ]
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-guest-public-library.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "guest",
+      "step": "author-from-public-novel",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "heading": "Reader 03 Author",
+        "loginCta": "/dang-nhap",
+        "followButton": false,
+        "supportButton": false,
+        "workLinks": [
+          "/truyen/sample-ashenhold-test-story",
+          "/truyen/sample-thanh-van-test-story"
+        ],
+        "token": null
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-guest-author-from-public-novel.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "guest",
+      "step": "author-after-reload",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "heading": "Reader 03 Author",
+        "loginCta": "/dang-nhap",
+        "followButton": false,
+        "supportButton": false,
+        "workLinks": [
+          "/truyen/sample-ashenhold-test-story",
+          "/truyen/sample-thanh-van-test-story"
+        ],
+        "token": null
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-guest-author-after-reload.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "guest",
+      "step": "author-direct-url",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "heading": "Reader 03 Author",
+        "loginCta": "/dang-nhap",
+        "followButton": false,
+        "supportButton": false,
+        "workLinks": [
+          "/truyen/sample-ashenhold-test-story",
+          "/truyen/sample-thanh-van-test-story"
+        ],
+        "token": null
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-guest-author-direct-url.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "guest",
+      "step": "public-chapter",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "prose": {
+          "ratio": 13.03,
+          "color": "rgb(41, 45, 43)",
+          "background": "rgb(248, 247, 244)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-guest-public-chapter.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "guest",
+      "step": "anonymous-api-negatives",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "follow": 401,
+        "donate": 401,
+        "wallet": 401,
+        "profile": 200,
+        "reader_profile": 404
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-guest-anonymous-api-negatives.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "reader",
+      "step": "login",
+      "path": "/",
+      "detail": {
+        "session_role": "READER"
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-reader-login.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "reader",
+      "step": "navigation",
+      "path": "/",
+      "detail": {
+        "nav": [
+          "Trang chủ",
+          "Danh sách truyện",
+          "Thảo luận"
+        ]
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-reader-navigation.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "reader",
+      "step": "novel-detail",
+      "path": "/truyen/sample-ashenhold-test-story",
+      "detail": {
+        "heading": "Ashenhold - Sample Story"
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-reader-novel-detail.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "reader",
+      "step": "chapter-prose-sepia",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "background": "SEPIA",
+        "prose": {
+          "ratio": 11.17,
+          "color": "rgb(48, 44, 37)",
+          "background": "rgb(238, 230, 211)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-reader-chapter-prose-sepia.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "reader",
+      "step": "chapter-prose-dark",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "background": "DARK",
+        "prose": {
+          "ratio": 13.13,
+          "color": "rgb(238, 233, 225)",
+          "background": "rgb(36, 34, 31)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-reader-chapter-prose-dark.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "reader",
+      "step": "chapter-prose-light",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "background": "LIGHT",
+        "prose": {
+          "ratio": 13.03,
+          "color": "rgb(41, 45, 43)",
+          "background": "rgb(248, 247, 244)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-reader-chapter-prose-light.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "reader",
+      "step": "author-profile",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "follow_button": true
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-reader-author-profile.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "reader",
+      "step": "logout",
+      "path": "/dang-nhap",
+      "detail": {
+        "logout_via": "account menu ([data-testid='shell-avatar-btn'])"
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-reader-logout.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "author",
+      "step": "login",
+      "path": "/sang-tac",
+      "detail": {
+        "session_role": "AUTHOR"
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-author-login.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "author",
+      "step": "navigation",
+      "path": "/sang-tac",
+      "detail": {
+        "nav": [
+          "Tác phẩm",
+          "Danh sách truyện",
+          "Thảo luận",
+          "Trang tác giả"
+        ]
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-author-navigation.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "author",
+      "step": "novel-workspace",
+      "path": "/sang-tac/tac-pham/sample-ashenhold-test-story",
+      "detail": {},
+      "result": "PASS",
+      "screenshot": "375-dark-author-novel-workspace.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "author",
+      "step": "writing-ide",
+      "path": "/sang-tac/viet",
+      "detail": {},
+      "result": "PASS",
+      "screenshot": "375-dark-author-writing-ide.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "author",
+      "step": "own-public-profile",
+      "path": "/tac-gia/reader03",
+      "detail": {},
+      "result": "PASS",
+      "screenshot": "375-dark-author-own-public-profile.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "author",
+      "step": "logout",
+      "path": "/dang-nhap",
+      "detail": {
+        "logout_via": "account menu ([data-testid='shell-avatar-btn'])"
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-author-logout.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "admin",
+      "step": "login",
+      "path": "/quan-tri",
+      "detail": {
+        "session_role": "ADMIN"
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-admin-login.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "admin",
+      "step": "moderation",
+      "path": "/quan-tri/kiem-duyet",
+      "detail": {
+        "session_role": "ADMIN"
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-admin-moderation.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "admin",
+      "step": "novel-remove-warning",
+      "path": "/quan-tri/tac-pham/sample-ashenhold-test-story",
+      "detail": {
+        "warning_dialog": true,
+        "confirm_disabled_without_reason": true,
+        "after_cancel": {
+          "status": 200,
+          "deletedAt": null
+        }
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-admin-novel-remove-warning.png"
+    },
+    {
+      "combo": "375-dark",
+      "role": "admin",
+      "step": "logout",
+      "path": "/dang-nhap",
+      "detail": {
+        "logout_via": "account menu (.admin-account-button)"
+      },
+      "result": "PASS",
+      "screenshot": "375-dark-admin-logout.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "guest",
+      "step": "public-library",
+      "path": "/danh-sach",
+      "detail": {
+        "nav": [
+          "Trang chủ",
+          "Danh sách truyện",
+          "Thảo luận"
+        ]
+      },
+      "result": "PASS",
+      "screenshot": "390-light-guest-public-library.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "guest",
+      "step": "author-from-public-novel",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "heading": "Reader 03 Author",
+        "loginCta": "/dang-nhap",
+        "followButton": false,
+        "supportButton": false,
+        "workLinks": [
+          "/truyen/sample-ashenhold-test-story",
+          "/truyen/sample-thanh-van-test-story"
+        ],
+        "token": null
+      },
+      "result": "PASS",
+      "screenshot": "390-light-guest-author-from-public-novel.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "guest",
+      "step": "author-after-reload",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "heading": "Reader 03 Author",
+        "loginCta": "/dang-nhap",
+        "followButton": false,
+        "supportButton": false,
+        "workLinks": [
+          "/truyen/sample-ashenhold-test-story",
+          "/truyen/sample-thanh-van-test-story"
+        ],
+        "token": null
+      },
+      "result": "PASS",
+      "screenshot": "390-light-guest-author-after-reload.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "guest",
+      "step": "author-direct-url",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "heading": "Reader 03 Author",
+        "loginCta": "/dang-nhap",
+        "followButton": false,
+        "supportButton": false,
+        "workLinks": [
+          "/truyen/sample-ashenhold-test-story",
+          "/truyen/sample-thanh-van-test-story"
+        ],
+        "token": null
+      },
+      "result": "PASS",
+      "screenshot": "390-light-guest-author-direct-url.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "guest",
+      "step": "public-chapter",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "prose": {
+          "ratio": 13.03,
+          "color": "rgb(41, 45, 43)",
+          "background": "rgb(248, 247, 244)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "390-light-guest-public-chapter.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "guest",
+      "step": "anonymous-api-negatives",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "follow": 401,
+        "donate": 401,
+        "wallet": 401,
+        "profile": 200,
+        "reader_profile": 404
+      },
+      "result": "PASS",
+      "screenshot": "390-light-guest-anonymous-api-negatives.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "reader",
+      "step": "login",
+      "path": "/",
+      "detail": {
+        "session_role": "READER"
+      },
+      "result": "PASS",
+      "screenshot": "390-light-reader-login.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "reader",
+      "step": "navigation",
+      "path": "/",
+      "detail": {
+        "nav": [
+          "Trang chủ",
+          "Danh sách truyện",
+          "Thảo luận"
+        ]
+      },
+      "result": "PASS",
+      "screenshot": "390-light-reader-navigation.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "reader",
+      "step": "novel-detail",
+      "path": "/truyen/sample-ashenhold-test-story",
+      "detail": {
+        "heading": "Ashenhold - Sample Story"
+      },
+      "result": "PASS",
+      "screenshot": "390-light-reader-novel-detail.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "reader",
+      "step": "chapter-prose-sepia",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "background": "SEPIA",
+        "prose": {
+          "ratio": 11.17,
+          "color": "rgb(48, 44, 37)",
+          "background": "rgb(238, 230, 211)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "390-light-reader-chapter-prose-sepia.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "reader",
+      "step": "chapter-prose-dark",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "background": "DARK",
+        "prose": {
+          "ratio": 13.13,
+          "color": "rgb(238, 233, 225)",
+          "background": "rgb(36, 34, 31)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "390-light-reader-chapter-prose-dark.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "reader",
+      "step": "chapter-prose-light",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "background": "LIGHT",
+        "prose": {
+          "ratio": 13.03,
+          "color": "rgb(41, 45, 43)",
+          "background": "rgb(248, 247, 244)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "390-light-reader-chapter-prose-light.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "reader",
+      "step": "author-profile",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "follow_button": true
+      },
+      "result": "PASS",
+      "screenshot": "390-light-reader-author-profile.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "reader",
+      "step": "logout",
+      "path": "/dang-nhap",
+      "detail": {
+        "logout_via": "account menu ([data-testid='shell-avatar-btn'])"
+      },
+      "result": "PASS",
+      "screenshot": "390-light-reader-logout.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "author",
+      "step": "login",
+      "path": "/sang-tac",
+      "detail": {
+        "session_role": "AUTHOR"
+      },
+      "result": "PASS",
+      "screenshot": "390-light-author-login.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "author",
+      "step": "navigation",
+      "path": "/sang-tac",
+      "detail": {
+        "nav": [
+          "Tác phẩm",
+          "Danh sách truyện",
+          "Thảo luận",
+          "Trang tác giả"
+        ]
+      },
+      "result": "PASS",
+      "screenshot": "390-light-author-navigation.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "author",
+      "step": "novel-workspace",
+      "path": "/sang-tac/tac-pham/sample-ashenhold-test-story",
+      "detail": {},
+      "result": "PASS",
+      "screenshot": "390-light-author-novel-workspace.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "author",
+      "step": "writing-ide",
+      "path": "/sang-tac/viet",
+      "detail": {},
+      "result": "PASS",
+      "screenshot": "390-light-author-writing-ide.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "author",
+      "step": "own-public-profile",
+      "path": "/tac-gia/reader03",
+      "detail": {},
+      "result": "PASS",
+      "screenshot": "390-light-author-own-public-profile.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "author",
+      "step": "logout",
+      "path": "/dang-nhap",
+      "detail": {
+        "logout_via": "account menu ([data-testid='shell-avatar-btn'])"
+      },
+      "result": "PASS",
+      "screenshot": "390-light-author-logout.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "admin",
+      "step": "login",
+      "path": "/quan-tri",
+      "detail": {
+        "session_role": "ADMIN"
+      },
+      "result": "PASS",
+      "screenshot": "390-light-admin-login.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "admin",
+      "step": "moderation",
+      "path": "/quan-tri/kiem-duyet",
+      "detail": {
+        "session_role": "ADMIN"
+      },
+      "result": "PASS",
+      "screenshot": "390-light-admin-moderation.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "admin",
+      "step": "novel-remove-warning",
+      "path": "/quan-tri/tac-pham/sample-ashenhold-test-story",
+      "detail": {
+        "warning_dialog": true,
+        "confirm_disabled_without_reason": true,
+        "after_cancel": {
+          "status": 200,
+          "deletedAt": null
+        }
+      },
+      "result": "PASS",
+      "screenshot": "390-light-admin-novel-remove-warning.png"
+    },
+    {
+      "combo": "390-light",
+      "role": "admin",
+      "step": "logout",
+      "path": "/dang-nhap",
+      "detail": {
+        "logout_via": "account menu (.admin-account-button)"
+      },
+      "result": "PASS",
+      "screenshot": "390-light-admin-logout.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "guest",
+      "step": "public-library",
+      "path": "/danh-sach",
+      "detail": {
+        "nav": [
+          "Trang chủ",
+          "Danh sách truyện",
+          "Thảo luận"
+        ]
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-guest-public-library.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "guest",
+      "step": "author-from-public-novel",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "heading": "Reader 03 Author",
+        "loginCta": "/dang-nhap",
+        "followButton": false,
+        "supportButton": false,
+        "workLinks": [
+          "/truyen/sample-ashenhold-test-story",
+          "/truyen/sample-thanh-van-test-story"
+        ],
+        "token": null
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-guest-author-from-public-novel.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "guest",
+      "step": "author-after-reload",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "heading": "Reader 03 Author",
+        "loginCta": "/dang-nhap",
+        "followButton": false,
+        "supportButton": false,
+        "workLinks": [
+          "/truyen/sample-ashenhold-test-story",
+          "/truyen/sample-thanh-van-test-story"
+        ],
+        "token": null
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-guest-author-after-reload.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "guest",
+      "step": "author-direct-url",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "heading": "Reader 03 Author",
+        "loginCta": "/dang-nhap",
+        "followButton": false,
+        "supportButton": false,
+        "workLinks": [
+          "/truyen/sample-ashenhold-test-story",
+          "/truyen/sample-thanh-van-test-story"
+        ],
+        "token": null
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-guest-author-direct-url.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "guest",
+      "step": "public-chapter",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "prose": {
+          "ratio": 13.03,
+          "color": "rgb(41, 45, 43)",
+          "background": "rgb(248, 247, 244)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-guest-public-chapter.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "guest",
+      "step": "anonymous-api-negatives",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "follow": 401,
+        "donate": 401,
+        "wallet": 401,
+        "profile": 200,
+        "reader_profile": 404
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-guest-anonymous-api-negatives.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "reader",
+      "step": "login",
+      "path": "/",
+      "detail": {
+        "session_role": "READER"
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-reader-login.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "reader",
+      "step": "navigation",
+      "path": "/",
+      "detail": {
+        "nav": [
+          "Trang chủ",
+          "Danh sách truyện",
+          "Thảo luận"
+        ]
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-reader-navigation.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "reader",
+      "step": "novel-detail",
+      "path": "/truyen/sample-ashenhold-test-story",
+      "detail": {
+        "heading": "Ashenhold - Sample Story"
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-reader-novel-detail.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "reader",
+      "step": "chapter-prose-sepia",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "background": "SEPIA",
+        "prose": {
+          "ratio": 11.17,
+          "color": "rgb(48, 44, 37)",
+          "background": "rgb(238, 230, 211)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-reader-chapter-prose-sepia.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "reader",
+      "step": "chapter-prose-dark",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "background": "DARK",
+        "prose": {
+          "ratio": 13.13,
+          "color": "rgb(238, 233, 225)",
+          "background": "rgb(36, 34, 31)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-reader-chapter-prose-dark.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "reader",
+      "step": "chapter-prose-light",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "background": "LIGHT",
+        "prose": {
+          "ratio": 13.03,
+          "color": "rgb(41, 45, 43)",
+          "background": "rgb(248, 247, 244)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-reader-chapter-prose-light.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "reader",
+      "step": "author-profile",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "follow_button": true
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-reader-author-profile.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "reader",
+      "step": "logout",
+      "path": "/dang-nhap",
+      "detail": {
+        "logout_via": "account menu ([data-testid='shell-avatar-btn'])"
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-reader-logout.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "author",
+      "step": "login",
+      "path": "/sang-tac",
+      "detail": {
+        "session_role": "AUTHOR"
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-author-login.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "author",
+      "step": "navigation",
+      "path": "/sang-tac",
+      "detail": {
+        "nav": [
+          "Tác phẩm",
+          "Danh sách truyện",
+          "Thảo luận",
+          "Trang tác giả"
+        ]
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-author-navigation.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "author",
+      "step": "novel-workspace",
+      "path": "/sang-tac/tac-pham/sample-ashenhold-test-story",
+      "detail": {},
+      "result": "PASS",
+      "screenshot": "390-dark-author-novel-workspace.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "author",
+      "step": "writing-ide",
+      "path": "/sang-tac/viet",
+      "detail": {},
+      "result": "PASS",
+      "screenshot": "390-dark-author-writing-ide.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "author",
+      "step": "own-public-profile",
+      "path": "/tac-gia/reader03",
+      "detail": {},
+      "result": "PASS",
+      "screenshot": "390-dark-author-own-public-profile.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "author",
+      "step": "logout",
+      "path": "/dang-nhap",
+      "detail": {
+        "logout_via": "account menu ([data-testid='shell-avatar-btn'])"
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-author-logout.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "admin",
+      "step": "login",
+      "path": "/quan-tri",
+      "detail": {
+        "session_role": "ADMIN"
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-admin-login.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "admin",
+      "step": "moderation",
+      "path": "/quan-tri/kiem-duyet",
+      "detail": {
+        "session_role": "ADMIN"
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-admin-moderation.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "admin",
+      "step": "novel-remove-warning",
+      "path": "/quan-tri/tac-pham/sample-ashenhold-test-story",
+      "detail": {
+        "warning_dialog": true,
+        "confirm_disabled_without_reason": true,
+        "after_cancel": {
+          "status": 200,
+          "deletedAt": null
+        }
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-admin-novel-remove-warning.png"
+    },
+    {
+      "combo": "390-dark",
+      "role": "admin",
+      "step": "logout",
+      "path": "/dang-nhap",
+      "detail": {
+        "logout_via": "account menu (.admin-account-button)"
+      },
+      "result": "PASS",
+      "screenshot": "390-dark-admin-logout.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "guest",
+      "step": "public-library",
+      "path": "/danh-sach",
+      "detail": {
+        "nav": [
+          "Trang chủ",
+          "Danh sách truyện",
+          "Thảo luận"
+        ]
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-guest-public-library.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "guest",
+      "step": "author-from-public-novel",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "heading": "Reader 03 Author",
+        "loginCta": "/dang-nhap",
+        "followButton": false,
+        "supportButton": false,
+        "workLinks": [
+          "/truyen/sample-ashenhold-test-story",
+          "/truyen/sample-thanh-van-test-story"
+        ],
+        "token": null
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-guest-author-from-public-novel.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "guest",
+      "step": "author-after-reload",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "heading": "Reader 03 Author",
+        "loginCta": "/dang-nhap",
+        "followButton": false,
+        "supportButton": false,
+        "workLinks": [
+          "/truyen/sample-ashenhold-test-story",
+          "/truyen/sample-thanh-van-test-story"
+        ],
+        "token": null
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-guest-author-after-reload.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "guest",
+      "step": "author-direct-url",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "heading": "Reader 03 Author",
+        "loginCta": "/dang-nhap",
+        "followButton": false,
+        "supportButton": false,
+        "workLinks": [
+          "/truyen/sample-ashenhold-test-story",
+          "/truyen/sample-thanh-van-test-story"
+        ],
+        "token": null
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-guest-author-direct-url.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "guest",
+      "step": "public-chapter",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "prose": {
+          "ratio": 13.03,
+          "color": "rgb(41, 45, 43)",
+          "background": "rgb(248, 247, 244)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-guest-public-chapter.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "guest",
+      "step": "anonymous-api-negatives",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "follow": 401,
+        "donate": 401,
+        "wallet": 401,
+        "profile": 200,
+        "reader_profile": 404
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-guest-anonymous-api-negatives.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "reader",
+      "step": "login",
+      "path": "/",
+      "detail": {
+        "session_role": "READER"
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-reader-login.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "reader",
+      "step": "navigation",
+      "path": "/",
+      "detail": {
+        "nav": [
+          "Trang chủ",
+          "Danh sách truyện",
+          "Thảo luận"
+        ]
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-reader-navigation.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "reader",
+      "step": "novel-detail",
+      "path": "/truyen/sample-ashenhold-test-story",
+      "detail": {
+        "heading": "Ashenhold - Sample Story"
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-reader-novel-detail.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "reader",
+      "step": "chapter-prose-sepia",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "background": "SEPIA",
+        "prose": {
+          "ratio": 11.17,
+          "color": "rgb(48, 44, 37)",
+          "background": "rgb(238, 230, 211)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-reader-chapter-prose-sepia.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "reader",
+      "step": "chapter-prose-dark",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "background": "DARK",
+        "prose": {
+          "ratio": 13.13,
+          "color": "rgb(238, 233, 225)",
+          "background": "rgb(36, 34, 31)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-reader-chapter-prose-dark.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "reader",
+      "step": "chapter-prose-light",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "background": "LIGHT",
+        "prose": {
+          "ratio": 13.03,
+          "color": "rgb(41, 45, 43)",
+          "background": "rgb(248, 247, 244)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-reader-chapter-prose-light.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "reader",
+      "step": "author-profile",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "follow_button": true
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-reader-author-profile.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "reader",
+      "step": "logout",
+      "path": "/dang-nhap",
+      "detail": {
+        "logout_via": "account menu ([data-testid='shell-avatar-btn'])"
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-reader-logout.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "author",
+      "step": "login",
+      "path": "/sang-tac",
+      "detail": {
+        "session_role": "AUTHOR"
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-author-login.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "author",
+      "step": "navigation",
+      "path": "/sang-tac",
+      "detail": {
+        "nav": [
+          "Tác phẩm",
+          "Danh sách truyện",
+          "Thảo luận",
+          "Trang tác giả"
+        ]
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-author-navigation.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "author",
+      "step": "novel-workspace",
+      "path": "/sang-tac/tac-pham/sample-ashenhold-test-story",
+      "detail": {},
+      "result": "PASS",
+      "screenshot": "1440-light-author-novel-workspace.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "author",
+      "step": "writing-ide",
+      "path": "/sang-tac/viet",
+      "detail": {},
+      "result": "PASS",
+      "screenshot": "1440-light-author-writing-ide.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "author",
+      "step": "own-public-profile",
+      "path": "/tac-gia/reader03",
+      "detail": {},
+      "result": "PASS",
+      "screenshot": "1440-light-author-own-public-profile.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "author",
+      "step": "logout",
+      "path": "/dang-nhap",
+      "detail": {
+        "logout_via": "account menu ([data-testid='shell-avatar-btn'])"
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-author-logout.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "admin",
+      "step": "login",
+      "path": "/quan-tri",
+      "detail": {
+        "session_role": "ADMIN"
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-admin-login.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "admin",
+      "step": "moderation",
+      "path": "/quan-tri/kiem-duyet",
+      "detail": {
+        "session_role": "ADMIN"
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-admin-moderation.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "admin",
+      "step": "novel-remove-warning",
+      "path": "/quan-tri/tac-pham/sample-ashenhold-test-story",
+      "detail": {
+        "warning_dialog": true,
+        "confirm_disabled_without_reason": true,
+        "after_cancel": {
+          "status": 200,
+          "deletedAt": null
+        }
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-admin-novel-remove-warning.png"
+    },
+    {
+      "combo": "1440-light",
+      "role": "admin",
+      "step": "logout",
+      "path": "/dang-nhap",
+      "detail": {
+        "logout_via": "account menu (.admin-account-button)"
+      },
+      "result": "PASS",
+      "screenshot": "1440-light-admin-logout.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "guest",
+      "step": "public-library",
+      "path": "/danh-sach",
+      "detail": {
+        "nav": [
+          "Trang chủ",
+          "Danh sách truyện",
+          "Thảo luận"
+        ]
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-guest-public-library.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "guest",
+      "step": "author-from-public-novel",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "heading": "Reader 03 Author",
+        "loginCta": "/dang-nhap",
+        "followButton": false,
+        "supportButton": false,
+        "workLinks": [
+          "/truyen/sample-ashenhold-test-story",
+          "/truyen/sample-thanh-van-test-story"
+        ],
+        "token": null
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-guest-author-from-public-novel.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "guest",
+      "step": "author-after-reload",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "heading": "Reader 03 Author",
+        "loginCta": "/dang-nhap",
+        "followButton": false,
+        "supportButton": false,
+        "workLinks": [
+          "/truyen/sample-ashenhold-test-story",
+          "/truyen/sample-thanh-van-test-story"
+        ],
+        "token": null
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-guest-author-after-reload.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "guest",
+      "step": "author-direct-url",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "heading": "Reader 03 Author",
+        "loginCta": "/dang-nhap",
+        "followButton": false,
+        "supportButton": false,
+        "workLinks": [
+          "/truyen/sample-ashenhold-test-story",
+          "/truyen/sample-thanh-van-test-story"
+        ],
+        "token": null
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-guest-author-direct-url.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "guest",
+      "step": "public-chapter",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "prose": {
+          "ratio": 13.03,
+          "color": "rgb(41, 45, 43)",
+          "background": "rgb(248, 247, 244)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-guest-public-chapter.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "guest",
+      "step": "anonymous-api-negatives",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "follow": 401,
+        "donate": 401,
+        "wallet": 401,
+        "profile": 200,
+        "reader_profile": 404
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-guest-anonymous-api-negatives.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "reader",
+      "step": "login",
+      "path": "/",
+      "detail": {
+        "session_role": "READER"
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-reader-login.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "reader",
+      "step": "navigation",
+      "path": "/",
+      "detail": {
+        "nav": [
+          "Trang chủ",
+          "Danh sách truyện",
+          "Thảo luận"
+        ]
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-reader-navigation.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "reader",
+      "step": "novel-detail",
+      "path": "/truyen/sample-ashenhold-test-story",
+      "detail": {
+        "heading": "Ashenhold - Sample Story"
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-reader-novel-detail.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "reader",
+      "step": "chapter-prose-sepia",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "background": "SEPIA",
+        "prose": {
+          "ratio": 11.17,
+          "color": "rgb(48, 44, 37)",
+          "background": "rgb(238, 230, 211)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-reader-chapter-prose-sepia.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "reader",
+      "step": "chapter-prose-dark",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "background": "DARK",
+        "prose": {
+          "ratio": 13.13,
+          "color": "rgb(238, 233, 225)",
+          "background": "rgb(36, 34, 31)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-reader-chapter-prose-dark.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "reader",
+      "step": "chapter-prose-light",
+      "path": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-15d5c3ab",
+      "detail": {
+        "background": "LIGHT",
+        "prose": {
+          "ratio": 13.03,
+          "color": "rgb(41, 45, 43)",
+          "background": "rgb(248, 247, 244)",
+          "textLength": 3522
+        }
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-reader-chapter-prose-light.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "reader",
+      "step": "author-profile",
+      "path": "/tac-gia/reader03",
+      "detail": {
+        "follow_button": true
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-reader-author-profile.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "reader",
+      "step": "logout",
+      "path": "/dang-nhap",
+      "detail": {
+        "logout_via": "account menu ([data-testid='shell-avatar-btn'])"
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-reader-logout.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "author",
+      "step": "login",
+      "path": "/sang-tac",
+      "detail": {
+        "session_role": "AUTHOR"
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-author-login.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "author",
+      "step": "navigation",
+      "path": "/sang-tac",
+      "detail": {
+        "nav": [
+          "Tác phẩm",
+          "Danh sách truyện",
+          "Thảo luận",
+          "Trang tác giả"
+        ]
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-author-navigation.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "author",
+      "step": "novel-workspace",
+      "path": "/sang-tac/tac-pham/sample-ashenhold-test-story",
+      "detail": {},
+      "result": "PASS",
+      "screenshot": "1440-dark-author-novel-workspace.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "author",
+      "step": "writing-ide",
+      "path": "/sang-tac/viet",
+      "detail": {},
+      "result": "PASS",
+      "screenshot": "1440-dark-author-writing-ide.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "author",
+      "step": "own-public-profile",
+      "path": "/tac-gia/reader03",
+      "detail": {},
+      "result": "PASS",
+      "screenshot": "1440-dark-author-own-public-profile.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "author",
+      "step": "logout",
+      "path": "/dang-nhap",
+      "detail": {
+        "logout_via": "account menu ([data-testid='shell-avatar-btn'])"
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-author-logout.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "admin",
+      "step": "login",
+      "path": "/quan-tri",
+      "detail": {
+        "session_role": "ADMIN"
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-admin-login.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "admin",
+      "step": "moderation",
+      "path": "/quan-tri/kiem-duyet",
+      "detail": {
+        "session_role": "ADMIN"
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-admin-moderation.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "admin",
+      "step": "novel-remove-warning",
+      "path": "/quan-tri/tac-pham/sample-ashenhold-test-story",
+      "detail": {
+        "warning_dialog": true,
+        "confirm_disabled_without_reason": true,
+        "after_cancel": {
+          "status": 200,
+          "deletedAt": null
+        }
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-admin-novel-remove-warning.png"
+    },
+    {
+      "combo": "1440-dark",
+      "role": "admin",
+      "step": "logout",
+      "path": "/dang-nhap",
+      "detail": {
+        "logout_via": "account menu (.admin-account-button)"
+      },
+      "result": "PASS",
+      "screenshot": "1440-dark-admin-logout.png"
+    }
+  ],
+  "verdict": "PASS"
+}

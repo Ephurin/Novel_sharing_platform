@@ -1,0 +1,241 @@
+{
+  "tested_main_sha": "b1b060f2dc696a4524076d01d734b265336a1ff3",
+  "tested_code_sha": "b966bd54213a7a18b9b8abdb73579bd57568eee2",
+  "branch": "claude/sys09-https-backup",
+  "reader_user_id": "bc58ca8a-c6d2-4e49-83b0-d73dfb2c4432",
+  "reader_email": "reader04@example.com",
+  "novel_id": "81b923d7-5507-48ea-9a84-5303fd1de5f4",
+  "novel_title": "Ashenhold - Sample Story",
+  "chapter_id": "c660bede-0493-4a46-97f2-6d01c8ddd3db",
+  "chapter_number": 1,
+  "chapter_title": "Chương 1: Tàn Tro Của Ashenhold",
+  "chapter_is_vip": false,
+  "checkpoints": {
+    "reader_a": {
+      "checkpoint": "Reader-A",
+      "description": "Reader logs in via rendered UI form at /login",
+      "request_id": "9508.58",
+      "status": 200,
+      "destination": "/",
+      "user_id": "bc58ca8a-c6d2-4e49-83b0-d73dfb2c4432",
+      "role": "READER",
+      "screenshot": "reader-a-login.png",
+      "result": "PASS"
+    },
+    "reader_b": {
+      "checkpoint": "Reader-B",
+      "description": "Search published novel 'Ashenhold' on /reader and open detail",
+      "search_request_id": "9508.139",
+      "novel_detail_request_id": "9508.142",
+      "novel_id": "81b923d7-5507-48ea-9a84-5303fd1de5f4",
+      "novel_title": "Ashenhold - Sample Story",
+      "screenshot": "reader-b-search-detail.png",
+      "result": "PASS"
+    },
+    "reader_c": {
+      "checkpoint": "Reader-C",
+      "description": "Click 'Add library', capture POST /reading/library/me, correlate DB row",
+      "request_id": "9508.147",
+      "status": 200,
+      "target_novel_id": "81b923d7-5507-48ea-9a84-5303fd1de5f4",
+      "db_proof": {
+        "user_id": "bc58ca8a-c6d2-4e49-83b0-d73dfb2c4432",
+        "novel_id": "81b923d7-5507-48ea-9a84-5303fd1de5f4",
+        "created_at": "2026-11-29T10:51:43.931106+00:00",
+        "active_bookmark_count": 1
+      },
+      "screenshot": "reader-c-add-library.png",
+      "result": "PASS"
+    },
+    "reader_d": {
+      "checkpoint": "Reader-D",
+      "description": "Navigate to /reader/library, reload, prove persisted novel in DOM & response",
+      "request_id": "9508.206",
+      "status": 200,
+      "novel_id": "81b923d7-5507-48ea-9a84-5303fd1de5f4",
+      "novel_title": "Ashenhold - Sample Story",
+      "open_detail_target": "/reader/novels/81b923d7-5507-48ea-9a84-5303fd1de5f4",
+      "screenshot": "reader-d-library-persisted.png",
+      "result": "PASS"
+    },
+    "reader_e": {
+      "checkpoint": "Reader-E",
+      "description": "Open free chapter, verify GET response, isVip=false, and rendered content",
+      "request_id": "9508.219",
+      "status": 200,
+      "chapter_id": "c660bede-0493-4a46-97f2-6d01c8ddd3db",
+      "chapter_number": 1,
+      "chapter_title": "Chương 1: Tàn Tro Của Ashenhold",
+      "is_vip": false,
+      "content_verified": true,
+      "screenshot": "reader-e-chapter-reading.png",
+      "result": "PASS"
+    },
+    "reader_f": {
+      "checkpoint": "Reader-F",
+      "description": "Auto-sync history PUT /reading/history/me and verify DB row",
+      "request_id": "9508.499",
+      "status": 200,
+      "target_novel_id": "81b923d7-5507-48ea-9a84-5303fd1de5f4",
+      "target_chapter_id": "c660bede-0493-4a46-97f2-6d01c8ddd3db",
+      "db_proof": {
+        "user_id": "bc58ca8a-c6d2-4e49-83b0-d73dfb2c4432",
+        "novel_id": "81b923d7-5507-48ea-9a84-5303fd1de5f4",
+        "chapter_id": "c660bede-0493-4a46-97f2-6d01c8ddd3db",
+        "paragraph_index": 0,
+        "page_offset": 0.0,
+        "read_at": "2026-11-29T10:51:48.004024+00:00",
+        "updated_at": "2026-11-29T10:51:48.004024+00:00",
+        "active_history_count": 1
+      },
+      "screenshot": "reader-f-history-sync.png",
+      "result": "PASS"
+    },
+    "reader_g": {
+      "checkpoint": "Reader-G",
+      "description": "Navigate /reader/history, reload, verify rendered novel/chapter, click Continue",
+      "request_id": "9508.633",
+      "status": 200,
+      "novel_id": "81b923d7-5507-48ea-9a84-5303fd1de5f4",
+      "chapter_id": "c660bede-0493-4a46-97f2-6d01c8ddd3db",
+      "destination": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-2c94d61d",
+      "screenshot": "reader-g-history-continue.png",
+      "result": "PASS"
+    },
+    "reader_h": {
+      "checkpoint": "Reader-H",
+      "description": "Click Remove, capture DELETE /reading/library/me/:novelId, verify absence in DOM & DB (history retained)",
+      "request_id": "9508.998",
+      "status": 200,
+      "target_novel_id": "81b923d7-5507-48ea-9a84-5303fd1de5f4",
+      "db_proof": {
+        "user_id": "bc58ca8a-c6d2-4e49-83b0-d73dfb2c4432",
+        "novel_id": "81b923d7-5507-48ea-9a84-5303fd1de5f4",
+        "bookmark_row_count": 0,
+        "reading_history_retained_count": 1
+      },
+      "screenshot": "reader-h-library-removed.png",
+      "result": "PASS"
+    }
+  },
+  "login_browser_request_id": "9508.58",
+  "search_browser_request_id": "9508.139",
+  "add_library_browser_request_id": "9508.147",
+  "bookmark_created_db_proof": {
+    "user_id": "bc58ca8a-c6d2-4e49-83b0-d73dfb2c4432",
+    "novel_id": "81b923d7-5507-48ea-9a84-5303fd1de5f4",
+    "created_at": "2026-11-29T10:51:43.931106+00:00",
+    "active_bookmark_count": 1
+  },
+  "library_reload_request_id": "9508.206",
+  "chapter_browser_request_id": "9508.219",
+  "history_sync_browser_request_id": "9508.499",
+  "history_db_proof": {
+    "user_id": "bc58ca8a-c6d2-4e49-83b0-d73dfb2c4432",
+    "novel_id": "81b923d7-5507-48ea-9a84-5303fd1de5f4",
+    "chapter_id": "c660bede-0493-4a46-97f2-6d01c8ddd3db",
+    "paragraph_index": 0,
+    "page_offset": 0.0,
+    "read_at": "2026-11-29T10:51:48.004024+00:00",
+    "updated_at": "2026-11-29T10:51:48.004024+00:00",
+    "active_history_count": 1
+  },
+  "history_list_browser_request_id": "9508.633",
+  "remove_library_browser_request_id": "9508.998",
+  "bookmark_removed_db_proof": {
+    "user_id": "bc58ca8a-c6d2-4e49-83b0-d73dfb2c4432",
+    "novel_id": "81b923d7-5507-48ea-9a84-5303fd1de5f4",
+    "bookmark_row_count": 0,
+    "reading_history_retained_count": 1
+  },
+  "negative_suite": {
+    "test_file": "backend/src/modules/reading/reading-lifecycle.postgres.test.ts",
+    "command": "npx tsx --test --test-reporter=tap src/modules/reading/reading-lifecycle.postgres.test.ts",
+    "exit_code": 0,
+    "result": "PASS",
+    "tests_passed": 6,
+    "tests_failed": 0,
+    "covered_invariants": [
+      "anonymous_library_rejected_401",
+      "duplicate_add_library_conflict_409",
+      "remove_nonexistent_bookmark_not_found_404",
+      "history_sync_mismatched_novel_chapter_rejected_404",
+      "history_user_scoped_isolation",
+      "non_published_novel_chapter_rejected_404"
+    ]
+  },
+  "validation": [
+    {
+      "name": "web_typecheck",
+      "command": "npm run typecheck",
+      "cwd": "web",
+      "exit_code": 0,
+      "duration_seconds": 10.2,
+      "result": "PASS"
+    },
+    {
+      "name": "backend_typecheck",
+      "command": "npm run typecheck",
+      "cwd": "backend",
+      "exit_code": 0,
+      "duration_seconds": 4.88,
+      "result": "PASS"
+    },
+    {
+      "name": "reading_lifecycle_postgres_test",
+      "command": "npx tsx --test --test-reporter=tap src/modules/reading/reading-lifecycle.postgres.test.ts",
+      "cwd": "backend",
+      "exit_code": 0,
+      "duration_seconds": 1.75,
+      "result": "PASS",
+      "tests_passed": 6,
+      "tests_failed": 0
+    },
+    {
+      "name": "browser_reader_flow",
+      "description": "Real browser Reader-A through Reader-H CDP flow",
+      "result": "PASS"
+    }
+  ],
+  "working_tree_dirty": false,
+  "disposable_database": "ephurin_test_discovery_f4183abe86cd",
+  "stack_steps": [
+    {
+      "name": "backend_db_migrate",
+      "command": "npm run db:migrate",
+      "cwd": "backend",
+      "exit_code": 0,
+      "duration_seconds": 1.8
+    },
+    {
+      "name": "backend_db_seed_demo",
+      "command": "npm run db:seed:demo",
+      "cwd": "backend",
+      "exit_code": 0,
+      "duration_seconds": 1.4
+    },
+    {
+      "name": "web_production_build",
+      "command": "npx vite build --outDir \"%TEMP%\\ephurin-e2e-xa9ry33e\\web-dist\" --emptyOutDir",
+      "cwd": "web",
+      "exit_code": 0,
+      "duration_seconds": 16.9
+    }
+  ],
+  "db_ownership": {
+    "database": "ephurin_test_discovery_f4183abe86cd",
+    "pg_created_by_run": true,
+    "mongo_created_by_run": true,
+    "pg_dropped": true,
+    "mongo_dropped": true,
+    "errors": [],
+    "backend_connections_to_test_db": 5
+  },
+  "teardown_ok": true,
+  "shared_fingerprint_before": "c237ee6b0a56189eed389a69a8d207af3042922684fbabadd296382ae9575b31",
+  "shared_fingerprint_after": "c237ee6b0a56189eed389a69a8d207af3042922684fbabadd296382ae9575b31",
+  "shared_changes": [],
+  "stack_logs": "%TEMP%\\ephurin-e2e-xa9ry33e",
+  "failure": null,
+  "verdict": "READER_DISCOVERY_READING_STATE_PASS"
+}

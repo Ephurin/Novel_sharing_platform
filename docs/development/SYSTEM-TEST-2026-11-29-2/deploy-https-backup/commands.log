@@ -1,0 +1,83 @@
+$ docker network create sys09-1298b5b3
+74deb1f2ffcb45e1640ec8bf0b5854e310730ced92c8ca9dc8a0c29e9bb12352
+exit 0
+$ docker run -d --name sys09-backend-1298b5b3 --network sys09-1298b5b3 --network-alias backend --entrypoint node novel_sharing_platform-backend:latest -e require('http').createServer((q,s)=>{s.setHeader('content-type','application/json');s.end(JSON.stringify({stub:'backend',url:q.url,forwardedProto:q.headers['x-forwarded-proto']||null}))}).listen(4000)
+7d202c4fbdf979a3d087d16fe36089bdbc5c40bf17b48661301c9814e0ae483f
+exit 0
+$ docker run -d --name sys09-web-1298b5b3 --network sys09-1298b5b3 -p 127.0.0.1:18080:80 -p 127.0.0.1:18443:443 -v ~/Documents/GitHub/Novel_sharing_platform/web/nginx.https.conf:/etc/nginx/conf.d/default.conf:ro -v ~/AppData/Local/Temp/ephurin-sys09-ywfwfian/certs:/etc/nginx/certs:ro -v ~/AppData/Local/Temp/ephurin-sys09-ywfwfian/certbot-www:/var/www/certbot:ro novel_sharing_platform-web:latest
+4fea4f66d4ed55c53c649e15bd2c7bd4572012fbe6920705f2a26cc705077453
+exit 0
+$ docker exec sys09-web-1298b5b3 nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+exit 0
+$ docker exec sys09-web-1298b5b3 nginx -v
+nginx version: nginx/1.27.5
+exit 0
+$ docker rm -f sys09-web-1298b5b3
+sys09-web-1298b5b3
+exit 0
+$ docker rm -f sys09-backend-1298b5b3
+sys09-backend-1298b5b3
+exit 0
+$ docker network rm sys09-1298b5b3
+sys09-1298b5b3
+exit 0
+$ docker run --rm --network novel_sharing_platform_default -e PGHOST=postgres -e PGUSER=postgres -e PGPASSWORD=postgres -e PGDATABASE=ephurin -e BACKUP_RUN_ONCE=1 -e BACKUP_KEEP_DAYS=7 -v ~/Documents/GitHub/Novel_sharing_platform/deploy/backup/backup-postgres.sh:/scripts/backup-postgres.sh:ro -v ~/AppData/Local/Temp/ephurin-sys09-ywfwfian/backups:/backups --entrypoint /bin/sh pgvector/pgvector:pg16 /scripts/backup-postgres.sh
+postgres backup written: /backups/postgres/ephurin-20261129T111928Z.dump (662730 bytes)
+/backups/postgres/ephurin-20000101T000000Z.dump
+exit 0
+$ docker run --rm --network novel_sharing_platform_default -e PGPASSWORD=postgres -v ~/AppData/Local/Temp/ephurin-sys09-ywfwfian/backups:/backups --entrypoint pg_restore pgvector/pgvector:pg16 -h postgres -U postgres -d ephurin_test_restore_pg_20261129181927 --no-owner --exit-on-error /backups/postgres/ephurin-20261129T111928Z.dump
+exit 0
+$ docker run --rm --network novel_sharing_platform_default -e MONGO_URI=mongodb://mongodb:27017 -e MONGO_DATABASE=ephurin -e BACKUP_RUN_ONCE=1 -e BACKUP_KEEP_DAYS=7 -v ~/Documents/GitHub/Novel_sharing_platform/deploy/backup/backup-mongo.sh:/scripts/backup-mongo.sh:ro -v ~/AppData/Local/Temp/ephurin-sys09-ywfwfian/backups:/backups --entrypoint /bin/sh mongo:7 /scripts/backup-mongo.sh
+mongo backup written: /backups/mongo/ephurin-20261129T111933Z.archive.gz (4238 bytes)
+/backups/mongo/ephurin-20000101T000000Z.archive.gz
+2026-11-29T11:19:33.759+0000	writing `ephurin.moderation_evidence` to "archive `/backups/mongo/ephurin-20261129T111933Z.archive.gz.part`"
+2026-11-29T11:19:33.760+0000	writing `ephurin.draft_chapters` to "archive `/backups/mongo/ephurin-20261129T111933Z.archive.gz.part`"
+2026-11-29T11:19:33.760+0000	writing `ephurin.notifications` to "archive `/backups/mongo/ephurin-20261129T111933Z.archive.gz.part`"
+2026-11-29T11:19:33.760+0000	writing `ephurin.device_tokens` to "archive `/backups/mongo/ephurin-20261129T111933Z.archive.gz.part`"
+2026-11-29T11:19:33.762+0000	done dumping `ephurin.moderation_evidence` (24 documents)
+2026-11-29T11:19:33.762+0000	writing `ephurin.comments` to "archive `/backups/mongo/ephurin-20261129T111933Z.archive.gz.part`"
+2026-11-29T11:19:33.764+0000	done dumping `ephurin.draft_chapters` (0 documents)
+2026-11-29T11:19:33.764+0000	done dumping `ephurin.notifications` (17 documents)
+2026-11-29T11:19:33.764+0000	done dumping `ephurin.device_tokens` (0 documents)
+2026-11-29T11:19:33.764+0000	done dumping `ephurin.comments` (0 documents)
+exit 0
+$ docker run --rm --network novel_sharing_platform_default -v ~/AppData/Local/Temp/ephurin-sys09-ywfwfian/backups:/backups --entrypoint mongorestore mongo:7 --uri=mongodb://mongodb:27017 --archive=/backups/mongo/ephurin-20261129T111933Z.archive.gz --gzip --nsFrom=ephurin.* --nsTo=ephurin_test_restore_mongo_20261129181927.*
+2026-11-29T11:19:34.549+0000	preparing collections to restore from
+2026-11-29T11:19:34.561+0000	reading metadata for `ephurin_test_restore_mongo_20261129181927.device_tokens` from "archive `/backups/mongo/ephurin-20261129T111933Z.archive.gz`"
+2026-11-29T11:19:34.561+0000	reading metadata for `ephurin_test_restore_mongo_20261129181927.notifications` from "archive `/backups/mongo/ephurin-20261129T111933Z.archive.gz`"
+2026-11-29T11:19:34.561+0000	reading metadata for `ephurin_test_restore_mongo_20261129181927.draft_chapters` from "archive `/backups/mongo/ephurin-20261129T111933Z.archive.gz`"
+2026-11-29T11:19:34.561+0000	reading metadata for `ephurin_test_restore_mongo_20261129181927.moderation_evidence` from "archive `/backups/mongo/ephurin-20261129T111933Z.archive.gz`"
+2026-11-29T11:19:34.562+0000	reading metadata for `ephurin_test_restore_mongo_20261129181927.comments` from "archive `/backups/mongo/ephurin-20261129T111933Z.archive.gz`"
+2026-11-29T11:19:34.574+0000	restoring `ephurin_test_restore_mongo_20261129181927.moderation_evidence` from "archive `/backups/mongo/ephurin-20261129T111933Z.archive.gz`"
+2026-11-29T11:19:34.588+0000	finished restoring `ephurin_test_restore_mongo_20261129181927.moderation_evidence` (24 documents, 0 failures)
+2026-11-29T11:19:34.600+0000	restoring `ephurin_test_restore_mongo_20261129181927.draft_chapters` from "archive `/backups/mongo/ephurin-20261129T111933Z.archive.gz`"
+2026-11-29T11:19:34.611+0000	finished restoring `ephurin_test_restore_mongo_20261129181927.draft_chapters` (0 documents, 0 failures)
+2026-11-29T11:19:34.632+0000	restoring `ephurin_test_restore_mongo_20261129181927.notifications` from "archive `/backups/mongo/ephurin-20261129T111933Z.archive.gz`"
+2026-11-29T11:19:34.643+0000	finished restoring `ephurin_test_restore_mongo_20261129181927.notifications` (17 documents, 0 failures)
+2026-11-29T11:19:34.666+0000	restoring `ephurin_test_restore_mongo_20261129181927.device_tokens` from "archive `/backups/mongo/ephurin-20261129T111933Z.archive.gz`"
+2026-11-29T11:19:34.676+0000	finished restoring `ephurin_test_restore_mongo_20261129181927.device_tokens` (0 documents, 0 failures)
+2026-11-29T11:19:34.687+0000	restoring `ephurin_test_restore_mongo_20261129181927.comments` from "archive `/backups/mongo/ephurin-20261129T111933Z.archive.gz`"
+2026-11-29T11:19:34.697+0000	finished restoring `ephurin_test_restore_mongo_20261129181927.comments` (0 documents, 0 failures)
+2026-11-29T11:19:34.698+0000	restoring indexes for collection `ephurin_test_restore_mongo_20261129181927.draft_chapters` from metadata
+2026-11-29T11:19:34.698+0000	index: &idx.IndexDocument{Options:bson.M{"name":"chapterId_1_updatedAt_-1", "v":2}, Key:bson.D{bson.E{Key:"chapterId", Value:1}, bson.E{Key:"updatedAt", Value:-1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-29T11:19:34.698+0000	index: &idx.IndexDocument{Options:bson.M{"name":"novelId_1_authorId_1", "v":2}, Key:bson.D{bson.E{Key:"novelId", Value:1}, bson.E{Key:"authorId", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-29T11:19:34.698+0000	index: &idx.IndexDocument{Options:bson.M{"name":"chapterId_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"chapterId", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-29T11:19:34.698+0000	no indexes to restore for collection `ephurin_test_restore_mongo_20261129181927.moderation_evidence`
+2026-11-29T11:19:34.698+0000	restoring indexes for collection `ephurin_test_restore_mongo_20261129181927.comments` from metadata
+2026-11-29T11:19:34.698+0000	index: &idx.IndexDocument{Options:bson.M{"name":"commentId_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"commentId", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-29T11:19:34.698+0000	index: &idx.IndexDocument{Options:bson.M{"name":"chapterId_1_status_1_paragraphOffset_1", "v":2}, Key:bson.D{bson.E{Key:"chapterId", Value:1}, bson.E{Key:"status", Value:1}, bson.E{Key:"paragraphOffset", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-29T11:19:34.698+0000	index: &idx.IndexDocument{Options:bson.M{"name":"userId_1_createdAt_-1", "v":2}, Key:bson.D{bson.E{Key:"userId", Value:1}, bson.E{Key:"createdAt", Value:-1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-29T11:19:34.698+0000	index: &idx.IndexDocument{Options:bson.M{"name":"status_1_createdAt_-1", "v":2}, Key:bson.D{bson.E{Key:"status", Value:1}, bson.E{Key:"createdAt", Value:-1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-29T11:19:34.698+0000	index: &idx.IndexDocument{Options:bson.M{"name":"novelId_1_chapterId_1_status_1_createdAt_-1_commentId_1", "v":2}, Key:bson.D{bson.E{Key:"novelId", Value:1}, bson.E{Key:"chapterId", Value:1}, bson.E{Key:"status", Value:1}, bson.E{Key:"createdAt", Value:-1}, bson.E{Key:"commentId", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-29T11:19:34.698+0000	index: &idx.IndexDocument{Options:bson.M{"name":"parentCommentId_1_status_1_createdAt_1_commentId_1", "v":2}, Key:bson.D{bson.E{Key:"parentCommentId", Value:1}, bson.E{Key:"status", Value:1}, bson.E{Key:"createdAt", Value:1}, bson.E{Key:"commentId", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-29T11:19:34.698+0000	restoring indexes for collection `ephurin_test_restore_mongo_20261129181927.device_tokens` from metadata
+2026-11-29T11:19:34.698+0000	index: &idx.IndexDocument{Options:bson.M{"name":"userId_1_active_1", "v":2}, Key:bson.D{bson.E{Key:"userId", Value:1}, bson.E{Key:"active", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-29T11:19:34.698+0000	index: &idx.IndexDocument{Options:bson.M{"name":"deviceTokenHash_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"deviceTokenHash", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-29T11:19:34.698+0000	restoring indexes for collection `ephurin_test_restore_mongo_20261129181927.notifications` from metadata
+2026-11-29T11:19:34.698+0000	index: &idx.IndexDocument{Options:bson.M{"name":"notificationId_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"notificationId", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-29T11:19:34.699+0000	index: &idx.IndexDocument{Options:bson.M{"name":"userId_1_status_1_createdAt_-1", "v":2}, Key:bson.D{bson.E{Key:"userId", Value:1}, bson.E{Key:"status", Value:1}, bson.E{Key:"createdAt", Value:-1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-29T11:19:34.699+0000	index: &idx.IndexDocument{Options:bson.M{"name":"type_1_createdAt_-1", "v":2}, Key:bson.D{bson.E{Key:"type", Value:1}, bson.E{Key:"createdAt", Value:-1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-29T11:19:34.890+0000	41 document(s) restored successfully. 0 document(s) failed to restore.
+exit 0

@@ -1,0 +1,2572 @@
+{
+ "out": "docs/development/SYSTEM-TEST-2026-11-29-2/system-test-report.xlsx",
+ "pass": 131,
+ "fail": 0,
+ "na": 11,
+ "unit_steps": 6,
+ "acceptance_suites": [
+  "studio",
+  "reader"
+ ],
+ "defects": 0,
+ "routes": {
+  "srs": 80,
+  "backend": 162,
+  "reason": 51,
+  "total": 293
+ },
+ "unclassified": [],
+ "rows": [
+  {
+   "sheet": "FeatureTest_AUTH",
+   "function": "Đăng ký, đăng nhập và phân quyền",
+   "id": "AUTH_01",
+   "objective": "Kiểm tra màn hình đăng nhập ở các kích thước và giao diện sáng/tối",
+   "result": "Pass",
+   "testing": "Đạt 36/36 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_AUTH",
+   "function": "Đăng ký, đăng nhập và phân quyền",
+   "id": "AUTH_02",
+   "objective": "Đăng ký tài khoản hợp lệ (TC-AUTH-01)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 201  19.4ms; role: READER; password_hashed: True.",
+   "srs": [
+    "TC-AUTH-01"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_AUTH",
+   "function": "Đăng ký, đăng nhập và phân quyền",
+   "id": "AUTH_03",
+   "objective": "Email sai định dạng (TC-AUTH-02)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 400 AUTH_001 2.7ms; SRS yêu cầu mã: AUTH_001.",
+   "srs": [
+    "TC-AUTH-02"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_AUTH",
+   "function": "Đăng ký, đăng nhập và phân quyền",
+   "id": "AUTH_04",
+   "objective": "Mật khẩu yếu (TC-AUTH-03)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 400 VALIDATION_001 1.8ms.",
+   "srs": [
+    "TC-AUTH-03"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_AUTH",
+   "function": "Đăng ký, đăng nhập và phân quyền",
+   "id": "AUTH_05",
+   "objective": "Trùng username (TC-AUTH-04)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 409 USER_004 2.3ms; SRS yêu cầu mã: USER_004.",
+   "srs": [
+    "TC-AUTH-04"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_AUTH",
+   "function": "Đăng ký, đăng nhập và phân quyền",
+   "id": "AUTH_06",
+   "objective": "Trùng email (TC-AUTH-05)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 409 USER_005 2.0ms.",
+   "srs": [
+    "TC-AUTH-05"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_AUTH",
+   "function": "Đăng ký, đăng nhập và phân quyền",
+   "id": "AUTH_07",
+   "objective": "Đăng nhập đúng (TC-AUTH-06)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 200  291.2ms; refresh_cookie_httponly: True; access_ttl_seconds: 3600.",
+   "srs": [
+    "TC-AUTH-06"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_AUTH",
+   "function": "Đăng ký, đăng nhập và phân quyền",
+   "id": "AUTH_08",
+   "objective": "Sai mật khẩu (TC-AUTH-07)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 401 AUTH_003 283.6ms.",
+   "srs": [
+    "TC-AUTH-07"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_AUTH",
+   "function": "Đăng ký, đăng nhập và phân quyền",
+   "id": "AUTH_09",
+   "objective": "Tài khoản bị khoá (TC-AUTH-08)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: lock: 200  25.9ms; login: 403 AUTH_004 23.6ms; unlock: 403 SANCTION_SELF_REVERSE 10.1ms.",
+   "srs": [
+    "TC-AUTH-08"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_AUTH",
+   "function": "Đăng ký, đăng nhập và phân quyền",
+   "id": "AUTH_10",
+   "objective": "Refresh token (TC-AUTH-10)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: refresh: 200  3.0ms; cookie_max_age: 604800.",
+   "srs": [
+    "TC-AUTH-10"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_AUTH",
+   "function": "Đăng ký, đăng nhập và phân quyền",
+   "id": "AUTH_11",
+   "objective": "Phân quyền API admin (TC-AUTH-11)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 403 AUTH_008 2.9ms.",
+   "srs": [
+    "TC-AUTH-11"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_AUTH",
+   "function": "Đăng ký, đăng nhập và phân quyền",
+   "id": "AUTH_15",
+   "objective": "Mã xác nhận email sai (TC-AUTH-14)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: register: 202  322.1ms; mail_code_received: True; verify_wrong_code: 400 AUTH_EMAIL_CODE 4.8ms; login_before_verify: 401 AUTH_003 26.9ms; users_created: 0.",
+   "srs": [
+    "TC-AUTH-14"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_AUTH",
+   "function": "Đăng ký, đăng nhập và phân quyền",
+   "id": "AUTH_16",
+   "objective": "Huỷ phiên đăng ký (TC-AUTH-15)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: register: 202  352.7ms; cancel_from_other_client: 403 AUTH_EMAIL_BROWSER 1.7ms; cancel: 204  3.1ms; verify_after_cancel: 400 AUTH_EMAIL_CODE 2.6ms; users_created: 0.",
+   "srs": [
+    "TC-AUTH-15"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_AUTH",
+   "function": "Đăng ký, đăng nhập và phân quyền",
+   "id": "AUTH_12",
+   "objective": "Chuyển trang sau đăng nhập theo vai trò (TC-AUTH-09)",
+   "result": "Pass",
+   "testing": "Đạt 36/36 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt). (Cùng lần chạy với AUTH_01.)",
+   "srs": [
+    "TC-AUTH-09"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_AUTH",
+   "function": "Đăng ký, đăng nhập và phân quyền",
+   "id": "AUTH_13",
+   "objective": "Đăng xuất (TC-AUTH-12)",
+   "result": "Pass",
+   "testing": "Đạt 36/36 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [
+    "TC-AUTH-12"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_AUTH",
+   "function": "Đăng ký, đăng nhập và phân quyền",
+   "id": "AUTH_14",
+   "objective": "Đăng nhập Google/Facebook (TC-AUTH-13)",
+   "result": "N/A",
+   "testing": "Không chạy được ở local: Google đã có code và test backend google-login.postgres.test.ts nhưng cần Google OAuth client thật; Facebook chưa triển khai.",
+   "srs": [
+    "TC-AUTH-13"
+   ],
+   "cause": "",
+   "evidence": null,
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_01",
+   "objective": "Màn đọc chương với nền Sepia (TC-READ-01, TC-READ-03)",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [
+    "TC-READ-01",
+    "TC-READ-03"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_02",
+   "objective": "Màn đọc chương với nền Tối",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_03",
+   "objective": "Màn đọc chương với nền Sáng",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_04",
+   "objective": "Màn chi tiết truyện của độc giả",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_05",
+   "objective": "Màn đọc chương công khai cho khách",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_06",
+   "objective": "Tìm theo từ khoá (TC-READ-05)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 200  13.7ms; titles: [\"Ashenhold - Sample Story\"].",
+   "srs": [
+    "TC-READ-05"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_07",
+   "objective": "Lọc theo thể loại (TC-READ-06)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: genre: Fantasy; phản hồi: 200  7.2ms; result_genres: [\"Fantasy\"].",
+   "srs": [
+    "TC-READ-06"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_08",
+   "objective": "Không có kết quả (TC-READ-07)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 200  8.0ms; items: 0.",
+   "srs": [
+    "TC-READ-07"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_09",
+   "objective": "Tốc độ tìm kiếm (TC-READ-08)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: samples_ms: [8.7, 8.0, 8.0, 7.9, 7.9]; median_ms: 8.0.",
+   "srs": [
+    "TC-READ-08"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_10",
+   "objective": "Đồng bộ vị trí đọc (TC-READ-09)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: put: 200  11.4ms; get: 200  3.8ms; chapterId: 4332c8ab-b251-4cc0-ac91-329844c73501.",
+   "srs": [
+    "TC-READ-09"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_11",
+   "objective": "Lịch sử đọc cần đăng nhập (TC-READ-10)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 401 AUTH_002 0.9ms.",
+   "srs": [
+    "TC-READ-10"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_12",
+   "objective": "Tốc độ trang đọc chương (TC-READ-13)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: samples_ms: [4.1, 3.1, 3.2, 3.2, 3.0].",
+   "srs": [
+    "TC-READ-13"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_13",
+   "objective": "Tuỳ chỉnh đọc theo từng người (TC-READ-14)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: other_reader: {\"fontFamily\": null, \"fontSize\": 18, \"background\": \"LIGHT\", \"lineHeight\": 1.6, \"margin\": 24, \"textAlign\": \"LEFT\"}.",
+   "srs": [
+    "TC-READ-14"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_20",
+   "objective": "Đánh dấu theo dòng (TC-READ-15)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: create: 201  5.5ms; listed: True; visible_to_other_reader: False; end_before_start: 400 VALIDATION_001 4.2ms; delete: 204  3.4ms; gone_after_delete: True.",
+   "srs": [
+    "TC-READ-15"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_14",
+   "objective": "Đổi tuỳ chỉnh, lưu, tải lại (TC-READ-02)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy trên trình duyệt thật (DB tạm, đã xoá sau khi chạy).",
+   "srs": [
+    "TC-READ-02"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/social_run_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_15",
+   "objective": "Đọc chương ghi lịch sử (TC-READ-09)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy trên trình duyệt thật (DB tạm, đã xoá sau khi chạy).",
+   "srs": [
+    "TC-READ-09"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/discovery_run_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_16",
+   "objective": "Đọc tiếp từ lịch sử",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy trên trình duyệt thật (DB tạm, đã xoá sau khi chạy).",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/discovery_run_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_17",
+   "objective": "Bỏ truyện khỏi thư viện (TC-READ-11)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy trên trình duyệt thật (DB tạm, đã xoá sau khi chạy).",
+   "srs": [
+    "TC-READ-11"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/discovery_run_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_18",
+   "objective": "Lưu tuỳ chỉnh thất bại (TC-READ-04)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy trên trình duyệt thật (DB tạm, đã xoá sau khi chạy).",
+   "srs": [
+    "TC-READ-04"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/social_run_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_READ",
+   "function": "Trải nghiệm đọc",
+   "id": "READ_19",
+   "objective": "Redis cache và worker đồng bộ (TC-READ-12)",
+   "result": "N/A",
+   "testing": "Chưa triển khai: stack không có Redis.",
+   "srs": [
+    "TC-READ-12"
+   ],
+   "cause": "",
+   "evidence": null,
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_01",
+   "objective": "Khu bình luận chương",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy trên trình duyệt thật (DB tạm, đã xoá sau khi chạy).",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/social_run_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_02",
+   "objective": "Bình luận dính từ khoá bị lọc (TC-SOC-02)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: create: 201  89.7ms; trạng thái: PENDING_MODERATION; review: dddfa005-7bfb-44ab-834d-9ac07ca02776; hidden_from_guest: True.",
+   "srs": [
+    "TC-SOC-02"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_03",
+   "objective": "Admin duyệt bình luận (TC-SOC-03)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: quyết định: 200  17.9ms; visible_to_guest: True.",
+   "srs": [
+    "TC-SOC-03"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_04",
+   "objective": "Admin từ chối bình luận (TC-SOC-04)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: quyết định: 200  17.6ms; db_status: REJECTED; author_view_status: REJECTED; hidden_from_guest: True.",
+   "srs": [
+    "TC-SOC-04"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_05",
+   "objective": "Sửa/xoá bình luận của người khác (TC-SOC-06)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: edit: 403 AUTH_008 6.4ms; delete: 403 AUTH_008 4.5ms.",
+   "srs": [
+    "TC-SOC-06"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_06",
+   "objective": "Khách bình luận (TC-SOC-07)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 401 AUTH_002 0.9ms.",
+   "srs": [
+    "TC-SOC-07"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_07",
+   "objective": "Thích / thích trùng / bỏ thích (TC-SOC-09)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: before: 0; after_like: 1; duplicate: 409 INTERACTION_001 4.6ms; after_unlike: 0.",
+   "srs": [
+    "TC-SOC-09"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_08",
+   "objective": "Theo dõi tác giả (TC-SOC-11)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: follow: 200  7.4ms; db_rows: 1; followers: {\"authorId\": \"f6a081bd-4799-4346-b027-be8baa30c1b7\", \"followersCount\": 1}.",
+   "srs": [
+    "TC-SOC-11"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_09",
+   "objective": "Thông báo chương mới cho người theo dõi (TC-SOC-12)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: thông báo cho người theo dõi: 2.",
+   "srs": [
+    "TC-SOC-12"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_19",
+   "objective": "Trả lời bình luận, bày tỏ cảm xúc (TC-SOC-15)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: reply: 201  11.2ms; reply_listed: True; like: 200  6.9ms; guest_like: 401 AUTH_002 0.9ms.",
+   "srs": [
+    "TC-SOC-15"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_20",
+   "objective": "Đánh giá truyện (TC-SOC-16)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: rate: 200  10.4ms; my_rating: 8; review_listed: True; score_11: 400 VALIDATION_001 1.8ms; author_rates: 403 AUTH_008 1.7ms; guest_rates: 401 AUTH_002 0.9ms; remove: 200  7.4ms.",
+   "srs": [
+    "TC-SOC-16"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_21",
+   "objective": "Chuông thông báo truyện (TC-SOC-17)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: follow: 200  9.8ms; bell: 200  7.2ms; chapter_status: PUBLISHED; notifications_for_chapter: 1; events: 1.",
+   "srs": [
+    "TC-SOC-17"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_22",
+   "objective": "Diễn đàn thảo luận (TC-SOC-18)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: categories: 200  2.4ms; guest_post: 401 AUTH_002 1.0ms; create: 200  9.2ms; guest_reads_topic: 200  3.1ms; comment: 200  8.7ms; like: 200  5.9ms; other_reader_edit: 403 DISCUSSION_FORBIDDEN 3.8ms.",
+   "srs": [
+    "TC-SOC-18"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_10",
+   "objective": "Thích truyện trên giao diện",
+   "result": "N/A",
+   "testing": "Không áp dụng (đã kiểm ở cả 2 lần chạy): Giao diện độc giả mới không còn nút Thích truyện (hàm likeNovel trong reader-api.ts không còn nơi gọi; nút trái tim là Theo dõi truyện). API thích/bỏ thích vẫn được kiểm ở TC-SOC-09.",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/social_run_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_11",
+   "objective": "Bỏ thích truyện trên giao diện",
+   "result": "N/A",
+   "testing": "Không áp dụng (đã kiểm ở cả 2 lần chạy): Giao diện độc giả mới không còn nút Thích truyện (hàm likeNovel trong reader-api.ts không còn nơi gọi; nút trái tim là Theo dõi truyện). API thích/bỏ thích vẫn được kiểm ở TC-SOC-09.",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/social_run_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_12",
+   "objective": "Theo dõi và bỏ theo dõi tác giả trên giao diện",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy trên trình duyệt thật (DB tạm, đã xoá sau khi chạy).",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/social_run_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_13",
+   "objective": "Sửa bình luận của mình (TC-SOC-05)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy trên trình duyệt thật (DB tạm, đã xoá sau khi chạy).",
+   "srs": [
+    "TC-SOC-05"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/social_run_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_14",
+   "objective": "Xoá bình luận của mình (TC-SOC-05)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy trên trình duyệt thật (DB tạm, đã xoá sau khi chạy).",
+   "srs": [
+    "TC-SOC-05"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/social_run_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_15",
+   "objective": "Thêm truyện vào kệ sách (TC-SOC-10)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy trên trình duyệt thật (DB tạm, đã xoá sau khi chạy).",
+   "srs": [
+    "TC-SOC-10"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/discovery_run_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_16",
+   "objective": "Bình luận inline theo đoạn (TC-SOC-08)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: create: 201  10.2ms; listed_at_paragraph_3: True; listed_at_paragraph_7: False; paragraph_offset: 3.",
+   "srs": [
+    "TC-SOC-08"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_17",
+   "objective": "Push FCM (TC-SOC-13)",
+   "result": "N/A",
+   "testing": "Không chạy được: môi trường local không có FCM.",
+   "srs": [
+    "TC-SOC-13"
+   ],
+   "cause": "",
+   "evidence": null,
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_SOC",
+   "function": "Bình luận, thích, theo dõi",
+   "id": "SOC_18",
+   "objective": "Tác giả không có người theo dõi (TC-SOC-14)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: novel: PUBLISHED; chapter_status: PUBLISHED; new_chapter_events: 0.",
+   "srs": [
+    "TC-SOC-14"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_NOV",
+   "function": "Quản lý truyện và chương",
+   "id": "NOV_01",
+   "objective": "Màn quản lý truyện của tác giả",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_NOV",
+   "function": "Quản lý truyện và chương",
+   "id": "NOV_02",
+   "objective": "Trình soạn thảo (IDE)",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_NOV",
+   "function": "Quản lý truyện và chương",
+   "id": "NOV_03",
+   "objective": "Tạo truyện (TC-NOV-01)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 201  8.9ms; trạng thái: DRAFT.",
+   "srs": [
+    "TC-NOV-01"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_NOV",
+   "function": "Quản lý truyện và chương",
+   "id": "NOV_04",
+   "objective": "Tiêu đề 255 ký tự (TC-NOV-02)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 400 VALIDATION_001 2.6ms; SRS: tiêu đề phải < 255 ký tự.",
+   "srs": [
+    "TC-NOV-02"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_NOV",
+   "function": "Quản lý truyện và chương",
+   "id": "NOV_05",
+   "objective": "Tóm tắt dưới 50 ký tự (TC-NOV-03, D3)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: 49_chars: 400 VALIDATION_001 2.4ms; blank: 400 VALIDATION_001 2.4ms; 50_chars: 201  7.1ms; SRS: tóm tắt phải >= 50 ký tự (D3).",
+   "srs": [
+    "TC-NOV-03"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_NOV",
+   "function": "Quản lý truyện và chương",
+   "id": "NOV_06",
+   "objective": "Gửi xuất bản khi dưới 2 chương hợp lệ (TC-NOV-04, D2)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: submit: 422 VALIDATION_002 7.3ms; trạng thái truyện: DRAFT; chapters_by_status: {\"DRAFT\": 1, \"ARCHIVED\": 1}; archive: 200  20.7ms; SRS: cần >= 2 chương hợp lệ trước khi xuất bản (D2); chương ARCHIVED không tính.",
+   "srs": [
+    "TC-NOV-04"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_NOV",
+   "function": "Quản lý truyện và chương",
+   "id": "NOV_07",
+   "objective": "Tiêu đề chương 100 ký tự (TC-NOV-05)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 400 VALIDATION_001 2.7ms; SRS: tiêu đề chương phải < 100 ký tự.",
+   "srs": [
+    "TC-NOV-05"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_NOV",
+   "function": "Quản lý truyện và chương",
+   "id": "NOV_08",
+   "objective": "Chương dưới 500 ký tự (TC-NOV-06)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: submit: 422 CONTENT_003 8.1ms; trạng thái cuối: DRAFT; SRS: nội dung chương phải >= 500 ký tự.",
+   "srs": [
+    "TC-NOV-06"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_NOV",
+   "function": "Quản lý truyện và chương",
+   "id": "NOV_09",
+   "objective": "Độc giả tạo truyện (TC-NOV-13)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 403 AUTH_008 3.0ms; SRS: ma trận quyền: Reader không tạo truyện.",
+   "srs": [
+    "TC-NOV-13"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_NOV",
+   "function": "Quản lý truyện và chương",
+   "id": "NOV_10",
+   "objective": "Xuất bản truyện đủ 2 chương (TC-NOV-14, D2)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: submit: 200  13.1ms; trạng thái cuối: PUBLISHED; admin_approval: 200  16.6ms; public_detail: 200  5.3ms.",
+   "srs": [
+    "TC-NOV-14"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_NOV",
+   "function": "Quản lý truyện và chương",
+   "id": "NOV_11",
+   "objective": "Xuất bản chương hợp lệ (TC-NOV-07)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: submit: 200  13.5ms; pending_status: PENDING_MODERATION; trạng thái cuối: PUBLISHED; admin_approval: 200  18.8ms; guest_read: 200  3.1ms.",
+   "srs": [
+    "TC-NOV-07"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_NOV",
+   "function": "Quản lý truyện và chương",
+   "id": "NOV_12",
+   "objective": "Chương dính từ khoá (TC-NOV-08)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: submit: 200  13.1ms; trạng thái cuối: PENDING_MODERATION; guest_read: 404 CONTENT_001 1.9ms.",
+   "srs": [
+    "TC-NOV-08"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_NOV",
+   "function": "Quản lý truyện và chương",
+   "id": "NOV_13",
+   "objective": "Admin duyệt chương (TC-NOV-09)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: quyết định: 200  17.6ms; trạng thái cuối: PUBLISHED.",
+   "srs": [
+    "TC-NOV-09"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_NOV",
+   "function": "Quản lý truyện và chương",
+   "id": "NOV_14",
+   "objective": "Admin từ chối chương (TC-NOV-10)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: quyết định: 200  15.0ms; trạng thái cuối: REJECTED; author_got_reason: True.",
+   "srs": [
+    "TC-NOV-10"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_NOV",
+   "function": "Quản lý truyện và chương",
+   "id": "NOV_15",
+   "objective": "Khách mở chương VIP (TC-NOV-12)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 402 PAYMENT_002 2.0ms; content_returned: False.",
+   "srs": [
+    "TC-NOV-12"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_NOV",
+   "function": "Quản lý truyện và chương",
+   "id": "NOV_16",
+   "objective": "Nhân vật/timeline (TC-NOV-11)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: create_character: 201  5.5ms; source: AUTHOR_MANUAL; listed: 6; create_timeline: 201  5.1ms; other_author_list: 403 CONTENT_005 2.6ms; other_author_edit: 403 CONTENT_005 3.6ms; reader_list: 403 AUTH_008 2.1ms.",
+   "srs": [
+    "TC-NOV-11"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_NOV",
+   "function": "Quản lý truyện và chương",
+   "id": "NOV_17",
+   "objective": "Xuất bản lần đầu chờ Admin duyệt (TC-NOV-15)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: submit: 200  14.0ms; status_after_submit: PENDING_MODERATION; guest_before_approval: 404; admin_approval: 200  15.6ms; trạng thái cuối: PUBLISHED; guest_after_approval: 200.",
+   "srs": [
+    "TC-NOV-15"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_PAY",
+   "function": "Ví và thanh toán (mock)",
+   "id": "PAY_01",
+   "objective": "Danh sách gói nạp (TC-PAY-01)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: codes: [\"COIN_100\", \"COIN_1000\", \"COIN_500\", \"COIN_5000\"].",
+   "srs": [
+    "TC-PAY-01"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_PAY",
+   "function": "Ví và thanh toán (mock)",
+   "id": "PAY_02",
+   "objective": "Nạp thành công (TC-PAY-02)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: before: 1000; after: 1500; confirm: 200  6.9ms.",
+   "srs": [
+    "TC-PAY-02"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_PAY",
+   "function": "Ví và thanh toán (mock)",
+   "id": "PAY_03",
+   "objective": "Phiên nạp không xác nhận (TC-PAY-03)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: before: 1500; after: 1500.",
+   "srs": [
+    "TC-PAY-03"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_PAY",
+   "function": "Ví và thanh toán (mock)",
+   "id": "PAY_04",
+   "objective": "Mở khoá chương VIP (TC-PAY-04)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: unlock: 200  10.4ms; price: 50; reader: [1500, 1450]; author: [500, 550]; content_after_unlock: True.",
+   "srs": [
+    "TC-PAY-04"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_PAY",
+   "function": "Ví và thanh toán (mock)",
+   "id": "PAY_05",
+   "objective": "Mở khoá khi không đủ xu (TC-PAY-05)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 402 PAYMENT_003 7.4ms; balance: [0, 0].",
+   "srs": [
+    "TC-PAY-05"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_PAY",
+   "function": "Ví và thanh toán (mock)",
+   "id": "PAY_06",
+   "objective": "Ủng hộ tác giả (TC-PAY-07)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: donate: 200  8.4ms; reader: [1450, 1440]; author: [600, 610].",
+   "srs": [
+    "TC-PAY-07"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_PAY",
+   "function": "Ví và thanh toán (mock)",
+   "id": "PAY_07",
+   "objective": "Ủng hộ khi không đủ xu (TC-PAY-08)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 402 PAYMENT_003 6.0ms.",
+   "srs": [
+    "TC-PAY-08"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_PAY",
+   "function": "Ví và thanh toán (mock)",
+   "id": "PAY_08",
+   "objective": "Ủng hộ số xu không hợp lệ (TC-PAY-09)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 400 VALIDATION_001 1.9ms.",
+   "srs": [
+    "TC-PAY-09"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_PAY",
+   "function": "Ví và thanh toán (mock)",
+   "id": "PAY_09",
+   "objective": "Khách ủng hộ / xem ví (TC-PAY-10)",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần gọi API không token (follow, donate, ví đều 401; hồ sơ công khai không lộ email), gọi từ trang trên trình duyệt ở 6 tổ hợp 375/390/1440 px × sáng/tối × 2 lượt.",
+   "srs": [
+    "TC-PAY-10"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_PAY",
+   "function": "Ví và thanh toán (mock)",
+   "id": "PAY_10",
+   "objective": "Rút dưới hạn mức (TC-PAY-11)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 400 VALIDATION_001 2.0ms.",
+   "srs": [
+    "TC-PAY-11"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_PAY",
+   "function": "Ví và thanh toán (mock)",
+   "id": "PAY_11",
+   "objective": "Giới hạn tần suất (TC-PAY-15)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: số yêu cầu: 40; số phản hồi theo mã: {\"201\": 25, \"429\": 15}.",
+   "srs": [
+    "TC-PAY-15"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_PAY",
+   "function": "Ví và thanh toán (mock)",
+   "id": "PAY_12",
+   "objective": "Rút tiền bị từ chối (TC-PAY-12)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: before: [610, 0]; after_request: [510, 100]; after_reject: [610, 0]; reject: 200  9.9ms.",
+   "srs": [
+    "TC-PAY-12"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_PAY",
+   "function": "Ví và thanh toán (mock)",
+   "id": "PAY_13",
+   "objective": "Thông báo từ chối rút (TC-PAY-13)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: author_notified_with_reason: True.",
+   "srs": [
+    "TC-PAY-13"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_PAY",
+   "function": "Ví và thanh toán (mock)",
+   "id": "PAY_14",
+   "objective": "Rút tiền được duyệt (TC-PAY-14)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: before: [610, 0]; after: [510, 0]; approve: 200  11.4ms.",
+   "srs": [
+    "TC-PAY-14"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_PAY",
+   "function": "Ví và thanh toán (mock)",
+   "id": "PAY_15",
+   "objective": "Rollback khi giao dịch lỗi (TC-PAY-06)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: injected_failure: 500 SYS_001 13.3ms; buyer: [500, 500]; author: [550, 550]; transactions: [1, 1]; unlock_rows: 0; retry_without_fault: 200  9.3ms; buyer_after_retry: 450.",
+   "srs": [
+    "TC-PAY-06"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_MOD",
+   "function": "Kiểm duyệt nội dung",
+   "id": "MOD_01",
+   "objective": "Màn hàng đợi kiểm duyệt của admin",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_MOD",
+   "function": "Kiểm duyệt nội dung",
+   "id": "MOD_02",
+   "objective": "Bình luận dính rule tạo review (TC-MOD-01)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: create: 201  89.7ms; trạng thái: PENDING_MODERATION; review: dddfa005-7bfb-44ab-834d-9ac07ca02776; hidden_from_guest: True. (Cùng lần chạy với SOC_02.)",
+   "srs": [
+    "TC-MOD-01",
+    "TC-SOC-02"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_MOD",
+   "function": "Kiểm duyệt nội dung",
+   "id": "MOD_03",
+   "objective": "Báo cáo kèm lý do (TC-MOD-02)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 201  8.4ms; data: {\"reportId\": \"795d2c22-6430-42ee-badb-e577ff58d186\", \"moderationReviewId\": \"c6631caa-01b1-4247-8657-2398aaba18b1\", \"status\": \"PENDING\"}.",
+   "srs": [
+    "TC-MOD-02"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_MOD",
+   "function": "Kiểm duyệt nội dung",
+   "id": "MOD_04",
+   "objective": "Báo cáo thiếu lý do (TC-MOD-03)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 400 VALIDATION_001 2.2ms.",
+   "srs": [
+    "TC-MOD-03"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_MOD",
+   "function": "Kiểm duyệt nội dung",
+   "id": "MOD_05",
+   "objective": "Báo cáo đối tượng không tồn tại (TC-MOD-04)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 404 CONTENT_001 2.7ms.",
+   "srs": [
+    "TC-MOD-04"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_MOD",
+   "function": "Kiểm duyệt nội dung",
+   "id": "MOD_06",
+   "objective": "Báo cáo thứ hai (TC-MOD-05)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: first_review: c6631caa-01b1-4247-8657-2398aaba18b1; second_review: c6631caa-01b1-4247-8657-2398aaba18b1.",
+   "srs": [
+    "TC-MOD-05"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_MOD",
+   "function": "Kiểm duyệt nội dung",
+   "id": "MOD_07",
+   "objective": "Lọc hàng đợi (TC-MOD-06)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 200  8.1ms; found: True.",
+   "srs": [
+    "TC-MOD-06"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_MOD",
+   "function": "Kiểm duyệt nội dung",
+   "id": "MOD_08",
+   "objective": "Quyết định lần hai (TC-MOD-07)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: second_resolve: 409 ADMIN_002 6.5ms.",
+   "srs": [
+    "TC-MOD-07"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_MOD",
+   "function": "Kiểm duyệt nội dung",
+   "id": "MOD_09",
+   "objective": "Độc giả mở hàng đợi (TC-MOD-08)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 403 AUTH_008 1.9ms.",
+   "srs": [
+    "TC-MOD-08"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_MOD",
+   "function": "Kiểm duyệt nội dung",
+   "id": "MOD_10",
+   "objective": "Lưu nháp chứa từ khoá (TC-MOD-09)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 201  26.7ms.",
+   "srs": [
+    "TC-MOD-09"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_MOD",
+   "function": "Kiểm duyệt nội dung",
+   "id": "MOD_11",
+   "objective": "Không dùng LLM khi kiểm duyệt (TC-MOD-10)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: files_scanned: backend/src/modules/content-control/*.ts; ai_imports: [].",
+   "srs": [
+    "TC-MOD-10"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_ADM",
+   "function": "Admin quản lý truyện",
+   "id": "ADM_01",
+   "objective": "Trang admin sau đăng nhập",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_ADM",
+   "function": "Admin quản lý truyện",
+   "id": "ADM_02",
+   "objective": "Đăng xuất admin qua menu tài khoản",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_ADM",
+   "function": "Admin quản lý truyện",
+   "id": "ADM_03",
+   "objective": "Xem danh sách và chi tiết truyện (TC-ADM-01)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: list: 200  5.8ms; found: True; detail: 200  5.5ms.",
+   "srs": [
+    "TC-ADM-01"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_ADM",
+   "function": "Admin quản lý truyện",
+   "id": "ADM_04",
+   "objective": "Gỡ truyện thiếu xác nhận (TC-ADM-02)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 400 VALIDATION_001 2.8ms; deleted_at: None.",
+   "srs": [
+    "TC-ADM-02"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_ADM",
+   "function": "Admin quản lý truyện",
+   "id": "ADM_05",
+   "objective": "Người không phải admin gỡ truyện (TC-ADM-04)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 403 AUTH_008 1.8ms.",
+   "srs": [
+    "TC-ADM-04"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_ADM",
+   "function": "Admin quản lý truyện",
+   "id": "ADM_06",
+   "objective": "Gỡ truyện không tồn tại (TC-ADM-05)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 404 CONTENT_001 6.3ms.",
+   "srs": [
+    "TC-ADM-05"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_ADM",
+   "function": "Admin quản lý truyện",
+   "id": "ADM_07",
+   "objective": "Gỡ mềm truyện đang công khai (TC-ADM-03)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: remove: 204  38.2ms; readback_before: {\"guest_novel_detail\": 200, \"guest_chapter\": 200, \"guest_listing_has_novel\": true, \"author_ide_chapter\": 200}; readback_after: {\"guest_novel_detail\": 404, \"guest_chapter\": 404, \"guest_listing_has_novel\": false, \"author_ide_chapter\": 404}; novel_soft_deleted: True; chương chưa bị đánh dấu xoá: 0; gone_from_admin_list: True; tác giả nhận thông báo: True; có câu chữ SRS: True.",
+   "srs": [
+    "TC-ADM-03"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_ADM",
+   "function": "Admin quản lý truyện",
+   "id": "ADM_08",
+   "objective": "Bản nháp của truyện bị gỡ (TC-ADM-08)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: tổng bản nháp: 6; bản nháp chưa đánh dấu xoá: 0.",
+   "srs": [
+    "TC-ADM-08"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_ADM",
+   "function": "Admin quản lý truyện",
+   "id": "ADM_09",
+   "objective": "Khôi phục truyện (TC-ADM-06)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: restore: 204  38.5ms; visible_again: True; readback_after_restore: {\"guest_novel_detail\": 200, \"guest_chapter\": 200, \"guest_listing_has_novel\": true, \"author_ide_chapter\": 200}; live_drafts_after_restore: 6; live_drafts_before_removal: 6.",
+   "srs": [
+    "TC-ADM-06"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_ADM",
+   "function": "Admin quản lý truyện",
+   "id": "ADM_10",
+   "objective": "Hộp thoại cảnh báo trước khi gỡ (TC-ADM-07)",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [
+    "TC-ADM-07"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_ADM",
+   "function": "Admin quản lý truyện",
+   "id": "ADM_11",
+   "objective": "Kháng nghị khoá tài khoản (TC-ADM-09)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: lock: 200  19.3ms; login_locked: 403 AUTH_004 2.2ms; appeal_session: 200  272.8ms; decision_found: True; short_message: 400 VALIDATION_001 2.0ms; appeal: 201  3.5ms; duplicate: 409 APPEAL_EXISTS 2.7ms; in_admin_queue: True; same_admin_resolves: 403 SANCTION_SELF_REVERSE 6.7ms; reader_opens_queue: 403 AUTH_008 2.3ms; other_admin_accepts: 200  23.4ms; login_after_accept: 200  289.5ms.",
+   "srs": [
+    "TC-ADM-09"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_AI",
+   "function": "AI hỗ trợ sáng tác",
+   "id": "AI_01",
+   "objective": "Gợi ý tag và tiêu đề (TC-AI-01)",
+   "result": "N/A",
+   "testing": "Chưa triển khai: backend và ai-service chưa có API gợi ý tag/tiêu đề.",
+   "srs": [
+    "TC-AI-01"
+   ],
+   "cause": "",
+   "evidence": null,
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_AI",
+   "function": "AI hỗ trợ sáng tác",
+   "id": "AI_02",
+   "objective": "Gợi ý thể loại (TC-AI-02)",
+   "result": "N/A",
+   "testing": "Chưa triển khai: backend và ai-service chưa có API gợi ý thể loại.",
+   "srs": [
+    "TC-AI-02"
+   ],
+   "cause": "",
+   "evidence": null,
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_AI",
+   "function": "AI hỗ trợ sáng tác",
+   "id": "AI_03",
+   "objective": "Phân tích văn phong (TC-AI-03)",
+   "result": "N/A",
+   "testing": "Chưa triển khai: backend và ai-service chưa có API phân tích văn phong.",
+   "srs": [
+    "TC-AI-03"
+   ],
+   "cause": "",
+   "evidence": null,
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_AI",
+   "function": "AI hỗ trợ sáng tác",
+   "id": "AI_04",
+   "objective": "Writing Copilot (TC-AI-04)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: suggest: 200  15.3ms; suggestion_matches_model: True; model_requests: 1; instruction_in_prompt: True; story_characters_in_prompt: [\"Elara Windrider\", \"Kael Draven\", \"Lucien Blackthorn\", \"Nhân vật SRS 4a7f\", \"Seraphina Vale\"]; chapter_unchanged: True; reader: 403 AUTH_008 2.3ms.",
+   "srs": [
+    "TC-AI-04"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_AI",
+   "function": "AI hỗ trợ sáng tác",
+   "id": "AI_05",
+   "objective": "Kiểm tra nhất quán (TC-AI-05)",
+   "result": "N/A",
+   "testing": "Không chạy ở cấp hệ thống: chạy qua ai-service (story-brains/:id/author-operation), stack tạm không dựng ai-service; có test gateway backend và pytest ai-service.",
+   "srs": [
+    "TC-AI-05"
+   ],
+   "cause": "",
+   "evidence": null,
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_AI",
+   "function": "AI hỗ trợ sáng tác",
+   "id": "AI_06",
+   "objective": "AI không sẵn sàng (TC-AI-06)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: provider: {\"error\": {\"response\": \"503 AI_001 6.6ms\", \"reason\": \"provider_http_503\"}, \"hang\": {\"response\": \"503 AI_001 3007.1ms\", \"reason\": \"timeout\"},; api_timeout_ms: 3000; manual_save_after_ai_failure: 200  22.8ms.",
+   "srs": [
+    "TC-AI-06"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_UI",
+   "function": "Giao diện theo vai trò",
+   "id": "UI_01",
+   "objective": "Danh sách truyện công khai cho khách (TC-UI-01)",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [
+    "TC-UI-01"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_UI",
+   "function": "Giao diện theo vai trò",
+   "id": "UI_02",
+   "objective": "Hồ sơ tác giả từ trang truyện công khai",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_UI",
+   "function": "Giao diện theo vai trò",
+   "id": "UI_03",
+   "objective": "Hồ sơ tác giả sau khi tải lại",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_UI",
+   "function": "Giao diện theo vai trò",
+   "id": "UI_04",
+   "objective": "Hồ sơ tác giả mở trực tiếp bằng URL",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_UI",
+   "function": "Giao diện theo vai trò",
+   "id": "UI_05",
+   "objective": "Hồ sơ tác giả khi độc giả đã đăng nhập",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_UI",
+   "function": "Giao diện theo vai trò",
+   "id": "UI_06",
+   "objective": "Hồ sơ của chính tác giả",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_UI",
+   "function": "Giao diện theo vai trò",
+   "id": "UI_07",
+   "objective": "Navbar độc giả (TC-UI-06)",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [
+    "TC-UI-06"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_UI",
+   "function": "Giao diện theo vai trò",
+   "id": "UI_08",
+   "objective": "Navbar tác giả (TC-UI-06)",
+   "result": "Pass",
+   "testing": "Đạt 12/12 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [
+    "TC-UI-06"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Giao diện"
+  },
+  {
+   "sheet": "FeatureTest_UI",
+   "function": "Giao diện theo vai trò",
+   "id": "UI_09",
+   "objective": "Tương phản màu theo token (sáng/tối)",
+   "result": "Pass",
+   "testing": "exit 0; 152 pass / 0 fail",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/logs/web_unit_tests.log",
+   "type": "Unit/Tĩnh"
+  },
+  {
+   "sheet": "FeatureTest_UI",
+   "function": "Giao diện theo vai trò",
+   "id": "UI_10",
+   "objective": "Luồng khách (TC-UI-01)",
+   "result": "Pass",
+   "testing": "Đạt 72/72 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [
+    "TC-UI-01"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_UI",
+   "function": "Giao diện theo vai trò",
+   "id": "UI_11",
+   "objective": "Luồng độc giả (TC-UI-03)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy, mỗi lần 8/8 checkpoint trên trình duyệt thật (DB tạm, đã xoá sau khi chạy).",
+   "srs": [
+    "TC-UI-03"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/discovery_run_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_UI",
+   "function": "Giao diện theo vai trò",
+   "id": "UI_12",
+   "objective": "Luồng tác giả (TC-UI-04)",
+   "result": "Pass",
+   "testing": "Đạt 72/72 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [
+    "TC-UI-04"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_UI",
+   "function": "Giao diện theo vai trò",
+   "id": "UI_13",
+   "objective": "Luồng admin (TC-UI-05)",
+   "result": "Pass",
+   "testing": "Đạt 48/48 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [
+    "TC-UI-05"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_UI",
+   "function": "Giao diện theo vai trò",
+   "id": "UI_14",
+   "objective": "Toàn bộ trang ở mọi kích thước/giao diện (TC-UI-07)",
+   "result": "Pass",
+   "testing": "Đạt 288/288 lần kiểm (375/390/1440 px × sáng/tối, 2 lượt).",
+   "srs": [
+    "TC-UI-07"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/smoke_matrix_1.json",
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_UI",
+   "function": "Giao diện theo vai trò",
+   "id": "UI_15",
+   "objective": "App di động React Native (TC-UI-08)",
+   "result": "N/A",
+   "testing": "Không chạy: thư mục mobile/ ngoài phạm vi lần kiểm thử này.",
+   "srs": [
+    "TC-UI-08"
+   ],
+   "cause": "",
+   "evidence": null,
+   "type": "Luồng"
+  },
+  {
+   "sheet": "FeatureTest_SYS",
+   "function": "Phi chức năng, bảo mật và an toàn kiểm thử",
+   "id": "SYS_01",
+   "objective": "Ma trận quyền (TC-SYS-01)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: guest_reads_free_chapter: True; guest_cannot_follow: True; author_cannot_admin: True; reader_cannot_moderate: True.",
+   "srs": [
+    "TC-SYS-01"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_SYS",
+   "function": "Phi chức năng, bảo mật và an toàn kiểm thử",
+   "id": "SYS_02",
+   "objective": "Mật khẩu được băm (TC-SYS-02)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: phản hồi: 201  19.4ms; role: READER; password_hashed: True. (Cùng lần chạy với AUTH_02.)",
+   "srs": [
+    "TC-AUTH-01",
+    "TC-SYS-02"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_SYS",
+   "function": "Phi chức năng, bảo mật và an toàn kiểm thử",
+   "id": "SYS_03",
+   "objective": "Tốc độ danh sách truyện (TC-SYS-03)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: samples_ms: [2.6, 2.5, 2.4, 2.5, 2.2].",
+   "srs": [
+    "TC-SYS-03"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_SYS",
+   "function": "Phi chức năng, bảo mật và an toàn kiểm thử",
+   "id": "SYS_04",
+   "objective": "Script E2E từ chối DB dùng chung",
+   "result": "Pass",
+   "testing": "exit 0; 10 test, OK",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/logs/refusal_tests.log",
+   "type": "Unit/Tĩnh"
+  },
+  {
+   "sheet": "FeatureTest_SYS",
+   "function": "Phi chức năng, bảo mật và an toàn kiểm thử",
+   "id": "SYS_05",
+   "objective": "Kiểu dữ liệu web",
+   "result": "Pass",
+   "testing": "exit 0",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/logs/web_typecheck.log",
+   "type": "Unit/Tĩnh"
+  },
+  {
+   "sheet": "FeatureTest_SYS",
+   "function": "Phi chức năng, bảo mật và an toàn kiểm thử",
+   "id": "SYS_06",
+   "objective": "Kiểu dữ liệu backend",
+   "result": "Pass",
+   "testing": "exit 0",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/logs/backend_typecheck.log",
+   "type": "Unit/Tĩnh"
+  },
+  {
+   "sheet": "FeatureTest_SYS",
+   "function": "Phi chức năng, bảo mật và an toàn kiểm thử",
+   "id": "SYS_07",
+   "objective": "Toàn bộ test backend (từ PR #74)",
+   "result": "Pass",
+   "testing": "exit 0; 510 pass / 0 fail / 19 skip",
+   "srs": [],
+   "cause": "",
+   "evidence": "main-head/logs/backend_isolated_suite.log",
+   "type": "Unit/Tĩnh"
+  },
+  {
+   "sheet": "FeatureTest_SYS",
+   "function": "Phi chức năng, bảo mật và an toàn kiểm thử",
+   "id": "SYS_08",
+   "objective": "Tải 10.000 người dùng (TC-SYS-04)",
+   "result": "N/A",
+   "testing": "Không chạy: cần hạ tầng kiểm thử tải.",
+   "srs": [
+    "TC-SYS-04"
+   ],
+   "cause": "",
+   "evidence": null,
+   "type": "API"
+  },
+  {
+   "sheet": "FeatureTest_SYS",
+   "function": "Phi chức năng, bảo mật và an toàn kiểm thử",
+   "id": "SYS_09",
+   "objective": "HTTPS, backup, uptime (TC-SYS-05)",
+   "result": "Pass",
+   "testing": "Đạt 2/2 lần chạy. Thực tế: https_listen_443_ssl: True; https_certificate: True; http_redirects_to_https: True; hsts: True; prod_compose_uses_https_conf: True; postgres_backup_service: True; mongo_backup_service: True; backup_retention: True; nginx_listen: [\"80\", \"443 ssl\"]; dev_nginx_listen: [\"80\"]; uptime: không đo được ở local; files: [\"web/nginx.https.conf\", \"docker-compose.prod.yml\", \"deploy/backup/backup-postgres.sh\", \"deploy/backup/backup-mongo.sh\"].",
+   "srs": [
+    "TC-SYS-05"
+   ],
+   "cause": "",
+   "evidence": "main-head/runner-evidence/srs_acceptance_1.json",
+   "type": "API"
+  }
+ ],
+ "defect_rows": [],
+ "unit": [
+  {
+   "name": "web-typecheck",
+   "cwd": "web",
+   "command": "npm run typecheck",
+   "exit": 0,
+   "seconds": 11.5,
+   "log": "docs/development/SYSTEM-TEST-2026-11-29-2/unit/web-typecheck.log",
+   "layer": "Phân tích tĩnh (TypeScript web)",
+   "pass": null,
+   "fail": null,
+   "skip": null,
+   "total": null,
+   "failing": [],
+   "log_rel": "unit/web-typecheck.log",
+   "log_exists": true
+  },
+  {
+   "name": "backend-typecheck",
+   "cwd": "backend",
+   "command": "npm run typecheck",
+   "exit": 0,
+   "seconds": 5.4,
+   "log": "docs/development/SYSTEM-TEST-2026-11-29-2/unit/backend-typecheck.log",
+   "layer": "Phân tích tĩnh (TypeScript backend)",
+   "pass": null,
+   "fail": null,
+   "skip": null,
+   "total": null,
+   "failing": [],
+   "log_rel": "unit/backend-typecheck.log",
+   "log_exists": true
+  },
+  {
+   "name": "web-logic",
+   "cwd": "web",
+   "command": "npx tsx --test tests/author-context.test.ts tests/author-notes.test.mjs tests/chapter-sorting.test.mjs tests/color-scheme.test.mjs tests/contrast.test.mjs tests/entity-bulk-review.test.ts tests/entity-casefold-python.test.ts tests/entity-profile.test.ts tests/entity-review-groups.test.ts tests/event-labels.test.ts tests/format-vi.test.mjs tests/live-minor-labels.test.ts tests/live-retest-fixes.test.ts tests/live-retest3-fixes.test.ts tests/manuscript-import-labels.test.ts tests/manuscript-tools.test.mjs tests/p1-author-ide-hitl-integration.test.ts tests/project-sorting.test.mjs tests/studio-polish.test.mjs tests/studio-tools.test.mjs tests/studio-writing-assistance.test.mjs tests/vite-root-casing.test.mjs tests/wallet-earnings.test.mjs",
+   "exit": 0,
+   "seconds": 3.8,
+   "log": "docs/development/SYSTEM-TEST-2026-11-29-2/unit/web-logic.log",
+   "layer": "Unit test web (logic, không trình duyệt)",
+   "pass": 247,
+   "fail": 0,
+   "skip": 0,
+   "total": 247,
+   "failing": [],
+   "log_rel": "unit/web-logic.log",
+   "log_exists": true
+  },
+  {
+   "name": "backend-isolated",
+   "cwd": "backend",
+   "command": "npm run test:isolated",
+   "exit": 0,
+   "seconds": 102.6,
+   "log": "docs/development/SYSTEM-TEST-2026-11-29-2/unit/backend-isolated.log",
+   "layer": "Unit + tích hợp backend (DB tạm)",
+   "pass": 510,
+   "fail": 0,
+   "skip": 19,
+   "total": 529,
+   "failing": [],
+   "log_rel": "unit/backend-isolated.log",
+   "log_exists": true
+  },
+  {
+   "name": "ai-service-pytest",
+   "cwd": "ai-service",
+   "command": "python.exe -m pytest -q -p no:cacheprovider --basetemp %LOCALAPPDATA%\\ephurin-pytest-tmp",
+   "exit": 0,
+   "seconds": 23.6,
+   "log": "docs/development/SYSTEM-TEST-2026-11-29-2/unit/ai-service-pytest.log",
+   "layer": "Unit test ai-service (pytest)",
+   "pass": 664,
+   "fail": 0,
+   "skip": 42,
+   "total": 706,
+   "failing": [],
+   "log_rel": "unit/ai-service-pytest.log",
+   "log_exists": true
+  },
+  {
+   "name": "e2e-refusal",
+   "cwd": ".",
+   "command": "python.exe -m unittest scripts/test_e2e_isolated_stack.py -v",
+   "exit": 0,
+   "seconds": 21.4,
+   "log": "docs/development/SYSTEM-TEST-2026-11-29-2/unit/e2e-refusal.log",
+   "layer": "Test chặn DB thật của script E2E",
+   "pass": 10,
+   "fail": 0,
+   "skip": 0,
+   "total": 10,
+   "failing": [],
+   "log_rel": "unit/e2e-refusal.log",
+   "log_exists": true
+  }
+ ],
+ "acceptance": {
+  "summary": [
+   {
+    "name": "studio-acceptance",
+    "cwd": ".",
+    "command": "node scripts/run_pr86_review_acceptance.mjs",
+    "exit": 0,
+    "seconds": 311.9,
+    "log": "~/Documents/GitHub/Novel_sharing_platform/docs/development/SYSTEM-TEST-2026-11-29-2/logs/studio-acceptance.log"
+   },
+   {
+    "name": "reader-acceptance",
+    "cwd": ".",
+    "command": "node scripts/run_reader_acceptance.mjs",
+    "exit": 0,
+    "seconds": 509.3,
+    "log": "~/Documents/GitHub/Novel_sharing_platform/docs/development/SYSTEM-TEST-2026-11-29-2/logs/reader-acceptance.log"
+   }
+  ],
+  "suites": {
+   "studio": {
+    "testedSha": "b966bd54213a7a18b9b8abdb73579bd57568eee2",
+    "sourceTree": "5c6aba3ceb4f8fea2effb2fdcde799fbec950932",
+    "cleanSource": true,
+    "startedAt": "2026-11-29T11:05:01.017Z",
+    "node": "v24.21.0",
+    "python": "Python 3.12.15",
+    "llm": "fake; provider-free fixtures only",
+    "steps": [
+     {
+      "name": "web-typecheck",
+      "cwd": ".",
+      "command": [
+       "npm",
+       "run",
+       "typecheck",
+       "--prefix",
+       "web"
+      ],
+      "exit": 0,
+      "durationMs": 12774,
+      "pass": null,
+      "fail": null,
+      "skip": null,
+      "total": null,
+      "failing": [],
+      "log_rel": "ci-acceptance/studio-logs/web-typecheck.log"
+     },
+     {
+      "name": "backend-typecheck",
+      "cwd": ".",
+      "command": [
+       "npm",
+       "run",
+       "typecheck",
+       "--prefix",
+       "backend"
+      ],
+      "exit": 0,
+      "durationMs": 6522,
+      "pass": null,
+      "fail": null,
+      "skip": null,
+      "total": null,
+      "failing": [],
+      "log_rel": "ci-acceptance/studio-logs/backend-typecheck.log"
+     },
+     {
+      "name": "web-build",
+      "cwd": ".",
+      "command": [
+       "npm",
+       "run",
+       "build",
+       "--prefix",
+       "web"
+      ],
+      "exit": 0,
+      "durationMs": 31681,
+      "pass": null,
+      "fail": null,
+      "skip": null,
+      "total": null,
+      "failing": [],
+      "log_rel": "ci-acceptance/studio-logs/web-build.log"
+     },
+     {
+      "name": "ai-cursor-sqlite",
+      "cwd": "ai-service",
+      "command": [
+       "%LOCALAPPDATA%\\ephurin-test-venv\\Scripts\\python.exe",
+       "-m",
+       "pytest",
+       "tests/test_writing_cursor_persistence.py",
+       "tests/test_writing_validation_golden.py",
+       "-q",
+       "--basetemp",
+       "%LOCALAPPDATA%\\ephurin-system-test-evidence\\studio\\pytest-sqlite"
+      ],
+      "exit": 0,
+      "durationMs": 3340,
+      "pass": 22,
+      "fail": 0,
+      "skip": 0,
+      "total": 22,
+      "failing": [],
+      "log_rel": "ci-acceptance/studio-logs/ai-cursor-sqlite.log"
+     },
+     {
+      "name": "ai-cursor-postgres",
+      "cwd": "ai-service",
+      "command": [
+       "%LOCALAPPDATA%\\ephurin-test-venv\\Scripts\\python.exe",
+       "-m",
+       "pytest",
+       "-o",
+       "addopts=",
+       "-m",
+       "postgres_integration",
+       "tests/test_writing_cursor_postgres.py",
+       "-q",
+       "--basetemp",
+       "%LOCALAPPDATA%\\ephurin-system-test-evidence\\studio\\pytest-postgres"
+      ],
+      "exit": 0,
+      "durationMs": 7010,
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "total": 10,
+      "failing": [],
+      "log_rel": "ci-acceptance/studio-logs/ai-cursor-postgres.log"
+     },
+     {
+      "name": "backend-accept-rejection",
+      "cwd": "backend",
+      "command": [
+       "C:\\Program Files\\nodejs\\node.exe",
+       "scripts/run-isolated-tests.mjs",
+       "src/modules/novels/accept-draft-contract.test.ts"
+      ],
+      "exit": 0,
+      "durationMs": 5234,
+      "pass": 17,
+      "fail": 0,
+      "skip": 0,
+      "total": 17,
+      "failing": [],
+      "log_rel": "ci-acceptance/studio-logs/backend-accept-rejection.log"
+     },
+     {
+      "name": "backend-create-genre",
+      "cwd": "backend",
+      "command": [
+       "C:\\Program Files\\nodejs\\node.exe",
+       "scripts/run-isolated-tests.mjs",
+       "src/modules/novels/novels-genre.postgres.test.ts"
+      ],
+      "exit": 0,
+      "durationMs": 6242,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "total": 1,
+      "failing": [],
+      "log_rel": "ci-acceptance/studio-logs/backend-create-genre.log"
+     },
+     {
+      "name": "browser-acceptance",
+      "cwd": "web",
+      "command": [
+       "C:\\Program Files\\nodejs\\node.exe",
+       "--test",
+       "--test-concurrency=1",
+       "tests/rich-manuscript-serialization.browser.test.mjs",
+       "tests/rich-manuscript-durability.browser.test.mjs",
+       "tests/author-ide-caret.browser.test.mjs",
+       "tests/author-notes.browser.test.mjs",
+       "tests/studio-notes-layout.browser.test.mjs",
+       "tests/studio-polish.browser.test.mjs",
+       "tests/story-bible.browser.test.mjs"
+      ],
+      "exit": 0,
+      "durationMs": 208500,
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "total": 8,
+      "failing": [],
+      "log_rel": "ci-acceptance/studio-logs/browser-acceptance.log"
+     },
+     {
+      "name": "main-reader-ui",
+      "cwd": "web",
+      "command": [
+       "C:\\Program Files\\nodejs\\node.exe",
+       "--test",
+       "tests/main-ui-integration.browser.test.mjs"
+      ],
+      "exit": 0,
+      "durationMs": 25684,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "total": 1,
+      "failing": [],
+      "log_rel": "ci-acceptance/studio-logs/main-reader-ui.log"
+     }
+    ],
+    "finishedAt": "2026-11-29T11:10:08.042Z",
+    "screenshots": []
+   },
+   "reader": {
+    "testedSha": "b966bd54213a7a18b9b8abdb73579bd57568eee2",
+    "sourceTree": "5c6aba3ceb4f8fea2effb2fdcde799fbec950932",
+    "cleanSource": true,
+    "startedAt": "2026-11-29T11:10:08.501Z",
+    "node": "v24.21.0",
+    "provider": "fake; no live credentials",
+    "browserFiles": [
+     "auth-landing.browser.test.mjs",
+     "comment-notification-links.browser.test.mjs",
+     "moderator-discussions.browser.test.mjs",
+     "moderator-reviews.browser.test.mjs",
+     "moderator-selection-confirmations.browser.test.mjs",
+     "moderator-session.browser.test.mjs",
+     "reader-bookmark-regressions.browser.test.mjs",
+     "reader-catalog-pagination.browser.test.mjs",
+     "reader-catalog.browser.test.mjs",
+     "reader-chapter-workspace.browser.test.mjs",
+     "reader-comment-moderation.browser.test.mjs",
+     "reader-comments.browser.test.mjs",
+     "reader-detail-enhancements.browser.test.mjs",
+     "reader-detail.browser.test.mjs",
+     "reader-discussions-board.browser.test.mjs",
+     "reader-home-accessibility.browser.test.mjs",
+     "reader-home-personalization.browser.test.mjs",
+     "reader-home-recovery.browser.test.mjs",
+     "reader-home.browser.test.mjs",
+     "reader-social-real.browser.test.mjs",
+     "url-role-routes.browser.test.mjs"
+    ],
+    "steps": [
+     {
+      "name": "web-typecheck",
+      "command": [
+       "npm",
+       "run",
+       "typecheck"
+      ],
+      "exit": 0,
+      "durationMs": 12527,
+      "pass": null,
+      "fail": null,
+      "skip": null,
+      "total": null,
+      "failing": [],
+      "log_rel": "ci-acceptance/reader-logs/web-typecheck.log"
+     },
+     {
+      "name": "backend-typecheck",
+      "command": [
+       "npm",
+       "run",
+       "typecheck"
+      ],
+      "exit": 0,
+      "durationMs": 6409,
+      "pass": null,
+      "fail": null,
+      "skip": null,
+      "total": null,
+      "failing": [],
+      "log_rel": "ci-acceptance/reader-logs/backend-typecheck.log"
+     },
+     {
+      "name": "web-build",
+      "command": [
+       "npm",
+       "run",
+       "build"
+      ],
+      "exit": 0,
+      "durationMs": 31026,
+      "pass": null,
+      "fail": null,
+      "skip": null,
+      "total": null,
+      "failing": [],
+      "log_rel": "ci-acceptance/reader-logs/web-build.log"
+     },
+     {
+      "name": "reader-postgres",
+      "command": [
+       "C:\\Program Files\\nodejs\\node.exe",
+       "scripts/run-isolated-tests.mjs",
+       "src/core/database/url-identifiers.postgres.test.ts",
+       "src/modules/reading/chapter-reads.postgres.test.ts",
+       "src/modules/reading/reader-discovery.postgres.test.ts",
+       "src/modules/reading/reading-lifecycle.postgres.test.ts",
+       "src/modules/reading/reader-workspace.postgres.test.ts",
+       "src/modules/reading/reading-bookmark-entries.postgres.test.ts",
+       "src/modules/auth/auth-rate-limit.test.ts",
+       "src/modules/auth/auth-contract.postgres.test.ts",
+       "src/modules/auth/email-registration.postgres.test.ts",
+       "src/modules/auth/google-login.postgres.test.ts",
+       "src/modules/novels/srs-backend-rules.postgres.test.ts",
+       "src/modules/interactions/comments.integration.test.ts",
+       "src/modules/interactions/private-comments.integration.test.ts",
+       "src/modules/users/connections.integration.test.ts",
+       "src/modules/media/media.test.ts",
+       "src/modules/discussions/discussions.postgres.test.ts",
+       "src/modules/discussions/discussions-moderation.postgres.test.ts",
+       "src/modules/discussions/discussions-moderator.postgres.test.ts",
+       "src/modules/discussions/discussions-sanctions.postgres.test.ts",
+       "src/modules/moderator/moderator-reviews.postgres.test.ts",
+       "src/modules/content-control/moderation-escalations.postgres.test.ts",
+       "src/modules/admin/account-appeals.postgres.test.ts",
+       "src/modules/admin/moderator-access-conversion.postgres.test.ts",
+       "src/modules/novel-selection/novel-selection.postgres.test.ts",
+       "src/modules/novel-selection/selection-reconsiderations.postgres.test.ts",
+       "src/modules/novel-selection/novel-featured-placements.postgres.test.ts"
+      ],
+      "exit": 0,
+      "durationMs": 82758,
+      "pass": 182,
+      "fail": 0,
+      "skip": 0,
+      "total": 182,
+      "failing": [],
+      "log_rel": "ci-acceptance/reader-logs/reader-postgres.log"
+     },
+     {
+      "name": "reader-browsers",
+      "command": [
+       "C:\\Program Files\\nodejs\\node.exe",
+       "--test",
+       "--test-concurrency=1",
+       "tests/auth-landing.browser.test.mjs",
+       "tests/comment-notification-links.browser.test.mjs",
+       "tests/moderator-discussions.browser.test.mjs",
+       "tests/moderator-reviews.browser.test.mjs",
+       "tests/moderator-selection-confirmations.browser.test.mjs",
+       "tests/moderator-session.browser.test.mjs",
+       "tests/reader-bookmark-regressions.browser.test.mjs",
+       "tests/reader-catalog-pagination.browser.test.mjs",
+       "tests/reader-catalog.browser.test.mjs",
+       "tests/reader-chapter-workspace.browser.test.mjs",
+       "tests/reader-comment-moderation.browser.test.mjs",
+       "tests/reader-comments.browser.test.mjs",
+       "tests/reader-detail-enhancements.browser.test.mjs",
+       "tests/reader-detail.browser.test.mjs",
+       "tests/reader-discussions-board.browser.test.mjs",
+       "tests/reader-home-accessibility.browser.test.mjs",
+       "tests/reader-home-personalization.browser.test.mjs",
+       "tests/reader-home-recovery.browser.test.mjs",
+       "tests/reader-home.browser.test.mjs",
+       "tests/reader-social-real.browser.test.mjs",
+       "tests/url-role-routes.browser.test.mjs"
+      ],
+      "exit": 0,
+      "durationMs": 375473,
+      "pass": 32,
+      "fail": 0,
+      "skip": 0,
+      "total": 32,
+      "failing": [],
+      "log_rel": "ci-acceptance/reader-logs/reader-browsers.log"
+     },
+     {
+      "name": "reader-contrast",
+      "command": [
+       "C:\\Program Files\\nodejs\\node.exe",
+       "--test",
+       "tests/contrast.test.mjs"
+      ],
+      "exit": 0,
+      "durationMs": 174,
+      "pass": 144,
+      "fail": 0,
+      "skip": 0,
+      "total": 144,
+      "failing": [],
+      "log_rel": "ci-acceptance/reader-logs/reader-contrast.log"
+     }
+    ],
+    "cleanupVerified": true,
+    "passed": true,
+    "finishedAt": "2026-11-29T11:18:37.142Z",
+    "screenshots": [
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/GUEST-1440-light-bookmark-drawer.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/GUEST-1440-light-bookmarks.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/GUEST-1440-light-reading.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/GUEST-1440-light-settings.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/GUEST-1440-light-toc.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/GUEST-390-light-bookmark-drawer.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/GUEST-390-light-bookmarks.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/GUEST-390-light-reading.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/GUEST-390-light-settings.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/GUEST-390-light-toc.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/READER-1440-dark-bookmark-drawer.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/READER-1440-dark-bookmarks.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/READER-1440-dark-reading.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/READER-1440-dark-settings.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/READER-1440-dark-toc.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/READER-390-dark-bookmark-drawer.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/READER-390-dark-bookmarks.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/READER-390-dark-reading.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/READER-390-dark-settings.png",
+     "ci-acceptance/reader-screenshots/chapter-reader-workspace-/READER-390-dark-toc.png",
+     "ci-acceptance/reader-screenshots/comment-notification-links-/chapter-1440-light.png",
+     "ci-acceptance/reader-screenshots/comment-notification-links-/chapter-390-dark.png",
+     "ci-acceptance/reader-screenshots/comment-notification-links-/old-1440-light.png",
+     "ci-acceptance/reader-screenshots/comment-notification-links-/old-390-dark.png",
+     "ci-acceptance/reader-screenshots/comment-notification-links-/root-1440-light.png",
+     "ci-acceptance/reader-screenshots/comment-notification-links-/root-390-dark.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/GUEST-1440-DARK-chapter.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/GUEST-1440-SEPIA-chapter.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/GUEST-390-MINT-chapter.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/GUEST-390-SEPIA-chapter.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/READER-1440-DARK-chapter.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/READER-1440-DARK-composer.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/READER-1440-DARK-emoji.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/READER-1440-DARK-flag.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/READER-1440-SEPIA-chapter.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/READER-1440-SEPIA-composer.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/READER-1440-SEPIA-emoji.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/READER-1440-SEPIA-flag.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/READER-1440-SEPIA-gif.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/READER-390-MINT-chapter.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/READER-390-MINT-composer.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/READER-390-MINT-emoji.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/READER-390-MINT-flag.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/READER-390-SEPIA-chapter.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/READER-390-SEPIA-composer.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/READER-390-SEPIA-emoji.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/READER-390-SEPIA-flag.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/reply-composer-1440-DARK.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/reply-composer-1440-SEPIA.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/reply-composer-390-MINT.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/reply-composer-390-SEPIA.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/tagged-reply-1440-DARK.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/tagged-reply-1440-SEPIA.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/tagged-reply-390-MINT.png",
+     "ci-acceptance/reader-screenshots/reader-comments-/tagged-reply-390-SEPIA.png",
+     "ci-acceptance/reader-screenshots/reader-social-real-/desktop-light-comments.png",
+     "ci-acceptance/reader-screenshots/reader-social-real-/mobile-dark-thread.png",
+     "ci-acceptance/reader-screenshots/storycraft-catalog-pagination-/GUEST-1440-light.png",
+     "ci-acceptance/reader-screenshots/storycraft-catalog-pagination-/READER-375-dark.png",
+     "ci-acceptance/reader-screenshots/storycraft-detail-enhancements-/GUEST-1440-light.png",
+     "ci-acceptance/reader-screenshots/storycraft-detail-enhancements-/READER-390-dark.png",
+     "ci-acceptance/reader-screenshots/storycraft-home-personalization-/search-1440-light.png",
+     "ci-acceptance/reader-screenshots/storycraft-home-personalization-/search-375-dark.png",
+     "ci-acceptance/reader-screenshots/storycraft-home-reader-/resume-1440-light.png",
+     "ci-acceptance/reader-screenshots/storycraft-home-reader-/resume-375-dark.png",
+     "ci-acceptance/reader-screenshots/storycraft-home-reader-/saved-1440-light.png",
+     "ci-acceptance/reader-screenshots/storycraft-home-reader-/saved-375-dark.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-catalog-/1440-dark-catalog.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-catalog-/1440-light-catalog.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-catalog-/390-dark-catalog.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-catalog-/390-light-catalog.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/GUEST-1440-dark-detail.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/GUEST-1440-dark-reviews.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/GUEST-1440-light-detail.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/GUEST-1440-light-reviews.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/GUEST-390-dark-detail.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/GUEST-390-dark-reviews.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/GUEST-390-light-detail.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/GUEST-390-light-reviews.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/GUEST-650-dark-detail.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/GUEST-650-dark-reviews.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/GUEST-650-light-detail.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/GUEST-650-light-reviews.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/READER-1440-dark-detail.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/READER-1440-dark-library.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/READER-1440-dark-reviews.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/READER-1440-light-detail.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/READER-1440-light-library.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/READER-1440-light-reviews.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/READER-390-dark-detail.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/READER-390-dark-library.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/READER-390-dark-reviews.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/READER-390-light-detail.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/READER-390-light-library.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/READER-390-light-reviews.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/READER-650-dark-detail.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/READER-650-dark-library.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/READER-650-dark-reviews.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/READER-650-light-detail.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/READER-650-light-library.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-detail-/READER-650-light-reviews.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-home-/GUEST-1024-dark.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-home-/GUEST-1024-light.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-home-/GUEST-1440-dark.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-home-/GUEST-1440-light.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-home-/GUEST-375-dark.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-home-/GUEST-375-light.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-home-/GUEST-768-dark.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-home-/GUEST-768-light.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-home-/READER-1024-dark.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-home-/READER-1024-light.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-home-/READER-1440-dark.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-home-/READER-1440-light.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-home-/READER-375-dark.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-home-/READER-375-light.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-home-/READER-768-dark.png",
+     "ci-acceptance/reader-screenshots/storycraft-reader-home-/READER-768-light.png"
+    ]
+   }
+  }
+ }
+}

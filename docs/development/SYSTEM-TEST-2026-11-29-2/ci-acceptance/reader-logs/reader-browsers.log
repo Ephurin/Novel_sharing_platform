@@ -1,0 +1,54 @@
+✔ AuthLanding supports password signup, explicit link confirmation, keyboard tabs, theme and login (19636.4021ms)
+Notification link screenshots: %LOCALAPPDATA%\ephurin-system-test-evidence\reader\screenshots\comment-notification-links-
+✔ notification links open the right comment and reply page, including existing notifications (7929.0934ms)
+✔ mark all notifications read clears 101+ unread items across pages even under READ filter and reconciles partial failures (1697.7624ms)
+✔ PR-03: the moderator workspace operates discussions with one change per call (6716.9462ms)
+✔ PR-02: the moderator workspace lists reviews, requires decisions with reasons, and hides the LOCK path (7314.5564ms)
+[2m6:13:07 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because vite config has changed
+✔ selection decisions require fresh confirmations after a conflict, refetch and case navigation (8776.5077ms)
+[2m6:13:17 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because vite config has changed
+✔ E02: a MODERATOR session keeps the ordinary web shell, menus and reader landing page (8027.386ms)
+✔ a bookmark on API page two is removable without reopening the library or rewriting it (2321.4212ms)
+✔ a failed later bookmark page cannot offer an incorrect save and can be retried (992.7316ms)
+✔ leading separators retain a real Tab entry, arrow navigation and stable bookmark indices across chapters (1372.0516ms)
+✔ a restored first bookmark retains Tab entry after blur, rerenders and reload (18164.7925ms)
+✔ a first legacy guest link restores the migrated position without a reload (1862.7385ms)
+✔ legacy separator bookmarks preserve their scroll position and focus a nearby readable block (2448.15ms)
+✔ bookmark action is icon-only, dismisses on outside click, and leaves no outline box on Escape (1258.6376ms)
+✔ bookmark-remove icon maintains WCAG contrast across app theme and reader paper combinations (3188.1002ms)
+✔ failed bookmark undo retains the retry affordance until restoration succeeds (1759.4297ms)
+Catalog pagination screenshots: %LOCALAPPDATA%\ephurin-system-test-evidence\reader\screenshots\storycraft-catalog-pagination-
+✔ catalog paginates real totals, remembers filters and exposes quick previews for guests and readers (6105.4997ms)
+Reader screenshots: %LOCALAPPDATA%\ephurin-system-test-evidence\reader\screenshots\storycraft-reader-catalog-
+✔ reader catalog: cover cards, unified sorting, selectable filters and scroll navigation (7104.8277ms)
+Chapter reader screenshots: %LOCALAPPDATA%\ephurin-system-test-evidence\reader\screenshots\chapter-reader-workspace-
+✔ chapter tools support persistent preferences, precise bookmarks, navigation and intentional mobile taps (50327.4815ms)
+✔ moderators can inspect a submitted GIF before approving its comment (2410.9505ms)
+Comment screenshots: %LOCALAPPDATA%\ephurin-system-test-evidence\reader\screenshots\reader-comments-
+✔ comments keep application surfaces over reading paper and support GIF, emoji, spoilers, reactions, reader replies and source context (23925.0836ms)
+Detail enhancement screenshots: %LOCALAPPDATA%\ephurin-system-test-evidence\reader\screenshots\storycraft-detail-enhancements-
+✔ detail: simple chapter list, accurate read flags, mobile read action and deliberate reports (5878.037ms)
+Reader detail/review screenshots: %LOCALAPPDATA%\ephurin-system-test-evidence\reader\screenshots\storycraft-reader-detail-
+✔ reader detail: unified follow/library, five-line synopsis and dedicated 10-point review page (54804.7035ms)
+✔ board keeps excess pinned topics visible in the chronological list (1987.9252ms)
+✔ home maintains contrast, focus, reduced motion and reflow at narrow widths and 200% zoom (7728.2667ms)
+✔ home and catalog cards disable hover transforms under reduced motion while retaining them otherwise (2963.6849ms)
+Personalization screenshots: %LOCALAPPDATA%\ephurin-system-test-evidence\reader\screenshots\storycraft-home-personalization-
+✔ home supports search cancellation, keyboard suggestions, URL restoration and relevance live search (7256.3682ms)
+Reader personalization screenshots: %LOCALAPPDATA%\ephurin-system-test-evidence\reader\screenshots\storycraft-home-reader-
+✔ reader saves from preview with feedback, resumes real chapter position and isolates accounts (8939.8724ms)
+✔ home recovers from failed requests, handles interrupted motion and exposes quick previews on touch (16534.3189ms)
+Homepage screenshots: %LOCALAPPDATA%\ephurin-system-test-evidence\reader\screenshots\storycraft-reader-home-
+✔ public homepage keeps root URL, uses live catalog sections and links guests/readers to their catalog (55972.9267ms)
+{"evidence":"~\\AppData\\Local\\ephurin-system-test-evidence\\reader\\screenshots\\reader-social-real-","realBackend":true}
+{"disposableDatabase":"ephurin_test_pr86_browser_71c00a42ee614cbead506fac79550c96","cleanedUp":true}
+✔ reader social uses real APIs: follow, mention, private replies, anchors and revocation (12783.0117ms)
+✔ localized URLs retain edit authorization and scoped admin navigation (4702.6726ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 375405.4354
