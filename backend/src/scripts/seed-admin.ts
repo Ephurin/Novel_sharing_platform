@@ -50,7 +50,8 @@ try {
     for (let i = 0; i < 25; i++) {
       const role = i === 0 ? 'ADMIN' : i <= 12 ? 'AUTHOR' : 'READER';
       await client.query(
-        `insert into users(user_id,email,username,password_hash,role,status,created_at) values($1,$2,$3,$4,$5,$6,$7) on conflict do nothing`,
+        `insert into users(user_id,email,username,password_hash,role,status,created_at,public_key)
+         values($1,$2,$3,$4,$5,$6,$7,allocate_url_identifier('profile',null,$8,true)) on conflict do nothing`,
         [
           id(`user:${i}`),
           `admin.seed.${i}@example.test`,
@@ -58,7 +59,8 @@ try {
           password,
           role,
           i === 5 || i === 18 ? 'LOCKED' : 'ACTIVE',
-          ago(i % 12)
+          ago(i % 12),
+          i === 0 ? 'admin' : `admin-${i}`
         ]
       );
       await client.query(

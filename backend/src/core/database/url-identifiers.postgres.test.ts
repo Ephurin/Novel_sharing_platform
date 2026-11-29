@@ -1,7 +1,7 @@
 
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { copyFile, mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -13,6 +13,76 @@ import { backfillUrlIdentifiers } from './url-identifiers.js';
 import { isAllowedTestDbName } from './test-db-guard.js';
 
 const migrations = fileURLToPath(new URL('./migrations/', import.meta.url));
+
+test('fixture URL migration changes only fixed seed IDs and keeps registration keys intact', {
+  skip: process.env.EPHURIN_ALLOW_TEST_DB_MUTATIONS !== '1',
+  timeout: 60_000
+}, async () => {
+  const databaseUrl = new URL(process.env.DATABASE_URL ?? '');
+  assert.ok(isAllowedTestDbName(databaseUrl.pathname.slice(1)));
+  const database = 'ephurin_test_url_' + randomUUID().replaceAll('-', '');
+  const control = new pg.Client({ connectionString: databaseUrl.href });
+  await control.connect();
+  const previous = await mkdtemp(path.join(tmpdir(), 'storycraft-fixture-migrations-'));
+  const previousFiles = (await readdir(migrations)).filter(name => name < '058_');
+  await Promise.all(previousFiles.map(name => copyFile(path.join(migrations, name), path.join(previous, name))));
+  await control.query(`create database "${database}"`);
+  databaseUrl.pathname = '/' + database;
+  const pool = new pg.Pool({ connectionString: databaseUrl.href });
+  const client = await pool.connect();
+  const seedId = (key: string) => {
+    const hash = createHash('sha256').update(`storycraft-admin-v1:${key}`).digest('hex');
+    return `${hash.slice(0, 8)}-${hash.slice(8, 12)}-4${hash.slice(13, 16)}-a${hash.slice(17, 20)}-${hash.slice(20, 32)}`;
+  };
+  const fixtureUser = seedId('user:1');
+  const fixtureNovel = seedId('novel:1');
+  const reader = randomUUID();
+  const readerNovels = [randomUUID(), randomUUID()];
+
+  try {
+    await runPostgresMigrations(client, previous);
+    await client.query(`insert into users(user_id,email,username)
+      values($1,'admin.seed.1@example.test','admin_seed_1'),($2,'reader@example.invalid','seed_reader')`, [fixtureUser, reader]);
+    await client.query(`insert into novels(novel_id,author_id,title,synopsis,slug) values
+      ($1,$2,'Bến Sông Mùa Lá Rụng','Fixture','admin-seed-novel-1'),
+      ($3,$4,'Real novel','User data','admin-seed-novel-2'),
+      ($5,$4,'Renamed novel','User data','seed-original-title-deadbeef')`,
+      [fixtureNovel, fixtureUser, readerNovels[0], reader, readerNovels[1]]);
+
+    await runPostgresMigrations(client);
+    await runPostgresMigrations(client);
+    const keys = await client.query('select user_id, public_key from users where user_id = any($1::uuid[])', [[fixtureUser, reader]]);
+    assert.deepEqual(new Map(keys.rows.map(row => [row.user_id, row.public_key])), new Map([
+      [fixtureUser, 'admin-1'], [reader, 'seed-reader']
+    ]));
+    const slugs = await client.query('select novel_id, slug from novels where novel_id = any($1::uuid[])', [[fixtureNovel, ...readerNovels]]);
+    const slugsById = new Map(slugs.rows.map(row => [row.novel_id, row.slug]));
+    const canonicalSlug = slugsById.get(fixtureNovel);
+    assert.match(canonicalSlug ?? '', /^ben-song-mua-la-rung-[0-9a-f]{8}$/);
+    assert.equal(slugsById.get(readerNovels[0]), 'admin-seed-novel-2');
+    assert.equal(slugsById.get(readerNovels[1]), 'seed-original-title-deadbeef');
+    assert.deepEqual((await client.query('select slug, novel_id from novel_slug_aliases')).rows, [
+      { slug: 'admin-seed-novel-1', novel_id: fixtureNovel }
+    ]);
+    assert.deepEqual((await client.query('select public_key, user_id from profile_key_aliases')).rows, [
+      { public_key: 'admin-seed-1', user_id: fixtureUser }
+    ]);
+    assert.deepEqual((await client.query(`select resolve_novel_slug('admin-seed-novel-1') as old_novel,
+      resolve_novel_slug($1) as new_novel, resolve_profile_key('admin-seed-1') as old_user,
+      resolve_profile_key('admin-1') as new_user`, [canonicalSlug])).rows[0],
+      { old_novel: fixtureNovel, new_novel: fixtureNovel, old_user: fixtureUser, new_user: fixtureUser });
+
+    const registered = await client.query(`insert into users(email,username)
+      values('flower@example.invalid','flower_seed') returning public_key`);
+    assert.equal(registered.rows[0]?.public_key, 'flower-seed');
+  } finally {
+    client.release();
+    await pool.end();
+    await control.query(`drop database "${database}"`);
+    await control.end();
+    await rm(previous, { recursive: true, force: true });
+  }
+});
 
 for (const interrupted of [false, true]) {
   test(interrupted ? 'URL upgrade resumes with the identifiers already committed' : 'latest migration directly upgrades existing URL-less data', {

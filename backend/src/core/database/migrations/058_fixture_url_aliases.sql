@@ -31,49 +31,50 @@ as $$
   )
 $$;
 
-create function clean_fixture_url_segment(value text) returns text
-language sql immutable strict
-as $$
-  select url_segment(regexp_replace(url_segment(value), '(^|-)seed(?=-|$)', '', 'g'))
-$$;
+-- Match the fixed IDs derived by seed-admin.ts. The legacy identifier alone is not proof of origin.
+create temporary table admin_url_fixtures on commit drop as
+with seeds(kind, fixture_number) as (
+  select 'user', n from generate_series(0, 24) n
+  union all
+  select 'novel', n from generate_series(1, 12) n
+), hashes as (
+  select kind, fixture_number,
+    encode(digest('storycraft-admin-v1:' || kind || ':' || fixture_number, 'sha256'), 'hex') as hash
+  from seeds
+)
+select kind, fixture_number,
+  (substr(hash, 1, 12) || '4' || substr(hash, 14, 3) || 'a' || substr(hash, 18, 15))::uuid as fixture_id
+from hashes;
 
 do $$
 declare
   fixture record;
 begin
   for fixture in
-    select novel_id, slug, title from novels
-    where slug ~ '^admin-seed-novel-[0-9]+$'
-       or (slug ~ '^seed-.+-[a-f0-9]{8}$' and url_segment(title) !~ '^seed(-|$)')
-    order by novel_id
-    for update
+    select n.novel_id, n.slug, n.title
+    from novels n join admin_url_fixtures a on a.kind = 'novel' and a.fixture_id = n.novel_id
+    where n.slug = 'admin-seed-novel-' || a.fixture_number
+    order by n.novel_id
+    for update of n
   loop
     insert into novel_slug_aliases(slug, novel_id) values (fixture.slug, fixture.novel_id);
     update novels
-    set slug = allocate_url_identifier('novel', null, left(clean_fixture_url_segment(fixture.title), 200))
+    set slug = allocate_url_identifier('novel', null, left(url_segment(fixture.title), 200))
     where novel_id = fixture.novel_id;
   end loop;
 
   for fixture in
-    select user_id, public_key from users
-    where public_key ~ '(^|-)seed(-|$)' and url_segment(username) ~ '(^|-)seed(-|$)'
-    order by user_id
-    for update
+    select u.user_id, u.public_key,
+      case when a.fixture_number = 0 then 'admin' else 'admin-' || a.fixture_number end as new_key
+    from users u join admin_url_fixtures a on a.kind = 'user' and a.fixture_id = u.user_id
+    where u.public_key = case when a.fixture_number = 0 then 'admin-seed' else 'admin-seed-' || a.fixture_number end
+    order by u.user_id
+    for update of u
   loop
     insert into profile_key_aliases(public_key, user_id) values (fixture.public_key, fixture.user_id);
     update users
-    set public_key = allocate_url_identifier('profile', null, clean_fixture_url_segment(fixture.public_key), true)
+    set public_key = allocate_url_identifier('profile', null, fixture.new_key, true)
     where user_id = fixture.user_id;
   end loop;
-end
-$$;
-
-create or replace function assign_profile_url_identifier() returns trigger
-language plpgsql as $$
-begin
-  if new.public_key is null then
-    new.public_key := allocate_url_identifier('profile', null, clean_fixture_url_segment(new.username), true);
-  end if;
-  return new;
 end
 $$;
