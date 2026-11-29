@@ -847,7 +847,7 @@
   }
 }
 .admin-review-page {
-  max-width: 1240px;
+  max-width: var(--sc-content-width);
   margin-inline: auto;
 }
 .admin-review-title {

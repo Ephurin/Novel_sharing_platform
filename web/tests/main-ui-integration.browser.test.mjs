@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { preview } from 'vite';
 import { chromium, expect } from '@playwright/test';
-import { facetTrigger, filterBar } from './helpers/reader-filters.mjs';
+import { catalogFilterTrigger } from './helpers/reader-filters.mjs';
 
 // Run after npm run build: exercise the actual router and production CSS together.
 test('main reader UI retains animated tools, themes and guest author profiles', { timeout: 180000 }, async () => {
@@ -54,10 +54,9 @@ test('main reader UI retains animated tools, themes and guest author profiles', 
         await expect(page.locator('.sc-catalog-story')).toHaveCount(1);
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
         if (width === 390) {
-          // UI-18: the filter panels open in place under the shared bar and stay inside the viewport.
-          const trigger = facetTrigger(page, 'Thể loại');
+          const trigger = catalogFilterTrigger(page);
           await trigger.click();
-          const panel = filterBar(page).getByRole('group', { name: 'Lọc theo thể loại', exact: true });
+          const panel = page.getByRole('dialog', { name: 'Bộ lọc', exact: true });
           await expect(panel).toBeVisible();
           const bounds = await panel.boundingBox();
           assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= width + 1);

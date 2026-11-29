@@ -2,6 +2,7 @@ import { novelHref, profileHref, chapterHref, navigationHref } from '../../share
 import { formatDateTime } from '../../shared/lib/format-vi';
 import { useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { useMediaQuery } from '@mantine/hooks';
 import { Link } from 'react-router-dom';
 import { useAuthStore } from '../auth/useAuthStore';
 import { listNovelReviews } from '../novels/novel-statistics-api';
@@ -476,7 +477,8 @@ export function HomeLowerSections({
   });
 
   const communityItems = communityQuery.data ?? [];
-  const communityPageSize = 3;
+  const pairedCommunity = useMediaQuery('(min-width: 961px)', undefined, { getInitialValueInEffect: false });
+  const communityPageSize = pairedCommunity ? 2 : 3;
   const communityTotalPages = Math.max(1, Math.ceil(communityItems.length / communityPageSize));
   const [communityPage, setCommunityPage] = useState(0);
   useEffect(() => {
@@ -486,7 +488,6 @@ export function HomeLowerSections({
     communityPage * communityPageSize,
     communityPage * communityPageSize + communityPageSize
   );
-  const isCommunityCompact = !communityQuery.isPending && visibleCommunityItems.length <= 1;
 
   // 3. Gợi ý dành cho bạn (dựa trên lịch sử đọc/thư viện cho người đăng nhập, hoặc truyện công khai ít trùng cho khách)
   const historyQuery = useQuery({
@@ -843,7 +844,7 @@ export function HomeLowerSections({
       {/* 3. Bình luận & đánh giá gần đây + Gợi ý dành cho bạn (2 cột full-width trên desktop) */}
       <div className="sc-home-lower-paired">
         <section
-          className={`sc-home-panel sc-home-section sc-home-community-card${isCommunityCompact ? ' is-compact' : ''}`}
+          className="sc-home-panel sc-home-section sc-home-community-card"
           aria-label="Bình luận và đánh giá gần đây"
         >
           <div className="sc-home-sec-head">

@@ -131,10 +131,10 @@ export async function findNovelById(novelId: string, client?: PoolClient) {
 
 export async function findManagedNovelReference(reference: string, includeDeleted = false) {
   const uuid = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(reference);
-  const key = uuid ? 'novel_id' : 'slug';
+  const match = uuid ? 'novel_id = $1' : 'novel_id = resolve_novel_slug($1)';
   const result = await getPostgresPool().query<{ novelId: string; slug: string; authorId: string; status: string }>(
     `select novel_id as "novelId", slug, author_id as "authorId", status
-       from novels where ${key} = $1 and ($2 or deleted_at is null)`,
+       from novels where ${match} and ($2 or deleted_at is null)`,
     [reference, includeDeleted]
   );
   return result.rows[0] ?? null;

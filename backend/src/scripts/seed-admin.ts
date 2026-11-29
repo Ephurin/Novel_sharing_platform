@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { env } from '../core/config/env.js';
+import { slugify } from '../core/utils/slug.js';
 import { getPostgresPool, disconnectPostgres } from '../core/database/postgres.js';
 import { getMongoDatabase, disconnectMongo } from '../core/database/mongo.js';
 
@@ -98,7 +99,7 @@ try {
           id(`novel:${i}`),
           id(`user:${i}`),
           titles[i - 1],
-          `admin-seed-novel-${i}`,
+          `${slugify(titles[i - 1].replace(/[đĐ]/g, 'd'))}-${id(`novel:${i}`).slice(0, 8)}`,
           `${titles[i - 1]} kể về những con người tìm lại hướng đi qua những đổi thay của cuộc sống.\n\nĐây là truyện seed để kiểm tra danh sách, chi tiết, kiểm duyệt và khôi phục trong môi trường phát triển.`,
           status,
           i % 3 === 0 ? 'COMPLETED' : 'ONGOING',

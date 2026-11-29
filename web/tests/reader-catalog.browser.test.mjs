@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { preview } from 'vite';
 import { chromium, expect } from '@playwright/test';
 import { mockReadingLocators } from './helpers/reader-locators.mjs';
-import { facetCheckbox, facetTrigger, filterBar, statusRadio } from './helpers/reader-filters.mjs';
+import { catalogFilterCheckbox, catalogFilterTrigger } from './helpers/reader-filters.mjs';
 
 test('reader catalog: cover cards, unified sorting, selectable filters and scroll navigation', { timeout: 120000 }, async () => {
   const output = await readerEvidence('storycraft-reader-catalog-');
@@ -61,14 +61,16 @@ test('reader catalog: cover cards, unified sorting, selectable filters and scrol
         await expect.poll(() => `${searchParams?.get('sort')}:${searchParams?.get('order')}`).toBe('wordCount:desc');
         await page.locator('#reader-sort').selectOption('title:asc');
         await expect.poll(() => `${searchParams?.get('sort')}:${searchParams?.get('order')}`).toBe('title:asc');
-        await (await facetCheckbox(page, 'Thể loại', 'Fantasy')).check();
+        await (await catalogFilterCheckbox(page, 'Fantasy')).check();
         await expect.poll(() => searchParams?.get('genres')).toBe('Fantasy');
-        await (await facetCheckbox(page, 'Thẻ', 'Magic')).check();
+        await (await catalogFilterCheckbox(page, 'Magic')).check();
         await expect.poll(() => searchParams?.get('tags')).toBe('Magic');
-        await (await facetCheckbox(page, 'Thể loại', 'Fantasy')).uncheck();
+        await (await catalogFilterCheckbox(page, 'Fantasy')).uncheck();
         await expect.poll(() => searchParams?.get('genres')).toBe(null);
-        await page.keyboard.press('Escape');
-        await expect(facetTrigger(page, 'Thể loại')).toBeFocused();
+        if (width <= 820) {
+          await page.keyboard.press('Escape');
+          await expect(catalogFilterTrigger(page)).toBeFocused();
+        }
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
         await page.screenshot({ path: path.join(output, `${width}-${theme}-catalog.png`) });
         await page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('link', { name: 'Danh sách truyện', exact: true }).click();

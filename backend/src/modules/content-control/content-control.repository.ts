@@ -164,12 +164,16 @@ const reviewUrlProjection = `case
     then (select n.slug from chapters c join novels n using(novel_id) where c.chapter_id = target_id::uuid)
   end as novel_slug`;
 
-export async function findReviewForRead(reference: { reviewId: string } | { urlNumber: number }) {
+export async function findReviewForRead(reference: { reviewId: string } | { urlNumber: number; novelSlug: string }) {
   const byId = 'reviewId' in reference;
+  const projection = `select moderation_reviews.*, ${reviewUrlProjection} from moderation_reviews`;
   const result = await getPostgresPool().query(
-    `select moderation_reviews.*, ${reviewUrlProjection} from moderation_reviews
-       where ${byId ? 'review_id' : 'url_number'} = $1`,
-    [byId ? reference.reviewId : reference.urlNumber]
+    byId
+      ? `${projection} where review_id = $1`
+      : `select candidate.* from (${projection} where url_number = $1) candidate
+         where coalesce(candidate.novel_slug, 'ho-so') = $2
+            or candidate.novel_slug = (select slug from novels where novel_id = resolve_novel_slug($2))`,
+    byId ? [reference.reviewId] : [reference.urlNumber, reference.novelSlug]
   );
   return result.rows[0] ?? null;
 }

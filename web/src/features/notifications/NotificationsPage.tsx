@@ -56,7 +56,7 @@ export function NotificationsPage() {
     (typeof unreadCountQuery.data === 'number' && unreadCountQuery.data > 0);
 
   return (
-    <Box maw="var(--sc-content-compact)" mx="auto" w="100%">
+    <Box maw="var(--sc-content-width)" mx="auto" w="100%">
       <Group justify="space-between" wrap="wrap" gap="sm" mb="lg">
         <Title order={1}>Thông báo</Title>
         <Group wrap="wrap" gap="sm">

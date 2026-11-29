@@ -22,7 +22,7 @@ export async function findNovelLocator(selector: NovelLocatorSelector) {
   const byId = 'novelId' in selector;
   const result = await getPostgresPool().query<{ novelId: string; novelSlug: string }>(
     `select n.novel_id as "novelId", n.slug as "novelSlug"
-     from novels n where ${publishedNovel} and ${byId ? 'n.novel_id' : 'n.slug'} = $1`,
+     from novels n where ${publishedNovel} and ${byId ? 'n.novel_id = $1' : 'n.novel_id = resolve_novel_slug($1)'}`,
     [byId ? selector.novelId : selector.novelSlug]
   );
   return result.rows[0];
@@ -34,7 +34,7 @@ export async function findChapterLocator(selector: ChapterLocatorSelector) {
     `select n.novel_id as "novelId", n.slug as "novelSlug", c.chapter_id as "chapterId", c.slug as "chapterSlug"
      from chapters c join novels n using(novel_id)
      where ${publishedNovel} and ${publishedChapter}
-       and ${byId ? 'c.chapter_id = $1' : 'n.slug = $1 and c.slug = $2'}`,
+       and ${byId ? 'c.chapter_id = $1' : 'n.novel_id = resolve_novel_slug($1) and c.slug = $2'}`,
     byId ? [selector.chapterId] : [selector.novelSlug, selector.chapterSlug]
   );
   return result.rows[0];

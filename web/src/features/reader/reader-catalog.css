@@ -10,11 +10,12 @@
   --cat-surface2: #fff8f3;
   --cat-green: #298e79;
   --cat-radius: 14px;
+  --catalog-page-end-gap: 48px;
   --cat-shadow: 0 7px 25px rgba(73, 51, 41, 0.045);
   color: var(--cat-ink);
   font-size: 14px;
   line-height: 1.45;
-  padding: 4px 0 48px;
+  padding: 4px 0 var(--catalog-page-end-gap);
 }
 
 .sc-catalog-page :is(button, a, input, select):focus-visible {
@@ -49,8 +50,7 @@
 /* Main two-column layout */
 .sc-catalog-columns {
   display: grid;
-  /* UI-18: filters moved from the right column to the shared bar above the results. */
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 320px;
   gap: 24px;
   align-items: start;
 }
@@ -458,8 +458,15 @@
 
 /* Sidebar */
 .sc-catalog-sidebar {
+  --catalog-filter-top: 80px;
+  --catalog-filter-gap: 24px;
   position: sticky;
-  top: 80px;
+  top: var(--catalog-filter-top);
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  max-height: calc(100dvh - var(--catalog-filter-top) - var(--catalog-page-end-gap) - 2 * var(--catalog-filter-gap));
+  margin-bottom: var(--catalog-filter-gap);
   background: var(--cat-surface);
   border: 1px solid var(--cat-border);
   box-shadow: var(--cat-shadow);
@@ -468,6 +475,7 @@
 }
 
 .sc-catalog-side-head {
+  flex-shrink: 0;
   padding: 18px 19px 15px;
   border-bottom: 1px solid var(--cat-border);
   display: flex;
@@ -491,7 +499,7 @@
 
 .sc-catalog-side-content {
   padding: 13px 19px 17px;
-  max-height: calc(100vh - 185px);
+  min-height: 0;
   overflow: auto;
 }
 
@@ -557,6 +565,7 @@
 }
 
 .sc-catalog-footbar {
+  flex-shrink: 0;
   padding: 12px 19px;
   background: #fffaf7;
   border-top: 1px solid #f3eae4;
@@ -738,7 +747,7 @@
     -webkit-line-clamp: 3;
   }
   .sc-catalog-sidebar {
-    top: 72px;
+    --catalog-filter-top: 128px;
   }
 }
 
@@ -757,7 +766,9 @@
     position: fixed;
     top: 0;
     right: 0;
-    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin-bottom: 0;
     width: min(345px, 85vw);
     border-radius: 0;
     z-index: 98;
@@ -803,6 +814,26 @@
   .sc-catalog-cover {
     min-width: 35%;
     width: 35%;
+  }
+  .sc-catalog-tags {
+    position: relative;
+  }
+  .sc-catalog-tag-more {
+    position: static;
+  }
+  .sc-catalog-tag-tooltip {
+    left: auto;
+    right: 0;
+    max-width: min(220px, 100%);
+    transform: translateY(4px);
+    overflow-wrap: anywhere;
+  }
+  .sc-catalog-tag-tooltip::after {
+    display: none;
+  }
+  .sc-catalog-tag-more:hover .sc-catalog-tag-tooltip,
+  .sc-catalog-tag-more:focus-visible .sc-catalog-tag-tooltip {
+    transform: translateY(0);
   }
 }
 
@@ -953,9 +984,4 @@
 [data-sc-color-scheme="dark"] .sc-catalog-read {
   background: var(--sc-primary-soft);
   color: var(--sc-primary-text);
-}
-
-/* UI-18: without the filter column the result grid can use the full width. */
-@media (min-width: 1180px) {
-  .sc-catalog-stories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
