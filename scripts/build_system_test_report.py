@@ -335,7 +335,7 @@ FEATURES: List[Dict[str, Any]] = [
                 ("SYS_06", "Kiểu dữ liệu backend", "npm run typecheck (backend)", "Không lỗi", "backend/", ("step", "backend_typecheck")),
                 ("SYS_07", "Toàn bộ test backend (từ PR #74)", "npm run test:isolated", "Không có test fail", "DB tạm ephurin_test_admin_backend_*", ("step", "backend_isolated_suite")),
                 ("SYS_08", "Tải 10.000 người dùng (TC-SYS-04)", "—", "Đạt tải", "—", ("na", "Không chạy: cần hạ tầng kiểm thử tải.")),
-                ("SYS_09", "HTTPS, backup, uptime (TC-SYS-05)", "Đọc web/nginx.conf và docker-compose*.yml", "Web server có HTTPS (listen 443 ssl, ssl_certificate); có dịch vụ sao lưu DB", "file cấu hình trong repo", ("srs", "TC-SYS-05")),
+                ("SYS_09", "HTTPS, backup, uptime (TC-SYS-05)", "Đọc web/nginx.https.conf, docker-compose.prod.yml và deploy/backup/*.sh; chạy thật bằng scripts/verify_deploy_https_backup.py", "HTTPS cổng 443 có chứng chỉ, 80 chuyển sang HTTPS, HSTS; sao lưu PostgreSQL và MongoDB theo lịch, xoá bản cũ. Uptime không đo ở local", "file cấu hình trong repo", ("srs", "TC-SYS-05")),
             ]),
         ],
     },

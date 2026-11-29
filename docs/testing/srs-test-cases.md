@@ -35,7 +35,7 @@ Nếu máy có hai MongoDB cùng nghe cổng 27017 (ví dụ dịch vụ MongoDB
 | TC-SYS-02 | §4.2 Security | Mật khẩu lưu dạng băm bcrypt/argon2 | `password_hash` bắt đầu bằng `$2`/`$argon2` | SRS (TC-AUTH-01) |
 | TC-SYS-03 | §4.1 Response Time | Danh sách truyện phản hồi dưới 2 giây | < 2000 ms (đo local, 5 lần) | SRS |
 | TC-SYS-04 | §4.1 Scalability / Concurrency | 10.000 người dùng, 1.000 người đồng thời | Đạt tải | NOT_RUN (cần hạ tầng tải) |
-| TC-SYS-05 | §4.2 Encryption, §4.3 Reliability | HTTPS, backup hằng ngày, uptime 99,9% | `web/nginx.conf` có `listen 443 ssl` và `ssl_certificate`; `docker-compose*.yml` có dịch vụ sao lưu DB. Uptime không đo được ở local, chỉ ghi lại | SRS (đọc file cấu hình) |
+| TC-SYS-05 | §4.2 Encryption, §4.3 Reliability | HTTPS, backup hằng ngày, uptime 99,9% | `web/nginx.https.conf` có `listen 443 ssl`, chứng chỉ, chuyển hướng 80→HTTPS, HSTS; `docker-compose.prod.yml` dùng file đó và có dịch vụ sao lưu PostgreSQL và MongoDB, có xoá bản cũ. Chạy thật bằng `scripts/verify_deploy_https_backup.py`. Uptime không đo được ở local, chỉ ghi lại | SRS (đọc file cấu hình) + script kiểm chứng |
 
 ## 2. Auth Service (`auth-service.md`, `appendices.md` phụ lục A)
 

@@ -976,21 +976,36 @@ class Suite:
             return max(samples) < 2000, {"samples_ms": samples}
         self.record("TC-SYS-03", "Danh sách truyện phản hồi dưới 2 giây (local)", novel_list_latency)
 
-        # TC-SYS-05 checks the deployment configuration in the repo: HTTPS on the web server and a database backup.
-        # Uptime 99.9% cannot be measured locally, so it is reported, not asserted.
+        # TC-SYS-05 checks the production deployment configuration in the repo: HTTPS on the web server and
+        # scheduled backups of both databases (docker-compose.prod.yml). Running them for real is
+        # scripts/verify_deploy_https_backup.py. Uptime 99.9% cannot be measured locally, so it is reported, not asserted.
         def deployment_config():
             def read(*parts: str) -> str:
                 path = os.path.join(REPO_ROOT, *parts)
                 return open(path, encoding="utf-8").read() if os.path.exists(path) else ""
-            nginx = read("web", "nginx.conf")
-            compose = read("docker-compose.yml") + read("docker-compose.flash-lite-demo.yml")
-            https = bool(re.search(r"listen\s+443[^;]*ssl", nginx)) and "ssl_certificate" in nginx
-            backup = bool(re.search(r"pg_dump|mongodump|backup", compose, re.IGNORECASE))
-            listens = re.findall(r"listen\s+([^;]+);", nginx)
-            return https and backup, {
-                "nginx_listen": listens, "https_configured": https,
-                "backup_in_compose": backup, "uptime": "không đo được ở local",
-                "files": ["web/nginx.conf", "docker-compose.yml", "docker-compose.flash-lite-demo.yml"],
+            nginx = read("web", "nginx.https.conf")
+            prod = read("docker-compose.prod.yml")
+            pg_script = read("deploy", "backup", "backup-postgres.sh")
+            mongo_script = read("deploy", "backup", "backup-mongo.sh")
+            checks = {
+                "https_listen_443_ssl": bool(re.search(r"listen\s+443\s+ssl", nginx)),
+                "https_certificate": "ssl_certificate " in nginx and "ssl_certificate_key " in nginx,
+                "http_redirects_to_https": "return 301 https://" in nginx,
+                "hsts": "Strict-Transport-Security" in nginx,
+                "prod_compose_uses_https_conf": "web/nginx.https.conf:/etc/nginx/conf.d/default.conf" in prod,
+                "postgres_backup_service": "postgres-backup:" in prod and "backup-postgres.sh" in prod
+                                           and "pg_dump" in pg_script,
+                "mongo_backup_service": "mongo-backup:" in prod and "backup-mongo.sh" in prod
+                                        and "mongodump" in mongo_script,
+                "backup_retention": "BACKUP_KEEP_DAYS" in pg_script and "BACKUP_KEEP_DAYS" in mongo_script,
+            }
+            return all(checks.values()), {
+                **checks,
+                "nginx_listen": re.findall(r"listen\s+([^;]+);", nginx),
+                "dev_nginx_listen": re.findall(r"listen\s+([^;]+);", read("web", "nginx.conf")),
+                "uptime": "không đo được ở local",
+                "files": ["web/nginx.https.conf", "docker-compose.prod.yml", "deploy/backup/backup-postgres.sh",
+                          "deploy/backup/backup-mongo.sh"],
             }
         self.record("TC-SYS-05", "Cấu hình HTTPS và sao lưu cơ sở dữ liệu trong repo", deployment_config)
 
