@@ -976,6 +976,24 @@ class Suite:
             return max(samples) < 2000, {"samples_ms": samples}
         self.record("TC-SYS-03", "Danh sách truyện phản hồi dưới 2 giây (local)", novel_list_latency)
 
+        # TC-SYS-05 checks the deployment configuration in the repo: HTTPS on the web server and a database backup.
+        # Uptime 99.9% cannot be measured locally, so it is reported, not asserted.
+        def deployment_config():
+            def read(*parts: str) -> str:
+                path = os.path.join(REPO_ROOT, *parts)
+                return open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+            nginx = read("web", "nginx.conf")
+            compose = read("docker-compose.yml") + read("docker-compose.flash-lite-demo.yml")
+            https = bool(re.search(r"listen\s+443[^;]*ssl", nginx)) and "ssl_certificate" in nginx
+            backup = bool(re.search(r"pg_dump|mongodump|backup", compose, re.IGNORECASE))
+            listens = re.findall(r"listen\s+([^;]+);", nginx)
+            return https and backup, {
+                "nginx_listen": listens, "https_configured": https,
+                "backup_in_compose": backup, "uptime": "không đo được ở local",
+                "files": ["web/nginx.conf", "docker-compose.yml", "docker-compose.flash-lite-demo.yml"],
+            }
+        self.record("TC-SYS-05", "Cấu hình HTTPS và sao lưu cơ sở dữ liệu trong repo", deployment_config)
+
     # EXTENDED -----------------------------------------------------------------
     # Chức năng có code nhưng chưa có test case trong danh mục 09/11 (docs/testing/srs-test-cases.md mục 11),
     # cùng các mục trước đây ghi NOT_IMPLEMENTED/NOT_RUN/MANUAL mà nay đã chạy được (TC-SOC-08, TC-SOC-14, TC-NOV-11).
