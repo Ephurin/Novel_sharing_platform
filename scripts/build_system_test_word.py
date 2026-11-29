@@ -351,6 +351,8 @@ def main() -> int:
                                                   f"mã sản phẩm giống hệt main {base[:8]}.")
         r.para(f"{tested} Trong lúc chạy, origin/main đã tiến tới {env['origin_main_sha'][:8]}; các thay đổi sau {base[:8]} không nằm trong lần kiểm thử này "
                + (narrative.get("main_moved", "") or ""))
+    elif narrative.get("tested_desc"):
+        r.para(f"{narrative['tested_desc']} Lúc chạy, origin/main vẫn là {base[:8]}, nên lần kiểm thử này bao gồm toàn bộ main.")
     r.table(t_env, "Môi trường kiểm thử", ["Thành phần", "Giá trị"], [
         ["Mã nguồn", f"{sha} (nhánh {env['git_branch']}, tách từ main {base}); origin/main lúc chạy {env['origin_main_sha']}; thay đổi chưa commit: {env['git_dirty_tracked']}"],
         ["Hệ điều hành", env["os"]],
