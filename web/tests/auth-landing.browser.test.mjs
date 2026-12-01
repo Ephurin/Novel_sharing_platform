@@ -19,6 +19,7 @@ test('AuthLanding supports password signup, explicit link confirmation, keyboard
     const errors = [];
     let registrationRequests = 0;
     let resendRequests = 0;
+    let loginRequests = 0;
     let pending = false;
     const pendingRegistration = {
       registrationId: '6e32f264-731c-445e-9965-5e1ff6a90062', email: 'reader@gmail.com',
@@ -67,6 +68,14 @@ test('AuthLanding supports password signup, explicit link confirmation, keyboard
         const body = route.request().postDataJSON();
         assert.equal(body.identifier, 'tacgia@vidu.vn');
         assert.equal(body.password, 'MatKhauAnToan123!');
+        loginRequests++;
+        if (loginRequests <= 2) {
+          const locked = loginRequests === 2;
+          await route.fulfill({ status: locked ? 403 : 401, json: { success: false, error: {
+            code: locked ? 'AUTH_004' : 'AUTH_003', message: locked ? 'Account locked' : 'Invalid credentials'
+          } } });
+          return;
+        }
         await route.fulfill({
           json: {
             success: true,
@@ -91,6 +100,28 @@ test('AuthLanding supports password signup, explicit link confirmation, keyboard
     const passwordInput = page.locator('input[autocomplete="current-password"]');
     await expect(passwordInput).toHaveValue('');
 
+    const loginForm = page.getByRole('tabpanel');
+    const signIn = loginForm.getByRole('button', { name: 'Đăng nhập', exact: true });
+    const accountField = loginForm.getByLabel('Email hoặc tên đăng nhập', { exact: true });
+    await expect(page.getByRole('link', { name: 'Quyết định & khiếu nại' })).toHaveAttribute('href', '/khieu-nai');
+    await signIn.click();
+    await expect(accountField).toBeFocused();
+    await expect(accountField).toHaveAttribute('aria-invalid', 'true');
+    await expect(accountField).toHaveAccessibleDescription('Vui lòng nhập email hoặc tên đăng nhập.');
+    assert.equal(loginRequests, 0);
+
+    await accountField.fill('tacgia@vidu.vn');
+    await passwordInput.fill('MatKhauAnToan123!');
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      await signIn.click();
+      const rejection = 'Chưa thể đăng nhập. Hãy kiểm tra tài khoản và mật khẩu.';
+      await expect.poll(() => loginRequests).toBe(attempt);
+      await expect(loginForm.getByRole('alert').filter({ hasText: rejection })).toHaveCount(1);
+      await expect(page.getByRole('link', { name: 'Quyết định & khiếu nại' })).toBeVisible();
+    }
+    await accountField.fill('');
+    await passwordInput.fill('');
+
     // Keyboard tab switch: Đăng nhập <-> Đăng ký
     const loginTab = page.getByRole('tab', { name: 'Đăng nhập', exact: true });
     const registerTab = page.getByRole('tab', { name: 'Đăng ký', exact: true });
@@ -110,7 +141,7 @@ test('AuthLanding supports password signup, explicit link confirmation, keyboard
     await signup.click();
     await expect(confirmation).toBeFocused();
     await expect(confirmation).toHaveAttribute('aria-invalid', 'true');
-    await expect(form.getByText('Hai mật khẩu chưa khớp.')).toBeVisible();
+    await expect(form.getByText('Mật khẩu xác nhận chưa khớp.')).toBeVisible();
     assert.equal(registrationRequests, 0);
     await confirmation.fill('MatKhauAnToan123!');
     await signup.click();
@@ -266,6 +297,53 @@ test('AuthLanding supports password signup, explicit link confirmation, keyboard
     await expect(retryPage.getByTestId('vnpay-return-result')).toHaveAttribute('data-status', 'success');
     assert.equal(returnQuery, signed);
     await retryContext.close();
+  } finally {
+    await browser.close();
+    await server.close();
+  }
+});
+
+
+test('Session restore keeps a credential through a temporary or malformed response and clears a confirmed expired session', { timeout: 90000 }, async () => {
+  const server = await createServer({
+    root: fileURLToPath(new URL('../', import.meta.url)),
+    server: { host: '127.0.0.1', port: 0 }
+  });
+  await server.listen();
+  const base = 'http://127.0.0.1:' + server.httpServer.address().port;
+  const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome' });
+  try {
+    const page = await browser.newPage();
+    const token = 'stored-session';
+    await page.addInitScript((value) => localStorage.setItem('ephurin_access_token', value), token);
+    let attempts = 0;
+    await page.route('**/api/v1/**', async (route) => {
+      const url = new URL(route.request().url());
+      if (!url.pathname.endsWith('/auth/me')) {
+        await route.fulfill({ json: { success: true, data: null } });
+        return;
+      }
+      assert.equal(route.request().headers().authorization, 'Bearer ' + token);
+      attempts++;
+      const reply = attempts === 1
+        ? { status: 503, json: { success: false, error: { code: 'SYS_001', message: 'stacktrace internal host' } } }
+        : attempts === 2 ? { status: 200, json: { success: true, data: { role: 'ADMIN' } } }
+          : { status: 401, json: { success: false, error: { code: 'AUTH_005', message: 'Access token expired' } } };
+      await route.fulfill(reply);
+    });
+
+    await page.goto(base + '/thu-vien');
+    const retry = page.getByRole('button', { name: 'Thử lại', exact: true });
+    for (const attempt of [1, 2]) {
+      await expect(retry).toBeVisible();
+      assert.equal(attempts, attempt);
+      await expect(page.getByRole('heading', { name: 'Thư viện của tôi' })).toHaveCount(0);
+      assert.equal(await page.evaluate(() => localStorage.getItem('ephurin_access_token')), token);
+      await retry.click();
+    }
+    await expect(page.getByRole('alert')).toContainText('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
+    assert.equal(await page.evaluate(() => localStorage.getItem('ephurin_access_token')), null);
+    assert.equal(attempts, 3);
   } finally {
     await browser.close();
     await server.close();

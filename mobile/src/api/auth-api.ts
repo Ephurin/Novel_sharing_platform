@@ -43,7 +43,19 @@ export async function verifyRegistration(registrationId: string, code: string) {
   return response.data.data;
 }
 
-export async function getCurrentUser() {
-  const response = await apiClient.get<ApiEnvelope<CurrentUser>>('/auth/me');
-  return response.data.data;
+export async function getCurrentUser(signal?: AbortSignal) {
+  const response = await apiClient.get<ApiEnvelope<unknown>>('/auth/me', { signal });
+  const user = response.data?.data;
+  if (response.data?.success !== true || !isCurrentUser(user)) throw new Error('Invalid session response');
+  return user;
+}
+
+function isCurrentUser(value: unknown): value is CurrentUser {
+  if (value === null || typeof value !== 'object' || !('role' in value) || !('status' in value)) return false;
+  const { role, status } = value;
+  return 'userId' in value && typeof value.userId === 'string' && value.userId !== ''
+    && 'email' in value && typeof value.email === 'string'
+    && 'username' in value && typeof value.username === 'string'
+    && (role === 'READER' || role === 'AUTHOR' || role === 'ADMIN' || role === 'MODERATOR')
+    && status === 'ACTIVE';
 }

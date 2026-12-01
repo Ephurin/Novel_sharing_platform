@@ -13,7 +13,12 @@ import { persistSession } from '../state/session';
 import { clearPendingRegistration, readPendingRegistration, savePendingRegistration } from '../state/pending-registration';
 import { resolveStoryCraftFontFamily, useStoryCraftTheme } from '../theme/ThemeProvider';
 
-export function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: CurrentUser) => void }) {
+type AuthField = 'identifier' | 'username' | 'password' | 'code';
+
+export function AuthScreen({ onAuthenticated, sessionNotice }: {
+  onAuthenticated: (user: CurrentUser) => void;
+  sessionNotice?: string | null;
+}) {
   const { palette, fontsLoaded } = useStoryCraftTheme();
   const themed = useScreenStyles();
   const [mode, setMode] = useState<'login' | 'register'>('login');
@@ -29,13 +34,19 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: Curren
   const [restoreAttempt, setRestoreAttempt] = useState(0);
   const [cancelPrompt, setCancelPrompt] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<AuthField, string>>>({});
+  const [dismissedNotice, setDismissedNotice] = useState(false);
   const [resent, setResent] = useState(false);
   const [resendAt, setResendAt] = useState(0);
   const [resendSeconds, setResendSeconds] = useState(0);
 
   const loading = restoring || action !== null;
-  const canSubmit = !loading && (registration ? code.length === 8
-    : identifier.trim().length > 0 && password.length > 0 && (mode === 'login' || username.trim().length > 0));
+  const updateField = (field: AuthField, value: string, update: (value: string) => void) => {
+    update(value);
+    setFieldErrors((current) => ({ ...current, [field]: undefined }));
+    setError(null);
+    setDismissedNotice(true);
+  };
   const submitLabel = registration ? 'Xác nhận email' : mode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản';
 
   useEffect(() => {
@@ -89,7 +100,9 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: Curren
     setMode(value);
     setRegistration(null);
     setCode('');
+    setFieldErrors({});
     setError(null);
+    setDismissedNotice(true);
     setResent(false);
     setCancelPrompt(false);
     setResendAt(0);
@@ -97,9 +110,31 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: Curren
   };
 
   const submit = async () => {
-    if (!canSubmit) return;
-    setAction('submit');
+    if (loading) return;
     setError(null);
+    setDismissedNotice(true);
+    const errors: Partial<Record<AuthField, string>> = {};
+    if (registration) {
+      if (!/^\d{8}$/.test(code)) errors.code = 'Vui lòng nhập mã xác nhận gồm 8 chữ số.';
+    } else {
+      if (!identifier.trim()) {
+        errors.identifier = mode === 'register' ? 'Vui lòng nhập địa chỉ email.' : 'Vui lòng nhập email hoặc tên đăng nhập.';
+      } else if (mode === 'register' && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier.trim()) || identifier.trim().length > 255)) {
+        errors.identifier = 'Địa chỉ email chưa đúng định dạng.';
+      }
+      if (!password) errors.password = 'Vui lòng nhập mật khẩu.';
+      if (mode === 'register') {
+        if (!username.trim()) errors.username = 'Vui lòng nhập tên người dùng.';
+        else if (!/^[A-Za-z0-9_]{3,50}$/.test(username.trim())) errors.username = 'Tên người dùng cần 3 đến 50 ký tự, gồm chữ cái, số hoặc dấu gạch dưới.';
+        if (password && (password.length < 8 || !/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password))) {
+          errors.password = 'Mật khẩu cần ít nhất 8 ký tự, có chữ hoa, chữ thường và số.';
+        }
+      }
+    }
+    setFieldErrors(errors);
+    if (Object.keys(errors).length) return;
+    setAction('submit');
+    const operation = registration ? 'auth.verifyCode' : mode === 'register' ? 'auth.register' : 'auth.login';
 
     try {
       if (mode === 'register' && !registration) {
@@ -119,7 +154,19 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: Curren
       if (registration) await clearPendingRegistration().catch(() => {});
       onAuthenticated(session.user);
     } catch (caughtError) {
-      setError(getAuthErrorMessage(caughtError));
+      const message = getApiErrorMessage(caughtError, {
+        operation,
+        fallback: operation === 'auth.register' ? 'Chưa thể tiếp tục đăng ký. Hãy kiểm tra thông tin hoặc thử đăng nhập.'
+          : 'Chưa thể hoàn tất yêu cầu. Vui lòng thử lại.'
+      });
+      if (!message) return;
+      const code = caughtError instanceof ApiClientError ? caughtError.code : undefined;
+      const field = registration && code === 'AUTH_EMAIL_CODE' ? 'code'
+        : operation === 'auth.register' && code === 'USER_004' ? 'username'
+        : operation === 'auth.register' && (code === 'AUTH_001' || code === 'AUTH_EMAIL_DOMAIN') ? 'identifier'
+        : undefined;
+      if (field) setFieldErrors({ [field]: message });
+      else setError(message);
     } finally {
       setAction(null);
     }
@@ -129,6 +176,7 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: Curren
     if (!registration || loading || resendSeconds > 0) return;
     setAction('resend');
     setError(null);
+    setFieldErrors({});
     setResent(false);
     try {
       const pending = await resendRegistration(registration);
@@ -138,10 +186,13 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: Curren
       startResendCooldown(pending.resendAfterSeconds);
       await savePendingRegistration(pending).catch(() => {});
     } catch (caughtError) {
-      setError(getAuthErrorMessage(caughtError));
+      setError(getApiErrorMessage(caughtError, { operation: 'auth.resend', fallback: 'Chưa gửi lại được email. Vui lòng thử lại.' }));
       if (caughtError instanceof ApiClientError && caughtError.status === 429) {
-        const retry = (caughtError.details as { retryAfterSeconds?: number } | undefined)?.retryAfterSeconds;
-        if (typeof retry === 'number') startResendCooldown(retry);
+        const details = caughtError.details;
+        if (details && typeof details === 'object' && 'retryAfterSeconds' in details) {
+          const seconds = details.retryAfterSeconds;
+          if (typeof seconds === 'number' && Number.isSafeInteger(seconds) && seconds > 0) startResendCooldown(seconds);
+        }
       }
     } finally {
       setAction(null);
@@ -152,6 +203,7 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: Curren
     if (!registration || loading) return;
     setAction('cancel');
     setError(null);
+    setFieldErrors({});
     try {
       await cancelRegistration(registration);
       await clearPendingRegistration().catch(() => {});
@@ -161,12 +213,16 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: Curren
         await clearPendingRegistration().catch(() => {});
         switchMode('register');
       } else {
-        setError(getAuthErrorMessage(caught));
+        setError(getApiErrorMessage(caught, {
+          operation: 'auth.cancelRegistration', fallback: 'Chưa thể hủy phiên đăng ký. Vui lòng thử lại.'
+        }));
       }
     } finally {
       setAction(null);
     }
   };
+
+  const formMessage = error ?? (mode === 'login' && !dismissedNotice ? sessionNotice : null);
 
   return (
     <Screen>
@@ -227,8 +283,8 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: Curren
               <Text accessibilityLiveRegion="polite" style={themed.body}>
                 {resent ? 'Đã gửi mã mới đến ' : 'Đã gửi mã xác nhận đến '}{registration.email}. Mã gồm 8 chữ số và có hiệu lực trong 15 phút.
               </Text>
-              <Field label="Mã xác nhận" value={code}
-                onChangeText={(value) => setCode(value.replace(/\D/g, ''))}
+              <Field label="Mã xác nhận" value={code} error={fieldErrors.code}
+                onChangeText={(value) => updateField('code', value.replace(/\D/g, ''), setCode)}
                 keyboardType="number-pad" autoComplete="one-time-code" textContentType="oneTimeCode"
                 maxLength={8} editable={!loading} />
             </>
@@ -237,7 +293,8 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: Curren
               <Field
                 label={mode === 'login' ? 'Email hoặc tên đăng nhập' : 'Email'}
                 value={identifier}
-                onChangeText={setIdentifier}
+                onChangeText={(value) => updateField('identifier', value, setIdentifier)}
+                error={fieldErrors.identifier}
                 placeholder={mode === 'login' ? 'ten_ban hoặc email@domain.vn' : 'ban@gmail.com'}
                 autoCapitalize="none"
                 keyboardType={mode === 'register' ? 'email-address' : 'default'}
@@ -250,7 +307,8 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: Curren
                 <Field
                   label="Tên người dùng"
                   value={username}
-                  onChangeText={setUsername}
+                  onChangeText={(value) => updateField('username', value, setUsername)}
+                  error={fieldErrors.username}
                   placeholder="ten_doc_gia"
                   autoCapitalize="none"
                   autoComplete="username-new"
@@ -262,7 +320,8 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: Curren
               <Field
                 label="Mật khẩu"
                 value={password}
-                onChangeText={setPassword}
+                onChangeText={(value) => updateField('password', value, setPassword)}
+                error={fieldErrors.password}
                 placeholder="Nhập mật khẩu"
                 secureTextEntry={!showPassword}
                 autoCapitalize="none"
@@ -303,9 +362,9 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: Curren
               />
             </>
           )}
-          {error ? (
+          {formMessage ? (
             <Text accessibilityLiveRegion="polite" style={themed.error}>
-              {error}
+              {formMessage}
             </Text>
           ) : null}
           <PrimaryButton
@@ -313,7 +372,7 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: Curren
             accessibilityLabel={submitLabel}
             loading={action === 'submit'}
             onPress={() => void submit()}
-            disabled={!canSubmit}
+            disabled={loading}
           />
           {registration && (
             <>
@@ -339,15 +398,11 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: Curren
               </Pressable>}
             </>
           )}
+          <Text style={themed.body}>Cần hỗ trợ tài khoản? Mở mục Quyết định &amp; khiếu nại trên web StoryCraft.</Text>
         </Card>
       </Section>
     </Screen>
   );
-}
-
-function getAuthErrorMessage(error: unknown) {
-  return error instanceof ApiClientError && /^(AUTH_EMAIL_|USER_00[45]$)/.test(error.code)
-    ? error.message : getApiErrorMessage(error);
 }
 
 const authStyles = StyleSheet.create({

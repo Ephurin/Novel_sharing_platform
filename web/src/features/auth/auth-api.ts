@@ -1,5 +1,5 @@
 import { apiClient, type ApiEnvelope } from '../../shared/api/api-client';
-import type { AuthSession, AuthUser } from './auth-types';
+import { userRoles, type AuthSession, type AuthUser } from './auth-types';
 
 export type PendingRegistration = {
   registrationId: string; email: string; expiresAt: string; resendAfterSeconds: number; resendsRemaining: number;
@@ -54,9 +54,21 @@ export async function loginWithGoogle(credential: string, password?: string) {
   return response.data.data;
 }
 
-export async function getCurrentUser() {
-  const response = await apiClient.get<ApiEnvelope<AuthUser>>('/auth/me');
-  return response.data.data;
+export async function getCurrentUser(signal?: AbortSignal) {
+  const response = await apiClient.get<ApiEnvelope<unknown>>('/auth/me', { signal });
+  const user = response.data?.data;
+  if (response.data?.success !== true || !isAuthUser(user)) throw new Error('Invalid session response');
+  return user;
+}
+
+function isAuthUser(value: unknown): value is AuthUser {
+  if (value === null || typeof value !== 'object' || !('role' in value) || !('status' in value)) return false;
+  const { role, status } = value;
+  return 'userId' in value && typeof value.userId === 'string' && value.userId !== ''
+    && 'email' in value && typeof value.email === 'string'
+    && 'username' in value && typeof value.username === 'string'
+    && userRoles.some((candidate) => candidate === role)
+    && status === 'ACTIVE';
 }
 
 export async function logout() {

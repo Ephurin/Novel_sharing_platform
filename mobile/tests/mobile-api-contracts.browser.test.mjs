@@ -279,12 +279,17 @@ async function buildBundle() {
       markAllNotificationsRead
     } from './src/api/notification-api';
     import { lightColors } from './src/theme/colors';
+    import { persistSession, restoreSession } from './src/state/session';
+    import AsyncStorage from '@react-native-async-storage/async-storage';
 
     window.__helpers = {
       resolveMobileReaderFontFamily,
       resolveReaderPaperTone,
       lightPalette: lightColors,
       ApiClientError,
+      persistSession,
+      restoreSession,
+      sessionStorage: AsyncStorage,
       fetchUnreadNotificationCount,
       getUnreadNotificationCount,
       listNotificationsPage,
@@ -485,6 +490,10 @@ test('Mobile signup can retry an expired code without submitting the password ag
     };
     await page.goto('http://mobile-test.local/');
     await mount(false);
+    await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
+    await expect(page.getByText('Vui lòng nhập email hoặc tên đăng nhập.')).toBeVisible();
+    await expect(page.getByText('Vui lòng nhập mật khẩu.')).toBeVisible();
+    await expect(page.getByText(/Quyết định & khiếu nại/)).toBeVisible();
     await page.getByRole('tab', { name: 'Tạo tài khoản' }).click();
     await page.getByLabel('Email', { exact: true }).fill('reader@gmail.com');
     await page.getByLabel('Tên người dùng', { exact: true }).fill('reader_otp');
@@ -500,10 +509,10 @@ test('Mobile signup can retry an expired code without submitting the password ag
     await expect(page.getByLabel('Mã xác nhận', { exact: true })).toBeVisible();
     await page.getByLabel('Mã xác nhận', { exact: true }).fill('12345678');
     await page.getByRole('button', { name: 'Xác nhận email' }).click();
-    await expect(page.getByText('Mã đã hết hiệu lực.')).toBeVisible();
+    await expect(page.getByText('Mã không đúng hoặc đã hết hiệu lực. Hãy kiểm tra lại hoặc yêu cầu mã mới.')).toBeVisible();
     await page.clock.fastForward(61_000);
     await resend.click();
-    await expect(page.getByText('Chưa gửi được email.')).toBeVisible();
+    await expect(page.getByText(/Chưa gửi được email xác nhận/)).toBeVisible();
     await resend.click();
     await expect(page.getByText(/Đã gửi mã mới đến/)).toBeVisible();
     await expect(page.getByLabel('Mã xác nhận', { exact: true })).toHaveValue('');
@@ -519,6 +528,65 @@ test('Mobile signup can retry an expired code without submitting the password ag
     assert.deepEqual(requests[3].body, resendBody);
     assert.deepEqual(requests[4].body, { registrationId: SESSION_UUID, code: '87654321' });
     await expect.poll(() => page.evaluate(() => localStorage.getItem('storycraft.pending-signup'))).toBeNull();
+  } finally {
+    await browser.close();
+  }
+});
+
+test('Mobile session restore only clears the credential confirmed invalid for the active request', { timeout: 30000 }, async () => {
+  const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
+  try {
+    const page = await browser.newPage();
+    await page.route('http://mobile-test.local/', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><div id="root"></div>' }));
+    await page.goto('http://mobile-test.local/');
+    await page.addScriptTag({ content: await buildBundle() });
+    const outcome = await page.evaluate(async () => {
+      const { ApiClientError, persistSession, restoreSession, sessionStorage } = window.__helpers;
+      const storageKey = 'ephurin_mobile_access_token';
+      await persistSession('stored-token');
+      let request = 0;
+      const requestTokens = [];
+      window.__mockHandlers = {
+        'GET /auth/me': (_, config) => {
+          requestTokens.push(config.headers.Authorization);
+          if (++request === 1) throw new ApiClientError({ status: 503, code: 'SYS_001', message: 'internal exception' });
+          if (request === 2) return { role: 'ADMIN' };
+          throw new ApiClientError({ status: 401, code: 'AUTH_005', message: 'Access token expired' });
+        }
+      };
+      const temporary = await restoreSession();
+      const tokenAfterTemporary = await sessionStorage.getItem(storageKey);
+      const malformed = await restoreSession();
+      const tokenAfterMalformed = await sessionStorage.getItem(storageKey);
+      const expired = await restoreSession();
+      const tokenAfterExpired = await sessionStorage.getItem(storageKey);
+
+      await persistSession('old-token');
+      let rejectRequest;
+      let markStarted;
+      const started = new Promise((resolve) => { markStarted = resolve; });
+      window.__mockHandlers['GET /auth/me'] = () => new Promise((_, reject) => {
+        rejectRequest = reject;
+        markStarted();
+      });
+      const oldRequest = restoreSession();
+      await started;
+      await persistSession('new-token');
+      rejectRequest(new ApiClientError({ status: 401, code: 'AUTH_005', message: 'Access token expired' }));
+      const stale = await oldRequest;
+      return { temporary, malformed, expired, stale, tokenAfterTemporary, tokenAfterMalformed, tokenAfterExpired,
+        tokenAfterStale: await sessionStorage.getItem(storageKey), requestTokens };
+    });
+    assert.equal(outcome.temporary.kind, 'failed');
+    assert.equal(outcome.malformed.kind, 'failed');
+    assert.equal(outcome.expired.kind, 'guest');
+    assert.match(outcome.expired.notice, /Phiên đăng nhập đã hết hạn/);
+    assert.deepEqual(outcome.requestTokens, ['Bearer stored-token', 'Bearer stored-token', 'Bearer stored-token']);
+    assert.equal(outcome.tokenAfterTemporary, 'stored-token');
+    assert.equal(outcome.tokenAfterMalformed, 'stored-token');
+    assert.equal(outcome.tokenAfterExpired, null);
+    assert.equal(outcome.stale.kind, 'superseded');
+    assert.equal(outcome.tokenAfterStale, 'new-token');
   } finally {
     await browser.close();
   }

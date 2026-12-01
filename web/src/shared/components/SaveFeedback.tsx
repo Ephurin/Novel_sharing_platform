@@ -23,11 +23,11 @@ export function AnimatedSaveButton({ saved = false, loading = false, children, .
 }
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
-export function SaveStatus({ status, dirty = false, savedAt, className = '' }: { status: SaveState; dirty?: boolean; savedAt?: string; className?: string }) {
+export function SaveStatus({ status, dirty = false, savedAt, className = '', announce = true }: { status: SaveState; dirty?: boolean; savedAt?: string; className?: string; announce?: boolean }) {
   const reduce = useReducedMotion();
   const current = status === 'error' ? 'error' : status === 'saving' ? 'saving' : dirty ? 'idle' : status;
   const text = current === 'error' ? 'Lỗi lưu đám mây' : current === 'saving' ? 'Đang lưu…' : current === 'saved' ? 'Đã lưu' : 'Chưa lưu';
-  return <span className={`sc-save-status ${className}`} data-status={current} role="status" aria-live="polite" aria-atomic="true">
+  return <span className={`sc-save-status ${className}`} data-status={current} role={announce ? 'status' : undefined} aria-live={announce ? 'polite' : undefined} aria-atomic={announce ? true : undefined}>
     <AnimatePresence initial={false} mode="wait">
       <motion.span key={current} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.1 }}>
         <span className={`material-symbols-outlined ${current === 'saving' ? 'sc-saving-icon' : ''}`} aria-hidden="true">{current === 'error' ? 'cloud_off' : current === 'saving' ? 'sync' : current === 'saved' ? 'cloud_done' : 'edit_note'}</span>

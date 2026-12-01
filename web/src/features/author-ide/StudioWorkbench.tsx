@@ -132,7 +132,13 @@ export function StudioWorkbench({ scope, title, content, editor, disabled, apply
     editorIntent.current = fromMenu;
     apply(result.text, result.start, result.end);
   };
-  const saveNow = async () => { if (saving || disabled) return; setSaving(true); try { await save(); setAnnouncement('Đã lưu bản nháp lên máy chủ.'); } catch (error) { onError(error instanceof Error ? error.message : 'Không lưu được bản nháp.'); } finally { setSaving(false); } };
+  const saveNow = async () => {
+    if (saving || disabled) return;
+    setSaving(true);
+    try { await save(); }
+    catch { /* The draft status owns save feedback. */ }
+    finally { setSaving(false); }
+  };
   const exportHtml = async () => { const { renderToStaticMarkup } = await import('react-dom/server'); return '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{max-width:760px;margin:40px auto;padding:0 24px;font:17px/1.8 system-ui;color:#252b2a;background:white}h1{font-size:26px}blockquote{color:#555}@page{margin:20mm}@media print{body{margin:0;padding:0}}</style></head><body>' + renderToStaticMarkup(<article><h1>{title}</h1><ManuscriptContent content={content} /></article>) + '</body></html>'; };
   const print = async () => {
     const html = await exportHtml();

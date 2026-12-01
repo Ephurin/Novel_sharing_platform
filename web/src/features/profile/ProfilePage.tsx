@@ -450,6 +450,7 @@ export function MyProfilePage() {
   const [displayName, setDisplayName] = useState('');
   const [avatarUrl, setAvatarUrl] = useState('');
   const [bio, setBio] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<'displayName' | 'avatarUrl' | 'bannerUrl' | 'bio', string>>>({});
   const [bannerUrl, setBannerUrl] = useState('');
   const [publishingSchedule, setPublishingSchedule] = useState('');
   const [language, setLanguage] = useState('vi');
@@ -488,8 +489,7 @@ export function MyProfilePage() {
       void queryClient.invalidateQueries({ queryKey: ['author-profile'] });
       showToast('Đã lưu hồ sơ thành công!', 'success');
       void queryClient.invalidateQueries({ queryKey: ['profile', 'me'] });
-    },
-    onError: (error) => showToast(getApiErrorMessage(error), 'error')
+    }
   });
 
   const settingsMutation = useMutation({
@@ -497,9 +497,32 @@ export function MyProfilePage() {
     onSuccess: () => {
       showToast('Đã cập nhật cài đặt thành công!', 'success');
       void queryClient.invalidateQueries({ queryKey: ['settings', 'me'] });
-    },
-    onError: (error) => showToast(getApiErrorMessage(error), 'error')
+    }
   });
+
+  const profileError = profileMutation.isError ? getApiErrorMessage(profileMutation.error, {
+    operation: 'profile.save', fallback: 'Chưa lưu được hồ sơ. Vui lòng thử lại.'
+  }) : null;
+  const settingsError = settingsMutation.isError ? getApiErrorMessage(settingsMutation.error, {
+    operation: 'profile.save', fallback: 'Chưa lưu được cài đặt. Vui lòng thử lại.'
+  }) : null;
+  const updateField = (field: keyof typeof fieldErrors, value: string, update: (value: string) => void) => {
+    update(value);
+    setFieldErrors((current) => ({ ...current, [field]: undefined }));
+    if (profileMutation.isError) profileMutation.reset();
+  };
+  const saveProfile = () => {
+    profileMutation.reset();
+    const errors: typeof fieldErrors = {};
+    if (displayName.length > 100) errors.displayName = 'Tên hiển thị tối đa 100 ký tự.';
+    if (avatarUrl && (!URL.canParse(avatarUrl) || !/^https?:\/\//i.test(avatarUrl)))
+      errors.avatarUrl = 'Đường dẫn ảnh đại diện phải là URL HTTP hoặc HTTPS hợp lệ.';
+    if (isAuthorOrAdmin && bannerUrl.trim() && (!URL.canParse(bannerUrl.trim()) || !/^https?:\/\//i.test(bannerUrl.trim())))
+      errors.bannerUrl = 'Đường dẫn ảnh bìa phải là URL HTTP hoặc HTTPS hợp lệ.';
+    if (bio.length > 2000) errors.bio = 'Tiểu sử tối đa 2.000 ký tự.';
+    setFieldErrors(errors);
+    if (!Object.keys(errors).length) profileMutation.mutate();
+  };
 
   if (profileQuery.isLoading || settingsQuery.isLoading) return <LoadingState label="Đang tải thông tin cá nhân..." />;
   if (profileQuery.isError) return <ErrorState error={profileQuery.error} onRetry={() => void profileQuery.refetch()} />;
@@ -583,15 +606,18 @@ export function MyProfilePage() {
                 id="profile-display-name"
                 type="text"
                 value={displayName}
-                onChange={(e) => setDisplayName(e.target.value)}
+                onChange={(e) => updateField('displayName', e.target.value, setDisplayName)}
+                aria-invalid={Boolean(fieldErrors.displayName)}
+                aria-describedby={fieldErrors.displayName ? "profile-display-name-error" : undefined}
                 className={inputClassName}
               />
+                {fieldErrors.displayName && <p id="profile-display-name-error" role="alert" className="text-body text-danger">{fieldErrors.displayName}</p>}
             </div>
 
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <ImageUpload onUpload={setAvatarUrl} label="Tải ảnh đại diện" />
-                {isAuthorOrAdmin && <ImageUpload onUpload={setBannerUrl} label="Tải ảnh bìa tác giả" />}
+                <ImageUpload onUpload={(value) => updateField('avatarUrl', value, setAvatarUrl)} label="Tải ảnh đại diện" />
+                {isAuthorOrAdmin && <ImageUpload onUpload={(value) => updateField('bannerUrl', value, setBannerUrl)} label="Tải ảnh bìa tác giả" />}
               </div>
 
               {isAuthorOrAdmin && bannerUrl && (
@@ -610,10 +636,13 @@ export function MyProfilePage() {
                       id="profile-avatar-url"
                       type="url"
                       value={avatarUrl}
-                      onChange={(e) => setAvatarUrl(e.target.value)}
+                      onChange={(e) => updateField('avatarUrl', e.target.value, setAvatarUrl)}
+                      aria-invalid={Boolean(fieldErrors.avatarUrl)}
+                      aria-describedby={fieldErrors.avatarUrl ? "profile-avatar-url-error" : undefined}
                       placeholder="https://…"
                       className={inputClassName}
                     />
+                      {fieldErrors.avatarUrl && <p id="profile-avatar-url-error" role="alert" className="text-body text-danger">{fieldErrors.avatarUrl}</p>}
                   </div>
                   {isAuthorOrAdmin && (
                     <div>
@@ -624,10 +653,13 @@ export function MyProfilePage() {
                         id="author-banner"
                         type="url"
                         value={bannerUrl}
-                        onChange={(event) => setBannerUrl(event.target.value)}
+                        onChange={(event) => updateField('bannerUrl', event.target.value, setBannerUrl)}
+                        aria-invalid={Boolean(fieldErrors.bannerUrl)}
+                        aria-describedby={fieldErrors.bannerUrl ? "author-banner-error" : undefined}
                         placeholder="https://…"
                         className={inputClassName}
                       />
+                        {fieldErrors.bannerUrl && <p id="author-banner-error" role="alert" className="text-body text-danger">{fieldErrors.bannerUrl}</p>}
                     </div>
                   )}
                 </div>
@@ -659,21 +691,24 @@ export function MyProfilePage() {
                 id="profile-bio"
                 rows={4}
                 value={bio}
-                onChange={(e) => setBio(e.target.value)}
+                onChange={(e) => updateField('bio', e.target.value, setBio)}
+                aria-invalid={Boolean(fieldErrors.bio)}
+                aria-describedby={fieldErrors.bio ? "profile-bio-error" : undefined}
                 className={inputClassName}
               />
+                {fieldErrors.bio && <p id="profile-bio-error" role="alert" className="text-body text-danger">{fieldErrors.bio}</p>}
             </div>
 
             <AnimatedSaveButton
               type="button"
               loading={profileMutation.isPending}
               saved={profileMutation.isSuccess}
-              onClick={() => profileMutation.mutate()}
+              onClick={saveProfile}
               className="w-full py-2 rounded-lg bg-primary-600 hover:bg-primary-700 text-on-primary font-semibold text-meta transition-colors shadow-xs disabled:opacity-50"
             >
               Lưu hồ sơ
             </AnimatedSaveButton>
-            {profileMutation.isError && <p role="alert" className="text-body text-danger">{getApiErrorMessage(profileMutation.error)}</p>}
+            {profileError && <p role="alert" className="text-body text-danger">{profileError}</p>}
           </div>
         </div>
 
@@ -721,7 +756,7 @@ export function MyProfilePage() {
             >
               Lưu cài đặt
             </AnimatedSaveButton>
-            {settingsMutation.isError && <p role="alert" className="text-body text-danger">{getApiErrorMessage(settingsMutation.error)}</p>}
+            {settingsError && <p role="alert" className="text-body text-danger">{settingsError}</p>}
           </div>
         </div>
       </div>

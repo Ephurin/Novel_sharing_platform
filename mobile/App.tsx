@@ -17,7 +17,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { getUnreadNotificationCount } from './src/api/notification-api';
 import type { CurrentUser } from './src/api/types';
 import { AppIcon } from './src/components/Icons';
-import { Card, PrimaryButton, Screen, useScreenStyles } from './src/components/Screen';
+import { Card, ErrorState, PrimaryButton, Screen, useScreenStyles } from './src/components/Screen';
 import { AuthScreen } from './src/screens/AuthScreen';
 import { CommentsScreen } from './src/screens/CommentsScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
@@ -119,12 +119,21 @@ function StoryCraftAppShell({ fontsReady }: { fontsReady: boolean }) {
   const systemScheme = useColorScheme();
   const [bootstrapping, setBootstrapping] = useState(true);
   const [user, setUser] = useState<CurrentUser | null>(null);
+  const [sessionNotice, setSessionNotice] = useState<string | null>(null);
+  const [restoreError, setRestoreError] = useState<string | null>(null);
+  const [restoreAttempt, setRestoreAttempt] = useState(0);
 
   useEffect(() => {
-    restoreSession()
-      .then((session) => setUser(session?.user ?? null))
-      .finally(() => setBootstrapping(false));
-  }, []);
+    const request = new AbortController();
+    void restoreSession(request.signal).then((result) => {
+      if (request.signal.aborted || result.kind === 'superseded') return;
+      if (result.kind === 'authenticated') setUser(result.user);
+      if (result.kind === 'guest') setSessionNotice(result.notice ?? null);
+      if (result.kind === 'failed') setRestoreError(result.message);
+      setBootstrapping(false);
+    });
+    return () => request.abort();
+  }, [restoreAttempt]);
 
   const navigationTheme = useMemo(() => {
     const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
@@ -173,6 +182,17 @@ function StoryCraftAppShell({ fontsReady }: { fontsReady: boolean }) {
     );
   }
 
+  if (restoreError) {
+    return <Screen>
+      <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+      <ErrorState message={restoreError} onRetry={() => {
+        setRestoreError(null);
+        setBootstrapping(true);
+        setRestoreAttempt((attempt) => attempt + 1);
+      }} />
+    </Screen>;
+  }
+
   const headerTitleFont = resolveStoryCraftFontFamily('600', fontsLoaded);
 
   return (
@@ -198,7 +218,9 @@ function StoryCraftAppShell({ fontsReady }: { fontsReady: boolean }) {
         <Stack.Screen name="Auth" options={{ title: 'Tài khoản StoryCraft' }}>
           {({ navigation }) => (
             <AuthScreen
+              sessionNotice={sessionNotice}
               onAuthenticated={(nextUser) => {
+                setSessionNotice(null);
                 setUser(nextUser);
                 if (navigation.canGoBack()) navigation.goBack();
                 else navigation.navigate('MainTabs');

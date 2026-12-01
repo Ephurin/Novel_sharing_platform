@@ -1,8 +1,10 @@
+import { Alert, Button, Stack } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
 import type { PropsWithChildren } from 'react';
 import { useEffect } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { navigationHref, roleHomePath } from '../../shared/routes';
+import { ApiClientError, getApiErrorMessage, isCanceledRequest } from '../../shared/api/api-client';
 import { getCurrentUser } from './auth-api';
 import type { UserRole } from './auth-types';
 import { useAuthStore } from './useAuthStore';
@@ -16,10 +18,13 @@ function useSessionRestore() {
   const beginRestore = useAuthStore((state) => state.beginRestore);
   const setUser = useAuthStore((state) => state.setUser);
   const clearSession = useAuthStore((state) => state.clearSession);
+  const rejectSession = useAuthStore((state) => state.rejectSession);
+  const sessionRevision = useAuthStore((state) => state.sessionRevision);
 
   const currentUserQuery = useQuery({
-    queryKey: ['auth', 'me'],
-    queryFn: getCurrentUser,
+    queryKey: ['auth', 'me', sessionRevision],
+    queryFn: ({ signal }) => getCurrentUser(signal),
+    gcTime: 0,
     enabled: Boolean(accessToken && !user),
     retry: false
   });
@@ -31,18 +36,39 @@ function useSessionRestore() {
   }, [accessToken, beginRestore, sessionStatus, user]);
 
   useEffect(() => {
+    if (!accessToken || useAuthStore.getState().sessionRevision !== sessionRevision) return;
     if (currentUserQuery.data) {
       setUser(currentUserQuery.data);
+    } else if (isRejectedSession(currentUserQuery.error)) {
+      const message = getApiErrorMessage(currentUserQuery.error, { operation: 'auth.session' });
+      if (message) rejectSession(accessToken, message);
     }
-  }, [currentUserQuery.data, setUser]);
+  }, [accessToken, currentUserQuery.data, currentUserQuery.error, rejectSession, sessionRevision, setUser]);
 
-  useEffect(() => {
-    if (currentUserQuery.isError) {
-      clearSession();
-    }
-  }, [clearSession, currentUserQuery.isError]);
+  const restoreError = !currentUserQuery.isFetching && currentUserQuery.isError && !isRejectedSession(currentUserQuery.error) &&
+    !isCanceledRequest(currentUserQuery.error)
+    ? (getApiErrorMessage(currentUserQuery.error, {
+        operation: 'auth.session', fallback: 'Chưa xác minh được phiên đăng nhập. Vui lòng thử lại.'
+      }) ?? null)
+    : null;
 
-  return { accessToken, user, clearSession };
+  return { accessToken, user, clearSession, restoreError, retry: () => void currentUserQuery.refetch() };
+}
+
+function isRejectedSession(error: unknown) {
+  if (!(error instanceof ApiClientError)) return false;
+  return (error.status === 401 && ['AUTH_002', 'AUTH_005', 'AUTH_006', 'AUTH_009'].includes(error.code))
+    || (error.status === 403 && error.code === 'AUTH_ACCOUNT_INACTIVE');
+}
+
+function SessionRestoreState({ error, retry }: { error: string | null; retry: () => void }) {
+  if (!error) return <LoadingState label="Đang khôi phục phiên đăng nhập…" />;
+  return <Alert color="red" role="alert">
+    <Stack align="flex-start" gap="sm">
+      {error}
+      <Button onClick={retry} variant="light">Thử lại</Button>
+    </Stack>
+  </Alert>;
 }
 
 const roleLabels: Record<UserRole, string> = {
@@ -53,7 +79,7 @@ const roleLabels: Record<UserRole, string> = {
 };
 
 export function AuthGate({ children }: PropsWithChildren) {
-  const { accessToken, user, clearSession } = useSessionRestore();
+  const { accessToken, user, clearSession, restoreError, retry } = useSessionRestore();
   const { pathname, search, hash } = useLocation();
 
   if (!accessToken) {
@@ -61,7 +87,7 @@ export function AuthGate({ children }: PropsWithChildren) {
   }
 
   if (!user) {
-    return <LoadingState label="Đang khôi phục phiên đăng nhập..." />;
+    return <SessionRestoreState error={restoreError} retry={retry} />;
   }
 
   if (user.status === 'LOCKED') {
@@ -74,10 +100,10 @@ export function AuthGate({ children }: PropsWithChildren) {
 // Public pages: guests see them without logging in, while a stored session is still restored so
 // signed-in users keep their navigation and per-user state. Mutations stay protected by the API.
 export function OptionalSession({ children }: PropsWithChildren) {
-  const { accessToken, user } = useSessionRestore();
+  const { accessToken, user, restoreError, retry } = useSessionRestore();
 
   if (accessToken && !user) {
-    return <LoadingState label="Đang khôi phục phiên đăng nhập..." />;
+    return <SessionRestoreState error={restoreError} retry={retry} />;
   }
 
   return children;
