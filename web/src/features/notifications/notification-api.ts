@@ -131,6 +131,12 @@ export async function listNotifications(status?: 'UNREAD' | 'READ', page = 1) {
   return {
     ...response.data,
     data: response.data.data.map((item) => {
+      if (item.type === 'CHAPTER_SCHEDULE') {
+        const content = item.title === 'Chương chưa thể gửi duyệt theo lịch'
+          ? 'Hãy mở tác phẩm để kiểm tra điều kiện gửi duyệt và đặt lịch lại.'
+          : 'Mở tác phẩm để kiểm tra trạng thái chương.';
+        return { ...item, content };
+      }
       const amount = item.type === 'AUTHOR_INCOME' ? /^([0-9]+) xu$/i.exec(item.content) : null;
       return amount ? { ...item, content: `${formatNumber(Number(amount[1]))} xu` } : item;
     }),

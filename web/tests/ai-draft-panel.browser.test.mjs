@@ -86,3 +86,23 @@ test('Starting a new draft retires the previous unaccepted one first', { timeout
   await expect(page.locator('#studio-ai-panel')).toContainText('Bản nháp mới.');
   assert.deepEqual(calls, ['dismiss job-old', 'start']);
 });
+
+test('A failed generation returned in HTTP 200 shows one safe message and retains the manuscript', { timeout: 120000 }, async t => {
+  const { browser, url } = await harness(t);
+  const technicalMessage = 'Provider exception at /internal/v1/secret';
+  const page = await open(browser, url, (path, method) => {
+    if (path.endsWith('/writing/generations') && method === 'GET') return { job: job('job-old', 'completed', 'Bản nháp cũ.') };
+    if (path.endsWith('/job-old/dismiss')) return {};
+    if (path.endsWith('/writing/generations')) return job('job-new', 'queued', '');
+    if (path.endsWith('/jobs/job-new')) return {
+      ...job('job-new', 'failed', ''), error: { code: 'AI_PROVIDER_UNAVAILABLE', message: technicalMessage }
+    };
+    return undefined;
+  });
+  await expect(page.locator('#studio-ai-panel')).toContainText('Bản nháp cũ.');
+  await page.getByRole('button', { name: 'Viết tiếp', exact: true }).click();
+  const failure = 'Dịch vụ AI tạm thời không phản hồi. Bạn có thể tiếp tục viết và thử lại sau.';
+  await expect(page.getByText(failure, { exact: true })).toHaveCount(1);
+  await expect(page.getByText(technicalMessage)).toHaveCount(0);
+  await expect(page.getByRole('textbox', { name: 'Nội dung bản thảo', exact: true })).toHaveText(content);
+});

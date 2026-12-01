@@ -5,7 +5,7 @@ import { formatDateTime, formatNumber } from '../../shared/lib/format-vi';
 import { LoadedImage } from '../../shared/components/AuthorAdminMotion';
 import { useWorkspacePreference, stringArray } from '../../shared/components/WorkspacePreferences';
 import { ResponsiveFilters, SelectionToolbar, useUpdatedItems } from '../../shared/components/InteractionWidgets';
-import { getApiErrorMessage } from '../../shared/api/api-client';
+import { ApiClientError, getApiErrorMessage } from '../../shared/api/api-client';
 import { useToast } from '../../shared/components/ToastProvider';
 import { ImageUpload } from '../../shared/components/ImageUpload';
 import { ChapterActions, ChapterOrder, ChapterHistoryPanel } from './ChapterActions';
@@ -91,6 +91,7 @@ export function AuthorNovelMetadataPage() {
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [titleInput, setTitleInput] = useState('');
   const [synopsisInput, setSynopsisInput] = useState('');
+  const [validateSynopsis, setValidateSynopsis] = useState(false);
   const [coverInput, setCoverInput] = useState('');
   const [authorNoteInput, setAuthorNoteInput] = useState('');
   // UAT 2026-11-20 (BUG-003): the edit dialog had no age rating field.
@@ -162,14 +163,12 @@ export function AuthorNovelMetadataPage() {
       await queryClient.invalidateQueries({ queryKey: ['novel', novelId] });
       await queryClient.invalidateQueries({ queryKey: ['author-projects'] });
       setEditModalOpen(false);
+      setValidateSynopsis(false);
       await queryClient.invalidateQueries({ queryKey: ['novel-genres'] });
       await queryClient.invalidateQueries({ queryKey: ['author-profile'] });
       await queryClient.invalidateQueries({ queryKey: ['reader-novel', novelId] });
       await queryClient.invalidateQueries({ queryKey: ['author-selection', novelId] });
       showToast('Đã lưu cập nhật thông tin tác phẩm thành công!');
-    },
-    onError: (err: any) => {
-      showToast('Lỗi khi lưu: ' + (err?.message || 'Không thể lưu thông tin'));
     }
   });
 
@@ -180,8 +179,7 @@ export function AuthorNovelMetadataPage() {
       await queryClient.invalidateQueries({ queryKey: ['author-projects'] });
       setEditModalOpen(false);
       showToast('Đã gửi tác phẩm cho admin duyệt xuất bản.');
-    },
-    onError: (error) => showToast('Lỗi gửi duyệt: ' + getApiErrorMessage(error))
+    }
   });
 
   const createChapterMutation = useMutation({
@@ -198,11 +196,31 @@ export function AuthorNovelMetadataPage() {
       setNewChapterTitle('');
       showToast('Đã tạo chương mới! Đang chuyển đến Studio...');
       navigate(studioHref({ novelId, slug: novelQuery.data?.slug }, created));
-    },
-    onError: (err: any) => {
-      showToast('Lỗi tạo chương: ' + (err?.message || 'Không thể tạo chương'));
     }
   });
+  const synopsisTooShort = synopsisInput !== (novelQuery.data?.synopsis ?? '')
+    && synopsisInput.trim().length < NOVEL_SYNOPSIS_MIN;
+  const synopsisDetails = updateMutation.error instanceof ApiClientError && updateMutation.error.code === 'VALIDATION_001'
+    ? updateMutation.error.details : undefined;
+  const synopsisRejected = typeof synopsisDetails === 'object' && synopsisDetails !== null
+    && 'field' in synopsisDetails && synopsisDetails.field === 'synopsis'
+    && 'minLength' in synopsisDetails && synopsisDetails.minLength === NOVEL_SYNOPSIS_MIN;
+  const synopsisError = (validateSynopsis && synopsisTooShort) || synopsisRejected
+    ? `Giới thiệu cần ít nhất ${NOVEL_SYNOPSIS_MIN} ký tự.` : null;
+  const updateError = updateMutation.isError && !synopsisError ? getApiErrorMessage(updateMutation.error, {
+    operation: 'novel.update', fallback: 'Chưa lưu được thông tin tác phẩm. Vui lòng thử lại.'
+  }) : null;
+  const publishDetails = submitPublishMutation.error instanceof ApiClientError && submitPublishMutation.error.code === 'VALIDATION_002'
+    ? submitPublishMutation.error.details : undefined;
+  const requiredChapters = typeof publishDetails === 'object' && publishDetails !== null && 'requiredChapters' in publishDetails
+    && typeof publishDetails.requiredChapters === 'number' && Number.isSafeInteger(publishDetails.requiredChapters)
+    && publishDetails.requiredChapters > 0 ? publishDetails.requiredChapters : null;
+  const publishError = submitPublishMutation.isError ? (requiredChapters
+    ? `Cần ít nhất ${requiredChapters} chương hợp lệ trước khi gửi tác phẩm đi duyệt.`
+    : getApiErrorMessage(submitPublishMutation.error, { operation: 'novel.publish', fallback: 'Chưa gửi được tác phẩm đi duyệt. Hãy kiểm tra trạng thái tác phẩm.' })) : null;
+  const createChapterError = createChapterMutation.isError ? getApiErrorMessage(createChapterMutation.error, {
+    operation: 'chapter.create', fallback: 'Chưa tạo được chương. Vui lòng thử lại.'
+  }) : null;
 
   const chapters: Chapter[] = chaptersQuery.data ?? [];
   const orderLocked = chapters.some(chapter => chapter.content !== null || !['DRAFT', 'REJECTED'].includes(chapter.status));
@@ -448,6 +466,7 @@ export function AuthorNovelMetadataPage() {
                       {submitPublishMutation.isPending ? 'Đang gửi...' : 'Gửi duyệt'}
                     </button>
                   </div>
+                  {publishError && <p className="text-meta text-danger" role="alert">{publishError}</p>}
                 </div>
               </div>
               <dl className="sc-novel-metrics">
@@ -777,7 +796,7 @@ export function AuthorNovelMetadataPage() {
                             )}
                           </div>
                           <div className="text-stone-400 text-meta mt-0.5">
-                            {chapter.publicationSchedule?.status === 'PENDING' ? 'Gửi duyệt lúc ' + formatDateTime(chapter.publicationSchedule.scheduledAt) : chapter.publicationSchedule?.status === 'PENDING_MODERATION' ? 'Lịch đăng đang chờ duyệt' : chapter.pendingPublicationRevision ? 'Phiên bản mới đang chờ duyệt' : chapter.publicationSchedule?.error ?? (chapter.draft?.autosave && 'Đang soạn trong Studio')}
+                            {chapter.publicationSchedule?.status === 'PENDING' ? 'Gửi duyệt lúc ' + formatDateTime(chapter.publicationSchedule.scheduledAt) : chapter.publicationSchedule?.status === 'PENDING_MODERATION' ? 'Lịch đăng đang chờ duyệt' : chapter.pendingPublicationRevision ? 'Phiên bản mới đang chờ duyệt' : chapter.publicationSchedule?.status === 'FAILED' ? 'Chưa gửi duyệt được theo lịch. Hãy kiểm tra trạng thái chương.' : (chapter.draft?.autosave && 'Đang soạn trong Studio')}
                           </div>
                         </td>
                         <td className="py-3 px-3.5 text-right font-mono text-stone-800">
@@ -861,7 +880,7 @@ export function AuthorNovelMetadataPage() {
          ────────────────────────────────────────── */}
       <AnimatedModal
         opened={editModalOpen}
-        onClose={() => setEditModalOpen(false)}
+        onClose={() => { setEditModalOpen(false); setValidateSynopsis(false); updateMutation.reset(); }}
         title="Chỉnh sửa thông tin tác phẩm"
         size="xl"
         centered
@@ -933,27 +952,39 @@ export function AuthorNovelMetadataPage() {
                 <label htmlFor="novel-edit-synopsis" className="block font-semibold text-stone-800 mb-1">Lời giới thiệu (Synopsis)</label>
                 <textarea
                   id="novel-edit-synopsis"
+                  aria-invalid={Boolean(synopsisError)}
+                  aria-describedby="novel-edit-synopsis-hint"
                   rows={4}
                   value={synopsisInput}
-                  onChange={(e) => setSynopsisInput(e.target.value)}
+                  onChange={(e) => { setSynopsisInput(e.target.value); updateMutation.reset(); }}
                   placeholder="Tóm tắt nội dung hấp dẫn để thu hút độc giả..."
                   className="w-full px-3 py-2 rounded-lg bg-stone-50 text-stone-900 border border-stone-200 focus:ring-1 focus:ring-primary-500 focus:outline-none text-meta leading-relaxed"
                 />
-                <p className="text-meta text-stone-500">Tối thiểu {NOVEL_SYNOPSIS_MIN} ký tự · hiện có {synopsisInput.trim().length}</p>
+                <p id="novel-edit-synopsis-hint" role={synopsisError ? 'alert' : undefined} className={synopsisError ? 'text-meta text-danger' : 'text-meta text-stone-500'}>
+                  {synopsisError ?? `Tối thiểu ${NOVEL_SYNOPSIS_MIN} ký tự · hiện có ${synopsisInput.trim().length}`}
+                </p>
               </div>
             </div>
 
             {/* Actions */}
+            {updateError && <p className="text-meta text-danger" role="alert">{updateError}</p>}
             <div className="sc-novel-edit-footer border-t border-stone-100 flex items-center justify-end gap-2">
               <button
-                onClick={() => setEditModalOpen(false)}
+                onClick={() => { setEditModalOpen(false); setValidateSynopsis(false); updateMutation.reset(); }}
                 className="px-3.5 py-1.5 rounded-lg border border-stone-200 text-stone-600 text-meta font-medium hover:bg-stone-100 transition-colors cursor-pointer"
                 type="button"
               >
                 Hủy
               </button>
               <button
-                onClick={() => updateMutation.mutate()}
+                onClick={() => {
+                  setValidateSynopsis(true);
+                  if (synopsisTooShort) {
+                    document.getElementById('novel-edit-synopsis')?.focus();
+                  } else {
+                    updateMutation.mutate();
+                  }
+                }}
                 disabled={updateMutation.isPending || !titleInput.trim()}
                 className="px-4 py-1.5 rounded-lg bg-primary-600 text-white text-meta font-semibold hover:bg-primary-700 shadow-2xs transition-all disabled:opacity-50 cursor-pointer"
                 type="button"
@@ -968,7 +999,7 @@ export function AuthorNovelMetadataPage() {
          ────────────────────────────────────────── */}
       <AnimatedModal
         opened={newChapterModalOpen}
-        onClose={() => setNewChapterModalOpen(false)}
+        onClose={() => { setNewChapterModalOpen(false); createChapterMutation.reset(); }}
         title="Thêm chương mới"
         size="sm"
         centered
@@ -1017,9 +1048,10 @@ export function AuthorNovelMetadataPage() {
               )}
             </div>
 
+            {createChapterError && <p className="text-meta text-danger" role="alert">{createChapterError}</p>}
             <div className="mt-5 pt-3 border-t border-stone-100 flex items-center justify-end gap-2">
               <button
-                onClick={() => setNewChapterModalOpen(false)}
+                onClick={() => { setNewChapterModalOpen(false); createChapterMutation.reset(); }}
                 className="px-3 py-1 rounded-lg border border-stone-200 text-stone-600 text-meta font-medium hover:bg-stone-100 transition-colors"
                 type="button"
               >

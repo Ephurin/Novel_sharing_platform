@@ -1,5 +1,5 @@
 import { formatNumber } from '../../shared/lib/format-vi';
-import { getApiErrorMessage } from '../../shared/api/api-client';
+import { ApiClientError, getApiErrorMessage } from '../../shared/api/api-client';
 import type { PropsWithChildren, ReactNode } from 'react';
 import { useEffect } from 'react';
 import {
@@ -229,10 +229,10 @@ export function AdminPagination({
     </div>
   );
 }
-export function AdminError({ error }: { error: unknown }) {
+export function AdminError({ error, operation = 'admin.action' }: { error: unknown; operation?: string }) {
   if (!error) return null;
   const message = getApiErrorMessage(error, {
-    operation: 'admin.action',
+    operation,
     fallback: 'Chưa thể thực hiện thao tác. Vui lòng thử lại.'
   });
   return message ? (
@@ -272,6 +272,8 @@ export function AdminConfirm({
   onClose: () => void;
   onConfirm: () => void;
 }) {
+  const reasonError = setReason && error instanceof ApiClientError && ['ADMIN_003', 'ADMIN_REASON'].includes(error.code)
+    ? 'Vui lòng nhập lý do.' : undefined;
   return (
     <Modal
       opened={opened}
@@ -288,13 +290,14 @@ export function AdminConfirm({
           <Textarea
             label="Lý do xử lý"
             required={required}
+            error={reasonError}
             value={reason}
             onChange={(event) => setReason(event.currentTarget.value)}
             maxLength={reasonMaxLength}
             minRows={3}
           />
         )}
-        <AdminError error={error} />
+        {!reasonError && <AdminError error={error} />}
         <Group justify="flex-end">
           <Button variant="default" disabled={pending} onClick={onClose}>
             Hủy bỏ

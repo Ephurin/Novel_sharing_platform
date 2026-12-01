@@ -109,7 +109,7 @@ export type WritingGenerationJob = {
   validation_status: 'pending' | 'passed' | 'failed';
   validations: WritingValidationResult[];
   context_summary: Record<string, string[]>;
-  error?: { message: string } | null;
+  error?: { code?: string; message?: string } | null;
 };
 
 export type ChapterRevision = {

@@ -286,8 +286,11 @@ export function NotificationsScreen({
         const unread = notification.status === 'UNREAD';
         const commentId = notification.payload?.commentId;
         const isMarking = Boolean(markingIds[notification.notificationId]);
-        const detailText =
-          notification.content?.trim() ||
+        const detailText = notification.type === 'CHAPTER_SCHEDULE'
+          ? (notification.title === 'Chương chưa thể gửi duyệt theo lịch'
+              ? 'Hãy mở tác phẩm để kiểm tra điều kiện gửi duyệt và đặt lịch lại.'
+              : 'Mở tác phẩm để kiểm tra trạng thái chương.')
+          : notification.content?.trim() ||
           notification.body?.trim() ||
           NOTIFICATION_TYPE_LABELS[notification.type] ||
           notification.type;

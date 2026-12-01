@@ -68,7 +68,7 @@ test('P2-07A Regression: UX-01 Mobile Sidebar pointer safety & UX-04 Zero-chapte
       const send = (data, status = 200) => route.fulfill({
         status,
         contentType: 'application/json',
-        body: JSON.stringify({ data, meta: { totalPages: 1 } })
+        body: JSON.stringify({ success: true, data, error: null, meta: { totalPages: 1 } })
       });
       const fail = (code, status = 404, message = code) => route.fulfill({
         status,

@@ -12,7 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from core.structured_call import call_structured
 from core.structured_outputs import EntityType
 from core.exceptions import EntityExtractionError
-from domain.errors import AnalysisOutputError
+from domain.errors import AliasQuoteRequiredError, AnalysisOutputError
 from services.entity_pipeline.candidates import CandidateInventory, POLICY, chunks, occurrences, same_name
 
 logger = logging.getLogger(__name__)
@@ -648,7 +648,7 @@ def _validate(decisions, batch, text, known, allowed, *, human=False):
             raise ValueError('Use explicit canonical ID for a known entity')
         if not same_name(d.canonical_name, c.surface) and not honorific_variant(d.canonical_name, c.surface, d.entity_type):
             if not d.identity_quote:
-                raise ValueError('Alias identity requires an exact source quote')
+                raise AliasQuoteRequiredError('Alias identity requires an exact source quote')
             context_quote_span(text, d.identity_quote, c)
             if c.surface.casefold() not in d.identity_quote.casefold():
                 raise ValueError('Alias identity quote must include the candidate surface')

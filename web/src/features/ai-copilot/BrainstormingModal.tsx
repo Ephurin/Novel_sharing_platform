@@ -140,7 +140,6 @@ export function BrainstormingModal({
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [errorCode, setErrorCode] = useState<string | null>(null);
   const [errorKind, setErrorKind] = useState<'retryable' | 'conflict' | 'other' | null>(null);
   const [adoptError, setAdoptError] = useState('');
   const [reloading, setReloading] = useState(false);
@@ -168,7 +167,6 @@ export function BrainstormingModal({
     if (opened) {
       // An error or retry snapshot from an earlier opening is never shown as if it were current.
       setError('');
-      setErrorCode(null);
       setErrorKind(null);
       setAdoptError('');
       lastRequestRef.current = null;
@@ -202,7 +200,6 @@ export function BrainstormingModal({
 
     setLoading(true);
     setError('');
-    setErrorCode(null);
     setErrorKind(null);
     setAdoptError('');
 
@@ -219,21 +216,20 @@ export function BrainstormingModal({
     } catch (err: unknown) {
       if (controller.signal.aborted) return;
       if (err instanceof ApiClientError) {
-        setErrorCode(err.code);
         const kind = classifyBrainstormError(err.status, err.code);
         setErrorKind(kind);
         if (kind === 'retryable' && err.status === 409) {
-          setError(`Yêu cầu này vẫn đang được máy chủ xử lý (${err.code}). Nhấn "Thử lại an toàn" để nhận kết quả của chính yêu cầu đó; không tạo yêu cầu mới.`);
+          setError(`Yêu cầu này vẫn đang được máy chủ xử lý. Nhấn "Thử lại an toàn" để nhận kết quả của chính yêu cầu đó; không tạo yêu cầu mới.`);
         } else if (err.code === 'IDEMPOTENCY_CONFLICT') {
-          setError(`Khóa yêu cầu đã dùng cho nội dung khác (${err.code}). Nhấn "Tạo gợi ý AI" để gửi yêu cầu mới.`);
+          setError(`Khóa yêu cầu đã dùng cho nội dung khác. Nhấn "Tạo gợi ý AI" để gửi yêu cầu mới.`);
         } else if (err.status === 409) {
-          setError(`Xung đột phiên bản (${err.code}). Trạng thái Story Brain hoặc Dàn ý đã thay đổi trên máy chủ. Đọc lại trạng thái máy chủ rồi tạo yêu cầu mới; không thử lại yêu cầu cũ.`);
+          setError(`Bộ nhớ truyện đã thay đổi hoặc dàn ý đã được cập nhật. Hãy đọc lại trạng thái máy chủ rồi tạo yêu cầu mới.`);
         } else if (err.status === 429) {
-          setError(`Đã chạm giới hạn yêu cầu AI (${err.code}). Nhấn "Thử lại an toàn" sau ít phút.`);
+          setError(`Đã chạm giới hạn yêu cầu AI. Nhấn "Thử lại an toàn" sau ít phút.`);
         } else if (err.status === 502) {
-          setError(`Lỗi từ nhà cung cấp mô hình AI (${err.code}). Bạn có thể thử lại an toàn.`);
+          setError(`Lỗi từ nhà cung cấp mô hình AI. Bạn có thể thử lại an toàn.`);
         } else if (err.status === 503) {
-          setError(`Dịch vụ tạm thời không khả dụng (${err.code}). Bạn có thể thử lại an toàn.`);
+          setError(`Dịch vụ tạm thời không khả dụng. Bạn có thể thử lại an toàn.`);
         } else {
           setError(getApiErrorMessage(err));
         }
@@ -293,7 +289,6 @@ export function BrainstormingModal({
         return;
       }
       setError('');
-      setErrorCode(null);
       setErrorKind(null);
       lastRequestRef.current = null;
       activeIdempotencyKeyRef.current = '';
@@ -444,7 +439,6 @@ export function BrainstormingModal({
           <Alert color="red" title="Không thể tạo gợi ý" role="alert" data-testid="brainstorm-error-alert">
             <Stack gap="xs">
               <Text size="sm">{error}</Text>
-              {errorCode && <Text size="xs" c="dimmed">Mã lỗi: {errorCode}</Text>}
               {errorKind === 'retryable' && (
                 <>
                   {!retryMatchesForm && (

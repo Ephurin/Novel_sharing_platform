@@ -84,7 +84,7 @@ test('P2-06B BUI-01..04 regressions against contract-enforcing mocks', { timeout
       const method = req.method();
       const body = ['POST', 'PATCH', 'PUT'].includes(method) ? req.postDataJSON() : null;
       if (body) { writes.push({ path, method, body }); allWrites.push({ path, method, body }); }
-      const send = (data, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify({ data, meta: { totalPages: 1 } }) });
+      const send = (data, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify({ success: true, data, error: null, meta: { totalPages: 1 } }) });
       const fail = (code, status, message = code) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify({ error: { code, message } }) });
       const chapter = { chapterId, novelId, chapterNumber: 1, title: 'Chương 1', content: '', wordCount: 0, isVip: false, priceCoins: 0, status: 'DRAFT', draftVersion: 1, updatedAt: new Date().toISOString() };
 
@@ -331,7 +331,8 @@ test('P2-06B BUI-01..04 regressions against contract-enforcing mocks', { timeout
       state.brainVersion = 2;
       state.setupSnapshot = { ...state.setupSnapshot, brain_version: 2 };
       await page.getByTestId('brainstorm-submit-btn').click();
-      await expect(page.getByTestId('brainstorm-error-alert')).toContainText('BRAIN_VERSION_CONFLICT', { timeout: 5000 });
+      await expect(page.getByTestId('brainstorm-error-alert')).toContainText('Bộ nhớ truyện đã thay đổi', { timeout: 5000 });
+      await expect(page.getByTestId('brainstorm-error-alert')).not.toContainText('BRAIN_VERSION_CONFLICT');
       await expect(page.getByTestId('brainstorm-safe-retry-btn')).toHaveCount(0);
       await page.getByTestId('brainstorm-reload-btn').click();
       await expect(page.getByTestId('brainstorm-error-alert')).toHaveCount(0, { timeout: 5000 });

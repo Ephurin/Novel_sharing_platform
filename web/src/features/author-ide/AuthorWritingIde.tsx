@@ -79,7 +79,7 @@ import {
   codePointToUtf16Offset,
   type WritingGenerationJob
 } from '../ai-copilot/ai-copilot-api';
-import { getApiErrorMessage } from '../../shared/api/api-client';
+import { apiResponseError, getApiErrorMessage } from '../../shared/api/api-client';
 import { chapterPublicationLabel, publishCopy, publishedToast } from './publish-copy';
 import { chapterPublicationDecision } from '../novels/publication-review';
 import { useReadingFonts } from '../../theme/load-reading-fonts';
@@ -910,8 +910,10 @@ export function AuthorWritingIde() {
       } else if (status === 'failed' || status === 'dismissed' || status === 'completed') {
         setIsGeneratingAi(false);
         // Live retest 2 (R1): a failed validation (e.g. a far too short draft) showed "Không rõ nguyên nhân".
-        const failedCheck = (updated.validations ?? []).find(v => !v.passed)?.message;
-        showToast(`Tác vụ AI thất bại: ${updated.error?.message || failedCheck || 'Không rõ nguyên nhân'}`);
+        const failedCheck = (updated.validations ?? []).find(check => !check.passed);
+        setAiRecoveryMessage(getApiErrorMessage(apiResponseError(500, { error: updated.error ?? failedCheck }), {
+          fallback: 'Tác vụ AI chưa hoàn tất. Bạn có thể tiếp tục viết và thử lại sau.'
+        }));
       } else if (attempt < POLL_FAST_ATTEMPTS + POLL_SLOW_ATTEMPTS) {
         // Free-tier generations can queue for minutes: poll every second, then every 3 s, up to ~5 min.
         pollTimerRef.current = window.setTimeout(() => {
@@ -974,7 +976,6 @@ export function AuthorWritingIde() {
     } catch (err: unknown) {
       if (writingSession.current !== session || err instanceof DraftSaveError) return;
       setAiRecoveryMessage(`Không thể chấp nhận bản nháp: ${getApiErrorMessage(err)}`);
-      showToast(`Chấp nhận bản thảo thất bại: ${getApiErrorMessage(err)}`);
     } finally {
       if (writingSession.current === session) setIsAcceptingAi(false);
     }

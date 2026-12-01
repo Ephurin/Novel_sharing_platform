@@ -46,6 +46,18 @@ export const chapterScheduleController: RequestHandler = async (request, respons
 };
 
 let processing = false;
+function scheduleFailureMessage(code: string) {
+  switch (code) {
+    case 'DRAFT_CONFLICT':
+      return 'Chưa thể gửi duyệt theo lịch. Hãy kiểm tra lại bản nháp trước khi đặt lịch mới.';
+    case 'SCHEDULE_ACCOUNT':
+    case 'SCHEDULE_STATE':
+      return 'Chưa thể gửi duyệt theo lịch. Hãy mở tác phẩm để kiểm tra điều kiện gửi duyệt.';
+    default:
+      return 'Chương chưa thể gửi duyệt theo lịch. Hãy mở tác phẩm để xem lại.';
+  }
+}
+
 export async function publishDueChapters() {
   if (processing) return;
   processing = true;
@@ -74,7 +86,8 @@ export async function publishDueChapters() {
           if (!(cause instanceof AppError)) throw cause;
           // A handled domain failure must not commit partial moderation writes.
           await client.query('rollback to savepoint publication_attempt');
-          status = 'FAILED'; error = cause.message;
+          logger.warn({ code: cause.code, status: cause.httpStatus }, 'Scheduled publication was rejected');
+          status = 'FAILED'; error = scheduleFailureMessage(cause.code);
         }
         await client.query(`update chapter_publication_schedules set status=$2,error=$3,moderation_review_id=$4,updated_at=now() where chapter_id=$1`, [schedule.chapter_id,status,error,reviewId]);
         await enqueueNotification(client, {

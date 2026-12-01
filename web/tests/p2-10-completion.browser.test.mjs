@@ -61,7 +61,7 @@ test('P2-10 completion: #133 memory entry, #134 future target, #135 cross-tab ba
       const path = new URL(req.url()).pathname.replace('/api/v1', '');
       const method = req.method();
       const body = ['POST', 'PATCH', 'PUT'].includes(method) ? req.postDataJSON() : null;
-      const send = (data, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify({ data, meta: { totalPages: 1 } }) });
+      const send = (data, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify({ success: true, data, error: null, meta: { totalPages: 1 } }) });
       const fail = (code, status) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify({ error: { code, message: code } }) });
       const chapters = state.chapters.map((c, i) => ({ chapterId: chapterIds[i], novelId, chapterNumber: c.n, title: `Chương ${c.n}`, content: c.wordCount ? 'Đã viết.' : '', wordCount: c.wordCount,
         isVip: false, priceCoins: 0, status: 'DRAFT', draftVersion: 1, updatedAt: new Date().toISOString() }));

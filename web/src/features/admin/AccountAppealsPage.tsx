@@ -6,7 +6,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { AuthorNavbar, AuthorTheme } from '../../shared/components/AuthorTheme';
 import { FeedbackReveal } from '../../shared/components/ActionFeedback';
 import { ThemeControl } from '../../shared/components/ThemeControl';
-import { apiClient } from '../../shared/api/api-client';
+import { apiClient, apiResponseError, getApiErrorMessage } from '../../shared/api/api-client';
 import { useAuthStore } from '../auth/useAuthStore';
 import { loadGoogleIdentity } from '../auth/GoogleSignIn';
 import {
@@ -36,6 +36,13 @@ type Decision = {
   resolution?: string;
 };
 
+async function readAppealResponse<T>(response: Response): Promise<T> {
+  const result: unknown = await response.json().catch(() => null);
+  if (!response.ok || typeof result !== 'object' || result === null || !('data' in result)
+    || ('success' in result && result.success === false)) throw apiResponseError(response.status, result);
+  return result.data as T;
+}
+
 async function accountApi<T>(path: string, token: string, body?: unknown): Promise<T> {
   const response = await fetch(`${apiClient.defaults.baseURL}/account${path}`, {
     method: body ? 'POST' : 'GET',
@@ -45,9 +52,7 @@ async function accountApi<T>(path: string, token: string, body?: unknown): Promi
     },
     ...(body ? { body: JSON.stringify(body) } : {})
   });
-  const result = await response.json();
-  if (!response.ok) throw new Error(result.error?.message || 'Không thể thực hiện yêu cầu.');
-  return result.data;
+  return readAppealResponse<T>(response);
 }
 
 async function appealGoogleApi<T>(path: string, body?: unknown): Promise<T> {
@@ -57,9 +62,7 @@ async function appealGoogleApi<T>(path: string, body?: unknown): Promise<T> {
     headers: { 'content-type': 'application/json' },
     ...(body ? { body: JSON.stringify(body) } : {})
   });
-  const result = await response.json();
-  if (!response.ok) throw new Error(result.error?.message || 'Không thể thực hiện yêu cầu.');
-  return result.data;
+  return readAppealResponse<T>(response);
 }
 
 function AppealGoogleVerify({ onSession }: { onSession: (token: string) => void }) {
@@ -83,7 +86,9 @@ function AppealGoogleVerify({ onSession }: { onSession: (token: string) => void 
       const session = await appealGoogleApi<{ token: string }>('', { credential });
       onSession(session.token);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Không xác minh được bằng Google lúc này.');
+      setError(getApiErrorMessage(caught, {
+        operation: 'appeal.verify', fallback: 'Chưa xác minh được bằng Google. Hãy thử lại hoặc dùng cách xác minh khác.'
+      }) ?? '');
       void refetch();
     } finally {
       sending.current = false;
@@ -238,7 +243,7 @@ export function AccountAppealsPage() {
                 value={password}
                 onChange={(e) => setPassword(e.currentTarget.value)}
               />
-              <AdminError error={login.error} />
+              <AdminError error={login.error} operation="appeal.verify" />
               <Button type="submit" loading={login.isPending}>
                 Đăng nhập để khiếu nại
               </Button>

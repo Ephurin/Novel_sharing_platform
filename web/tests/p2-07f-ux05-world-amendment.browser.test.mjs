@@ -116,7 +116,7 @@ test('P2-07F Regression: UXF-01/02/03 Author IDE World Rules Amendment Lifecycle
       const send = (data, status = 200) => route.fulfill({
         status,
         contentType: 'application/json',
-        body: JSON.stringify({ data, meta: { totalPages: 1 } })
+        body: JSON.stringify({ success: true, data, error: null, meta: { totalPages: 1 } })
       });
 
       const fail = (code, status = 404, message = code) => route.fulfill({
@@ -611,7 +611,7 @@ test('P2-07F Regression: UXF-01/02/03 Author IDE World Rules Amendment Lifecycle
     await page.getByTestId('amendment-submit-proposal-btn').click();
 
     // 3.2 Verify 409 conflict alert and Rebase button
-    await expect(page.getByText('Xung đột phiên bản bộ nhớ truyện (409)')).toBeVisible();
+    await expect(page.getByText(/Bộ nhớ truyện đã thay đổi\. Hãy tải bản máy chủ để đối chiếu/)).toBeVisible();
     const rebaseBtn = page.getByTestId('rebase-retry-btn');
     await expect(rebaseBtn).toBeVisible();
     await page.screenshot({ path: join(out, 'ux05-cas-409-rebase.png') });
@@ -622,7 +622,7 @@ test('P2-07F Regression: UXF-01/02/03 Author IDE World Rules Amendment Lifecycle
     // 3.4a UXF-02b: Test Rebase failure when GET /memory fails with 503
     force503OnMemoryGet = true;
     await rebaseBtn.click();
-    await expect(page.getByText(/Không thể làm mới phiên bản máy chủ.*Bộ nhớ truyện tạm thời gián đoạn/)).toBeVisible();
+    await expect(page.getByText(/Không thể làm mới phiên bản máy chủ/)).toBeVisible();
     await expect(rebaseBtn).toBeVisible();
     await expect(replacementInputB).toHaveValue('Trọng lực hư không Bắc Minh dao động theo thủy triều.');
     force503OnMemoryGet = false;
@@ -631,7 +631,7 @@ test('P2-07F Regression: UXF-01/02/03 Author IDE World Rules Amendment Lifecycle
     // 3.4b UXF-02b: Test Rebase failure when GET history fails with 503
     force503OnHistoryGet = true;
     await rebaseBtn.click();
-    await expect(page.getByText(/Không thể tải trạng thái quy tắc.*Lịch sử quy tắc tạm thời gián đoạn/)).toBeVisible();
+    await expect(page.getByText(/Không thể tải trạng thái quy tắc/)).toBeVisible();
     await expect(rebaseBtn).toBeVisible();
     await expect(replacementInputB).toHaveValue('Trọng lực hư không Bắc Minh dao động theo thủy triều.');
     force503OnHistoryGet = false;
@@ -649,7 +649,7 @@ test('P2-07F Regression: UXF-01/02/03 Author IDE World Rules Amendment Lifecycle
     await page.getByTestId('amendment-submit-proposal-btn').click();
 
     // Verify 503 alert, reconcile button and safe retry button
-    await expect(page.getByText('Kết nối gián đoạn (503)')).toBeVisible();
+    await expect(page.getByText(/Kết nối gián đoạn/)).toBeVisible();
     const reconcileBtn = page.getByTestId('reconcile-server-btn');
     const safeRetryBtn = page.getByTestId('safe-retry-btn');
     await expect(reconcileBtn).toBeVisible();
@@ -699,7 +699,7 @@ test('P2-07F Regression: UXF-01/02/03 Author IDE World Rules Amendment Lifecycle
     force503OnDecision = true;
     await page.getByTestId(`accept-amendment-btn-${factGravityA}`).click();
 
-    await expect(page.getByText('Kết nối gián đoạn (503)')).toBeVisible();
+    await expect(page.getByText(/Kết nối gián đoạn/)).toBeVisible();
     const decisionReconcileBtn = page.getByTestId('decision-reconcile-btn');
     const safeRetryDecisionBtn = page.getByTestId('safe-retry-decision-btn');
     await expect(decisionReconcileBtn).toBeVisible();
@@ -726,7 +726,7 @@ test('P2-07F Regression: UXF-01/02/03 Author IDE World Rules Amendment Lifecycle
     await decisionReconcileBtn.click();
 
     // UXF-02a: Verify Competing Decision Conflict is explicitly displayed and draft is preserved
-    await expect(page.getByText(/Xung đột quyết định \(Competing Decision\)/)).toBeVisible();
+    await expect(page.getByText(/Xung đột quyết định/)).toBeVisible();
     await expect(page.getByText(/Đề xuất đã được quyết định bởi phiên làm việc khác với trạng thái "ĐÃ TỪ CHỐI"/)).toBeVisible();
     await expect(page.getByTestId(`decision-reason-input-${factGravityA}`)).toHaveValue('Chấp thuận Nam Cực');
     console.log('✓ UXF-02a: Competing decision conflict detected, draft preserved, no false success!');
@@ -736,7 +736,7 @@ test('P2-07F Regression: UXF-01/02/03 Author IDE World Rules Amendment Lifecycle
     await expect(competingRefreshBtn).toBeVisible();
     force503OnMemoryGet = true;
     await competingRefreshBtn.click();
-    await expect(page.getByText(/Không thể tải lại trạng thái đề xuất từ máy chủ.*Bộ nhớ truyện tạm thời gián đoạn/)).toBeVisible();
+    await expect(page.getByText(/Không thể tải lại trạng thái đề xuất từ máy chủ/)).toBeVisible();
     await expect(competingRefreshBtn).toBeVisible();
     await expect(page.getByTestId(`decision-reason-input-${factGravityA}`)).toHaveValue('Chấp thuận Nam Cực');
     force503OnMemoryGet = false;
@@ -753,7 +753,7 @@ test('P2-07F Regression: UXF-01/02/03 Author IDE World Rules Amendment Lifecycle
     force503OnDecision = true;
     await page.getByTestId(`accept-amendment-btn-${factGravityB}`).click();
 
-    await expect(page.getByText('Kết nối gián đoạn (503)')).toBeVisible();
+    await expect(page.getByText(/Kết nối gián đoạn/)).toBeVisible();
     const safeRetryDecisionB = page.getByTestId('safe-retry-decision-btn');
     await expect(safeRetryDecisionB).toBeVisible();
 

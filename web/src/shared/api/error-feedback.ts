@@ -112,7 +112,12 @@ const commonMessages: Readonly<Record<string, string>> = {
   SCHEDULE_DATE: 'Hãy chọn thời gian trong tương lai.',
   SCHEDULE_NOVEL: 'Hãy xuất bản tác phẩm trước khi đặt lịch đăng chương.',
   SCHEDULE_EMPTY: 'Hãy thêm nội dung chương trước khi đặt lịch.',
+  IMPORT_CONFLICT: 'Chương đã thay đổi từ lần nhập trước. Hãy kiểm tra danh sách chương trước khi tiếp tục.',
+  ESCALATION_RESOLVED: 'Hồ sơ chuyển cấp đã được xử lý. Hãy tải lại để xem quyết định.',
+  MOD_PRIVILEGED_TARGET: 'Bạn không có quyền xử lý trực tiếp hồ sơ này.',
+  MOD_LOCK_ADMIN: 'Bạn không có quyền khóa tài khoản quản trị viên.',
   AI_001: providerUnavailable,
+  AI_RATE_LIMITED: 'AI đang xử lý nhiều yêu cầu. Bạn có thể tiếp tục viết và thử lại sau.',
   AI_PROVIDER_UNAVAILABLE: providerUnavailable,
   BRAINSTORM_PROVIDER_UNAVAILABLE: providerUnavailable,
   AI_SERVICE_502: providerUnavailable,
@@ -120,6 +125,8 @@ const commonMessages: Readonly<Record<string, string>> = {
   M0_NOT_ACTIVE: 'Hãy duyệt và kích hoạt thiết lập thế giới của truyện trước khi dùng mục này.',
   IDEA_BOOTSTRAP_RETRY_UNSUPPORTED: 'Không thể thử lại tác vụ tạo ý tưởng này. Hãy bắt đầu một tác vụ mới.',
   BRAIN_VERSION_CONFLICT: 'Bộ nhớ truyện đã thay đổi. Hãy tải lại và đối chiếu trước khi gửi lại.',
+  SETUP_OPTIMISTIC_LOCK_CONFLICT: 'Thiết lập đã thay đổi. Hãy tải bản đã lưu để đối chiếu.',
+  SETUP_VERSION_CONFLICT: 'Thiết lập đã thay đổi. Hãy tải bản đã lưu để đối chiếu.',
   STALE_BRAIN_VERSION: 'Bộ nhớ truyện đã thay đổi. Hãy tải lại và tạo lại đề xuất.',
   CHECKPOINT_CONFLICT: 'Dữ liệu đã thay đổi. Hãy tải lại để đối chiếu trước khi gửi lại.',
   INVALID_EVIDENCE: 'Chưa thể xác nhận dẫn chứng. Hãy kiểm tra và chọn lại đoạn trích.',
@@ -161,6 +168,10 @@ const operationMessages: Readonly<Record<string, Readonly<Record<string, string>
   },
   'media.upload': {
     MEDIA_TOO_LARGE: 'Ảnh vượt quá dung lượng cho phép.'
+  },
+  'chapter.schedule': {
+    DRAFT_CONFLICT: 'Bản nháp đã thay đổi. Hãy tải lại chương trước khi đặt lịch.',
+    SCHEDULE_STATE: 'Trạng thái chương đã thay đổi. Hãy tải lại trước khi thao tác.'
   }
 };
 

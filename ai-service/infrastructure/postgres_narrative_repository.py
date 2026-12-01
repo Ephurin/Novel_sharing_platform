@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 VERIFIED_MENTION_VERSION = 'author-verified-v1'
 
 from domain.entity_profile import EntityProfilePatch, PROFILE_FIELDS, approved_profile
-from domain.projection import ProjectionError, validate_payload, project, resolve_entity, transition_from_payload, resolve_effective_facts
+from domain.projection import DuplicateEventError, ProjectionError, validate_payload, project, resolve_entity, transition_from_payload, resolve_effective_facts
 from domain.errors import BootstrapConflictError, BaselineReviewRequiredError, ActiveRunConflictError, IdempotencyConflictError, OptimisticLockError, WritingContextAuthorityError
 from domain.models import (
     EntityReviewCompletion,
@@ -918,7 +918,7 @@ class PostgresNarrativeRepository:
                     repeated = duplicate_event(edited_payloads.get(external, proposal.payload),
                                                proposal.evidence or [], existing)
                     if repeated is not None:
-                        raise ProjectionError(duplicate_message(repeated))
+                        raise DuplicateEventError(duplicate_message(repeated))
 
             if edited_payloads:
                 from domain.projection import validate_author_edit

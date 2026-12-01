@@ -71,7 +71,7 @@ from domain.errors import (
     SelectionOutOfBoundsError,
     WritingGenerationNotFoundError,
 )
-from domain.projection import ProjectionError
+from domain.projection import DuplicateEventError, ProjectionError
 
 
 import logging
@@ -79,6 +79,13 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/v1", tags=["narrative-memory"], dependencies=[Depends(require_service_token)], route_class=SetupValidationRoute)
 internal_router = APIRouter(prefix="/internal/v1", tags=["internal-writing"], dependencies=[Depends(require_service_token)])
+
+
+def _invalid_projection_detail(error: ProjectionError) -> dict[str, str]:
+    detail = {"code": "INVALID_PROJECTION", "message": str(error)}
+    if isinstance(error, DuplicateEventError):
+        detail["reason"] = "duplicate_event"
+    return detail
 
 
 
@@ -928,7 +935,7 @@ def rebuild_projection(brain_id: str, payload: ProposalDecisionRequest,
     except OptimisticLockError as exc:
         raise HTTPException(409, detail={"code": "BRAIN_VERSION_CONFLICT"}) from exc
     except ProjectionError as exc:
-        raise HTTPException(422, detail={"code": "INVALID_PROJECTION", "message": str(exc)}) from exc
+        raise HTTPException(422, detail=_invalid_projection_detail(exc)) from exc
     return {"data": result, "meta": {"schema_version": 1}}
 
 
@@ -1256,7 +1263,7 @@ def accept_proposal(
     except OptimisticLockError as exc:
         raise HTTPException(status_code=409, detail={"code": "BRAIN_VERSION_CONFLICT"}) from exc
     except ProjectionError as exc:
-        raise HTTPException(422, detail={"code": "INVALID_PROJECTION", "message": str(exc)}) from exc
+        raise HTTPException(422, detail=_invalid_projection_detail(exc)) from exc
     except ProposalAlreadyDecidedError as exc:
         raise HTTPException(status_code=409, detail={"code": "PROPOSAL_ALREADY_DECIDED"}) from exc
     if semantic_materializer is not None:
@@ -1282,7 +1289,7 @@ def reject_proposal(
     except KeyError as exc:
         raise HTTPException(status_code=404, detail={"code": "PROPOSAL_NOT_FOUND"}) from exc
     except ProjectionError as exc:
-        raise HTTPException(422, detail={"code": "INVALID_PROJECTION", "message": str(exc)}) from exc
+        raise HTTPException(422, detail=_invalid_projection_detail(exc)) from exc
     except ProposalAlreadyDecidedError as exc:
         raise HTTPException(status_code=409, detail={"code": "PROPOSAL_ALREADY_DECIDED"}) from exc
     return {
@@ -1317,7 +1324,7 @@ def reject_proposal_group(
     except ProposalAlreadyDecidedError as exc:
         raise HTTPException(409, detail={'code': 'PROPOSAL_ALREADY_DECIDED'}) from exc
     except ProjectionError as exc:
-        raise HTTPException(422, detail={'code': 'INVALID_PROJECTION', 'message': str(exc)}) from exc
+        raise HTTPException(422, detail=_invalid_projection_detail(exc)) from exc
     return {'data': result, 'meta': {'request_id': request_id, 'schema_version': 1}}
 
 
@@ -1345,7 +1352,7 @@ def edit_and_accept_proposal(
     except OptimisticLockError as exc:
         raise HTTPException(status_code=409, detail={"code": "BRAIN_VERSION_CONFLICT"}) from exc
     except ProjectionError as exc:
-        raise HTTPException(422, detail={"code": "INVALID_PROJECTION", "message": str(exc)}) from exc
+        raise HTTPException(422, detail=_invalid_projection_detail(exc)) from exc
     except ProposalAlreadyDecidedError as exc:
         raise HTTPException(status_code=409, detail={"code": "PROPOSAL_ALREADY_DECIDED"}) from exc
     if semantic_materializer is not None:
@@ -1382,7 +1389,7 @@ def accept_proposal_group(
     except OptimisticLockError as exc:
         raise HTTPException(status_code=409, detail={"code": "BRAIN_VERSION_CONFLICT"}) from exc
     except ProjectionError as exc:
-        raise HTTPException(422, detail={"code": "INVALID_PROJECTION", "message": str(exc)}) from exc
+        raise HTTPException(422, detail=_invalid_projection_detail(exc)) from exc
     except ProposalAlreadyDecidedError as exc:
         raise HTTPException(status_code=409, detail={"code": "PROPOSAL_ALREADY_DECIDED"}) from exc
     except ValueError as exc:
