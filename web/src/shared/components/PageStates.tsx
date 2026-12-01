@@ -40,15 +40,17 @@ export function EmptyState({
 export function ErrorState({
   error,
   title = 'Không thể tải dữ liệu',
+  fallback,
   retryLabel = 'Thử lại',
   onRetry
 }: {
   error: unknown;
   title?: string;
+  fallback?: string;
   retryLabel?: string;
   onRetry?: () => void;
 }) {
-  const message = getApiErrorMessage(error, { operation: 'resource.load' });
+  const message = getApiErrorMessage(error, { operation: 'resource.load', fallback });
   if (!message) return null;
   return (
     <Alert color="red" role="alert" icon={<IconAlertTriangle size={18} aria-hidden="true" />} title={title}>

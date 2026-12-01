@@ -81,7 +81,7 @@ export function ReaderNovelDetailPage() {
 
   if (novelQuery.isLoading) return <LoadingState label="Đang tải thông tin truyện..." />;
   if (novelQuery.isError && isReaderNotFound(novelQuery.error)) return <ReaderNotFound kind="novel" />;
-  if (novelQuery.isError) return <ErrorState error={novelQuery.error} onRetry={() => void novelQuery.refetch()} />;
+  if (novelQuery.isError && !novelQuery.data) return <ErrorState title="Chưa tải được truyện" error={novelQuery.error} onRetry={() => void novelQuery.refetch()} />;
 
   const novel = novelQuery.data;
   const chapters = novel?.chapters ?? [];
@@ -207,7 +207,10 @@ export function ReaderLibraryPage() {
         queryClient.invalidateQueries({ queryKey: ['novel-statistics'] })
       ]);
     },
-    onError: error => showToast(getApiErrorMessage(error), 'error')
+    onError: error => {
+      const message = getApiErrorMessage(error, { operation: 'reader.library.remove', fallback: 'Chưa bỏ được truyện khỏi tủ sách. Vui lòng thử lại.' });
+      if (message) showToast(message, 'error');
+    }
   });
   const novels = libraryQuery.data ?? [];
 

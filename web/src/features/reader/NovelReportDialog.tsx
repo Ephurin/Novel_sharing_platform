@@ -16,6 +16,9 @@ export function NovelReportDialog({ novelId, onSuccess }: { novelId: string; onS
     mutationFn: () => reportContent({ targetType: 'NOVEL', targetId: novelId, reason: reason!, description: description.trim() || undefined }),
     onSuccess: () => { setOpened(false); setReason(null); setDescription(''); onSuccess(); }
   });
+  const reportError = report.isError ? getApiErrorMessage(report.error, {
+    operation: 'reader.report.submit', fallback: 'Chưa gửi được báo cáo. Vui lòng thử lại.'
+  }) : null;
   const close = () => { if (!report.isPending) setOpened(false); };
   return <>
     <button type="button" className="sc-button sc-report-trigger" aria-label="Báo cáo truyện" title="Báo cáo truyện" onClick={() => { report.reset(); setValidation(false); setOpened(true); }}>
@@ -25,7 +28,7 @@ export function NovelReportDialog({ novelId, onSuccess }: { novelId: string; onS
       <form className="sc-novel-report-form" onSubmit={event => { event.preventDefault(); setValidation(true); if (reason && (reason !== 'Lý do khác' || description.trim().length >= 3) && !report.isPending) report.mutate(); }}>
         <Select label="Lý do báo cáo" placeholder="Chọn lý do" required data={reasons} value={reason} onChange={setReason} disabled={report.isPending} error={validation && !reason ? 'Hãy chọn lý do báo cáo.' : undefined} comboboxProps={{ withinPortal: false }} />
         <Textarea label="Chi tiết" description="Tối đa 2.000 ký tự." required={reason === 'Lý do khác'} maxLength={2000} minRows={4} value={description} onChange={event => setDescription(event.currentTarget.value)} disabled={report.isPending} error={validation && reason === 'Lý do khác' && description.trim().length < 3 ? 'Nhập ít nhất 3 ký tự để mô tả lý do.' : undefined} />
-        {report.isError && <p className="sc-report-error" role="alert">{getApiErrorMessage(report.error)}</p>}
+        {reportError && <p className="sc-report-error" role="alert">{reportError}</p>}
         <div className="sc-novel-report-actions"><button type="button" className="sc-button" onClick={close} disabled={report.isPending}>Hủy</button><button type="submit" className="sc-button sc-button-primary" disabled={report.isPending}>{report.isPending ? 'Đang gửi…' : 'Gửi báo cáo'}</button></div>
       </form>
     </AnimatedModal>

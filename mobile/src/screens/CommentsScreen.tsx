@@ -12,7 +12,8 @@ export function CommentsScreen({ target, anchor, user, onLoginRequired, onThread
   const [channel, setChannel] = useState<Audience>(anchor && user ? 'FRIENDS_ALL' : 'PUBLIC'); const [page, setPage] = useState(1); const [recipients, setRecipients] = useState<Person[]>([]);
   const comments = useFocusedResource(
     `${user?.userId}:${target.kind}:${target.id}:${channel}:${page}:${anchor?.contentVersion}:${anchor?.paragraphId}`,
-    () => listSocialComments(target, channel, page, anchor?.paragraphId)
+    () => listSocialComments(target, channel, page, anchor?.paragraphId),
+    { operation: 'reader.comments.load', fallback: 'Chưa tải được bình luận. Vui lòng thử lại.' }
   );
   const scopes: [Audience, string][] = [['PUBLIC', 'Công khai'], ['AUTHOR_PRIVATE', 'Chỉ tác giả'], ['FRIENDS_ALL', 'Tất cả bạn bè hiện tại'], ['FRIENDS_SELECTED', 'Chọn bạn bè']];
   return <Screen><Section title="Bình luận"><View style={{ gap: 8 }}>{scopes.filter(([value]) => value === 'PUBLIC' || (user && (value === 'AUTHOR_PRIVATE' || target.kind === 'chapter'))).map(([value, label]) => <GhostButton key={value} label={(channel === value ? '✓ ' : '') + label} onPress={() => { setChannel(value); setPage(1); }} />)}</View>

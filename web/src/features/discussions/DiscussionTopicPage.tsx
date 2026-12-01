@@ -129,7 +129,10 @@ function DiscussionTopic({ id }: { id: string }) {
     queryClient.invalidateQueries({ queryKey: ['discussions-mine'] });
   }, [queryClient, id]);
 
-  const onError = (error: unknown) => setNotice({ type: 'error', text: getApiErrorMessage(error) });
+  const onError = (error: unknown) => {
+    const text = getApiErrorMessage(error, { operation: 'reader.discussion.update', fallback: 'Chưa cập nhật được cuộc thảo luận. Vui lòng thử lại.' });
+    if (text) setNotice({ type: 'error', text });
+  };
   const onSuccess = (text: string) => { setNotice({ type: 'info', text }); refresh(); };
 
   const createMutation = useMutation({

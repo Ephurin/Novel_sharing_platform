@@ -61,12 +61,14 @@ This document extends the SRS appendix error codes into API-ready groups.
 
 | Code | HTTP | Message | Condition |
 | :--- | :---: | :--- | :--- |
-| `PAYMENT_001` | 422 | Invalid mock package | Deposit package is not supported. |
-| `PAYMENT_002` | 422 | Insufficient balance | Wallet balance is not enough. |
-| `PAYMENT_003` | 409 | Chapter already unlocked | Reader already has permanent access. |
-| `PAYMENT_004` | 409 | Transaction already processed | Mock webhook or transaction cannot be processed twice. |
-| `PAYMENT_005` | 422 | Withdraw minimum not met | Withdraw amount is below minimum. |
-| `PAYMENT_006` | 403 | Wallet owner required | User cannot access this wallet/transaction. |
+| `PAYMENT_001` | 404 | Wallet not found | The wallet does not exist. |
+| `PAYMENT_002` | 402 | Chapter unlock required | The chapter requires permanent access before reading. |
+| `PAYMENT_003` | 402 | Insufficient Coins balance | The balance cannot cover the requested unlock, donation or withdrawal. |
+| `PAYMENT_004` | 404 / 409 | Invalid or completed deposit session / Invalid wallet state | The deposit session cannot be used, or an admin wallet operation found an invalid state. |
+| `PAYMENT_006` | 403 | Wallet owner required | The deposit transaction belongs to another user. |
+| `PAYMENT_007` | 400 | Invalid payment signature | The return data could not be verified. |
+| `PAYMENT_008` | 400 | Payment amount does not match the deposit session | The return amount differs from the deposit session. |
+| `PAYMENT_009` | 503 | Payment gateway is not configured | The payment gateway is unavailable. |
 
 ## Admin
 

@@ -98,7 +98,7 @@ export function HomeScreen({
         }
       } catch (caughtError) {
         if (!isCurrent()) return;
-        setError(getApiErrorMessage(caughtError));
+        setError(getApiErrorMessage(caughtError, { operation: 'reader.search', fallback: 'Chưa tải được kết quả tìm kiếm. Vui lòng thử lại.' }));
       } finally {
         settled = true;
         if (isCurrent()) {

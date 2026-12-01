@@ -133,7 +133,7 @@ export function NotificationsScreen({
       }
     } catch (caughtError) {
       if (!mountedRef.current || reqSeq !== loadSeqRef.current) return;
-      setError(getApiErrorMessage(caughtError));
+      setError(getApiErrorMessage(caughtError, { operation: 'notifications.load', fallback: 'Chưa tải được thông báo. Vui lòng thử lại.' }));
     } finally {
       if (mountedRef.current && reqSeq === loadSeqRef.current) {
         setLoading(false);
@@ -165,7 +165,7 @@ export function NotificationsScreen({
       }
     } catch (caughtError) {
       if (!mountedRef.current || reqSeq !== loadSeqRef.current) return;
-      setActionError(getApiErrorMessage(caughtError));
+      setActionError(getApiErrorMessage(caughtError, { operation: 'notifications.loadMore', fallback: 'Chưa tải được thêm thông báo. Vui lòng thử lại.' }));
     } finally {
       if (mountedRef.current) {
         setLoadingMore(false);
@@ -202,7 +202,7 @@ export function NotificationsScreen({
       await syncUnreadFromServer(fallbackNext);
     } catch (caughtError) {
       if (!mountedRef.current) return;
-      setActionError(getApiErrorMessage(caughtError));
+      setActionError(getApiErrorMessage(caughtError, { operation: 'notifications.markRead', fallback: 'Chưa đánh dấu được thông báo này là đã đọc.' }));
     } finally {
       if (mountedRef.current) {
         setMarkingIds((prev) => {
@@ -237,16 +237,11 @@ export function NotificationsScreen({
         );
       }
       if (result.failedCount > 0) {
-        const prefix =
-          succeededCount > 0 ? `Đã đánh dấu ${succeededCount} thông báo, nhưng ` : '';
-        const detail = result.firstError ? `: ${getApiErrorMessage(result.firstError)}` : '';
-        setActionError(
-          `${prefix}không thể cập nhật ${result.failedCount}/${result.targetIds.length} thông báo${detail}`
-        );
+        setActionError(`Chưa đánh dấu đã đọc ${result.failedCount}/${result.targetIds.length} thông báo.`);
       }
     } catch (caughtError) {
       if (!mountedRef.current) return;
-      setActionError(getApiErrorMessage(caughtError));
+      setActionError(getApiErrorMessage(caughtError, { operation: 'notifications.markAll', fallback: 'Chưa đánh dấu được tất cả thông báo là đã đọc.' }));
     } finally {
       if (mountedRef.current) {
         const fallbackRemaining = Math.max(

@@ -83,7 +83,10 @@ export function AdminDiscussionsPage() {
         ? unwrap(await apiClient.patch<ApiEnvelope<Category>>(`/admin/discussions/categories/${input.category.categoryId}`, input.values))
         : unwrap(await apiClient.post<ApiEnvelope<Category>>('/admin/discussions/categories', input.values)),
     onSuccess: () => { showToast('Đã lưu chuyên mục.', 'success'); setCategoryForm({ open: false, category: null }); invalidate(); },
-    onError: error => showToast(getApiErrorMessage(error), 'error')
+    onError: error => {
+      const message = getApiErrorMessage(error, { operation: 'admin.discussions.category', fallback: 'Chưa lưu được chuyên mục. Vui lòng thử lại.' });
+      if (message) showToast(message, 'error');
+    }
   });
 
   const moderationMutation = useMutation({
@@ -101,7 +104,10 @@ export function AdminDiscussionsPage() {
         `/admin/discussions/${target.id}/moderation`, { ...target.patch, reason }));
     },
     onSuccess: () => { showToast('Đã cập nhật nội dung.', 'success'); setReasonTarget(null); invalidate(); },
-    onError: error => showToast(getApiErrorMessage(error), 'error')
+    onError: error => {
+      const message = getApiErrorMessage(error, { operation: 'admin.discussions.moderate', fallback: 'Chưa cập nhật được nội dung thảo luận. Vui lòng thử lại.' });
+      if (message) showToast(message, 'error');
+    }
   });
 
   const askReason = (target: ReasonTarget) => setReasonTarget(target);

@@ -2,7 +2,7 @@ import { Button, TextInput } from '@mantine/core';
 import { useDebouncedValue } from '@mantine/hooks';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { apiClient, type ApiEnvelope } from '../../shared/api/api-client';
+import { ApiClientError, apiClient, getApiErrorMessage, type ApiEnvelope } from '../../shared/api/api-client';
 
 type ProviderGif = { id: string; title: string; images: Record<string, { url: string }> };
 type ProviderResponse = { data: ProviderGif[]; pagination: { offset: number; count: number; total_count: number } };
@@ -32,7 +32,13 @@ async function requestGiphy(path: string, apiKey: string, signal: AbortSignal, p
   const url = new URL(`https://api.giphy.com/v1/gifs/${path}`);
   url.search = new URLSearchParams({ api_key: apiKey, rating: 'pg-13', ...params }).toString();
   const response = await fetch(url, { signal, cache: 'no-store' });
-  if (!response.ok) throw new Error(response.status === 429 ? 'GIPHY đang giới hạn lượt tìm. Vui lòng thử lại sau.' : 'Không tải được GIF từ GIPHY.');
+  if (!response.ok) {
+    throw new ApiClientError({
+      status: response.status,
+      code: response.status === 429 ? 'GIF_RATE_LIMIT' : 'GIF_UNAVAILABLE',
+      message: 'GIF provider request failed'
+    });
+  }
   return response.json();
 }
 
@@ -56,14 +62,19 @@ export default function CommentGifPicker({ onSelect }: { onSelect: (id: string) 
   });
   const searching = search !== keyword;
   const gifs = searching ? [] : results.data?.pages.flatMap(page => page.data) ?? [];
+  const searchError = !searching && results.isError
+    ? results.error instanceof ApiClientError && results.error.code === 'GIF_RATE_LIMIT'
+      ? 'Đã đạt giới hạn lượt tìm GIF. Vui lòng thử lại sau.'
+      : getApiErrorMessage(results.error, { operation: 'reader.gif.load', fallback: 'Chưa tải được GIF. Vui lòng thử lại.' })
+    : null;
   return <div className="sc-comment-gif-picker">
     <TextInput label="Tìm GIF" placeholder="Nhập meme, vui, mèo…" value={keyword} maxLength={50}
       disabled={!apiKey} onChange={event => setKeyword(event.currentTarget.value)} />
     {config.isPending && <p role="status">Đang mở kho GIF…</p>}
-    {config.isError && <div role="alert"><p>Không tải được cấu hình kho GIF.</p><Button variant="subtle" onClick={() => void config.refetch()}>Thử lại</Button></div>}
+    {config.isError && <div role="alert"><p>Chưa tải được kho GIF. Vui lòng thử lại.</p><Button variant="subtle" onClick={() => void config.refetch()}>Thử lại</Button></div>}
     {config.isSuccess && !apiKey && <p role="status">Kho GIF chưa được cấu hình. Vui lòng liên hệ quản trị viên để bật tìm kiếm.</p>}
     {apiKey && (results.isPending || searching) && <p role="status">Đang tìm GIF…</p>}
-    {apiKey && results.isError && <div role="alert"><p>{results.error.message}</p><Button variant="subtle" onClick={() => void results.refetch()}>Thử lại</Button></div>}
+    {apiKey && searchError && <div role="alert"><p>{searchError}</p><Button variant="subtle" onClick={() => void results.refetch()}>Thử lại</Button></div>}
     {apiKey && !searching && results.isSuccess && gifs.length === 0 && <p role="status">Không tìm thấy GIF. Thử từ khóa khác.</p>}
     <div className="sc-comment-gif-grid" aria-label="Kết quả GIF">
       {gifs.map((gif, index) => <button key={`${gif.id}-${index}`} type="button" aria-label={`Chọn GIF ${gif.title || gif.id}`} onClick={() => onSelect(gif.id)}>

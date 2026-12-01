@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { getApiErrorMessage } from '../api/api-client';
+import { ApiClientError, getApiErrorMessage } from '../api/api-client';
 import {
   addToLibrary,
   followAuthor,
@@ -87,7 +87,9 @@ export function NovelDetailScreen({
           : null
       );
     } catch (caughtError) {
-      setError(getApiErrorMessage(caughtError));
+      setError(caughtError instanceof ApiClientError && caughtError.status === 404
+        ? 'Không tìm thấy truyện này.'
+        : getApiErrorMessage(caughtError, { operation: 'reader.novel.load', fallback: 'Chưa tải được truyện này. Vui lòng thử lại.' }));
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -133,7 +135,7 @@ export function NovelDetailScreen({
       await action();
       setNotice(successMessage);
     } catch (caughtError) {
-      setActionError(getApiErrorMessage(caughtError));
+      setActionError(getApiErrorMessage(caughtError, { operation: 'reader.novel.update', fallback: 'Chưa cập nhật được tương tác với truyện. Vui lòng thử lại.' }));
     } finally {
       setPendingAction(null);
     }
@@ -161,7 +163,7 @@ export function NovelDetailScreen({
       setReportModalOpen(false);
       setNotice('Đã gửi báo cáo tác phẩm.');
     } catch (caughtError) {
-      setReportError(getApiErrorMessage(caughtError));
+      setReportError(getApiErrorMessage(caughtError, { operation: 'reader.report.submit', fallback: 'Chưa gửi được báo cáo. Vui lòng thử lại.' }));
     } finally {
       setPendingAction(null);
     }

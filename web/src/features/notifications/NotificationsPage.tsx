@@ -44,7 +44,7 @@ export function NotificationsPage() {
         if (notice.status === 'UNREAD') await markNotificationRead(notice.notificationId);
       }
     },
-    onSuccess: () => cache.invalidateQueries({ queryKey: ['notifications'] })
+    onSettled: () => cache.invalidateQueries({ queryKey: ['notifications'] })
   });
   const markAll = useMutation({
     mutationFn: () => markAllNotificationsRead(query.data?.data ?? []),
@@ -89,7 +89,8 @@ export function NotificationsPage() {
         {query.isPending && <LoadingState label="Đang tải thông báo…" />}
         {query.isError && <ErrorState error={query.error} onRetry={() => void query.refetch()} />}
         {mark.isError && <ErrorState error={mark.error} />}
-        {markAll.isError && <ErrorState error={markAll.error} />}
+        {markAll.isError && <ErrorState title="Chưa đánh dấu được tất cả thông báo" error={markAll.error} />}
+        {markAll.data && markAll.data.failed > 0 && <Text c="red" role="alert">Chưa đánh dấu đã đọc {markAll.data.failed}/{markAll.data.total} thông báo.</Text>}
         {query.data?.data.length === 0 && <EmptyState description="Chưa có thông báo." />}
 
         <ResultsSurface identity={`${filter}-${page}`} busy={query.isFetching}>

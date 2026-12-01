@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { AuthorNavbar } from '../../shared/components/AuthorTheme';
-import { getApiErrorMessage } from '../../shared/api/api-client';
+import { isCanceledRequest } from '../../shared/api/api-client';
 import { confirmVnpayReturn } from './wallet-api';
 
 // VNPay response codes a tester is likely to hit in the sandbox.
@@ -42,7 +42,7 @@ export function VnpayReturnPage() {
   }, [resultQuery.data, queryClient]);
 
   const result = resultQuery.data;
-  let tone: 'pending' | 'success' | 'failed' = 'pending';
+  let tone: 'pending' | 'success' | 'failed' | 'unconfirmed' = 'pending';
   let title = 'Đang xác nhận thanh toán…';
   let detail = 'Hệ thống đang kiểm tra kết quả do VNPay gửi về.';
 
@@ -50,10 +50,10 @@ export function VnpayReturnPage() {
     tone = 'failed';
     title = 'Không có kết quả thanh toán';
     detail = 'Trang này chỉ mở được khi VNPay chuyển bạn về sau khi thanh toán.';
-  } else if (resultQuery.isError) {
-    tone = 'failed';
+  } else if (resultQuery.isError && !isCanceledRequest(resultQuery.error)) {
+    tone = 'unconfirmed';
     title = 'Không xác nhận được thanh toán';
-    detail = getApiErrorMessage(resultQuery.error);
+    detail = 'Chưa xác nhận được kết quả thanh toán. Hãy kiểm tra lịch sử ví trước khi thử lại.';
   } else if (result?.status === 'SUCCESS') {
     tone = 'success';
     title = `Đã nạp ${result.amountCoins.toLocaleString('vi-VN')} xu vào ví`;
@@ -61,7 +61,10 @@ export function VnpayReturnPage() {
   } else if (result?.status === 'FAILED') {
     tone = 'failed';
     title = 'Thanh toán không thành công';
-    detail = VNPAY_FAILURE_REASONS[result.responseCode ?? ''] ?? `VNPay trả về mã ${result.responseCode ?? 'không xác định'}. Ví của bạn không bị trừ hay cộng xu.`;
+    const code = result.responseCode ?? '';
+    detail = Object.prototype.hasOwnProperty.call(VNPAY_FAILURE_REASONS, code)
+      ? VNPAY_FAILURE_REASONS[code]
+      : 'Hãy kiểm tra lịch sử ví trước khi thử lại.';
   } else if (result?.status === 'PENDING') {
     title = 'Giao dịch đang chờ xử lý';
     detail = 'VNPay chưa xác nhận giao dịch này. Hãy kiểm tra lại lịch sử ví sau ít phút.';
@@ -69,10 +72,11 @@ export function VnpayReturnPage() {
 
   const toneClass = {
     pending: 'border-surface-container bg-surface-container-low text-on-surface',
+    unconfirmed: 'border-surface-container bg-surface-container-low text-on-surface',
     success: 'border-emerald-300 bg-emerald-50 text-emerald-900',
     failed: 'border-red-300 bg-red-50 text-red-900'
   }[tone];
-  const icon = { pending: 'hourglass_top', success: 'check_circle', failed: 'error' }[tone];
+  const icon = { pending: 'hourglass_top', success: 'check_circle', failed: 'error', unconfirmed: 'warning' }[tone];
 
   return (
     <div
@@ -83,7 +87,7 @@ export function VnpayReturnPage() {
       <main className="flex-1 flex items-start justify-center px-4 py-12">
         <section
           className={`w-full max-w-md rounded-xl border px-6 py-6 ${toneClass}`}
-          role={tone === 'pending' ? 'status' : 'alert'}
+          role={tone === 'failed' || tone === 'unconfirmed' ? 'alert' : 'status'}
           aria-busy={resultQuery.isFetching}
           data-testid="vnpay-return-result"
           data-status={tone}

@@ -579,7 +579,7 @@ export function DiscussionEditorPage() {
       void queryClient.invalidateQueries({ queryKey: ['discussions-mine'] });
       void queryClient.invalidateQueries({ queryKey: ['discussion-community'] });
     } catch (err) {
-      setError(getApiErrorMessage(err));
+      setError(getApiErrorMessage(err, { operation: 'reader.discussion.save', fallback: 'Chưa lưu được chủ đề. Vui lòng thử lại.' }));
     } finally {
       setBusy(false);
     }

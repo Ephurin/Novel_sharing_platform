@@ -1,5 +1,5 @@
 import { topicHref, chapterHref, novelHref, navigationHref } from '../../shared/routes';
-import { apiClient, getApiErrorMessage, type ApiEnvelope } from '../../shared/api/api-client';
+import { apiClient, isCanceledRequest, type ApiEnvelope } from '../../shared/api/api-client';
 import { formatNumber } from '../../shared/lib/format-vi';
 
 type WebTarget =
@@ -229,15 +229,10 @@ export async function markAllNotificationsRead(currentItems: AppNotification[] =
   }
 
   const targetIds = [...unreadIds];
-  if (targetIds.length === 0) return;
+  if (targetIds.length === 0) return { failed: 0, total: 0 };
   const settled = await runWithConcurrency(targetIds, 6, (id) => markNotificationRead(id));
-  const failed = settled.filter((result): result is PromiseRejectedResult => result.status === 'rejected');
-  if (failed.length > 0) {
-    const firstMessage = getApiErrorMessage(failed[0].reason);
-    throw new Error(
-      `Không thể đánh dấu đã đọc ${failed.length}/${targetIds.length} thông báo${firstMessage ? `: ${firstMessage}` : '.'}`
-    );
-  }
+  const failed = settled.filter(result => result.status === 'rejected' && !isCanceledRequest(result.reason)).length;
+  return { failed, total: targetIds.length };
 }
 
 export async function registerWebPushToken(deviceToken: string) {

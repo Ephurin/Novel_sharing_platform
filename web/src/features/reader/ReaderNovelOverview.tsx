@@ -33,7 +33,10 @@ export function NovelOverview({ novel, chapters, authorLink, notice, actions }: 
       showToast(data.isFollowing ? 'Đã theo dõi truyện.' : 'Đã bỏ theo dõi truyện.', 'success');
       await client.invalidateQueries({ queryKey: ['reader-library'] });
     },
-    onError: error => showToast(getApiErrorMessage(error), 'error')
+    onError: error => {
+      const message = getApiErrorMessage(error, { operation: 'reader.follow', fallback: 'Chưa cập nhật được trạng thái theo dõi. Hãy tải lại rồi thử lại.' });
+      if (message) showToast(message, 'error');
+    }
   });
   const notifications = useMutation({
     mutationFn: () => setNovelNotifications(novel.novelId, !statistics.data?.notificationsEnabled),
@@ -41,7 +44,10 @@ export function NovelOverview({ novel, chapters, authorLink, notice, actions }: 
       client.setQueryData(statsKey, data);
       showToast(data.notificationsEnabled ? 'Đã bật thông báo chương mới.' : 'Đã tắt thông báo chương mới.', 'success');
     },
-    onError: error => showToast(getApiErrorMessage(error), 'error')
+    onError: error => {
+      const message = getApiErrorMessage(error, { operation: 'reader.novel.notifications', fallback: 'Chưa cập nhật được thông báo chương mới. Vui lòng thử lại.' });
+      if (message) showToast(message, 'error');
+    }
   });
   const [shareOpen, setShareOpen] = useState(false);
   const [copied, setCopied] = useState(false);

@@ -718,6 +718,24 @@ test('Mobile Reader, Wallet, Profile, and Notifications screens satisfy backend 
     assert.equal(parsedPref.body.fontSize, 19);
     assert.equal(parsedPref.body.background, 'MINT');
 
+    await page.evaluate(({ novelId, chapterId }) => {
+      window.__mockHandlers = {
+        [`GET /reading/chapters/${chapterId}`]: () => ({
+          chapterId, novelId, title: 'Tiếp tục đọc', chapterNumber: 2,
+          content: 'Nội dung vẫn đọc được khi lịch sử gián đoạn.',
+          isVip: false, priceCoins: 0, wordCount: 420
+        }),
+        'GET /reading/preferences/me': () => ({ fontFamily: null, fontSize: 18, background: 'LIGHT', lineHeight: 1.8 }),
+        'PUT /reading/history/me': () => {
+          throw new window.__helpers.ApiClientError({ status: 503, code: 'SYS_001', message: 'raw history transport failure' });
+        }
+      };
+      window.__mountReader(chapterId);
+    }, { novelId: NOVEL_UUID, chapterId: `${CHAPTER_UUID}-history` });
+    await expect(page.getByText('Nội dung vẫn đọc được khi lịch sử gián đoạn.')).toBeVisible();
+    await expect(page.getByText('Chưa đồng bộ được tiến độ đọc.')).toBeVisible();
+    await expect(page.getByText('raw history transport failure')).toHaveCount(0);
+
     // 2. Verify WalletScreen renders coinsBalance, UNLOCK/DONATE/SUCCESS labels, and sends { packageCode: 'COIN_1000' }
     await page.evaluate((sessionId) => {
       window.__capturedRequests = [];
@@ -958,7 +976,8 @@ test('Mobile Reader, Wallet, Profile, and Notifications screens satisfy backend 
     await expect(page.getByText('2 thông báo chưa đọc', { exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Đánh dấu đã đọc', exact: true })).toHaveCount(1);
     assert.equal(await page.evaluate(() => window.__unreadCountHistory.at(-1)), 2);
-    await expect(page.getByText(/không thể cập nhật 2\/35 thông báo/i)).toBeVisible();
+    await expect(page.getByText('Chưa đánh dấu đã đọc 2/35 thông báo.')).toBeVisible();
+    await expect(page.getByText(/Không thể cập nhật m-/)).toHaveCount(0);
     const remainingUnread = await page.evaluate(
       () => window.__notifStore.filter((item) => item.status === 'UNREAD').map((item) => item.notificationId)
     );
@@ -1037,7 +1056,10 @@ test('Mobile Reader, Wallet, Profile, and Notifications screens satisfy backend 
         [`POST /chapters/${chapterId}/unlock`]: () => {
           unlockAttempt += 1;
           if (unlockAttempt === 1) {
-            throw new window.__helpers.ApiClientError({ status: 503, code: 'NETWORK_ERROR', message: 'Mất kết nối tạm thời' });
+            throw new window.__helpers.ApiClientError({ status: 0, code: 'NETWORK_ERROR', message: 'Mất kết nối tạm thời' });
+          }
+          if (unlockAttempt === 2) {
+            throw new window.__helpers.ApiClientError({ status: 402, code: 'UNKNOWN_402', message: 'Insufficient? Unknown provider response' });
           }
           throw new window.__helpers.ApiClientError({ status: 402, code: 'PAYMENT_003', message: 'Insufficient Coins balance' });
         }
@@ -1047,11 +1069,17 @@ test('Mobile Reader, Wallet, Profile, and Notifications screens satisfy backend 
 
     await expect(page.getByText('Chương VIP đang khóa')).toBeVisible();
     await page.getByRole('button', { name: 'Mở khóa chương' }).click();
-    await expect(page.getByText(/Mất kết nối tạm thời/)).toBeVisible();
+    await expect(page.getByText('Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng.')).toBeVisible();
+    await expect(page.getByText(/Mất kết nối tạm thời/)).toHaveCount(0);
     assert.equal(await page.evaluate(() => window.__walletOpenedCount), 0, 'Network error must NOT jump to Wallet');
 
     await page.getByRole('button', { name: 'Mở khóa chương' }).click();
-    assert.equal(await page.evaluate(() => window.__walletOpenedCount), 1, 'Insufficient coins error MUST open Wallet');
+    await expect(page.getByText('Chưa mở khóa được chương. Vui lòng thử lại.')).toBeVisible();
+    await expect(page.getByText(/Unknown provider response|UNKNOWN_402/)).toHaveCount(0);
+    assert.equal(await page.evaluate(() => window.__walletOpenedCount), 0, 'Unknown payment error must NOT jump to Wallet');
+
+    await page.getByRole('button', { name: 'Mở khóa chương' }).click();
+    await expect.poll(() => page.evaluate(() => window.__walletOpenedCount)).toBe(1);
 
     // 7. Verify AuthScreen password visibility toggle and CommentsScreen author avatar/name rendering
     await page.evaluate(() => window.__mountAuth());
