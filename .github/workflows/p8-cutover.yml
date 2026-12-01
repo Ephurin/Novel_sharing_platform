@@ -91,6 +91,8 @@ jobs:
         run: |
           npm ci
           npm run typecheck
+      - name: Web and mobile user-facing error parity
+        run: npm --prefix web run test:error-feedback
 
   unit:
     runs-on: ubuntu-latest

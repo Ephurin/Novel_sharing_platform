@@ -12,6 +12,7 @@ export function ToastProvider({ children }: PropsWithChildren) {
   const [notices, setNotices] = useState<Notice[]>([]);
   const reduce = useReducedMotion();
   const showToast = useCallback((message: string, tone: Tone = 'info') => {
+    if (!message) return;
     setNotices(current => [...current, { id: ++nextToastId, message, tone, open: true }].slice(-3));
   }, []);
   return <ToastContext.Provider value={{ showToast }}>

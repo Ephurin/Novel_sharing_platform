@@ -1,4 +1,5 @@
 import { formatNumber } from '../../shared/lib/format-vi';
+import { getApiErrorMessage } from '../../shared/api/api-client';
 import type { PropsWithChildren, ReactNode } from 'react';
 import { useEffect } from 'react';
 import {
@@ -229,9 +230,14 @@ export function AdminPagination({
   );
 }
 export function AdminError({ error }: { error: unknown }) {
-  return error ? (
+  if (!error) return null;
+  const message = getApiErrorMessage(error, {
+    operation: 'admin.action',
+    fallback: 'Chưa thể thực hiện thao tác. Vui lòng thử lại.'
+  });
+  return message ? (
     <Alert color="red" role="alert">
-      {error instanceof Error ? error.message : 'Không thể thực hiện thao tác'}
+      {message}
     </Alert>
   ) : null;
 }

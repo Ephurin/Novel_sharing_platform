@@ -48,10 +48,12 @@ export function ErrorState({
   retryLabel?: string;
   onRetry?: () => void;
 }) {
+  const message = getApiErrorMessage(error, { operation: 'resource.load' });
+  if (!message) return null;
   return (
-    <Alert color="red" icon={<IconAlertTriangle size={18} aria-hidden="true" />} title={title}>
+    <Alert color="red" role="alert" icon={<IconAlertTriangle size={18} aria-hidden="true" />} title={title}>
       <Stack gap="sm" align="flex-start">
-        <Text size="sm">{getApiErrorMessage(error)}</Text>
+        <Text size="sm">{message}</Text>
         {onRetry ? (
           <Button size="xs" variant="light" color="red" onClick={onRetry}>
             {retryLabel}

@@ -25,7 +25,8 @@ import { PlacementPage } from '../features/novel-selection/PlacementPage';
 import { AuthorNovelCommentsPage } from '../features/author-projects/AuthorNovelCommentsPage';
 import { AuthorNovelReviewsPage } from '../features/author-projects/AuthorNovelReviewsPage';
 import { AuthorNavbar, AuthorTheme } from '../shared/components/AuthorTheme';
-import { createBrowserRouter, generatePath, Outlet, useLocation, useParams } from 'react-router-dom';
+import { createBrowserRouter, generatePath, Link, Outlet, useLocation, useParams, useRouteError } from 'react-router-dom';
+import { ErrorState } from '../shared/components/PageStates';
 import { routes, staticRouteTargets } from '../shared/routes';
 import { ManagedNovelRoute, ResourceRoute, UrlRedirect } from './ResourceRoute';
 import { useAuthStore } from '../features/auth/useAuthStore';
@@ -96,7 +97,7 @@ function AuthorOwnProfile() {
   return userId ? <ResourceRoute kind="author" legacy legacyId={userId} /> : null;
 }
 
-export const router = createBrowserRouter([
+export const router = createBrowserRouter([{ errorElement: <RouteFailure />, children: [
   ...Object.entries(staticRouteTargets).map(([path, target]) => ({ path, element: <StaticAlias target={target} /> })),
   { path: '/discussions/:topicId', element: <ResourceRoute kind="topic" legacy /> },
   { path: '/discussions/:topicId/edit', element: <AuthGate><ResourceRoute kind="topic" suffix="/chinh-sua" legacy /></AuthGate> },
@@ -458,7 +459,15 @@ export const router = createBrowserRouter([
     path: '*',
     element: <UrlRedirect pathname="/" search="" />
   }
-]);
+] }]);
+
+function RouteFailure() {
+  const error = useRouteError();
+  return <main className="sc-shell-content">
+    <ErrorState error={error} title="Không thể mở trang này" />
+    <Link to="/">Về trang chủ</Link>
+  </main>;
+}
 
 function AuthorChapterDeepLink() {
   const { novelId = '', chapterId = '' } = useParams();
