@@ -187,8 +187,12 @@ Dành cho người hoặc máy tiếp tục công việc mà không có lịch s
 - S5: **một tiểu thuyết của Hồ Biểu Chánh**. Tên tác phẩm chưa chọn; chọn theo tiêu chí ở mục 3.2.
 - Model viết truyện tổng hợp: **GPT Sol**. Chạy sau khi quota reset khoảng 19:00 ngày 2026-12-01. Người dùng tự chạy trên giao diện GPT; agent không gọi trực tiếp được.
 
+### Đã làm thêm (2026-12-01, tối)
+- Story bible + prompt GPT Sol cho S1–S3: `.data/Frozen_v2/<story_id>/story_bible.json` và `gpt_sol_prompt.md` (prompt không chứa query seed/gold).
+- `scripts/eval02_bible.py`: kiểm tra bible (cutoff/grade, số seed theo mục 4.1, supersession) và sinh lại prompt. Chạy: `python scripts/eval02_bible.py .data/Frozen_v2/<story_id>/story_bible.json`.
+
 ### Chưa làm
-- Chưa có story bible hay prompt nào cho S1–S4.
+- Chưa có story bible cho S4 (chờ chốt ngôn ngữ; bible để trong `.eval-private/`, chỉ commit SHA256). Chưa sinh truyện S1–S3.
 - Chưa xác minh giấy phép hay nguồn văn bản cho S5.
 - Chưa có `pre-registration.md`, các ngưỡng ở mục 5 vẫn chỉ là đề xuất.
 - Chưa có script hay dữ liệu nào của EVAL-02.
