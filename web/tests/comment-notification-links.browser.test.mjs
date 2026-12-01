@@ -41,7 +41,7 @@ test('notification links open the right comment and reply page, including existi
         const url = new URL(route.request().url());
         requests.push(url.pathname + url.search);
         let data = [], meta = { totalItems: 0, totalPages: 0 };
-        if (url.pathname.endsWith('/auth/me')) data = { userId: 'reader-1', username: 'reader', role: 'READER', status: 'ACTIVE' };
+        if (url.pathname.endsWith('/auth/me')) data = { userId: 'reader-1', username: 'reader', email: 'reader@example.invalid', role: 'READER', status: 'ACTIVE' };
         else if (url.pathname.endsWith('/notifications')) { data = notifications; meta = { totalItems: notifications.length, totalPages: 1 }; }
         else if (url.pathname.endsWith('/read')) data = { ...notifications[0], status: 'READ' };
         else if (url.pathname.endsWith('/locator')) {
@@ -96,7 +96,7 @@ test('notification links open the right comment and reply page, including existi
         assert.ok(requests.some(url => url.includes('/replies?page=2')));
         await page.goto(`${base}/notifications`);
         await page.getByTestId('notification-card-gone').getByRole('link', { name: 'Xem nội dung' }).click();
-        const missing = page.getByText('Không mở được bình luận này. Bình luận có thể đã bị xóa hoặc không còn hiển thị.', { exact: true });
+        const missing = page.getByText('Không mở được bình luận này.', { exact: true });
         await expect(missing).toBeVisible();
         await expect(missing).toBeInViewport();
         assert.deepEqual(errors, []);
@@ -149,7 +149,7 @@ test('mark all notifications read clears 101+ unread items across pages even und
       const url = new URL(route.request().url());
       const method = route.request().method();
       if (url.pathname.endsWith('/auth/me')) {
-        return route.fulfill({ json: { success: true, data: { userId: 'reader-1', username: 'reader', role: 'READER', status: 'ACTIVE' }, meta: {} } });
+        return route.fulfill({ json: { success: true, data: { userId: 'reader-1', username: 'reader', email: 'reader@example.invalid', role: 'READER', status: 'ACTIVE' }, meta: {} } });
       }
       if (url.pathname.endsWith('/notifications') && method === 'GET') {
         const statusFilter = url.searchParams.get('status');

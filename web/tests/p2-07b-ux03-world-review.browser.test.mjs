@@ -410,7 +410,8 @@ test('P2-07B Regression: UX-03 World Setup Review Accessibility', {
     console.log('\n--- TEST 4: 409 Conflict Handling ---');
     forceConflict = true;
     await saveDecisionsBtn.click();
-    await expect(page.getByRole('alert').filter({ hasText: '409 Conflict' })).toBeVisible();
+    await expect(page.getByRole('alert').filter({ hasText: /đối chiếu|tải lại/ })).toBeVisible();
+    await expect(page.getByText('409 Conflict')).toHaveCount(0);
 
     // Choices must be retained
     await expect(page.getByLabel('Nội dung thẻ 1', { exact: true })).toHaveValue('Cấm tiệt ma công trong toàn cõi');

@@ -42,7 +42,7 @@ test('localized URLs retain edit authorization and scoped admin navigation', { t
       const pathname = new URL(route.request().url()).pathname;
       const method = route.request().method();
       let data = [];
-      if (pathname.endsWith('/auth/me')) data = user;
+      if (pathname.endsWith('/auth/me')) data = { email: 'role-fixture@example.invalid', ...user };
       else if (pathname.endsWith('/admin/access')) data = { scope: 'MODERATOR', permissions: ['content'] };
       else if (pathname.includes('/admin/withdraw-requests')) financeRequests++;
       else if (pathname.includes('/novels/workspace/') || pathname.includes('/admin/novels/') && pathname.endsWith('/locator')) data = novel;
