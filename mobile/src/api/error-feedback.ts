@@ -49,7 +49,7 @@ export function normalizeRequestError(error: unknown): unknown {
 }
 
 const systemError = 'Đã xảy ra lỗi hệ thống. Vui lòng thử lại sau.';
-const loginRejected = 'Email, tên đăng nhập hoặc mật khẩu chưa đúng.';
+const loginRejected = 'Tên đăng nhập hoặc mật khẩu chưa đúng.';
 const registrationRejected = 'Chưa thể tiếp tục đăng ký. Hãy kiểm tra thông tin hoặc thử đăng nhập.';
 const googleRejected = 'Chưa thể đăng nhập bằng Google. Hãy thử lại hoặc dùng cách đăng nhập khác.';
 const accessDenied = 'Bạn không có quyền thực hiện thao tác này.';

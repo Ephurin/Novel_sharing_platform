@@ -114,7 +114,7 @@ test('AuthLanding supports password signup, explicit link confirmation, keyboard
     await passwordInput.fill('MatKhauAnToan123!');
     for (let attempt = 1; attempt <= 2; attempt++) {
       await signIn.click();
-      const rejection = 'Email, tên đăng nhập hoặc mật khẩu chưa đúng.';
+      const rejection = 'Tên đăng nhập hoặc mật khẩu chưa đúng.';
       await expect.poll(() => loginRequests).toBe(attempt);
       await expect(loginForm.getByRole('alert').filter({ hasText: rejection })).toHaveCount(1);
       await expect(page.getByRole('link', { name: 'Quyết định & khiếu nại' })).toBeVisible();
