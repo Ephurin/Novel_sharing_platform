@@ -760,8 +760,20 @@ export function AuthorWritingIde() {
       if(actor!==useAuthStore.getState().user?.userId||session!==writingSession.current)return;
       queryClient.invalidateQueries({queryKey:['author','chapters',novel,actor]});
       openStudioChapter(novel, newChap.chapterId, newChap.slug);setPlanning(false);showToast(`Đã tạo ${newChap.title}`);
-    },onError:(err:unknown)=>{if(err instanceof DraftSaveError)return;const attempt=creationAttempt.current;if(attempt?.actor===useAuthStore.getState().user?.userId&&attempt?.session===writingSession.current)showToast(`Lỗi: ${getApiErrorMessage(err)}`);}
+    },
+    onError: (error: unknown) => {
+      if (error instanceof DraftSaveError || (!planning && chaptersQuery.data?.length === 0)) return;
+      const attempt = creationAttempt.current;
+      if (attempt?.actor !== useAuthStore.getState().user?.userId || attempt?.session !== writingSession.current) return;
+      const message = getApiErrorMessage(error, { fallback: 'Chưa tạo được chương. Vui lòng thử lại.' });
+      if (message) showToast(message, 'error');
+    }
   });
+  const showChapterCreationError = createChapterMutation.isError && !(createChapterMutation.error instanceof DraftSaveError)
+    && creationAttempt.current?.actor === user?.userId && creationAttempt.current?.session === writingSession.current;
+  const chapterCreationError = showChapterCreationError
+    ? getApiErrorMessage(createChapterMutation.error, { fallback: 'Chưa tạo được chương. Vui lòng thử lại.' })
+    : null;
 
   // Publish Chapter Mutation
   const publishMutation = useMutation({
@@ -1737,19 +1749,17 @@ export function AuthorWritingIde() {
               <p className="text-body text-stone-600 mb-6 leading-relaxed">
                 Tác phẩm của bạn chưa có chương nào. Bạn có thể bắt đầu sáng tác ngay bằng cách tạo chương đầu tiên.
               </p>
-              {createChapterMutation.isError && (
+              {chapterCreationError && (
                 <Alert
                   color="red"
+                  role="alert"
                   title="Không thể tạo chương"
                   mb="md"
                   w="100%"
                   withCloseButton
                   onClose={() => createChapterMutation.reset()}
                 >
-                  <Text size="sm">Đã xảy ra lỗi trong quá trình tạo chương mới. Hãy kiểm tra thông báo và thử lại.</Text>
-                  <Text size="xs" c="dimmed" mt={4}>
-                    Bạn có thể thử lại để tiếp tục tạo chương an toàn với cùng mã yêu cầu.
-                  </Text>
+                  <Text size="sm">{chapterCreationError}</Text>
                 </Alert>
               )}
               <Button
@@ -1759,7 +1769,7 @@ export function AuthorWritingIde() {
                 loading={createChapterMutation.isPending}
                 leftSection={<span className="material-symbols-outlined text-[18px]">add_circle</span>}
               >
-                {createChapterMutation.isError ? 'Thử lại tạo chương' : 'Tạo chương đầu tiên'}
+                {chapterCreationError ? 'Thử lại tạo chương' : 'Tạo chương đầu tiên'}
               </Button>
               <Button size="sm" variant="subtle" mt="xs" onClick={() => void openPlanning()}>Lập kế hoạch truyện trước</Button>
             </div>
