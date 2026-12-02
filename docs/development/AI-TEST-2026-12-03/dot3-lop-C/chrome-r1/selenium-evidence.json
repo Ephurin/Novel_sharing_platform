@@ -1,0 +1,209 @@
+{
+  "results": [
+    {
+      "tc": "UI-AI-01",
+      "title": "Tạo bản nháp AI rồi chấp nhận",
+      "role": "Tác giả",
+      "test": "test_ai_draft_accept",
+      "file": "test_ai_studio.py",
+      "steps": [
+        "Đăng nhập reader03@example.com, mở Chương 2 trong IDE",
+        "Mở Trợ lý viết, bấm tác vụ Viết tiếp, chờ bản nháp",
+        "Bấm Chấp nhận bản thảo"
+      ],
+      "expected": "Bản nháp AI chỉ vào chương khi tác giả bấm Chấp nhận; chương có revision AI_DRAFT_ACCEPT chứa đoạn AI",
+      "actual": "Bản nháp \"Tiêu Viêm thở dài một hơi, chậm rãi thu hồi Dị Hỏa, ánh mắt …\"; sau khi chấp nhận: 1 revision AI_DRAFT_ACCEPT chứa đoạn AI và là revision mới nhất của chương",
+      "result": "PASS",
+      "seconds": 4.4,
+      "screenshot": "01-UI-AI-01.png"
+    },
+    {
+      "tc": "UI-AI-02",
+      "title": "Tạo bản nháp AI rồi từ chối",
+      "role": "Tác giả",
+      "test": "test_ai_draft_reject",
+      "file": "test_ai_studio.py",
+      "steps": [
+        "Đăng nhập reader03@example.com, mở Chương 2, nhờ AI Viết tiếp",
+        "Bấm Từ chối / Bỏ qua"
+      ],
+      "expected": "Từ chối thì chương và revision đứng nguyên, không có revision AI",
+      "actual": "Bản nháp biến khỏi khung trợ lý; nội dung chương và revision đầu không đổi; 0 revision AI",
+      "result": "PASS",
+      "seconds": 6.5,
+      "screenshot": "02-UI-AI-02.png"
+    },
+    {
+      "tc": "UI-AI-03",
+      "title": "Phân tích lại chương: đề xuất chờ duyệt, bộ nhớ chưa đổi",
+      "role": "Tác giả",
+      "test": "test_reanalyse_keeps_memory_until_review",
+      "file": "test_ai_studio.py",
+      "steps": [
+        "Đăng nhập reader03@example.com, mở Chương 3, mở Bộ nhớ cốt truyện",
+        "Bấm Phân tích lại chương đang mở"
+      ],
+      "expected": "Có đề xuất mới trong Chờ duyệt; bộ nhớ chính thức không đổi khi tác giả chưa duyệt",
+      "actual": "1 đề xuất chờ duyệt, thông báo \"Bộ nhớ chỉ thay đổi sau khi bạn duyệt\"; bộ nhớ (thực thể/dữ kiện/sự kiện) giữ nguyên {'entities': 2, 'facts': 1, 'events': 1}",
+      "result": "PASS",
+      "seconds": 3.5,
+      "screenshot": "03-UI-AI-03.png"
+    },
+    {
+      "tc": "UI-AI-04",
+      "title": "Duyệt nhóm đề xuất thì bộ nhớ được cập nhật",
+      "role": "Tác giả",
+      "test": "test_accept_proposal_group",
+      "file": "test_ai_studio.py",
+      "steps": [
+        "Đăng nhập reader03@example.com, mở Chương 3, Bộ nhớ cốt truyện, Phân tích lại",
+        "Bấm Duyệt cả nhóm ở nhóm đầu tiên"
+      ],
+      "expected": "Sau khi bấm Duyệt cả nhóm, đề xuất vào bộ nhớ và số chờ duyệt giảm",
+      "actual": "Chờ duyệt 1 → 0; bộ nhớ {'entities': 2, 'facts': 1, 'events': 1} → {'entities': 2, 'facts': 1, 'events': 2}",
+      "result": "PASS",
+      "seconds": 4.1,
+      "screenshot": "04-UI-AI-04.png"
+    },
+    {
+      "tc": "UI-AI-05",
+      "title": "Loại đề xuất thì bộ nhớ giữ nguyên",
+      "role": "Tác giả",
+      "test": "test_reject_proposal",
+      "file": "test_ai_studio.py",
+      "steps": [
+        "Đăng nhập reader03@example.com, mở Chương 3, Bộ nhớ cốt truyện, Phân tích lại",
+        "Bấm Loại đề xuất ở đề xuất đầu tiên"
+      ],
+      "expected": "Loại đề xuất: số chờ duyệt giảm, bộ nhớ chính thức không đổi",
+      "actual": "Chờ duyệt 1 → 0; bộ nhớ giữ nguyên {'entities': 2, 'facts': 1, 'events': 1}",
+      "result": "PASS",
+      "seconds": 4.5,
+      "screenshot": "05-UI-AI-05.png"
+    },
+    {
+      "tc": "UI-AI-06",
+      "title": "Cẩm nang thế giới hiện dữ liệu đã duyệt",
+      "role": "Tác giả",
+      "test": "test_story_bible",
+      "file": "test_ai_studio.py",
+      "steps": [
+        "Đăng nhập reader03@example.com, mở Chương 2, bấm Cẩm nang"
+      ],
+      "expected": "Cẩm nang liệt kê nhân vật đã duyệt trong Story Brain",
+      "actual": "Cẩm Nang Thế Giới hiện 1/2 thực thể đã duyệt: Tiêu Viêm",
+      "result": "PASS",
+      "seconds": 3.1,
+      "screenshot": "06-UI-AI-06.png"
+    },
+    {
+      "tc": "UI-AI-07",
+      "title": "Nhập bản thảo vào truyện mới rồi kích hoạt Story Brain",
+      "role": "Tác giả",
+      "test": "test_import_manuscript_new_novel",
+      "file": "test_ai_studio.py",
+      "steps": [
+        "Đăng nhập reader03@example.com, mở Nhập bản thảo của một truyện mới",
+        "Chọn tệp .txt có 2 chương tiếng Việt",
+        "Bấm Xác nhận nhập 2 chương, chờ phân tích",
+        "Bấm Kích hoạt Story Brain Baseline (trang báo đã duyệt hết)",
+        "Bị từ chối vì còn đề xuất chờ duyệt: mở IDE, Bộ nhớ cốt truyện, duyệt từng nhóm đề xuất",
+        "Quay lại trang Nhập bản thảo (trang giữ job trong URL ?jobId=…&step=3), bấm Kích hoạt lần nữa"
+      ],
+      "expected": "Tách đúng 2 chương, nhập 2/2, job Story Brain chờ tác giả duyệt; chỉ khi tác giả kích hoạt thì Story Brain mới hoạt động",
+      "actual": "\"Kết quả nhập: 2/2 chương hoàn tất\"; DB 2 chương; Story Brain trước khi kích hoạt: importing. Trang báo \"đã duyệt hết\" (có) nhưng lần kích hoạt đầu bị từ chối: \"Thông báo Chưa thể kích hoạt bộ nhớ: còn đề xuất từ các chương đã trích xuất đang chờ duyệt ở tab “Chờ duyệt”.\"; tác giả duyệt 1 nhóm và loại 1 nhóm đã cũ trong IDE rồi kích hoạt lại → active",
+      "result": "PASS",
+      "seconds": 9.3,
+      "screenshot": "07-UI-AI-07.png"
+    },
+    {
+      "tc": "UI-AI-08",
+      "title": "Nhập bản thảo nối tiếp vào truyện đã có Story Brain",
+      "role": "Tác giả",
+      "test": "test_import_manuscript_into_active_novel",
+      "file": "test_ai_studio.py",
+      "steps": [
+        "Đăng nhập reader03@example.com, mở Nhập bản thảo của truyện đã có Story Brain (3 chương)",
+        "Chọn tệp .txt có Chương 4 và Chương 5, bấm Xác nhận nhập"
+      ],
+      "expected": "Giao diện đề nghị \"Nối tiếp: Chương 4–5\": nhập đủ 2 chương, hoặc chặn từ đầu mà không tạo chương nào",
+      "actual": "LỖI: Nhập dở dang: \"Kết quả nhập: 0/2 chương hoàn tất\", DB đã tạo chương [4]; thông báo: \"Lỗi khi tạo snapshot revision cho chương \"Chương 4: Rời sa mạc\" (2415f403-501d-47e8-aff2-0583add984c8): Cannot create bootstrap snapshot for a novel with an act\"",
+      "result": "FAIL",
+      "seconds": 3.2,
+      "screenshot": "08-UI-AI-08.png"
+    }
+  ],
+  "browser_option": "chrome",
+  "started": "2026-12-03T04:36:48+07:00",
+  "tested_code_sha": "b460c2aae926aa6a7e3b8d1c7b6efde2c14b4269",
+  "branch": "HEAD",
+  "working_tree_dirty": false,
+  "disposable_database": "ephurin_test_selchromeai_07ab288d1eeb",
+  "shared_fingerprint_before": "c237ee6b0a56189eed389a69a8d207af3042922684fbabadd296382ae9575b31",
+  "stack_steps": [
+    {
+      "name": "backend_db_migrate",
+      "command": "npm run db:migrate",
+      "cwd": "backend",
+      "exit_code": 0,
+      "duration_seconds": 2.0
+    },
+    {
+      "name": "backend_db_seed_demo",
+      "command": "npm run db:seed:demo",
+      "cwd": "backend",
+      "exit_code": 0,
+      "duration_seconds": 1.5
+    },
+    {
+      "name": "web_production_build",
+      "command": "npx vite build --outDir \"~\\AppData\\Local\\Temp\\ephurin-e2e-huxaf09t\\web-dist\" --emptyOutDir",
+      "cwd": "web",
+      "exit_code": 0,
+      "duration_seconds": 19.6
+    },
+    {
+      "name": "ai_service_alembic_upgrade",
+      "exit_code": 0,
+      "duration_seconds": 1.5
+    }
+  ],
+  "fixture": {
+    "novel": "/truyen/sample-ashenhold-test-story",
+    "chapter1": "/truyen/sample-ashenhold-test-story/chuong/chuong-1-tan-tro-cua-ashenhold-cc45c1e6",
+    "chapter2": "/truyen/sample-ashenhold-test-story/chuong/chuong-2-bong-ma-o-silverkeep-360596f1",
+    "chapter3": "/truyen/sample-ashenhold-test-story/chuong/chuong-3-crimson-sanctum-thanh-duong-mau-cb2c9de8",
+    "chapter4": "/truyen/sample-ashenhold-test-story/chuong/chuong-4-tieng-thi-tham-trong-whispering-woods-38c616f1",
+    "vip": "/truyen/sample-ashenhold-test-story/chuong/chuong-10-nhat-thuc-cuoi-cung-7b356c17",
+    "vip_number": "10",
+    "vip_price": "50",
+    "author": "/tac-gia/reader03"
+  },
+  "browser": {
+    "name": "chrome",
+    "version": "158.0.8127.37",
+    "driver": "158.0.8127.91",
+    "headless": true,
+    "window": "1440x900"
+  },
+  "teardown_ok": true,
+  "db_ownership": {
+    "database": "ephurin_test_selchromeai_07ab288d1eeb",
+    "pg_created_by_run": true,
+    "mongo_created_by_run": true,
+    "pg_dropped": true,
+    "mongo_dropped": true,
+    "errors": [],
+    "backend_connections_to_test_db": 5
+  },
+  "shared_fingerprint_after": "c237ee6b0a56189eed389a69a8d207af3042922684fbabadd296382ae9575b31",
+  "shared_changes": [],
+  "gate": "SELENIUM-UI-SUITE",
+  "finished": "2026-12-03T04:38:45+07:00",
+  "checks_total": 8,
+  "checks_failed": 1,
+  "pytest_exit": 1,
+  "selenium": "4.54.0",
+  "pytest": "9.2.0",
+  "verdict": "FAIL"
+}

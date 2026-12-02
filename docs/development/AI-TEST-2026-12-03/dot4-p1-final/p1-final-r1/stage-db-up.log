@@ -1,0 +1,9 @@
+RUN compose-config
+compose-config exit 0
+RUN compose-db-up
+compose-db-up exit 0
+RUN backend-migrations
+backend-migrations exit 0
+RUN ai-alembic-migrations
+ai-alembic-migrations exit 0
+

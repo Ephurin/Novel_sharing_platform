@@ -1,0 +1,895 @@
+{
+  "gate": "AI-PIPE-02B",
+  "pipeline": "P2",
+  "verdict": "P2_OUTLINE_PLANNING_PASS",
+  "timestamp": "2026-12-02T20:46:21.630531+00:00",
+  "git_commit": "b460c2aae926aa6a7e3b8d1c7b6efde2c14b4269",
+  "git_branch": "detached-head",
+  "environment": {
+    "backend_url": "http://127.0.0.1:4361/api/v1",
+    "ai_service_url": "http://127.0.0.1:8361",
+    "database_backend": "postgresql-16+pgvector",
+    "llm_provider": "fake-deterministic"
+  },
+  "summary": {
+    "total_checkpoints": 16,
+    "passed": 16,
+    "failed": 0
+  },
+  "checkpoints": [
+    {
+      "checkpoint": 1,
+      "name": "Application-Facing Outline/Plan Request",
+      "status": "PASS",
+      "summary": "Created Story Plan draft 7499cc74-fcb7-4376-a728-c910359f9313 with 3 objectives via Node API",
+      "details": {
+        "plan_id": "7499cc74-fcb7-4376-a728-c910359f9313",
+        "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+        "plan_version": 1,
+        "status": "draft",
+        "total_objectives": 3
+      }
+    },
+    {
+      "checkpoint": 2,
+      "name": "Deterministic Repeat / Idempotency Semantics",
+      "status": "PASS",
+      "summary": "Repeated plan request returned identical plan_id 7499cc74-fcb7-4376-a728-c910359f9313, 409 on conflict, and enforced read ownership (403)",
+      "details": {
+        "plan_id_1": "7499cc74-fcb7-4376-a728-c910359f9313",
+        "plan_id_2": "7499cc74-fcb7-4376-a728-c910359f9313",
+        "plan_version": 1,
+        "idempotency_conflict_verified_409": true,
+        "read_ownership_enforced_403": true
+      }
+    },
+    {
+      "checkpoint": 3,
+      "name": "Durable PostgreSQL Persistence via Repository Layer",
+      "status": "PASS",
+      "summary": "Verified narrative.story_plans and narrative.story_plan_objectives persisted durably in PostgreSQL",
+      "details": {
+        "table": "narrative.story_plans",
+        "plan_id": "7499cc74-fcb7-4376-a728-c910359f9313",
+        "db_status": "draft",
+        "objectives_count_in_db": 3
+      }
+    },
+    {
+      "checkpoint": 4,
+      "name": "Explicit Plan Version & Lifecycle State",
+      "status": "PASS",
+      "summary": "Plan 7499cc74-fcb7-4376-a728-c910359f9313 is explicit version 1 in 'draft' lifecycle state",
+      "details": {
+        "plan_version": 1,
+        "status": "draft"
+      }
+    },
+    {
+      "checkpoint": 5,
+      "name": "Author Review/Activation Semantics",
+      "status": "PASS",
+      "summary": "Author explicitly activated plan 7499cc74-fcb7-4376-a728-c910359f9313; status reached 'active'",
+      "details": {
+        "plan_id": "7499cc74-fcb7-4376-a728-c910359f9313",
+        "status": "active"
+      }
+    },
+    {
+      "checkpoint": 6,
+      "name": "Deterministic Current Objective Selection",
+      "status": "PASS",
+      "summary": "Chapter 1 deterministically selected Objective #1 (Tỉnh dậy trên cồn cát)",
+      "details": {
+        "selected_objective_id": "2b88eef9-f60e-420b-8ebf-28ce3eddc85c",
+        "order_index": 1,
+        "target_chapter": 1,
+        "title": "Tỉnh dậy trên cồn cát"
+      }
+    },
+    {
+      "checkpoint": 7,
+      "name": "Context Preview Carries Plan Version & Objective Provenance",
+      "status": "PASS",
+      "summary": "Context preview carries plan version 1 and objective provenance separately from canon",
+      "details": {
+        "plan_id": "7499cc74-fcb7-4376-a728-c910359f9313",
+        "plan_version": 1,
+        "active_objective_id": "2b88eef9-f60e-420b-8ebf-28ce3eddc85c",
+        "context_summary_plan_id": [
+          "7499cc74-fcb7-4376-a728-c910359f9313"
+        ]
+      }
+    },
+    {
+      "checkpoint": 8,
+      "name": "Future-Information Leakage Guard (Machine-Checkable Assertion)",
+      "status": "PASS",
+      "summary": "Verified FUTURE PLAN != HISTORICAL CANON: future objectives 2 and 3 are 100% absent from events and facts",
+      "details": {
+        "future_events_in_db": 0,
+        "future_facts_in_db": 0,
+        "in_recent_events": false,
+        "in_world_rules": false,
+        "assertion": "PASSED (No future-canon leakage)"
+      }
+    },
+    {
+      "checkpoint": 9,
+      "name": "Standard P1 Generation Reuse",
+      "status": "PASS",
+      "summary": "P1 writing generation 44b0a469-df2b-59eb-a53f-781738c73f66 completed successfully using active plan context",
+      "details": {
+        "generation_job_id": "44b0a469-df2b-59eb-a53f-781738c73f66",
+        "status": "completed",
+        "validation_status": "passed",
+        "patch": {
+          "start": 112,
+          "end": 112,
+          "replacement": " Tiêu Viêm thở dài một hơi, chậm rãi thu hồi Dị Hỏa, ánh mắt nhìn về phía chân trời xa xăm."
+        }
+      }
+    },
+    {
+      "checkpoint": 10,
+      "name": "Unaccepted Generation Safety (Author Control)",
+      "status": "PASS",
+      "summary": "Unaccepted generation 70c28eca-d71e-535b-a3ed-9e74abc0117f left canonical revisions and plan progress untouched",
+      "details": {
+        "unaccepted_generation_id": "70c28eca-d71e-535b-a3ed-9e74abc0117f",
+        "latest_revision_unmutated": true,
+        "unaccepted_revision_rows": 0,
+        "objective_status_unmutated": "pending"
+      }
+    },
+    {
+      "checkpoint": 11,
+      "name": "Accepted Generation Persists via acceptDraft() & Outbox",
+      "status": "PASS",
+      "summary": "Accepted revision 403548c6-1fd0-4df7-ae64-4438638cab7f with source_type=AI_DRAFT_ACCEPT and outbox event",
+      "details": {
+        "accepted_revision_id": "403548c6-1fd0-4df7-ae64-4438638cab7f",
+        "source_type": "AI_DRAFT_ACCEPT",
+        "outbox_event_id": "36fbd341-476f-402c-bf25-765a9edcf35e",
+        "outbox_event_type": "INCREMENTAL_ANALYSIS"
+      }
+    },
+    {
+      "checkpoint": 12,
+      "name": "Story Brain Memory Advances Only from Accepted Content",
+      "status": "PASS",
+      "summary": "Transactional outbox completed and Story Brain advanced 2 -> 3",
+      "details": {
+        "outbox_status": "COMPLETED",
+        "brain_version_before": 2,
+        "brain_version_after": 3,
+        "author_review": {
+          "revision_id": "403548c6-1fd0-4df7-ae64-4438638cab7f",
+          "content_hash": "7719976c11f7f5b9c97e03ecb78523825fbcfe8b20e7c75427433685cd1da6a1",
+          "outbox_event_id": "36fbd341-476f-402c-bf25-765a9edcf35e",
+          "pending_proposal_ids": [
+            "7d9ceb0b-c0ee-5af0-b795-b88e43c3162c",
+            "c144c83b-b53f-5431-a4a1-a4e8aa3ca2d6",
+            "3682ed8b-30f9-538a-be1f-d49c1ff5ba4a",
+            "57927e83-7621-5700-99d5-821a78737bfd",
+            "ada185c8-a183-5dc9-9f87-e177a3c23952"
+          ],
+          "canon_before": {
+            "brain_version": 2,
+            "projections": {
+              "entities": [
+                {
+                  "id": "56991952-2e3c-4aee-8c25-9a01ab18a8ba",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "entity_type": "character",
+                  "canonical_name": "Arthur",
+                  "normalized_name": "arthur",
+                  "description": null,
+                  "author_profile": {},
+                  "private_author_notes": "",
+                  "profile_version": 0,
+                  "static_attributes": {
+                    "status": "Alive",
+                    "location": "Unknown",
+                    "mentions": 1,
+                    "source_type": "AI"
+                  },
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 0.95,
+                  "is_locked": false,
+                  "created_by": null,
+                  "created_at": "2026-12-02T20:46:16.546035+00:00",
+                  "updated_at": "2026-12-02T20:46:16.546035+00:00"
+                },
+                {
+                  "id": "57e19eca-1c85-4165-92e9-6dc1aca4fbc5",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "entity_type": "character",
+                  "canonical_name": "Elena",
+                  "normalized_name": "elena",
+                  "description": null,
+                  "author_profile": {},
+                  "private_author_notes": "",
+                  "profile_version": 0,
+                  "static_attributes": {
+                    "status": "Alive",
+                    "location": "Unknown",
+                    "mentions": 1,
+                    "source_type": "AI"
+                  },
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 0.9,
+                  "is_locked": false,
+                  "created_by": null,
+                  "created_at": "2026-12-02T20:46:16.546035+00:00",
+                  "updated_at": "2026-12-02T20:46:16.546035+00:00"
+                },
+                {
+                  "id": "52534b3e-7458-4794-9b57-67511b721966",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "entity_type": "location",
+                  "canonical_name": "Học Viện Tháp Cổ",
+                  "normalized_name": "học viện tháp cổ",
+                  "description": null,
+                  "author_profile": {},
+                  "private_author_notes": "",
+                  "profile_version": 0,
+                  "static_attributes": {
+                    "status": "Alive",
+                    "location": "Unknown",
+                    "mentions": 1,
+                    "source_type": "AI"
+                  },
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 0.85,
+                  "is_locked": false,
+                  "created_by": null,
+                  "created_at": "2026-12-02T20:46:16.546035+00:00",
+                  "updated_at": "2026-12-02T20:46:16.546035+00:00"
+                }
+              ],
+              "events": [],
+              "facts": [
+                {
+                  "supersedes_id": null,
+                  "is_retired": false,
+                  "id": "3ddc44a6-a7fd-46a6-aa52-620451366513",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "subject_entity_id": null,
+                  "fact_type": "world_rule",
+                  "fact_key": "world_rule_11edd748e1c85c78",
+                  "fact_value": "Ma pháp tiêu hao sinh mệnh lực, cấm kỵ thuật sẽ bị nguyền rủa vĩnh viễn.",
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 0.95,
+                  "priority": 100,
+                  "is_locked": false,
+                  "source_revision_id": null,
+                  "chapter_number": null,
+                  "source_start": null,
+                  "source_end": null,
+                  "created_by": "00000000-0000-0000-0000-000000000001",
+                  "created_at": "2026-12-02T20:46:16.546035+00:00"
+                },
+                {
+                  "supersedes_id": null,
+                  "is_retired": false,
+                  "id": "5284caee-dd55-4baa-8ad6-60bcfb2ab74e",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "subject_entity_id": null,
+                  "fact_type": "world_rule",
+                  "fact_key": "world_rule_6fcd0c2210538d94",
+                  "fact_value": "Linh hồn không thể rời khỏi thể xác quá ba ngày mà không tiêu tán.",
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 0.95,
+                  "priority": 100,
+                  "is_locked": false,
+                  "source_revision_id": null,
+                  "chapter_number": null,
+                  "source_start": null,
+                  "source_end": null,
+                  "created_by": "00000000-0000-0000-0000-000000000001",
+                  "created_at": "2026-12-02T20:46:16.546035+00:00"
+                },
+                {
+                  "supersedes_id": null,
+                  "is_retired": false,
+                  "id": "eea8eec0-5c2c-47d3-a025-fe785369f419",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "subject_entity_id": null,
+                  "fact_type": "world_rule",
+                  "fact_key": "author_constraint_9b9bb5761954fbde",
+                  "fact_value": "Không có du hành thời gian",
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 1.0,
+                  "priority": 100,
+                  "is_locked": false,
+                  "source_revision_id": null,
+                  "chapter_number": null,
+                  "source_start": null,
+                  "source_end": null,
+                  "created_by": "00000000-0000-0000-0000-000000000001",
+                  "created_at": "2026-12-02T20:46:16.546035+00:00"
+                },
+                {
+                  "supersedes_id": null,
+                  "is_retired": false,
+                  "id": "cdbf2514-9505-4942-8e52-463c00bc0f96",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "subject_entity_id": null,
+                  "fact_type": "premise",
+                  "fact_key": "story_premise",
+                  "fact_value": "Một pháp sư mất trí nhớ điều tra cái chết của chính mình tại sa mạc huyền bí.",
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 1.0,
+                  "priority": 100,
+                  "is_locked": false,
+                  "source_revision_id": null,
+                  "chapter_number": null,
+                  "source_start": null,
+                  "source_end": null,
+                  "created_by": "00000000-0000-0000-0000-000000000001",
+                  "created_at": "2026-12-02T20:46:16.546035+00:00"
+                }
+              ]
+            }
+          },
+          "canon_before_review": {
+            "brain_version": 2,
+            "projections": {
+              "entities": [
+                {
+                  "id": "56991952-2e3c-4aee-8c25-9a01ab18a8ba",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "entity_type": "character",
+                  "canonical_name": "Arthur",
+                  "normalized_name": "arthur",
+                  "description": null,
+                  "author_profile": {},
+                  "private_author_notes": "",
+                  "profile_version": 0,
+                  "static_attributes": {
+                    "status": "Alive",
+                    "location": "Unknown",
+                    "mentions": 1,
+                    "source_type": "AI"
+                  },
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 0.95,
+                  "is_locked": false,
+                  "created_by": null,
+                  "created_at": "2026-12-02T20:46:16.546035+00:00",
+                  "updated_at": "2026-12-02T20:46:16.546035+00:00"
+                },
+                {
+                  "id": "57e19eca-1c85-4165-92e9-6dc1aca4fbc5",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "entity_type": "character",
+                  "canonical_name": "Elena",
+                  "normalized_name": "elena",
+                  "description": null,
+                  "author_profile": {},
+                  "private_author_notes": "",
+                  "profile_version": 0,
+                  "static_attributes": {
+                    "status": "Alive",
+                    "location": "Unknown",
+                    "mentions": 1,
+                    "source_type": "AI"
+                  },
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 0.9,
+                  "is_locked": false,
+                  "created_by": null,
+                  "created_at": "2026-12-02T20:46:16.546035+00:00",
+                  "updated_at": "2026-12-02T20:46:16.546035+00:00"
+                },
+                {
+                  "id": "52534b3e-7458-4794-9b57-67511b721966",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "entity_type": "location",
+                  "canonical_name": "Học Viện Tháp Cổ",
+                  "normalized_name": "học viện tháp cổ",
+                  "description": null,
+                  "author_profile": {},
+                  "private_author_notes": "",
+                  "profile_version": 0,
+                  "static_attributes": {
+                    "status": "Alive",
+                    "location": "Unknown",
+                    "mentions": 1,
+                    "source_type": "AI"
+                  },
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 0.85,
+                  "is_locked": false,
+                  "created_by": null,
+                  "created_at": "2026-12-02T20:46:16.546035+00:00",
+                  "updated_at": "2026-12-02T20:46:16.546035+00:00"
+                }
+              ],
+              "events": [],
+              "facts": [
+                {
+                  "supersedes_id": null,
+                  "is_retired": false,
+                  "id": "3ddc44a6-a7fd-46a6-aa52-620451366513",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "subject_entity_id": null,
+                  "fact_type": "world_rule",
+                  "fact_key": "world_rule_11edd748e1c85c78",
+                  "fact_value": "Ma pháp tiêu hao sinh mệnh lực, cấm kỵ thuật sẽ bị nguyền rủa vĩnh viễn.",
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 0.95,
+                  "priority": 100,
+                  "is_locked": false,
+                  "source_revision_id": null,
+                  "chapter_number": null,
+                  "source_start": null,
+                  "source_end": null,
+                  "created_by": "00000000-0000-0000-0000-000000000001",
+                  "created_at": "2026-12-02T20:46:16.546035+00:00"
+                },
+                {
+                  "supersedes_id": null,
+                  "is_retired": false,
+                  "id": "5284caee-dd55-4baa-8ad6-60bcfb2ab74e",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "subject_entity_id": null,
+                  "fact_type": "world_rule",
+                  "fact_key": "world_rule_6fcd0c2210538d94",
+                  "fact_value": "Linh hồn không thể rời khỏi thể xác quá ba ngày mà không tiêu tán.",
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 0.95,
+                  "priority": 100,
+                  "is_locked": false,
+                  "source_revision_id": null,
+                  "chapter_number": null,
+                  "source_start": null,
+                  "source_end": null,
+                  "created_by": "00000000-0000-0000-0000-000000000001",
+                  "created_at": "2026-12-02T20:46:16.546035+00:00"
+                },
+                {
+                  "supersedes_id": null,
+                  "is_retired": false,
+                  "id": "eea8eec0-5c2c-47d3-a025-fe785369f419",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "subject_entity_id": null,
+                  "fact_type": "world_rule",
+                  "fact_key": "author_constraint_9b9bb5761954fbde",
+                  "fact_value": "Không có du hành thời gian",
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 1.0,
+                  "priority": 100,
+                  "is_locked": false,
+                  "source_revision_id": null,
+                  "chapter_number": null,
+                  "source_start": null,
+                  "source_end": null,
+                  "created_by": "00000000-0000-0000-0000-000000000001",
+                  "created_at": "2026-12-02T20:46:16.546035+00:00"
+                },
+                {
+                  "supersedes_id": null,
+                  "is_retired": false,
+                  "id": "cdbf2514-9505-4942-8e52-463c00bc0f96",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "subject_entity_id": null,
+                  "fact_type": "premise",
+                  "fact_key": "story_premise",
+                  "fact_value": "Một pháp sư mất trí nhớ điều tra cái chết của chính mình tại sa mạc huyền bí.",
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 1.0,
+                  "priority": 100,
+                  "is_locked": false,
+                  "source_revision_id": null,
+                  "chapter_number": null,
+                  "source_start": null,
+                  "source_end": null,
+                  "created_by": "00000000-0000-0000-0000-000000000001",
+                  "created_at": "2026-12-02T20:46:16.546035+00:00"
+                }
+              ]
+            }
+          },
+          "canon_after": {
+            "brain_version": 3,
+            "projections": {
+              "entities": [
+                {
+                  "id": "56991952-2e3c-4aee-8c25-9a01ab18a8ba",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "entity_type": "character",
+                  "canonical_name": "Arthur",
+                  "normalized_name": "arthur",
+                  "description": null,
+                  "author_profile": {},
+                  "private_author_notes": "",
+                  "profile_version": 0,
+                  "static_attributes": {
+                    "status": "Alive",
+                    "location": "Unknown",
+                    "mentions": 1,
+                    "source_type": "AI"
+                  },
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 0.95,
+                  "is_locked": false,
+                  "created_by": null,
+                  "created_at": "2026-12-02T20:46:16.546035+00:00",
+                  "updated_at": "2026-12-02T20:46:16.546035+00:00"
+                },
+                {
+                  "id": "57e19eca-1c85-4165-92e9-6dc1aca4fbc5",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "entity_type": "character",
+                  "canonical_name": "Elena",
+                  "normalized_name": "elena",
+                  "description": null,
+                  "author_profile": {},
+                  "private_author_notes": "",
+                  "profile_version": 0,
+                  "static_attributes": {
+                    "status": "Alive",
+                    "location": "Unknown",
+                    "mentions": 1,
+                    "source_type": "AI"
+                  },
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 0.9,
+                  "is_locked": false,
+                  "created_by": null,
+                  "created_at": "2026-12-02T20:46:16.546035+00:00",
+                  "updated_at": "2026-12-02T20:46:16.546035+00:00"
+                },
+                {
+                  "id": "f91f3fb6-2b62-4fe5-b933-1c65a31f810d",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "entity_type": "PER",
+                  "canonical_name": "Hải Ba Đông",
+                  "normalized_name": "hải ba đông",
+                  "description": null,
+                  "author_profile": {},
+                  "private_author_notes": "",
+                  "profile_version": 0,
+                  "static_attributes": {
+                    "status": "Alive",
+                    "location": "Unknown",
+                    "mentions": 1,
+                    "source_type": "AI"
+                  },
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 0.9,
+                  "is_locked": false,
+                  "created_by": null,
+                  "created_at": "2026-12-02T20:46:21.256658+00:00",
+                  "updated_at": "2026-12-02T20:46:21.256658+00:00"
+                },
+                {
+                  "id": "52534b3e-7458-4794-9b57-67511b721966",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "entity_type": "location",
+                  "canonical_name": "Học Viện Tháp Cổ",
+                  "normalized_name": "học viện tháp cổ",
+                  "description": null,
+                  "author_profile": {},
+                  "private_author_notes": "",
+                  "profile_version": 0,
+                  "static_attributes": {
+                    "status": "Alive",
+                    "location": "Unknown",
+                    "mentions": 1,
+                    "source_type": "AI"
+                  },
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 0.85,
+                  "is_locked": false,
+                  "created_by": null,
+                  "created_at": "2026-12-02T20:46:16.546035+00:00",
+                  "updated_at": "2026-12-02T20:46:16.546035+00:00"
+                },
+                {
+                  "id": "4b7560cb-c8fd-49ec-a9be-4640ebf73bdf",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "entity_type": "PER",
+                  "canonical_name": "Tiêu Viêm",
+                  "normalized_name": "tiêu viêm",
+                  "description": null,
+                  "author_profile": {},
+                  "private_author_notes": "",
+                  "profile_version": 0,
+                  "static_attributes": {
+                    "status": "Alive",
+                    "location": "Unknown",
+                    "mentions": 1,
+                    "source_type": "AI"
+                  },
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 0.95,
+                  "is_locked": false,
+                  "created_by": null,
+                  "created_at": "2026-12-02T20:46:21.256658+00:00",
+                  "updated_at": "2026-12-02T20:46:21.256658+00:00"
+                }
+              ],
+              "events": [
+                {
+                  "id": "ada185c8-a183-5dc9-9f87-e177a3c23952",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "narrative_order": 1024,
+                  "event_type": "battle",
+                  "summary": "Tiêu Viêm kịch chiến Hải Ba Đông tại sa mạc Tháp Qua Nhĩ",
+                  "participants": [
+                    "Tiêu Viêm",
+                    "Hải Ba Đông"
+                  ],
+                  "event_metadata": {
+                    "chapter": 1,
+                    "summary": "Tiêu Viêm kịch chiến Hải Ba Đông tại sa mạc Tháp Qua Nhĩ",
+                    "evidence": [
+                      {
+                        "end": 203,
+                        "start": 0,
+                        "text_hash": "7719976c11f7f5b9c97e03ecb78523825fbcfe8b20e7c75427433685cd1da6a1",
+                        "chapter_id": "6c9695df-0134-4f15-b62e-847c38770291",
+                        "revision_id": "403548c6-1fd0-4df7-ae64-4438638cab7f",
+                        "chapter_number": 1
+                      }
+                    ],
+                    "locations": [
+                      "Sa mạc Tháp Qua Nhĩ"
+                    ],
+                    "event_type": "battle",
+                    "consequences": [
+                      "Hải Ba Đông bị thương nặng"
+                    ],
+                    "participants": [
+                      "Tiêu Viêm",
+                      "Hải Ba Đông"
+                    ],
+                    "chapter_number": 1
+                  },
+                  "chapter_number": 1,
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "created_at": "2026-12-02T20:46:21.256658+00:00"
+                }
+              ],
+              "facts": [
+                {
+                  "supersedes_id": null,
+                  "is_retired": false,
+                  "id": "3ddc44a6-a7fd-46a6-aa52-620451366513",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "subject_entity_id": null,
+                  "fact_type": "world_rule",
+                  "fact_key": "world_rule_11edd748e1c85c78",
+                  "fact_value": "Ma pháp tiêu hao sinh mệnh lực, cấm kỵ thuật sẽ bị nguyền rủa vĩnh viễn.",
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 0.95,
+                  "priority": 100,
+                  "is_locked": false,
+                  "source_revision_id": null,
+                  "chapter_number": null,
+                  "source_start": null,
+                  "source_end": null,
+                  "created_by": "00000000-0000-0000-0000-000000000001",
+                  "created_at": "2026-12-02T20:46:16.546035+00:00"
+                },
+                {
+                  "supersedes_id": null,
+                  "is_retired": false,
+                  "id": "5284caee-dd55-4baa-8ad6-60bcfb2ab74e",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "subject_entity_id": null,
+                  "fact_type": "world_rule",
+                  "fact_key": "world_rule_6fcd0c2210538d94",
+                  "fact_value": "Linh hồn không thể rời khỏi thể xác quá ba ngày mà không tiêu tán.",
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 0.95,
+                  "priority": 100,
+                  "is_locked": false,
+                  "source_revision_id": null,
+                  "chapter_number": null,
+                  "source_start": null,
+                  "source_end": null,
+                  "created_by": "00000000-0000-0000-0000-000000000001",
+                  "created_at": "2026-12-02T20:46:16.546035+00:00"
+                },
+                {
+                  "supersedes_id": null,
+                  "is_retired": false,
+                  "id": "eea8eec0-5c2c-47d3-a025-fe785369f419",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "subject_entity_id": null,
+                  "fact_type": "world_rule",
+                  "fact_key": "author_constraint_9b9bb5761954fbde",
+                  "fact_value": "Không có du hành thời gian",
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 1.0,
+                  "priority": 100,
+                  "is_locked": false,
+                  "source_revision_id": null,
+                  "chapter_number": null,
+                  "source_start": null,
+                  "source_end": null,
+                  "created_by": "00000000-0000-0000-0000-000000000001",
+                  "created_at": "2026-12-02T20:46:16.546035+00:00"
+                },
+                {
+                  "supersedes_id": null,
+                  "is_retired": false,
+                  "id": "cdbf2514-9505-4942-8e52-463c00bc0f96",
+                  "story_brain_id": "1aba02c1-3c04-4c4d-acce-bcd051767a49",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "novel_id": "1f77362a-77f6-4577-8def-cc8e1967243c",
+                  "subject_entity_id": null,
+                  "fact_type": "premise",
+                  "fact_key": "story_premise",
+                  "fact_value": "Một pháp sư mất trí nhớ điều tra cái chết của chính mình tại sa mạc huyền bí.",
+                  "source_type": "AI",
+                  "confirmation_status": "confirmed",
+                  "confidence": 1.0,
+                  "priority": 100,
+                  "is_locked": false,
+                  "source_revision_id": null,
+                  "chapter_number": null,
+                  "source_start": null,
+                  "source_end": null,
+                  "created_by": "00000000-0000-0000-0000-000000000001",
+                  "created_at": "2026-12-02T20:46:16.546035+00:00"
+                }
+              ]
+            }
+          },
+          "author_decisions": [
+            {
+              "group_id": "563f47c9-bbd8-5b9f-a997-04d3d86f5e70",
+              "proposal_ids": [
+                "7d9ceb0b-c0ee-5af0-b795-b88e43c3162c",
+                "c144c83b-b53f-5431-a4a1-a4e8aa3ca2d6",
+                "3682ed8b-30f9-538a-be1f-d49c1ff5ba4a",
+                "57927e83-7621-5700-99d5-821a78737bfd",
+                "ada185c8-a183-5dc9-9f87-e177a3c23952"
+              ],
+              "request": {
+                "proposal_ids": [
+                  "7d9ceb0b-c0ee-5af0-b795-b88e43c3162c",
+                  "c144c83b-b53f-5431-a4a1-a4e8aa3ca2d6",
+                  "3682ed8b-30f9-538a-be1f-d49c1ff5ba4a",
+                  "57927e83-7621-5700-99d5-821a78737bfd",
+                  "ada185c8-a183-5dc9-9f87-e177a3c23952"
+                ],
+                "expected_brain_version": 2,
+                "reason": "P8_EXPLICIT_AUTHORIZED_AUTHOR_REVIEW"
+              },
+              "accept_status": 200,
+              "stale_status": 409,
+              "replay_status": 409,
+              "brain_version_before": 2,
+              "brain_version_after": 3
+            }
+          ],
+          "decision_origin": "AUTHORIZED_AUTHOR_HTTP_GATEWAY",
+          "approved_once": true
+        }
+      }
+    },
+    {
+      "checkpoint": 13,
+      "name": "Explicit Plan Progress Update",
+      "status": "PASS",
+      "summary": "Objective #1 status explicitly advanced to 'completed' via Node API; mismatched novel mutation rejected",
+      "details": {
+        "objective_id": "2b88eef9-f60e-420b-8ebf-28ce3eddc85c",
+        "new_status": "completed",
+        "mismatched_novel_mutation_rejected": true,
+        "unmutated_status_before_advance": "pending"
+      }
+    },
+    {
+      "checkpoint": 14,
+      "name": "Next Chapter / Scene Receives Next Objective",
+      "status": "PASS",
+      "summary": "Chapter 2 context preview received next Objective #2 (Đối mặt hắc ám kỵ sĩ Roland)",
+      "details": {
+        "chapter_number": 2,
+        "objective_id": "47d29410-875a-48fe-a8fe-c0d9db452fd7",
+        "order_index": 2,
+        "title": "Đối mặt hắc ám kỵ sĩ Roland"
+      }
+    },
+    {
+      "checkpoint": 15,
+      "name": "Plan Edit Creates Version 2 without Rewriting Historical Canon",
+      "status": "PASS",
+      "summary": "Plan edited to version 2; Plan 1 superseded, Plan 2 active, historical Story Brain intact",
+      "details": {
+        "plan_v1_status": "superseded",
+        "plan_v2_status": "active",
+        "plan_v2_version": 2,
+        "canonical_brain_version": 3
+      }
+    },
+    {
+      "checkpoint": 16,
+      "name": "Subsequent Context Observes Active Plan Version 2",
+      "status": "PASS",
+      "summary": "Context preview for Chapter 2 observes updated Plan Version 2 objective with canon intact",
+      "details": {
+        "observed_plan_id": "5353b383-2f35-45c5-8b82-315a40705562",
+        "observed_plan_version": 2,
+        "observed_objective_title": "Đột kích hang ổ hắc ám kỵ sĩ Roland",
+        "observed_brain_version": 3
+      }
+    }
+  ]
+}

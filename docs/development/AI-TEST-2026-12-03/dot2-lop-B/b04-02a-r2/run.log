@@ -1,0 +1,27 @@
+======================================================================
+GATE AI-PIPE-02A: IDEA/OUTLINE -> STORY BRAIN INTEGRATION RUNNER
+Backend URL:    http://127.0.0.1:4361/api/v1
+AI Service URL: http://127.0.0.1:8361
+Database URL:   localhost:5432/ephurin_test_aib0402a_93b8797a3dd0
+======================================================================
+[AUTH] Author authenticated: 37de6ba2-e61d-40d8-b262-5d189a63735a (reader03)
+[FIXTURE] Created novel: 0e057e30-b62a-4409-b8e7-674f36a23b38
+[PASS] Checkpoint 01: Idea Bootstrap Request via Node API -> Successfully queued idea bootstrap job 3073468a-526a-5499-b852-b35dd4b93af9
+[PASS] Checkpoint 02: Repeatable Bootstrap Idempotency -> Repeated bootstrap request returned same job_id 3073468a-526a-5499-b852-b35dd4b93af9
+[PASS] Checkpoint 03: Structured Initial Proposals / Blueprint Populated -> Found 7 proposals in review queue covering ['entity', 'fact']
+[PASS] Checkpoint 04: Author Review & Proposal Acceptance -> Accepted 7 proposals; Story Brain advanced to version 2
+[PASS] Checkpoint 05: Baseline Activation via Node API -> Story Brain status activated successfully (status=active)
+[PASS] Checkpoint 06: First Canonical Chapter & Revision Association -> Created chapter 9763ac9f-55dc-463b-9636-214da42cbc64 with canonical base revision 9f5ac0e9-10fa-47c0-b8b7-605222282b53
+[PASS] Checkpoint 07: Direct PostgreSQL Schema Verification -> Verified narrative schema: 3 entities, 4 facts, brain_version=2
+[PASS] Checkpoint 08: Context Preview from Active Initial Story Brain -> Context preview returned brain_version=2 with 3 entities
+[PASS] Checkpoint 09: Assisted AI Generation via Standard P1 Route -> Generated patch draft c98f1b17-d326-5724-a69d-97cb705c5a2b with status=completed, validation=passed
+[PASS] Checkpoint 10: Canonical Draft Acceptance & PostgreSQL Persistence -> Persisted revision ca92841f-1d40-4673-ac45-23d2139df603 with source_type=AI_DRAFT_ACCEPT in PostgreSQL
+[PASS] Checkpoint 11: Transactional Outbox Dispatch & Incremental Story Brain Update -> Outbox event f8bc71af-ba73-4824-bbe7-27e547076178 dispatched; Story Brain reached version 3
+[PASS] Checkpoint 12: Second Context Preview Observes Updated Brain State -> Context preview successfully observed updated brain_version=3
+[PASS] Checkpoint 13: Acceptance Idempotency & Author-Control Semantics -> Retry acceptDraft returned existing revision with count=1; real unaccepted generation left canon and Story Brain untouched
+[TEARDOWN] Deleted disposable novel 0e057e30-b62a-4409-b8e7-674f36a23b38
+
+[EVIDENCE] Saved evidence artifact to ~\Documents\GitHub\ephurin-ai-test\docs\development\AI-TEST-2026-12-03\dot2-lop-B\b04-02a-r2\b04-02a.json
+
+Result: 13/13 CHECKPOINTS PASSED (0 FAILED)
+

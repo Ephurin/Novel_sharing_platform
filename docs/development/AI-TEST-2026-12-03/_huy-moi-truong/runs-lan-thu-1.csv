@@ -1,0 +1,6 @@
+﻿dot,lop,bo_kiem_thu,lan,bat_dau,thoi_gian_s,tong,dat,loi,bo_qua,ket_qua,ghi_chu,bang_chung
+dot1-lop-A,A,A1 ai-service pytest (không postgres),1,2026-12-03T02:46:06+07:00,0,0,0,0,0,FAIL,,dot1-lop-A/a1-ai-service-pytest-r1.log
+dot1-lop-A,A,A2 ai-service pytest postgres_integration,1,2026-12-03T02:46:06+07:00,1,0,0,0,0,FAIL,"DB tạm: ephurin_test_aipg_71511010cf05, ephurin_test_aiax01_93416eab4361, ephurin_test_aiax01mig_28e5190d1bc1 (đã xoá: True)",dot1-lop-A/a2-ai-service-postgres-r1.log
+dot1-lop-A,A,A3 backend AI tests (run-isolated-tests),1,2026-12-03T02:46:07+07:00,16,117,117,0,0,PASS,DB tạm: ephurin_test_admin_backend_<timestamp> (đã xoá: True),dot1-lop-A/a3-backend-ai-tests-r1.log
+dot1-lop-A,A,A1 ai-service pytest (không postgres),2,2026-12-03T02:46:23+07:00,0,0,0,0,0,FAIL,,dot1-lop-A/a1-ai-service-pytest-r2.log
+dot1-lop-A,A,A2 ai-service pytest postgres_integration,2,2026-12-03T02:46:23+07:00,1,0,0,0,0,FAIL,"DB tạm: ephurin_test_aipg_4f81de49b869, ephurin_test_aiax01_84055b8b75e9, ephurin_test_aiax01mig_0e0dad2497f9 (đã xoá: True)",dot1-lop-A/a2-ai-service-postgres-r2.log

@@ -1,0 +1,7 @@
+INFO:     Started server process [11912]
+INFO:     Waiting for application startup.
+2026-12-03 03:44:53,248 | INFO | ai-service | Starting AI service with pure-LLM entity pipeline.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8361 (Press CTRL+C to quit)
+2026-12-03 03:44:53,497 | INFO | ai-service | GET /health -> 200 (1.66 ms)
+INFO:     127.0.0.1:58614 - "GET /health HTTP/1.1" 200 OK

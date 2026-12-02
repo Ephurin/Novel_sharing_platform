@@ -1,0 +1,31 @@
+======================================================================
+GATE AI-PIPE-01B: MAIN E2E SYSTEM RUNNER
+Backend URL:    http://127.0.0.1:4361/api/v1
+AI Service URL: http://127.0.0.1:8361
+Database:       localhost:5432/ephurin_test_aib0301b_78d872a943f6
+======================================================================
+
+[SETUP] Logging in author fixture (reader03@example.com)...
+  Author logged in: f1a49b83-43a8-4172-af99-83658c8d6260 (AUTHOR)
+[SETUP] Logging in non-owner fixture (reader04@example.com)...
+
+[E2E-A] Testing Main UI Smoke & Navigation API surfaces...
+  Active novel: Ashenhold - Sample Story (ID: 81b923d7-5507-48ea-9a84-5303fd1de5f4)
+  Active chapter: Chương 1: Tàn Tro Của Ashenhold (ID: c660bede-0493-4a46-97f2-6d01c8ddd3db)
+  ✓ E2E-A PASS
+
+[E2E-B1] Testing Manual Edit / Autosave contract...
+
+[ERROR] E2E verification failed: Autosave PATCH failed: {"success":false,"data":null,"error":{"code":"DRAFT_VERSION_REQUIRED","message":"Đọc phiên bản bản nháp trước khi lưu"},"meta":{}}
+
+[REPORT] Saved evidence JSON to: ~\Documents\GitHub\ephurin-ai-test\docs\development\AI-TEST-2026-12-03\dot2-lop-B\b03-01b-r3\ai-pipe-01b-main-e2e-evidence.json
+
+======================================================================
+FINAL VERDICT: MAIN_UI_E2E_FAIL
+======================================================================
+
+Traceback (most recent call last):
+  File "~\Documents\GitHub\ephurin-ai-test\scripts\run_ai_pipe_01b_main_e2e.py", line 174, in run_e2e
+    assert autosave_res.status_code == 200, f"Autosave PATCH failed: {autosave_res.text}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Autosave PATCH failed: {"success":false,"data":null,"error":{"code":"DRAFT_VERSION_REQUIRED","message":"Đọc phiên bản bản nháp trước khi lưu"},"meta":{}}

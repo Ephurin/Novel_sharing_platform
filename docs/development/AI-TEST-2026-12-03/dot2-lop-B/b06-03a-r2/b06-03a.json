@@ -1,0 +1,232 @@
+{
+  "gate": "AI-PIPE-03A",
+  "pipeline": "P3",
+  "verdict": "P3_AUTONOMOUS_CONTROLLER_PASS",
+  "timestamp": "2026-12-02T20:47:19.433693+00:00",
+  "git_commit": "b460c2aae926aa6a7e3b8d1c7b6efde2c14b4269",
+  "git_branch": "detached-head",
+  "environment": {
+    "backend_url": "http://127.0.0.1:4361/api/v1",
+    "ai_service_url": "http://127.0.0.1:8361",
+    "database_backend": "postgresql-16+pgvector",
+    "llm_provider": "fake-deterministic"
+  },
+  "summary": {
+    "total_checkpoints": 18,
+    "passed": 18,
+    "failed": 0
+  },
+  "checkpoints": [
+    {
+      "checkpoint": 1,
+      "name": "Autonomous Run Creation via Node Boundary",
+      "status": "PASS",
+      "summary": "Autonomous run 0a07d6ba-4755-4def-8f64-fefe6f044d38 created successfully via Node API boundary",
+      "details": {
+        "run_id": "0a07d6ba-4755-4def-8f64-fefe6f044d38",
+        "novel_id": "d72a2274-e687-4cae-8556-3e9370dfc3f0",
+        "plan_id": "e9e3cb46-8c8a-40f5-aa4e-d5eeefa96ac8",
+        "plan_version": 1,
+        "status": "running"
+      }
+    },
+    {
+      "checkpoint": 2,
+      "name": "Caller Ownership & Role Enforcement",
+      "status": "PASS",
+      "summary": "Ownership enforced: non-owner blocked with 403 FORBIDDEN, admin allowed",
+      "details": {
+        "non_owner_status": 403,
+        "admin_status": 200
+      }
+    },
+    {
+      "checkpoint": 3,
+      "name": "Durable PostgreSQL Persistence",
+      "status": "PASS",
+      "summary": "Run 0a07d6ba-4755-4def-8f64-fefe6f044d38 durably persisted in narrative.autonomous_runs with schema and invariants intact",
+      "details": {
+        "run_id": "0a07d6ba-4755-4def-8f64-fefe6f044d38",
+        "table": "narrative.autonomous_runs",
+        "persisted_status": "running",
+        "persisted_plan_version": 1
+      }
+    },
+    {
+      "checkpoint": 4,
+      "name": "Serialized Single-Writer Invariant",
+      "status": "PASS",
+      "summary": "Single-writer enforced: concurrent race resolved to [201, 409], idempotency conflict returns 409",
+      "details": {
+        "status_code": 409,
+        "conflict_detected": true,
+        "concurrency_conflict_detected": true,
+        "idempotency_conflict_detected": true,
+        "idempotent_replay_success": true
+      }
+    },
+    {
+      "checkpoint": 5,
+      "name": "Active Story Plan & Version Pinned",
+      "status": "PASS",
+      "summary": "Story Plan e9e3cb46-8c8a-40f5-aa4e-d5eeefa96ac8 pinned at version 1",
+      "details": {
+        "pinned_plan_id": "e9e3cb46-8c8a-40f5-aa4e-d5eeefa96ac8",
+        "pinned_plan_version": 1
+      }
+    },
+    {
+      "checkpoint": 6,
+      "name": "Deterministic Current Objective Selection",
+      "status": "PASS",
+      "summary": "Step 1 selected Objective #1 ('Thức tỉnh tại Tháp Qua Nhĩ') deterministically",
+      "details": {
+        "selected_objective_id": "dadfcb47-ed3f-46a6-819a-ce269f50e39c",
+        "title": "Thức tỉnh tại Tháp Qua Nhĩ",
+        "order_index": 1
+      }
+    },
+    {
+      "checkpoint": 7,
+      "name": "Standard P1 Generation Path Reused",
+      "status": "PASS",
+      "summary": "P1 WritingService generation 270d042e-72e4-5294-a7f5-99cd88a4426d completed successfully",
+      "details": {
+        "generation_id": "270d042e-72e4-5294-a7f5-99cd88a4426d",
+        "status": "completed",
+        "validation_status": "passed",
+        "operation": "continue",
+        "patch_bounds": [
+          91,
+          91
+        ]
+      }
+    },
+    {
+      "checkpoint": 8,
+      "name": "Deterministic Quality Gate Acceptance",
+      "status": "PASS",
+      "summary": "Deterministic quality gate passed: generation status=completed, validation passed, brain fresh",
+      "details": {
+        "quality_gate_result": "PASS",
+        "accepted_revision_id": "22e8e9b1-0c38-468a-b8fe-b5e24de022c5"
+      }
+    },
+    {
+      "checkpoint": 9,
+      "name": "Failed Generation Safety (Zero Canon & Plan Progress Mutation)",
+      "status": "PASS",
+      "summary": "Rejected generation mutated neither canon (0 new revisions) nor plan progress (objective incomplete)",
+      "details": {
+        "current_retries": 1,
+        "stop_reason": "quality_gate_failed_retry_scheduled",
+        "revisions_count_unmutated": true,
+        "objective_incomplete": true
+      }
+    },
+    {
+      "checkpoint": 10,
+      "name": "Accepted Generation Persists via acceptDraft()",
+      "status": "PASS",
+      "summary": "Revision 22e8e9b1-0c38-468a-b8fe-b5e24de022c5 persisted with source_type='AI_DRAFT_ACCEPT' and source_generation_id=270d042e-72e4-5294-a7f5-99cd88a4426d",
+      "details": {
+        "revision_id": "22e8e9b1-0c38-468a-b8fe-b5e24de022c5",
+        "source_type": "AI_DRAFT_ACCEPT",
+        "source_generation_id": "270d042e-72e4-5294-a7f5-99cd88a4426d"
+      }
+    },
+    {
+      "checkpoint": 11,
+      "name": "Transactional Outbox Completes & Story Brain Advances",
+      "status": "PASS",
+      "summary": "Transactional outbox processed, Story Brain advanced to version 2, unrelated proposal preserved pending",
+      "details": {
+        "brain_version": 2,
+        "novel_id": "d72a2274-e687-4cae-8556-3e9370dfc3f0",
+        "unrelated_proposal_isolated": true,
+        "accepted_revision_outbox_completed": true
+      }
+    },
+    {
+      "checkpoint": 12,
+      "name": "Explicit Objective Progress Update",
+      "status": "PASS",
+      "summary": "Objective #1 status explicitly updated to 'completed' following accepted draft",
+      "details": {
+        "objective_id": "dadfcb47-ed3f-46a6-819a-ce269f50e39c",
+        "status": "completed"
+      }
+    },
+    {
+      "checkpoint": 13,
+      "name": "Next Iteration Observes Updated Brain & Next Objective",
+      "status": "PASS",
+      "summary": "Step 2 completed Objective #2 observing updated brain_version 3",
+      "details": {
+        "objective_id": "771c1e38-8e67-4fa7-a10e-284eac5ddfe8",
+        "status": "completed",
+        "iteration": 2,
+        "observed_brain_version": 3
+      }
+    },
+    {
+      "checkpoint": 14,
+      "name": "Idempotent Retry / Resume Semantics",
+      "status": "PASS",
+      "summary": "Reloading run state produced zero duplicate revisions and preserved iteration progress",
+      "details": {
+        "iteration": 2,
+        "revisions_count_unchanged": true,
+        "crash_recovery_zero_duplicate_revisions": true
+      }
+    },
+    {
+      "checkpoint": 15,
+      "name": "Maximum Retry Guard Fails Closed",
+      "status": "PASS",
+      "summary": "Max retries guard failed closed: run transitioned to 'failed' with stop_reason='max_retries_exceeded'",
+      "details": {
+        "run_id": "59fa7bff-f1a7-44a6-86eb-4179b7afa9db",
+        "status": "failed",
+        "stop_reason": "max_retries_exceeded"
+      }
+    },
+    {
+      "checkpoint": 16,
+      "name": "Stop / Cancel Prevents Further Generation",
+      "status": "PASS",
+      "summary": "Stop command transitioned run to 'stopped'; subsequent step was no-op preserving canon",
+      "details": {
+        "run_id": "7960bd20-64a6-4b56-93e6-8e1ca52b081d",
+        "status": "stopped",
+        "stop_reason": "author_manual_stop"
+      }
+    },
+    {
+      "checkpoint": 17,
+      "name": "Terminal Objective Intentional Completion",
+      "status": "PASS",
+      "summary": "Terminal objective completion intentionally transitioned run status to 'completed'",
+      "details": {
+        "run_id": "0a07d6ba-4755-4def-8f64-fefe6f044d38",
+        "status": "completed",
+        "stop_reason": "terminal_objective_completed",
+        "terminal_objective_id": "179ef042-795c-45fa-8933-5dea86eecb9e",
+        "iteration": 3
+      }
+    },
+    {
+      "checkpoint": 18,
+      "name": "Completed Run Performs Zero Post-Terminal Generations",
+      "status": "PASS",
+      "summary": "Subsequent step calls on completed run perform zero extra generations (count unchanged)",
+      "details": {
+        "run_id": "0a07d6ba-4755-4def-8f64-fefe6f044d38",
+        "status": "completed",
+        "generation_count_before": 4,
+        "generation_count_after": 4,
+        "zero_extra_generation": true
+      }
+    }
+  ]
+}

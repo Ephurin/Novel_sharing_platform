@@ -1,0 +1,5 @@
+﻿dot,lop,bo_kiem_thu,lan,bat_dau,thoi_gian_s,tong,dat,loi,bo_qua,ket_qua,ghi_chu,bang_chung
+dot2-lop-B,B,"B01 run_ai_pipe_01 (closed loop, trong bộ nhớ)",1,2026-12-03T03:13:01+07:00,1,15,15,0,0,PASS,,dot2-lop-B/b01-closed-loop-r1/run.log
+dot2-lop-B,B,B02 run_ai_pipe_01a + verify_01 (persistence),1,2026-12-03T03:13:02+07:00,39,0,0,0,0,FAIL,exit 1 | DB tạm: ephurin_test_aib0201a_a42fa105ff45 (đã xoá: True) | verifier: exit None,dot2-lop-B/b02-01a-r1/run.log
+dot2-lop-B,B,B03 run_ai_pipe_01b (main E2E),1,2026-12-03T03:13:41+07:00,38,1,1,0,0,FAIL,exit 1 | DB tạm: ephurin_test_aib0301b_d46f0728c7c6 (đã xoá: True),dot2-lop-B/b03-01b-r1/run.log
+dot2-lop-B,B,B04 run_ai_pipe_02a + verify (idea bootstrap),1,2026-12-03T03:14:20+07:00,69,0,0,0,0,FAIL,exit 1 | DB tạm: ephurin_test_aib0402a_e23a6f9b1151 (đã xoá: True) | verifier: exit None,dot2-lop-B/b04-02a-r1/run.log

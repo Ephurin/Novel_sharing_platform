@@ -1,0 +1,10 @@
+RUN browser-review
+browser-review exit 1
+
+Traceback (most recent call last):
+  File "~\Documents\GitHub\ephurin-ai-test\scripts\p1_final_acceptance.py", line 145, in <module>
+    run(MODE,['node','--test','tests/p1-final-acceptance.browser.test.mjs'],cwd=ROOT/'web',env=env,timeout=1000)
+  File "~\Documents\GitHub\ephurin-ai-test\scripts\p1_final_acceptance.py", line 47, in run
+    if p.returncode:raise RuntimeError(scrub(p.stderr[-1800:]))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError

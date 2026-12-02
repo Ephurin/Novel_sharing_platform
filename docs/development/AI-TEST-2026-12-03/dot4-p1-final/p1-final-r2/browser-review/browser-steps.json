@@ -1,0 +1,15 @@
+[
+  {
+    "name": "G4 prerequisite: actual locally built styles/fonts, no CDN substitution",
+    "started": "2026-12-02T22:02:00.074Z",
+    "status": "PASS",
+    "finished": "2026-12-02T22:02:00.669Z"
+  },
+  {
+    "name": "FIXTURE only: owned accounts/projects and empty baseline; no pre-approved named Canon",
+    "started": "2026-12-02T22:02:00.670Z",
+    "status": "FAIL",
+    "error": "POST /ai/story-brains/1c3eaead-6dca-471e-b3d3-e62e14c578bd/baseline/activate 409 {\"success\":false,\"data\":null,\"error\":{\"code\":\"BASELINE_REVIEW_REQUIRED\",\"message\":\"AI Service returned status 409\",\"details\":{\"code\":\"BASELINE_REVIEW_REQUIRED\",\"pending_proposal_ids\":[\"499d6ba4-066c-531b-a936-7bb29871767f\"]}},\"meta\":{}}",
+    "finished": "2026-12-02T22:02:02.531Z"
+  }
+]

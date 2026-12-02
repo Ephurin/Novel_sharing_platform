@@ -1,0 +1,5 @@
+RUN web-typecheck
+web-typecheck exit 0
+RUN web-production-build
+web-production-build exit 0
+

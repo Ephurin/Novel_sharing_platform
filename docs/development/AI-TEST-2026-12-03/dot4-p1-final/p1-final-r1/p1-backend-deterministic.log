@@ -1,0 +1,286 @@
+▶ F-06 Regression: Fail-Closed Teardown Mutation Guard
+  ✔ F-06.1: Missing opt-in rejects guard and executes ZERO teardown mutations (3.958ms)
+  ✔ F-06.2: Forbidden PostgreSQL database name rejects guard and executes ZERO teardown mutations (1.0699ms)
+  ✔ F-06.3: Forbidden MongoDB database name rejects guard and executes ZERO teardown mutations (1.6145ms)
+  ✔ F-06.4: Expected DB identity mismatch rejects guard and executes ZERO teardown mutations (0.3677ms)
+  ✔ F-06.5: Guard query/connection failure rejects guard and executes ZERO teardown mutations (0.3141ms)
+  ✔ F-06.6: Positive authorization enables valid lifecycle progression (0.3547ms)
+✔ F-06 Regression: Fail-Closed Teardown Mutation Guard (10.0823ms)
+▶ Test Database Isolation Guard Rules (Negative and Positive Contract)
+  ✔ Rule 1: Missing external opt-in (EPHURIN_ALLOW_TEST_DB_MUTATIONS != "1") fails closed (1.6894ms)
+  ✔ Rule 2: Ambient CI=true does NOT authorize mutations without opt-in (0.2134ms)
+  ✔ Rule 3: Ambient NODE_ENV=test does NOT authorize mutations without opt-in (0.198ms)
+  ✔ Rule 4: Ambient npm lifecycle script does NOT authorize mutations without opt-in (0.2018ms)
+  ✔ Rule 5: Default PostgreSQL database "ephurin" is REJECTED even with opt-in (0.2563ms)
+  ✔ Rule 6: Production/system PostgreSQL databases (postgres, template0) are REJECTED even with opt-in (0.3345ms)
+  ✔ Rule 7: Default MongoDB database "ephurin" is REJECTED even with opt-in (0.3007ms)
+  ✔ Rule 8: System MongoDB databases (admin, config, local) are REJECTED even with opt-in (0.4201ms)
+  ✔ Rule 9: Expected test DB name mismatch is REJECTED (0.3321ms)
+  ✔ Rule 10: Approved isolated test database with opt-in PASSES (0.4507ms)
+  ✔ Rule 11: isAllowedTestDbName helper enforces positive pattern and rejects forbidden names (0.2535ms)
+✔ Test Database Isolation Guard Rules (Negative and Positive Contract) (6.9352ms)
+✔ boundedArray rejects oversized input with a single fatal issue (2.2228ms)
+✔ boundedArray keeps normal array semantics within the bound (2.3737ms)
+✔ boundedArray honours min and max (0.5527ms)
+✔ novel genres reject oversized input before element validation (1.4926ms)
+✔ novel create/update tags are bounded and keep defaults (1.1023ms)
+[OutboxProcessor] Event evt-1 (INCREMENTAL_ANALYSIS) failed (attempt 1): AI service returned HTTP 503: {}
+[OutboxProcessor] Event evt-1 (INCREMENTAL_ANALYSIS) failed (attempt 1): AI service returned HTTP 502: {"detail":"BUDGET_GUARD_DENIED RPM_LIMIT_EXCEEDED retry_after=12"}
+▶ P1 extraction-only outbox authorization boundary
+  ✔ successful extraction issues exactly one source-scoped request and no canon decision (33.8558ms)
+  ✔ duplicate delivery preserves extraction idempotency key and never invokes accept (0.8624ms)
+  ✔ interrupted extraction fails explicitly, retry remains extraction-only (1.746ms)
+  ✔ HTTP extraction failure is retryable without accessing pending canon (1.9378ms)
+  ✔ outbox COMPLETED means extraction delivered, not canon accepted (1.0883ms)
+  ✔ failed extraction marks FAILED then successful retry completes using claim fences (2.0518ms)
+  ✔ #149: free-tier rate-limit failures back off at least one RPM window (1.082ms)
+  ✔ incremental analysis skips a revision that is no longer the chapter head (0.3318ms)
+  ✔ incremental analysis waits until the head revision has been unchanged for the quiet period (0.8558ms)
+  ✔ a deferred event is rescheduled without spending a retry or counting as success (0.5116ms)
+  ✔ Full auto analyses the head immediately, ignoring the quiet period (0.6058ms)
+✔ P1 extraction-only outbox authorization boundary (47.6484ms)
+✔ BB3: a chapter archived or deleted after saving is not analysed (0.2656ms)
+[OutboxProcessor] AI provider unavailable; analysis paused for 300s
+[OutboxProcessor] AI provider unavailable; analysis paused for 300s
+[OutboxProcessor] AI provider unavailable; analysis paused for 600s
+[OutboxProcessor] AI provider unavailable; analysis paused for 1200s
+[OutboxProcessor] AI provider unavailable; analysis paused for 1800s
+[OutboxProcessor] AI provider unavailable; analysis paused for 1800s
+[OutboxProcessor] Event a (INCREMENTAL_ANALYSIS) failed (attempt 1): AI service returned HTTP 502: {"detail":"PROVIDER_UNAVAILABLE retry_after=60"}
+[OutboxProcessor] Event b (INCREMENTAL_ANALYSIS) failed (attempt 1): AI service returned HTTP 422: INVALID
+✔ T1: one outage pauses every chapter instead of spending a call per chapter (3.8303ms)
+✔ T1: the pause doubles up to a cap while the outage lasts, and success closes it (1.1398ms)
+✔ T2: an outage older than a day fails normally; other errors keep the usual retries (0.7266ms)
+✔ T1: non-analysis events are not held back by the pause (0.2887ms)
+▶ AI Copilot LLM Provider Health Check & Privacy Guard
+  ✔ recognizes models with models/ prefix from Google OpenAI endpoint (39.0228ms)
+  ✔ recognizes models without prefix from standard OpenAI endpoint (1.2139ms)
+  ✔ reports ready=false when configured model is absent (2.4419ms)
+  ✔ deterministic privacy canary: strips character notes and private author notes from outbound prompt (3.7422ms)
+  ✔ fails closed when BUDGET_GUARD_MODE=proxy has invalid or external URL (1.2866ms)
+✔ AI Copilot LLM Provider Health Check & Privacy Guard (50.2636ms)
+▶ Node.js AI Gateway Service (P6.5 Hardening)
+  ✔ AIGatewayService forwards headers with tenant, user, and service token (40.0078ms)
+  ✔ AIGatewayService builds query parameters correctly for context-preview (1.2649ms)
+  ✔ AIGatewayService propagates remote AI errors as AppError with correct status code (1.0944ms)
+  ✔ AIGatewayService maps network connection failures to 502 AI_SERVICE_UNAVAILABLE (0.4106ms)
+  ✔ assertNovelOwnership enforces author access control with 403 FORBIDDEN (0.5047ms)
+  ✔ Canonical chapter cutoff derivation from DB record overrides client cutoff (0.2095ms)
+  ✔ Cross-author proposal group resolution enforces 403 FORBIDDEN when novel belongs to another author (0.7909ms)
+  ✔ Cross-author single proposal resolution enforces 403 FORBIDDEN for reject and edit-and-accept (1.462ms)
+  ✔ Cross-author story plan read enforces 403 FORBIDDEN when novel belongs to another author (0.836ms)
+  ✔ Story Brain freshness check fails closed with 503 when AI service is unavailable (0.6696ms)
+✔ Node.js AI Gateway Service (P6.5 Hardening) (49.8876ms)
+✔ failed idea resume preserves upstream 409 code instead of success (0.9965ms)
+✔ P2-07E AIGatewayService forwards world-rule amendment endpoints correctly (1.7772ms)
+✔ P2-07E assertNovelOwnership author access control logic demonstration (0.3535ms)
+✔ P2-06A AIGatewayService forwards brainstorming endpoint correctly (0.634ms)
+▶ AI-PIPE-01B Author Writing IDE & Canonical P1 Loop Contract
+  ✔ Checkpoint B1: Manual autosave contract updates chapter draft without creating AI_DRAFT_ACCEPT revision or outbox event (1.1351ms)
+  ✔ Checkpoint B2: AI generation reject/dismiss leaves canon revision and Story Brain unchanged (0.3763ms)
+  ✔ Checkpoint B3: Canonical P1 writing generation and accept-draft contract (27.8425ms)
+  ✔ Checkpoint B4: Story Brain closed-loop feedback advances version (0.8959ms)
+  ✔ Checkpoint C: Story Bible context preview observes updated character/fact constraints (0.6007ms)
+✔ AI-PIPE-01B Author Writing IDE & Canonical P1 Loop Contract (32.8751ms)
+▶ Autonomous Controller Gateway & Contract Tests
+  ✔ Cross-author autonomous run access enforces 403 FORBIDDEN (32.2299ms)
+  ✔ Single-writer conflict returns 409 ACTIVE_RUN_CONFLICT (0.8892ms)
+  ✔ Deterministic quality gate: strict fail-closed on brain freshness and non-empty patch (0.4782ms)
+  ✔ Scoped proposal acceptance: ignores unrelated pending proposals in review queue (0.3179ms)
+  ✔ Crash recovery: detects already-accepted revision and avoids duplicate acceptDraft (0.7148ms)
+  ✔ Intentional completion gate terminates on terminal objective or all objectives done (0.3819ms)
+✔ Autonomous Controller Gateway & Contract Tests (36.998ms)
+{"level":30,"time":1796248531415,"pid":7252,"hostname":"DESKTOP-M8EQ0MT","msg":"PostgreSQL connection closed"}
+✔ AX01 mounted Gateway: active owner scope, trusted actor, idempotency and upstream 409 (127.1514ms)
+✔ entity review list keeps only the checkpoint of each chapter head revision (3.1631ms)
+✔ a re-analysis of the head after Canon moved hides the older checkpoint of that chapter (0.3647ms)
+✔ entity review list passes through non-list payloads and legacy rows without chapter scope (0.3384ms)
+▶ Phase D: Manuscript Import & Canonical Provenance Contract Tests
+  ✔ Checkpoint D1: Import never maps chapterId to revision_id (3.1565ms)
+  ✔ Checkpoint D2: Bootstrap never sends placeholder content_hash (1.5335ms)
+  ✔ Checkpoint D3: Canonical revision metadata is preserved per chapter (0.8019ms)
+  ✔ Checkpoint D4: Malformed/failed revision provenance blocks bootstrap (0.855ms)
+  ✔ Checkpoint D5: Partial chapter import is reported honestly (0.6408ms)
+  ✔ Checkpoint D6: Story Brain bootstrap receives revisions in correct narrative order (1.1643ms)
+  ✔ Checkpoint D7: Proposal accept uses current brain_version (0.3519ms)
+  ✔ Checkpoint D8: Rejected proposal is not materialized into canon (2.055ms)
+  ✔ Checkpoint D9: Vietnamese Unicode SHA-256 fixture matches backend contract (0.3183ms)
+  ✔ Checkpoint D10: Requirement A - Ordinary author snapshot creates INCREMENTAL_ANALYSIS outbox (0.5627ms)
+  ✔ Checkpoint D11: Requirement B - Bootstrap-owned snapshot creates BOOTSTRAP revision without competing generic outbox event (0.2941ms)
+  ✔ Checkpoint D12: Requirement C - Single bootstrap analysis lineage prevents duplicate proposal groups (0.2916ms)
+  ✔ Checkpoint D13: Requirement D - Pre-baseline bootstrap proposals stay review-controlled and un-materialized by generic outbox (0.2643ms)
+  ✔ Checkpoint D14: Requirement E - Rejected bootstrap proposal stays rejected/non-canonical and target is not materialized (0.2359ms)
+  ✔ Checkpoint D15: Requirement F - After baseline activation, normal P1 AI_DRAFT_ACCEPT creates outbox and Story Brain advances (0.2804ms)
+  ✔ Checkpoint D16: Safety constraint - Active Story Brain rejects subsequent MANUSCRIPT_BOOTSTRAP snapshots (0.5041ms)
+✔ Phase D: Manuscript Import & Canonical Provenance Contract Tests (18.2624ms)
+▶ AI-PIPE-01 P1 Node Gateway & Acceptance Flow
+  ✔ P1-Gateway: Forward manuscript bootstrap with tenant & service authentication (29.8983ms)
+  ✔ P1-Gateway: Context preview derives canonical cutoff and returns Story Brain package (1.28ms)
+  ✔ P1-Gateway: AI Writing generation creates queued job with pinned brain version (0.8206ms)
+  ✔ P1-Accept: Patch application and content hash update contract (0.3763ms)
+  ✔ P2-Gateway: Forward bootstrap from idea with tenant & service authentication (0.8748ms)
+  ✔ P2B-Gateway: Forward Story Plan creation, activation, and objective update (1.2768ms)
+  ✔ P2B-Gateway: Non-owner cannot read another novel plan by UUID (403 FORBIDDEN) (1.1553ms)
+  ✔ P1-Gateway: Author operation consistency check forwards with actor/tenant and returns findings (1.2603ms)
+✔ AI-PIPE-01 P1 Node Gateway & Acceptance Flow (39.7711ms)
+{"level":30,"time":1796248530555,"pid":11384,"hostname":"DESKTOP-M8EQ0MT","msg":"PostgreSQL connection closed"}
+✔ recovery is bounded, actor/tenant scoped and omits prompt/private context (4.5671ms)
+✔ newest accepted/dismissed jobs do not resurrect older drafts (0.4689ms)
+✔ failed/in-progress/unvalidated jobs are not usable completed drafts (0.7384ms)
+✔ revision, hash, Canon and unsnapshotted manuscript drift are stale (1.1189ms)
+✔ dismiss is durable/idempotent and uses chapter writer admission (1.6973ms)
+✔ accepted and in-progress jobs cannot be dismissed (1.1083ms)
+✔ cross-user read/discard fail ownership before disclosure or mutation (1.5384ms)
+✔ controller validates chapter/novel scope and returns no-store for owner (1.3391ms)
+{"level":30,"time":1796248530555,"pid":11384,"hostname":"DESKTOP-M8EQ0MT","msg":"MongoDB connection closed"}
+✔ authentication limits distinguish proxy clients and ignore forged direct headers (65.5566ms)
+✔ Vietnamese profanity is caught regardless of case and Unicode form (245.9646ms)
+✔ only whole words match, so ordinary words are not flagged (45.2077ms)
+✔ phrases tolerate extra whitespace between syllables (0.3478ms)
+✔ severity decides whether a comment is held (0.453ms)
+✔ admin-defined database rules use the same matcher (1.275ms)
+✔ the keyword file has no duplicates or blank entries (0.3925ms)
+﹣ author launch checklist: scheduled publication, profile metadata, notifications and comment reports (0.9008ms) # SKIP
+﹣ author workflow: draft privacy, conflicts, revisions, idempotent imports, lifecycle and onboarding (0.8645ms) # SKIP
+﹣ novel/chapter comments: permissions, moderation, pagination and isolation (1.4528ms) # SKIP
+﹣ private comment HTTP access matrix, snapshots, VIP, anchors, moderation and notification fan-out (0.7642ms) # SKIP
+✔ an unconfigured backend writes a local file and returns its legacy URL (12.652ms)
+✔ configured uploads return a Cloudinary URL and a provider failure leaves no local file (5.9292ms)
+{"mode":"preview","pendingReferences":8,"sources":8}
+{"mode":"apply","pendingReferences":8,"sources":8}
+{"source":"https://approved.example/api/v1/media/00000000-0000-0000-0000-000000000001.png","destination":"https://res.cloudinary.com/fixture/image/upload/storycraft/migrated/1de70352918e504b3a08c10650b4bed6f65e7608572355e4564f794e726de953.png","updated":1}
+{"source":"https://other.example/api/v1/media/00000000-0000-0000-0000-000000000001.png","error":"Source is outside the allowed HTTPS hosts"}
+{"source":"//other.example/api/v1/media/00000000-0000-0000-0000-000000000001.png","error":"Invalid URL"}
+{"source":"/\t/other.example/api/v1/media/00000000-0000-0000-0000-000000000001.png","error":"Invalid URL"}
+{"source":"http://localhost:8080/api/v1/media/00000000-0000-0000-0000-000000000001.png","destination":"https://res.cloudinary.com/fixture/image/upload/storycraft/migrated/75b08260bd2aefc193805b0b7c484632ae04aa29cc61d75802b21ea2ac1df2e0.png","updated":1}
+{"source":"/api/v1/media/00000000-0000-0000-0000-000000000001.png","destination":"https://res.cloudinary.com/fixture/image/upload/storycraft/migrated/75b08260bd2aefc193805b0b7c484632ae04aa29cc61d75802b21ea2ac1df2e0.png","updated":1}
+{"source":"/api/v1/media/00000000-0000-0000-0000-000000000002.png","error":"Legacy image file is missing"}
+{"source":"https://approved.example/corrupt.png","error":"Cloudinary image checksum does not match the source"}
+{"sources":8,"updatedReferences":3,"failed":5}
+{"mode":"apply","pendingReferences":8,"sources":8}
+{"source":"https://approved.example/api/v1/media/00000000-0000-0000-0000-000000000001.png","destination":"https://res.cloudinary.com/fixture/image/upload/storycraft/migrated/1de70352918e504b3a08c10650b4bed6f65e7608572355e4564f794e726de953.png","updated":1}
+{"source":"https://other.example/api/v1/media/00000000-0000-0000-0000-000000000001.png","error":"Source is outside the allowed HTTPS hosts"}
+{"source":"//other.example/api/v1/media/00000000-0000-0000-0000-000000000001.png","error":"Invalid URL"}
+{"source":"/\t/other.example/api/v1/media/00000000-0000-0000-0000-000000000001.png","error":"Invalid URL"}
+{"source":"http://localhost:8080/api/v1/media/00000000-0000-0000-0000-000000000001.png","destination":"https://res.cloudinary.com/fixture/image/upload/storycraft/migrated/75b08260bd2aefc193805b0b7c484632ae04aa29cc61d75802b21ea2ac1df2e0.png","updated":1}
+{"source":"/api/v1/media/00000000-0000-0000-0000-000000000001.png","destination":"https://res.cloudinary.com/fixture/image/upload/storycraft/migrated/75b08260bd2aefc193805b0b7c484632ae04aa29cc61d75802b21ea2ac1df2e0.png","updated":1}
+{"source":"/api/v1/media/00000000-0000-0000-0000-000000000002.png","error":"Legacy image file is missing"}
+{"source":"https://approved.example/corrupt.png","error":"Cloudinary image checksum does not match the source"}
+{"sources":8,"updatedReferences":3,"failed":5}
+{"mode":"apply","pendingReferences":0,"sources":0}
+{"sources":0,"updatedReferences":0,"failed":0}
+✔ migration restricts local sources and preserves references for missing and corrupt images (49.6517ms)
+✔ image uploads reject HTML, SVG and fake extensions by inspecting bytes (2.3962ms)
+✔ GIPHY validation fails closed for missing, unrated, mismatched and restricted provider metadata (33.7068ms)
+✔ media uploads limit attempts by account and expire the fixed window (1.1577ms)
+{"level":40,"time":1796248531652,"pid":20752,"hostname":"DESKTOP-M8EQ0MT","chapterId":"chapter-1","error":"AI service down","msg":"Could not close the analysis of an archived or deleted chapter"}
+✔ archiving or deleting a chapter asks the AI service to close its analysis (1.269ms)
+✔ an unreachable AI service does not undo the chapter change (1.188ms)
+▶ Chapter Revisions & Patch Application
+  ✔ applyPatchToContent correctly applies insertion at cursor (1.0626ms)
+  ✔ applyPatchToContent correctly replaces selection range (0.2264ms)
+  ✔ applyPatchToContent handles unicode code points without splitting multi-byte characters (0.1892ms)
+  ✔ applyPatchToContent REJECTS out-of-bounds start or end with 422 (no silent clamping) (0.5495ms)
+  ✔ applyPatchToContent allows valid boundary edge cases (0 to length) (0.1927ms)
+✔ Chapter Revisions & Patch Application (3.9042ms)
+✔ controller identity parses full pinned intent and rejects legacy attempts (2.7453ms)
+✔ intent checks run, plan and objective under row locks and rejects ABA epoch (0.748ms)
+{"level":30,"time":1796248531843,"pid":6752,"hostname":"DESKTOP-M8EQ0MT","msg":"PostgreSQL connection closed"}
+✔ private read boundaries deny before Mongo; controllers require trusted actor (15.2539ms)
+{"level":30,"time":1796248531844,"pid":6752,"hostname":"DESKTOP-M8EQ0MT","msg":"MongoDB connection closed"}
+▶ internal revision HTTP authorization fails closed before repository access
+  ✔ missing/anonymous (53.1639ms)
+  ✔ missing/arbitrary_Bearer ***
+  ✔ missing/empty_Bearer ***
+  ✔ missing/wrong_service_token (2.1988ms)
+  ✔ missing/empty_service_token (2.3307ms)
+  ✔ missing/correct_Bearer ***
+  ✔ missing/correct_service_header (1.9264ms)
+  ✔ missing/correct_legacy_header (2.0721ms)
+  ✔ empty/anonymous (2.1487ms)
+  ✔ empty/arbitrary_Bearer ***
+  ✔ empty/empty_Bearer ***
+  ✔ empty/wrong_service_token (1.7656ms)
+  ✔ empty/empty_service_token (1.6749ms)
+  ✔ empty/correct_Bearer ***
+  ✔ empty/correct_service_header (1.5392ms)
+  ✔ empty/correct_legacy_header (1.4262ms)
+  ✔ whitespace/anonymous (1.2757ms)
+  ✔ whitespace/arbitrary_Bearer ***
+  ✔ whitespace/empty_Bearer ***
+  ✔ whitespace/wrong_service_token (1.0787ms)
+  ✔ whitespace/empty_service_token (1.1738ms)
+  ✔ whitespace/correct_Bearer ***
+  ✔ whitespace/correct_service_header (1.4889ms)
+  ✔ whitespace/correct_legacy_header (1.3861ms)
+  ✔ configured/anonymous (1.1861ms)
+  ✔ configured/arbitrary_Bearer ***
+  ✔ configured/empty_Bearer ***
+  ✔ configured/wrong_service_token (1.1461ms)
+  ✔ configured/empty_service_token (1.3389ms)
+  ✔ configured/correct_Bearer ***
+  ✔ configured/correct_service_header (1.3475ms)
+  ✔ configured/correct_legacy_header (1.7128ms)
+{"level":30,"time":1796248532939,"pid":10312,"hostname":"DESKTOP-M8EQ0MT","msg":"PostgreSQL connection closed"}
+  ✔ valid token missing revision is 404; invalid token missing revision is 401 (2.2619ms)
+✔ internal revision HTTP authorization fails closed before repository access (131.91ms)
+{"scenario":"missing opt-in","childExit":1,"calls":{"identity":1,"mongoConnect":0,"mongoClose":1,"pgEnd":2,"writes":[],"reads":[]}}
+{"scenario":"forbidden PostgreSQL","childExit":1,"calls":{"identity":1,"mongoConnect":0,"mongoClose":1,"pgEnd":2,"writes":[],"reads":[]}}
+{"scenario":"forbidden MongoDB","childExit":1,"calls":{"identity":1,"mongoConnect":0,"mongoClose":1,"pgEnd":2,"writes":[],"reads":[]}}
+{"scenario":"PostgreSQL identity mismatch","childExit":1,"calls":{"identity":1,"mongoConnect":0,"mongoClose":1,"pgEnd":2,"writes":[],"reads":[]}}
+{"scenario":"MongoDB identity mismatch","childExit":1,"calls":{"identity":1,"mongoConnect":0,"mongoClose":1,"pgEnd":2,"writes":[],"reads":[]}}
+✔ Denied live reconciliation teardown: missing opt-in (1064.6409ms)
+✔ Denied live reconciliation teardown: forbidden PostgreSQL (809.3819ms)
+✔ Denied live reconciliation teardown: forbidden MongoDB (736.1319ms)
+✔ Denied live reconciliation teardown: PostgreSQL identity mismatch (651.1372ms)
+✔ Denied live reconciliation teardown: MongoDB identity mismatch (690.2697ms)
+▶ Transactional Outbox & Dual-Write Resilience (P6.5 Hardening)
+  ✔ Exponential backoff for outbox retries is bounded by 300s (1.1855ms)
+  ✔ Conditional MongoDB draft reconciliation preserves newer manual draft edits (0.321ms)
+  ✔ Conditional MongoDB draft reconciliation creates new draft if not found (0.2516ms)
+  ✔ Accept-time brain version conflict rejects stale generation (0.2161ms)
+  ✔ Outbox lease concurrency: active PROCESSING event cannot be claimed by concurrent worker (0.3204ms)
+  ✔ Outbox expired lease recovery: crashed worker event is reclaimed after timeout (0.3206ms)
+✔ Transactional Outbox & Dual-Write Resilience (P6.5 Hardening) (4.865ms)
+✔ an author snapshot of the same body as an accepted AI draft reuses that revision (0.9764ms)
+✔ changed text, a bootstrap head or no head still creates a revision (0.1534ms)
+✔ paragraph anchors preserve source indices and detach ambiguous or changed passages (3.8921ms)
+﹣ account follow HTTP contract, mutual, privacy, pagination and legacy compatibility (1.4428ms) # SKIP
+▶ VNPay signing
+  ✔ sign data sorts keys and encodes values like the VNPay Node sample (1.2309ms)
+  ✔ signature is HMAC-SHA512 hex of the sign data (0.6781ms)
+  ✔ payment URL carries the required fields and a valid signature (1.8117ms)
+  ✔ rejects non-positive or fractional amounts (0.4131ms)
+✔ VNPay signing (6.3667ms)
+▶ VNPay callback verification
+  ✔ accepts a correctly signed paid callback (1.6765ms)
+  ✔ rejects a callback whose amount was tampered with (0.3513ms)
+  ✔ rejects a callback signed with another secret (0.3101ms)
+  ✔ rejects missing, malformed or duplicated signature fields (0.3929ms)
+  ✔ ignores non-vnp query fields (0.3338ms)
+  ✔ a cancelled payment is signed but not paid (0.3802ms)
+✔ VNPay callback verification (4.0814ms)
+▶ VNPay field helpers
+  ✔ formats dates in Vietnam time across a day boundary (0.2811ms)
+  ✔ round-trips deposit session ids through vnp_TxnRef (0.2788ms)
+  ✔ strips Vietnamese diacritics and special characters from order info (0.21ms)
+  ✔ normalizes client IPs (0.132ms)
+✔ VNPay field helpers (1.382ms)
+▶ author workspace seed data
+  ✔ has the agreed size: 7 authors, 20 readers, 58 novels (2.725ms)
+  ✔ accounts have unique usernames and emails that fit the schema (0.2709ms)
+  ✔ generation is deterministic (60.6561ms)
+  ✔ covers the novel and chapter states the author pages show (0.4148ms)
+  ✔ novels and chapters fit the schema (5.1435ms)
+  ✔ story context references existing characters and chapters (1.4461ms)
+  ✔ seedUuid is deterministic and UUID-shaped (0.413ms)
+  ✔ slugify strips Vietnamese diacritics (0.2479ms)
+✔ author workspace seed data (73.3429ms)
+ℹ tests 202
+ℹ suites 15
+ℹ pass 197
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 5
+ℹ todo 0
+ℹ duration_ms 5678.5081

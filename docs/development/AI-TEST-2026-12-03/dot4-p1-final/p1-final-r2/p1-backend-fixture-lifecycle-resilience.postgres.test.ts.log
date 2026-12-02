@@ -1,0 +1,37 @@
+▶ F-07 Fault Injection Matrix: Fixture Lifecycle & Teardown Resilience
+  ✔ Matrix 1: Guard fails before setup -> Zero mutations executed (5.7583ms)
+  ✔ Matrix 2: Failure after first PostgreSQL fixture INSERT -> Owned user cleaned (23.2624ms)
+  ✔ Matrix 3: Failure during PostgreSQL fixture setup -> Partial records cleaned (19.3989ms)
+  ✔ Matrix 4: Failure before Mongo fixture creation -> Safe cleanup of all PG records (56.0525ms)
+  ✔ Matrix 5: Failure immediately after Mongo insertion -> Mongo record cleaned (9.769ms)
+  ✔ Matrix 6: Failure midway through sentinel creation -> Existing sentinels cleaned, no false corruption (11.5797ms)
+  ✔ Matrix 7: Failure during ordinary test execution -> Fixture cleanup still attempted and sentinels preserved (17.8523ms)
+  ✔ Matrix 8: First cleanup operation fails -> Independent cleanup continues; suite surfaces failure (28.1217ms)
+  ✔ Matrix 9: Successful complete run -> Zero residual records across PG and MongoDB (64.5014ms)
+  ✔ Matrix 10: Repeated cleanup with sentinels -> Safe, idempotent, zero residual mutations (P2-A) (38.2745ms)
+  ✔ Matrix 11: Per-ID cleanup fault tolerance across multiple IDs in the same group (P2-B) (18.8112ms)
+  ✔ Matrix 12: Sentinel-group per-ID deletion fault tolerance (P2-B) (13.8059ms)
+  ✔ Matrix 13: Recoverable retry following CLEANUP_FAILED restores clean state (8.1139ms)
+  ✔ Matrix 14: F-09 Mongo draft cleaned when only PostgreSQL chapter registered (30.1765ms)
+  ✔ Matrix 15: F-09 Mongo draft registered independently of PostgreSQL chapter (7.3842ms)
+  ✔ Matrix 16: F-10 PostgreSQL DELETE acknowledged but matching row remains -> Durable readback fails closed (8.9163ms)
+  ✔ Matrix 17: F-10 MongoDB delete acknowledged but matching document remains -> Durable readback fails closed (9.9894ms)
+  ✔ Matrix 18: F-11 Malformed PostgreSQL readback must fail closed and report affected resource (9.9826ms)
+  ✔ Matrix 19: F-12 Outbox registration fails closed when novel and chapter are unowned (29.6313ms)
+  ✔ Matrix 20: F-12 Persisted outbox fixture cleaned and independently verified with fail-closed readback (77.8575ms)
+  ✔ Matrix 21: G-01 Foreign outbox event registered under owned pair survives; cleanup reports ownership mismatch (107.281ms)
+  ✔ Matrix 22: G-01 Owned novel/chapter pair that is not a real parent relationship fails closed (73.216ms)
+  ✔ Matrix 23: G-01 Exact event DELETE is scoped by event_id + novel_id + chapter_id; failure retries to CLEANED (56.4151ms)
+{"level":30,"time":1796248914574,"pid":25904,"hostname":"DESKTOP-M8EQ0MT","msg":"PostgreSQL connection closed"}
+  ✔ Matrix 24: G-02 Non-decimal / coercible count mutants fail closed on fixture and sentinel readbacks, then recover (497.6024ms)
+  ✔ Matrix 25: G-02 parseStrictRowCount accepts only safe non-negative integers / canonical decimal strings (1.0948ms)
+✔ F-07 Fault Injection Matrix: Fixture Lifecycle & Teardown Resilience (1261.0832ms)
+{"level":30,"time":1796248914576,"pid":25904,"hostname":"DESKTOP-M8EQ0MT","msg":"MongoDB connection closed"}
+ℹ tests 25
+ℹ suites 1
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1852.0114

@@ -1,0 +1,5 @@
+RUN python-compile
+python-compile exit 0
+RUN ai-unit
+ai-unit exit 0
+

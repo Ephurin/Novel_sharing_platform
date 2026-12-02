@@ -1,0 +1,11 @@
+RUN sanitized-compose
+sanitized-compose exit 0
+RUN owned-container-status
+owned-container-status exit 0
+RUN runtime-source-hashes-ai-service
+runtime-source-hashes-ai-service exit 0
+RUN runtime-source-hashes-backend
+runtime-source-hashes-backend exit 0
+RUN default-flag-off
+default-flag-off exit 0
+

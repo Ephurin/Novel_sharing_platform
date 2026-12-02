@@ -1,0 +1,28 @@
+✖ Actual production SPA has offline styling/fonts and no CDN runtime exception (3675.3359ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4341.0182
+
+✖ failing tests:
+
+test at tests\offline-assets.browser.test.mjs:6:1
+✖ Actual production SPA has offline styling/fonts and no CDN runtime exception (3675.3359ms)
+  AssertionError [ERR_ASSERTION]: POST /ai/story-brains/54a66a32-60f5-49f8-ab76-0e3f664b2b04/baseline/activate 409 {"success":false,"data":null,"error":{"code":"BASELINE_REVIEW_REQUIRED","message":"AI Service returned status 409","details":{"code":"BASELINE_REVIEW_REQUIRED","pending_proposal_ids":["e6045b84-04c1-55bb-b3c6-366806e5948d"]}},"meta":{}}
+      at api (file:///<home>/Documents/GitHub/ephurin-ai-test/web/tests/helpers/p1-real-stack.mjs:76:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Object.seed (file:///<home>/Documents/GitHub/ephurin-ai-test/web/tests/helpers/p1-fixtures.mjs:73:5)
+      at async TestContext.<anonymous> (file:///<home>/Documents/GitHub/ephurin-ai-test/web/tests/offline-assets.browser.test.mjs:10:32)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
