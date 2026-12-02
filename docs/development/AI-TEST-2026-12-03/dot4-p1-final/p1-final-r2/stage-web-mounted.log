@@ -1,0 +1,3 @@
+RUN web-mounted
+web-mounted exit 0
+

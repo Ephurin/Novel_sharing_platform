@@ -1,0 +1,18 @@
+▶ Gate AI-PIPE-01A: PostgreSQL Production Persistence & Idempotency Integration
+  ✔ Checkpoint 08: acceptDraft persists chapter_revisions with source_type=AI_DRAFT_ACCEPT in PostgreSQL (37.2843ms)
+  ✔ Checkpoint 09: chapters.latest_revision_id is updated in PostgreSQL (2.2272ms)
+  ✔ Checkpoint 10: revision_outbox_events row exists with event_type=INCREMENTAL_ANALYSIS (2.3874ms)
+  ✔ Checkpoint 14: acceptDraft is idempotent and returns existing revision without duplicate insertion (8.7619ms)
+  ✔ Checkpoint 15: Author-control semantics - unaccepted draft does not alter canonical chapter revision (3.1612ms)
+[OutboxProcessor] Event 22b34a98-49e6-4ce3-b486-211b8ff18c4c (INCREMENTAL_ANALYSIS) failed (attempt 1): fetch failed
+{"level":30,"time":1796248910868,"pid":24056,"hostname":"DESKTOP-M8EQ0MT","msg":"PostgreSQL connection closed"}
+✔ Gate AI-PIPE-01A: PostgreSQL Production Persistence & Idempotency Integration (200.4816ms)
+{"level":30,"time":1796248910870,"pid":24056,"hostname":"DESKTOP-M8EQ0MT","msg":"MongoDB connection closed"}
+ℹ tests 5
+ℹ suites 1
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1091.1174

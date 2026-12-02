@@ -1,0 +1,37 @@
+✔ FE-15 browser-controlled destination cannot receive credentials: before-import (696.8448ms)
+✔ FE-15 browser-controlled destination cannot receive credentials: after-import (618.238ms)
+▲ [WARNING] "import.meta" is not available with the "iife" output format and will be empty [empty-import-meta]
+
+    src/shared/routes.ts:151:34:
+      151 │ ...onst emitCanonicalLinks = import.meta.env?.VITE_EMIT_CANONICAL...
+          ╵                              ~~~~~~~~~~~
+
+  You need to set the output format to "esm" for "import.meta" to work correctly.
+
+✔ Real AuthorWritingIde: editor typing, autosave, S10 consistency checking & S11 continuity (21724.9118ms)
+✔ mounted draft hook: Undo, serial saves, chapter/account isolation, 409 and durable readback (16557.3301ms)
+▶ Mounted React HITL Interaction Tests (FE-01 through FE-06)
+  ✔ FE-01 & FE-06: Event correction submits authoritative Brain v3 and awaits async 201 (2155.8282ms)
+PAGE LOG ERROR: Failed to load resource: the server responded with a status of 409 (Conflict)
+  ✔ FE-01 & FE-06: HTTP 409 Conflict preserves editing state and author draft (1876.0448ms)
+  ✔ FE-02, FE-08 & FE-12: Mixed participants fail closed, prevent ghost UUIDs on re-mapping, and handle clear (1820.8573ms)
+  ✔ FE-02: Legacy relationship lacking UUIDs requires explicit author selection (357.4928ms)
+  ✔ FE-03 & FE-07: Atomic group rejection submits expected brain version and guards single rejection (1369.742ms)
+  ✔ Unused entity can be rejected alone within a multi-proposal group (740.5753ms)
+  ✔ FE-04: Entity proposal exposes only canonical_name (no initial_status) & typed facts preserved (704.798ms)
+  ✔ FE-05, FE-09 & FE-13: Explicit refresh button click preserves unsaved review decisions and handles server conflict (1589.7125ms)
+  ✔ FE-05: Novel switch clears draft state of previous novel (1008.674ms)
+  ✔ FE-03 & FE-04: Atomic group approval sends complete IDs and edited payloads (935.9937ms)
+PAGE LOG ERROR: Failed to load resource: the server responded with a status of 409 (Conflict)
+  ✔ FE-06: 409 approval failure retains author edits (1089.0902ms)
+PAGE LOG ERROR: Failed to load resource: the server responded with a status of 409 (Conflict)
+  ✔ FE-07: Atomic group reject 409 and 503 errors preserve local edits without sequential fallback (1528.7966ms)
+✔ Mounted React HITL Interaction Tests (FE-01 through FE-06) (17080.8455ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58320.7904

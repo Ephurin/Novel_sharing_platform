@@ -1,0 +1,13 @@
+﻿dot,lop,bo_kiem_thu,lan,bat_dau,thoi_gian_s,tong,dat,loi,bo_qua,ket_qua,ghi_chu,bang_chung
+dot4-p1-final,P-tong,P p1_final_acceptance --builtin-fake,1,2026-12-03T04:45:44+07:00,27,5,4,1,0,FAIL,"stage hạ tầng db-up thất bại (exit 1); các stage sau không chạy | DB tạm: ephurin_test_p1_final_c7403bc566 (container riêng, project codex-p1-final-c7403bc566) (đã xoá: True)",dot4-p1-final/p1-final-r1/stage-provision.log
+dot4-p1-final,P,P-provision p1_final stage provision,1,2026-12-03T04:45:44+07:00,0.4,1,1,0,0,PASS,"{""exit_code"": 0}",dot4-p1-final/p1-final-r1/stage-provision.log
+dot4-p1-final,P,P-bridge-config p1_final stage bridge-config,1,2026-12-03T04:45:44+07:00,0.1,1,1,0,0,PASS,"{""exit_code"": 0}",dot4-p1-final/p1-final-r1/stage-provision.log
+dot4-p1-final,P,P-db-up p1_final stage db-up,1,2026-12-03T04:45:44+07:00,19.9,1,0,1,0,FAIL,"{""exit_code"": 1}",dot4-p1-final/p1-final-r1/stage-provision.log
+dot4-p1-final,P,P-cleanup-owned p1_final stage cleanup-owned,1,2026-12-03T04:45:44+07:00,0,1,1,0,0,PASS,"{""exit_code"": 0}",dot4-p1-final/p1-final-r1/stage-provision.log
+dot4-p1-final,P,P-down-volumes xoá container và volume (DB tạm) của project,1,2026-12-03T04:45:44+07:00,0,1,1,0,0,PASS,"{""containers_left"": [], ""volumes_left"": []}",dot4-p1-final/p1-final-r1/stage-provision.log
+dot4-p1-final,P-tong,P p1_final_acceptance --builtin-fake,2,2026-12-03T04:46:11+07:00,16,5,4,1,0,FAIL,"stage hạ tầng db-up thất bại (exit 1); các stage sau không chạy | DB tạm: ephurin_test_p1_final_3e711dda07 (container riêng, project codex-p1-final-3e711dda07) (đã xoá: True)",dot4-p1-final/p1-final-r2/stage-provision.log
+dot4-p1-final,P,P-provision p1_final stage provision,2,2026-12-03T04:46:11+07:00,0.4,1,1,0,0,PASS,"{""exit_code"": 0}",dot4-p1-final/p1-final-r2/stage-provision.log
+dot4-p1-final,P,P-bridge-config p1_final stage bridge-config,2,2026-12-03T04:46:11+07:00,0.1,1,1,0,0,PASS,"{""exit_code"": 0}",dot4-p1-final/p1-final-r2/stage-provision.log
+dot4-p1-final,P,P-db-up p1_final stage db-up,2,2026-12-03T04:46:11+07:00,9.1,1,0,1,0,FAIL,"{""exit_code"": 1}",dot4-p1-final/p1-final-r2/stage-provision.log
+dot4-p1-final,P,P-cleanup-owned p1_final stage cleanup-owned,2,2026-12-03T04:46:11+07:00,0,1,1,0,0,PASS,"{""exit_code"": 0}",dot4-p1-final/p1-final-r2/stage-provision.log
+dot4-p1-final,P,P-down-volumes xoá container và volume (DB tạm) của project,2,2026-12-03T04:46:11+07:00,0,1,1,0,0,PASS,"{""containers_left"": [], ""volumes_left"": []}",dot4-p1-final/p1-final-r2/stage-provision.log

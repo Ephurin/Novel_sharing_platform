@@ -1,0 +1,295 @@
+{
+  "stack": {
+    "database": "ephurin_test_airobust_fe13f4e62ff6",
+    "backend": "http://127.0.0.1:4361/api/v1",
+    "web": "http://127.0.0.1:5361",
+    "ai_service": "http://127.0.0.1:8361",
+    "llm_provider": "fake",
+    "ai_restarts": 4,
+    "teardown_ok": false,
+    "ownership": {
+      "database": "ephurin_test_airobust_fe13f4e62ff6",
+      "pg_created_by_run": true,
+      "mongo_created_by_run": true,
+      "pg_dropped": false,
+      "mongo_dropped": false,
+      "errors": [],
+      "backend_connections_to_test_db": 5
+    }
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "title": "Tác giả quyết định: đề xuất chưa duyệt không vào bộ nhớ chính thức",
+      "result": "PASS",
+      "seconds": 1.4,
+      "details": {
+        "job_status": "waiting_review",
+        "pending_proposals": 4,
+        "memory_status_before_accept": 200,
+        "memory_counts_before_accept": {
+          "entities": 0,
+          "aliases": 0,
+          "mentions": 0,
+          "events": 0,
+          "facts": 0,
+          "relations": 0,
+          "transitions": 0,
+          "provenance": 0
+        },
+        "memory_counts_after_accept": {
+          "entities": 2,
+          "aliases": 0,
+          "mentions": 0,
+          "events": 1,
+          "facts": 1,
+          "relations": 0,
+          "transitions": 0,
+          "provenance": 4
+        },
+        "pending_proposal_ids_in_memory_before_accept": [],
+        "brain_version": 2
+      }
+    },
+    {
+      "id": "R02",
+      "title": "Tác giả quyết định: bản nháp AI chưa chấp nhận không đổi chương và bộ nhớ",
+      "result": "PASS",
+      "seconds": 1.2,
+      "details": {
+        "job_status": "completed",
+        "validation": "passed",
+        "has_patch": true,
+        "chapter_unchanged": true,
+        "memory_unchanged": true
+      }
+    },
+    {
+      "id": "R03",
+      "title": "Gửi lại cùng yêu cầu viết (idempotent) trả cùng job",
+      "result": "PASS",
+      "seconds": 0.1,
+      "details": {
+        "statuses": [
+          202,
+          202
+        ],
+        "job_ids": [
+          "5c6c57fc-9c22-5304-915e-90e53c4f1443",
+          "5c6c57fc-9c22-5304-915e-90e53c4f1443"
+        ],
+        "rows_with_key": 1
+      }
+    },
+    {
+      "id": "R04",
+      "title": "Gửi lại bootstrap cùng khoá: không tạo job mới",
+      "result": "PASS",
+      "seconds": 0.0,
+      "details": {
+        "status": 202,
+        "same_job": true,
+        "body": ""
+      }
+    },
+    {
+      "id": "R05",
+      "title": "Hai yêu cầu viết đồng thời trên cùng truyện",
+      "result": "PASS",
+      "seconds": 1.2,
+      "details": {
+        "statuses": [
+          202,
+          202
+        ],
+        "job_final_status": [
+          "completed",
+          "completed"
+        ],
+        "chapter_unchanged": true
+      }
+    },
+    {
+      "id": "R06",
+      "title": "Phân quyền: độc giả và tác giả không sở hữu truyện bị 403",
+      "result": "PASS",
+      "seconds": 0.6,
+      "details": {
+        "reader_generation": 403,
+        "reader_memory": 403,
+        "reader_copilot": 403,
+        "other_author_memory": 403,
+        "other_author_brainstorm": 403,
+        "other_author_generation": 403
+      }
+    },
+    {
+      "id": "R07",
+      "title": "TC-AI-05 kiểm tra nhất quán: có cảnh báo, không tự sửa",
+      "result": "PASS",
+      "seconds": 0.3,
+      "details": {
+        "status": 200,
+        "findings": [
+          {
+            "description": "Mâu thuẫn thực thể: Tiêu Viêm được ghi nhận còn sống trong Story Brain nhưng bản thảo nêu tiêu viêm đã hy sinh",
+            "evidence": "Tiêu Viêm đã hy sinh",
+            "revision_id": "7e390b0b-f603-4ef5-876f-d9771b073e8c",
+            "entity_id": "5724b3e9-f724-4a94-9ad2-ffc6faea08a8"
+          }
+        ],
+        "entity_used": "Tiêu Viêm",
+        "memory_unchanged": true,
+        "chapter_unchanged": true
+      }
+    },
+    {
+      "id": "R08",
+      "title": "Chương tiếng Việt có dấu, dài ~30.000 ký tự: phân tích lại hoàn tất",
+      "result": "PASS",
+      "seconds": 0.2,
+      "details": {
+        "status": 200,
+        "chars": 25226,
+        "response_keys": [
+          "analysis_run_id",
+          "deduplicated",
+          "job_id",
+          "proposal_count",
+          "status"
+        ],
+        "proposals_for_revision": 4,
+        "entity_reviews_for_revision": 0,
+        "vietnamese_names_found": [
+          "Hải Ba Đông",
+          "Tiêu Viêm"
+        ],
+        "text_is_nfc": true
+      }
+    },
+    {
+      "id": "R09",
+      "title": "AI service tắt rồi khởi động lại: lỗi nhanh khi tắt, chạy lại được sau đó",
+      "result": "PASS",
+      "seconds": 2.9,
+      "details": {
+        "while_down": {
+          "status": 502,
+          "seconds": 0.01,
+          "code": "{\"success\":false,\"data\":null,\"error\":{\"code\":\"AI_SERVICE_UNAVAILABLE\",\"message\":\"Could not reach AI Service: fetch faile"
+        },
+        "after_restart": {
+          "status": 202,
+          "job": "completed"
+        },
+        "resume_finished_job": 202
+      }
+    },
+    {
+      "id": "R10",
+      "title": "TC-AI-04/06 Copilot: gợi ý được; 503, treo, tắt đều trả AI_001 trong 5 giây",
+      "result": "PASS",
+      "seconds": 3.1,
+      "details": {
+        "ok": {
+          "status": 200,
+          "seconds": 0.01,
+          "code": null,
+          "reason": null
+        },
+        "503": {
+          "status": 503,
+          "seconds": 0.01,
+          "code": "AI_001",
+          "reason": "provider_http_503"
+        },
+        "hang": {
+          "status": 503,
+          "seconds": 3.01,
+          "code": "AI_001",
+          "reason": "timeout"
+        },
+        "off": {
+          "status": 503,
+          "seconds": 0.01,
+          "code": "AI_001",
+          "reason": "unreachable"
+        },
+        "author_save_after": 200,
+        "draft_version_used": 0
+      }
+    },
+    {
+      "id": "R11a",
+      "title": "LLM của ai-service lỗi, cấu hình mặc định: không đưa văn bản giữ chỗ ra như bản nháp AI",
+      "result": "FAIL",
+      "seconds": 26.4,
+      "details": {
+        "llm_local_fallback": "mặc định (true)",
+        "503": {
+          "start_status": 202,
+          "job_status": "completed",
+          "validation": "passed",
+          "seconds": 3.3,
+          "error": "",
+          "placeholder_draft_offered": true,
+          "chapter_unchanged": true
+        },
+        "hang": {
+          "start_status": 202,
+          "job_status": "completed",
+          "validation": "passed",
+          "seconds": 11.2,
+          "error": "",
+          "placeholder_draft_offered": true,
+          "chapter_unchanged": true
+        },
+        "off": {
+          "start_status": 202,
+          "job_status": "completed",
+          "validation": "passed",
+          "seconds": 8.1,
+          "error": "",
+          "placeholder_draft_offered": true,
+          "chapter_unchanged": true
+        }
+      }
+    },
+    {
+      "id": "R11b",
+      "title": "LLM của ai-service lỗi, tắt dự phòng cục bộ: job thất bại có mã lỗi, chương không đổi",
+      "result": "PASS",
+      "seconds": 26.4,
+      "details": {
+        "llm_local_fallback": "false",
+        "503": {
+          "start_status": 202,
+          "job_status": "failed",
+          "validation": "pending",
+          "seconds": 3.3,
+          "error": "{\"message\": \"Writing generation failed: OpenAI request failed: Error code: 503 - stub unavailable\"}",
+          "placeholder_draft_offered": false,
+          "chapter_unchanged": true
+        },
+        "hang": {
+          "start_status": 202,
+          "job_status": "failed",
+          "validation": "pending",
+          "seconds": 11.2,
+          "error": "{\"message\": \"Writing generation failed: OpenAI request failed: Request timed out.\"}",
+          "placeholder_draft_offered": false,
+          "chapter_unchanged": true
+        },
+        "off": {
+          "start_status": 202,
+          "job_status": "failed",
+          "validation": "pending",
+          "seconds": 8.1,
+          "error": "{\"message\": \"Writing generation failed: OpenAI request failed: Connection error.\"}",
+          "placeholder_draft_offered": false,
+          "chapter_unchanged": true
+        }
+      }
+    }
+  ]
+}

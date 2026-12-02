@@ -1,0 +1,12 @@
+RUN python-compile-attempt2
+python-compile-attempt2 exit 0
+RUN ai-postgres
+ai-postgres exit 1
+
+Traceback (most recent call last):
+  File "~\Documents\GitHub\ephurin-ai-test\scripts\p1_final_acceptance.py", line 199, in <module>
+    run(MODE,args,cwd=ROOT/'ai-service',env=env,timeout=1800)
+  File "~\Documents\GitHub\ephurin-ai-test\scripts\p1_final_acceptance.py", line 47, in run
+    if p.returncode:raise RuntimeError(scrub(p.stderr[-1800:]))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError

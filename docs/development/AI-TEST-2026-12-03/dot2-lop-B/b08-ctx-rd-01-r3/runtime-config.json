@@ -1,0 +1,19 @@
+{
+  "tested_commit": "b460c2aae926aa6a7e3b8d1c7b6efde2c14b4269",
+  "database_url": "postgresql+psycopg://postgres:postgres@localhost:5432/ephurin_test_aictx_fe8944fab5d2",
+  "embedding_provider": "DeterministicFakeEmbeddingProvider",
+  "embedding_version": "fake-embedding-768-v1",
+  "ranking_version": "hybrid-v1",
+  "context_routing_default": "legacy-v1",
+  "context_routing_candidate": "balanced-scope-v1",
+  "available_tiers": [
+    12000,
+    16000,
+    20000,
+    24000
+  ],
+  "recent_events_limit": 20,
+  "semantic_limit": 8,
+  "p8_cleanup_readiness": "PASS",
+  "p8_05_cleanup_gate": "BLOCKED"
+}

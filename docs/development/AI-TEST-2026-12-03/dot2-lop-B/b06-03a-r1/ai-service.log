@@ -1,0 +1,263 @@
+INFO:     Started server process [18688]
+INFO:     Waiting for application startup.
+2026-12-03 03:41:18,526 | INFO | ai-service | Starting AI service with pure-LLM entity pipeline.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8361 (Press CTRL+C to quit)
+2026-12-03 03:41:18,802 | INFO | ai-service | GET /health -> 200 (1.63 ms)
+INFO:     127.0.0.1:64567 - "GET /health HTTP/1.1" 200 OK
+2026-12-03 03:41:20,585 | INFO | ai-service | POST /v1/story-brains/bootstrap/from-idea -> 202 (184.87 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/story-brains/bootstrap/from-idea HTTP/1.1" 202 Accepted
+2026-12-03 03:41:20,627 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (6.78 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:21,149 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.29 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:21,681 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.51 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:22,225 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.18 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:22,768 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.14 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:23,312 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.94 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:23,834 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.48 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:24,355 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.44 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:24,880 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.47 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:25,415 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.45 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:25,935 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.41 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:26,461 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.33 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:27,000 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.29 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:27,520 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.20 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:28,059 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.36 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:28,601 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (3.94 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:29,122 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.60 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:29,643 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.90 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:30,165 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.43 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:30,697 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.26 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:31,218 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.42 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:31,739 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.29 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:32,280 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.30 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:32,800 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.37 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:33,322 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.52 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:33,858 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.20 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:34,380 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.19 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:34,901 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.10 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:35,434 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.30 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:35,963 | INFO | ai-service | GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 -> 200 (4.13 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/jobs/5140e445-1c61-522b-b564-2a54c625ff29 HTTP/1.1" 200 OK
+2026-12-03 03:41:36,510 | INFO | ai-service | POST /v1/story-plans -> 201 (20.00 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/story-plans HTTP/1.1" 201 Created
+2026-12-03 03:41:36,566 | INFO | ai-service | POST /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952/activate -> 200 (15.32 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952/activate?novel_id=41d70e43-d556-4fb2-83d1-aa000ce26f2c HTTP/1.1" 200 OK
+2026-12-03 03:41:36,631 | INFO | ai-service | POST /v1/autonomous/runs -> 201 (29.11 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/autonomous/runs HTTP/1.1" 201 Created
+2026-12-03 03:41:36,695 | INFO | ai-service | GET /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (4.53 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK
+2026-12-03 03:41:36,734 | INFO | ai-service | POST /v1/autonomous/runs -> 409 (22.91 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/autonomous/runs HTTP/1.1" 409 Conflict
+2026-12-03 03:41:36,790 | INFO | ai-service | POST /v1/autonomous/runs -> 201 (20.29 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/autonomous/runs HTTP/1.1" 201 Created
+2026-12-03 03:41:36,836 | INFO | ai-service | POST /v1/autonomous/runs -> 409 (19.85 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/autonomous/runs HTTP/1.1" 409 Conflict
+2026-12-03 03:41:36,864 | INFO | ai-service | POST /v1/story-plans -> 201 (10.50 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/story-plans HTTP/1.1" 201 Created
+2026-12-03 03:41:36,890 | INFO | ai-service | POST /v1/story-plans/5e2ea1df-e739-4f68-a2ba-fb5e396d9e56/activate -> 200 (11.74 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/story-plans/5e2ea1df-e739-4f68-a2ba-fb5e396d9e56/activate?novel_id=fc58255c-a208-40aa-8396-b14f46122b71 HTTP/1.1" 200 OK
+2026-12-03 03:41:36,945 | INFO | ai-service | POST /v1/autonomous/runs -> 201 (30.33 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/autonomous/runs HTTP/1.1" 201 Created
+2026-12-03 03:41:36,956 | INFO | ai-service | POST /v1/autonomous/runs -> 409 (40.05 ms)
+INFO:     127.0.0.1:64621 - "POST /v1/autonomous/runs HTTP/1.1" 409 Conflict
+2026-12-03 03:41:36,975 | INFO | ai-service | GET /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (3.72 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK
+2026-12-03 03:41:36,985 | INFO | ai-service | GET /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952 -> 200 (7.40 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952 HTTP/1.1" 200 OK
+2026-12-03 03:41:36,997 | INFO | ai-service | PATCH /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952/objectives/0a426253-f8d9-4465-b09c-5f6fc27f3b5a -> 200 (9.98 ms)
+INFO:     127.0.0.1:64621 - "PATCH /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952/objectives/0a426253-f8d9-4465-b09c-5f6fc27f3b5a?novel_id=41d70e43-d556-4fb2-83d1-aa000ce26f2c HTTP/1.1" 200 OK
+2026-12-03 03:41:37,053 | INFO | ai-service | POST /v1/writing/generations -> 202 (52.90 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/writing/generations HTTP/1.1" 202 Accepted
+2026-12-03 03:41:37,062 | INFO | ai-service | GET /internal/v1/writing/generations/02a7d3aa-5df4-5d77-be23-22fe66e4a502 -> 200 (8.58 ms)
+INFO:     127.0.0.1:64621 - "GET /internal/v1/writing/generations/02a7d3aa-5df4-5d77-be23-22fe66e4a502 HTTP/1.1" 200 OK
+2026-12-03 03:41:37,268 | INFO | ai-service | GET /internal/v1/writing/generations/02a7d3aa-5df4-5d77-be23-22fe66e4a502 -> 200 (3.47 ms)
+INFO:     127.0.0.1:64575 - "GET /internal/v1/writing/generations/02a7d3aa-5df4-5d77-be23-22fe66e4a502 HTTP/1.1" 200 OK
+2026-12-03 03:41:37,278 | INFO | ai-service | PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (9.50 ms)
+INFO:     127.0.0.1:64621 - "PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK
+2026-12-03 03:41:37,295 | INFO | ai-service | GET /internal/v1/writing/generations/02a7d3aa-5df4-5d77-be23-22fe66e4a502 -> 200 (3.48 ms)
+INFO:     127.0.0.1:64575 - "GET /internal/v1/writing/generations/02a7d3aa-5df4-5d77-be23-22fe66e4a502 HTTP/1.1" 200 OK
+2026-12-03 03:41:37,309 | INFO | ai-service | GET /v1/story-brains/by-novel/41d70e43-d556-4fb2-83d1-aa000ce26f2c -> 200 (12.48 ms)
+INFO:     127.0.0.1:64621 - "GET /v1/story-brains/by-novel/41d70e43-d556-4fb2-83d1-aa000ce26f2c HTTP/1.1" 200 OK
+2026-12-03 03:41:37,370 | INFO | fake-llm | Fake LLM returning deterministic entities
+2026-12-03 03:41:37,370 | INFO | fake-llm | Fake LLM returning deterministic narrative events
+2026-12-03 03:41:37,371 | INFO | services.event_summarizer | Event summarizer: extracted 1 events from text
+2026-12-03 03:41:37,371 | INFO | fake-llm | Fake LLM returning deterministic state transitions
+2026-12-03 03:41:37,386 | INFO | ai-service | POST /v1/revisions/2044419e-9932-4337-945f-97bd1fbae4eb/analyses -> 202 (57.11 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/revisions/2044419e-9932-4337-945f-97bd1fbae4eb/analyses HTTP/1.1" 202 Accepted
+2026-12-03 03:41:37,408 | INFO | ai-service | GET /v1/story-brains/41d70e43-d556-4fb2-83d1-aa000ce26f2c/review-queue -> 200 (19.94 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/story-brains/41d70e43-d556-4fb2-83d1-aa000ce26f2c/review-queue HTTP/1.1" 200 OK
+2026-12-03 03:41:37,492 | INFO | ai-service | POST /v1/proposal-groups/2cb0c38c-ec49-5fcb-90f2-223738ecf1b7/accept -> 200 (82.20 ms)
+INFO:     127.0.0.1:64621 - "POST /v1/proposal-groups/2cb0c38c-ec49-5fcb-90f2-223738ecf1b7/accept HTTP/1.1" 200 OK
+2026-12-03 03:41:37,508 | INFO | ai-service | GET /v1/story-brains/by-novel/41d70e43-d556-4fb2-83d1-aa000ce26f2c -> 200 (14.94 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/story-brains/by-novel/41d70e43-d556-4fb2-83d1-aa000ce26f2c HTTP/1.1" 200 OK
+2026-12-03 03:41:37,518 | INFO | ai-service | PATCH /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952/objectives/0a426253-f8d9-4465-b09c-5f6fc27f3b5a -> 200 (8.29 ms)
+INFO:     127.0.0.1:64621 - "PATCH /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952/objectives/0a426253-f8d9-4465-b09c-5f6fc27f3b5a?novel_id=41d70e43-d556-4fb2-83d1-aa000ce26f2c HTTP/1.1" 200 OK
+2026-12-03 03:41:37,527 | INFO | ai-service | PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (8.48 ms)
+INFO:     127.0.0.1:64575 - "PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK
+2026-12-03 03:41:37,551 | INFO | ai-service | GET /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (3.30 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK
+2026-12-03 03:41:37,598 | INFO | ai-service | GET /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (3.54 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK
+2026-12-03 03:41:37,607 | INFO | ai-service | GET /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952 -> 200 (6.44 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952 HTTP/1.1" 200 OK
+2026-12-03 03:41:37,612 | INFO | ai-service | GET /internal/v1/writing/generations/02a7d3aa-5df4-5d77-be23-22fe66e4a502 -> 200 (3.48 ms)
+INFO:     127.0.0.1:64575 - "GET /internal/v1/writing/generations/02a7d3aa-5df4-5d77-be23-22fe66e4a502 HTTP/1.1" 200 OK
+2026-12-03 03:41:37,619 | INFO | ai-service | PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (5.91 ms)
+INFO:     127.0.0.1:64621 - "PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK
+2026-12-03 03:41:37,639 | INFO | ai-service | GET /v1/story-brains/41d70e43-d556-4fb2-83d1-aa000ce26f2c/review-queue -> 200 (17.19 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/story-brains/41d70e43-d556-4fb2-83d1-aa000ce26f2c/review-queue HTTP/1.1" 200 OK
+2026-12-03 03:41:37,653 | INFO | ai-service | GET /v1/story-brains/by-novel/41d70e43-d556-4fb2-83d1-aa000ce26f2c -> 200 (13.16 ms)
+INFO:     127.0.0.1:64621 - "GET /v1/story-brains/by-novel/41d70e43-d556-4fb2-83d1-aa000ce26f2c HTTP/1.1" 200 OK
+2026-12-03 03:41:37,663 | INFO | ai-service | PATCH /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952/objectives/0a426253-f8d9-4465-b09c-5f6fc27f3b5a -> 200 (8.44 ms)
+INFO:     127.0.0.1:64575 - "PATCH /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952/objectives/0a426253-f8d9-4465-b09c-5f6fc27f3b5a?novel_id=41d70e43-d556-4fb2-83d1-aa000ce26f2c HTTP/1.1" 200 OK
+2026-12-03 03:41:37,672 | INFO | ai-service | PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (8.14 ms)
+INFO:     127.0.0.1:64621 - "PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK
+2026-12-03 03:41:37,707 | INFO | ai-service | GET /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (3.87 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK
+2026-12-03 03:41:37,716 | INFO | ai-service | GET /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952 -> 200 (6.62 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952 HTTP/1.1" 200 OK
+2026-12-03 03:41:37,726 | INFO | ai-service | PATCH /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952/objectives/372603a7-9cb6-409d-bcf1-4795554b37ee -> 200 (8.40 ms)
+INFO:     127.0.0.1:64621 - "PATCH /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952/objectives/372603a7-9cb6-409d-bcf1-4795554b37ee?novel_id=41d70e43-d556-4fb2-83d1-aa000ce26f2c HTTP/1.1" 200 OK
+2026-12-03 03:41:37,753 | INFO | ai-service | POST /v1/writing/generations -> 202 (24.29 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/writing/generations HTTP/1.1" 202 Accepted
+2026-12-03 03:41:37,758 | INFO | ai-service | GET /internal/v1/writing/generations/69a4acef-7719-5376-8575-052df48165f8 -> 200 (3.76 ms)
+INFO:     127.0.0.1:64621 - "GET /internal/v1/writing/generations/69a4acef-7719-5376-8575-052df48165f8 HTTP/1.1" 200 OK
+2026-12-03 03:41:37,969 | INFO | ai-service | GET /internal/v1/writing/generations/69a4acef-7719-5376-8575-052df48165f8 -> 200 (3.74 ms)
+INFO:     127.0.0.1:64575 - "GET /internal/v1/writing/generations/69a4acef-7719-5376-8575-052df48165f8 HTTP/1.1" 200 OK
+2026-12-03 03:41:37,979 | INFO | ai-service | PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (8.42 ms)
+INFO:     127.0.0.1:64621 - "PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK
+2026-12-03 03:41:37,988 | INFO | ai-service | PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (8.50 ms)
+INFO:     127.0.0.1:64575 - "PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK
+2026-12-03 03:41:38,018 | INFO | ai-service | GET /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (3.39 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK
+2026-12-03 03:41:38,027 | INFO | ai-service | GET /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952 -> 200 (6.49 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952 HTTP/1.1" 200 OK
+2026-12-03 03:41:38,052 | INFO | ai-service | POST /v1/writing/generations -> 202 (23.58 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/writing/generations HTTP/1.1" 202 Accepted
+2026-12-03 03:41:38,058 | INFO | ai-service | GET /internal/v1/writing/generations/d82fbf4f-364a-59ba-94a3-505f28e2a2d0 -> 200 (3.71 ms)
+INFO:     127.0.0.1:64621 - "GET /internal/v1/writing/generations/d82fbf4f-364a-59ba-94a3-505f28e2a2d0 HTTP/1.1" 200 OK
+2026-12-03 03:41:38,265 | INFO | ai-service | GET /internal/v1/writing/generations/d82fbf4f-364a-59ba-94a3-505f28e2a2d0 -> 200 (4.02 ms)
+INFO:     127.0.0.1:64575 - "GET /internal/v1/writing/generations/d82fbf4f-364a-59ba-94a3-505f28e2a2d0 HTTP/1.1" 200 OK
+2026-12-03 03:41:38,275 | INFO | ai-service | PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (9.05 ms)
+INFO:     127.0.0.1:64621 - "PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK
+2026-12-03 03:41:38,283 | INFO | ai-service | GET /internal/v1/writing/generations/d82fbf4f-364a-59ba-94a3-505f28e2a2d0 -> 200 (3.32 ms)
+INFO:     127.0.0.1:64575 - "GET /internal/v1/writing/generations/d82fbf4f-364a-59ba-94a3-505f28e2a2d0 HTTP/1.1" 200 OK
+2026-12-03 03:41:38,298 | INFO | ai-service | GET /v1/story-brains/by-novel/41d70e43-d556-4fb2-83d1-aa000ce26f2c -> 200 (13.49 ms)
+INFO:     127.0.0.1:64621 - "GET /v1/story-brains/by-novel/41d70e43-d556-4fb2-83d1-aa000ce26f2c HTTP/1.1" 200 OK
+2026-12-03 03:41:38,343 | INFO | fake-llm | Fake LLM returning deterministic entities
+2026-12-03 03:41:38,344 | INFO | fake-llm | Fake LLM returning deterministic narrative events
+2026-12-03 03:41:38,344 | INFO | services.event_summarizer | Event summarizer: extracted 1 events from text
+2026-12-03 03:41:38,344 | INFO | fake-llm | Fake LLM returning deterministic state transitions
+2026-12-03 03:41:38,353 | INFO | ai-service | POST /v1/revisions/77fcd101-ab40-499e-8aef-49b1375ebb30/analyses -> 202 (38.53 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/revisions/77fcd101-ab40-499e-8aef-49b1375ebb30/analyses HTTP/1.1" 202 Accepted
+2026-12-03 03:41:38,372 | INFO | ai-service | GET /v1/story-brains/41d70e43-d556-4fb2-83d1-aa000ce26f2c/review-queue -> 200 (16.78 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/story-brains/41d70e43-d556-4fb2-83d1-aa000ce26f2c/review-queue HTTP/1.1" 200 OK
+2026-12-03 03:41:38,424 | INFO | ai-service | POST /v1/proposal-groups/66482da8-58e9-52a6-a1f4-46a4b0294fee/accept -> 200 (50.23 ms)
+INFO:     127.0.0.1:64621 - "POST /v1/proposal-groups/66482da8-58e9-52a6-a1f4-46a4b0294fee/accept HTTP/1.1" 200 OK
+2026-12-03 03:41:38,438 | INFO | ai-service | GET /v1/story-brains/by-novel/41d70e43-d556-4fb2-83d1-aa000ce26f2c -> 200 (13.56 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/story-brains/by-novel/41d70e43-d556-4fb2-83d1-aa000ce26f2c HTTP/1.1" 200 OK
+2026-12-03 03:41:38,447 | INFO | ai-service | PATCH /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952/objectives/372603a7-9cb6-409d-bcf1-4795554b37ee -> 200 (8.30 ms)
+INFO:     127.0.0.1:64621 - "PATCH /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952/objectives/372603a7-9cb6-409d-bcf1-4795554b37ee?novel_id=41d70e43-d556-4fb2-83d1-aa000ce26f2c HTTP/1.1" 200 OK
+2026-12-03 03:41:38,456 | INFO | ai-service | PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (8.39 ms)
+INFO:     127.0.0.1:64575 - "PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK
+2026-12-03 03:41:38,499 | INFO | ai-service | GET /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (3.47 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK
+2026-12-03 03:41:38,528 | INFO | ai-service | POST /v1/story-plans -> 201 (10.37 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/story-plans HTTP/1.1" 201 Created
+2026-12-03 03:41:38,572 | INFO | ai-service | POST /v1/story-plans/178f0aac-775b-4621-be6a-c83d11d8c3a2/activate -> 200 (11.52 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/story-plans/178f0aac-775b-4621-be6a-c83d11d8c3a2/activate?novel_id=9587f6c4-63f7-41c9-865e-a533d4ddb8a4 HTTP/1.1" 200 OK
+2026-12-03 03:41:38,612 | INFO | ai-service | POST /v1/autonomous/runs -> 201 (25.47 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/autonomous/runs HTTP/1.1" 201 Created
+2026-12-03 03:41:38,643 | INFO | ai-service | GET /v1/autonomous/runs/a0468684-7c45-498e-9516-3840d065ff5a -> 200 (3.26 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/autonomous/runs/a0468684-7c45-498e-9516-3840d065ff5a HTTP/1.1" 200 OK
+2026-12-03 03:41:38,652 | INFO | ai-service | GET /v1/story-plans/178f0aac-775b-4621-be6a-c83d11d8c3a2 -> 200 (6.40 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/story-plans/178f0aac-775b-4621-be6a-c83d11d8c3a2 HTTP/1.1" 200 OK
+2026-12-03 03:41:38,662 | INFO | ai-service | PATCH /v1/story-plans/178f0aac-775b-4621-be6a-c83d11d8c3a2/objectives/d943ee57-79d8-4e80-886d-fbac740dd96a -> 200 (8.38 ms)
+INFO:     127.0.0.1:64621 - "PATCH /v1/story-plans/178f0aac-775b-4621-be6a-c83d11d8c3a2/objectives/d943ee57-79d8-4e80-886d-fbac740dd96a?novel_id=9587f6c4-63f7-41c9-865e-a533d4ddb8a4 HTTP/1.1" 200 OK
+2026-12-03 03:41:38,703 | INFO | ai-service | POST /v1/writing/generations -> 202 (33.18 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/writing/generations HTTP/1.1" 202 Accepted
+2026-12-03 03:41:38,708 | INFO | ai-service | GET /internal/v1/writing/generations/02b6b502-cde2-5026-a69d-ff1244d09fb8 -> 200 (3.75 ms)
+INFO:     127.0.0.1:64621 - "GET /internal/v1/writing/generations/02b6b502-cde2-5026-a69d-ff1244d09fb8 HTTP/1.1" 200 OK
+2026-12-03 03:41:38,924 | INFO | ai-service | GET /internal/v1/writing/generations/02b6b502-cde2-5026-a69d-ff1244d09fb8 -> 200 (3.63 ms)
+INFO:     127.0.0.1:64575 - "GET /internal/v1/writing/generations/02b6b502-cde2-5026-a69d-ff1244d09fb8 HTTP/1.1" 200 OK
+2026-12-03 03:41:38,933 | INFO | ai-service | PATCH /v1/autonomous/runs/a0468684-7c45-498e-9516-3840d065ff5a -> 200 (8.17 ms)
+INFO:     127.0.0.1:64621 - "PATCH /v1/autonomous/runs/a0468684-7c45-498e-9516-3840d065ff5a HTTP/1.1" 200 OK
+2026-12-03 03:41:38,942 | INFO | ai-service | PATCH /v1/autonomous/runs/a0468684-7c45-498e-9516-3840d065ff5a -> 200 (8.32 ms)
+INFO:     127.0.0.1:64575 - "PATCH /v1/autonomous/runs/a0468684-7c45-498e-9516-3840d065ff5a HTTP/1.1" 200 OK
+2026-12-03 03:41:38,980 | INFO | ai-service | POST /v1/story-plans -> 201 (10.09 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/story-plans HTTP/1.1" 201 Created
+2026-12-03 03:41:39,028 | INFO | ai-service | POST /v1/story-plans/2d034f95-c29f-436e-970d-82f2a9b57af3/activate -> 200 (11.46 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/story-plans/2d034f95-c29f-436e-970d-82f2a9b57af3/activate?novel_id=2a33c137-a410-475c-a81a-d88ee559a5bd HTTP/1.1" 200 OK
+2026-12-03 03:41:39,068 | INFO | ai-service | POST /v1/autonomous/runs -> 201 (24.99 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/autonomous/runs HTTP/1.1" 201 Created
+2026-12-03 03:41:39,098 | INFO | ai-service | GET /v1/autonomous/runs/1935c212-85b1-4908-896b-6cbfc1479f23 -> 200 (3.77 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/autonomous/runs/1935c212-85b1-4908-896b-6cbfc1479f23 HTTP/1.1" 200 OK
+2026-12-03 03:41:39,109 | INFO | ai-service | POST /v1/autonomous/runs/1935c212-85b1-4908-896b-6cbfc1479f23/stop -> 200 (8.77 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/autonomous/runs/1935c212-85b1-4908-896b-6cbfc1479f23/stop HTTP/1.1" 200 OK
+2026-12-03 03:41:39,126 | INFO | ai-service | GET /v1/autonomous/runs/1935c212-85b1-4908-896b-6cbfc1479f23 -> 200 (3.28 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/autonomous/runs/1935c212-85b1-4908-896b-6cbfc1479f23 HTTP/1.1" 200 OK
+2026-12-03 03:41:39,144 | INFO | ai-service | GET /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (3.39 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK
+2026-12-03 03:41:39,153 | INFO | ai-service | GET /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952 -> 200 (6.31 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952 HTTP/1.1" 200 OK
+2026-12-03 03:41:39,162 | INFO | ai-service | PATCH /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952/objectives/8f2bcb0b-ec94-42c7-93bc-4da2b0d6fe46 -> 200 (8.34 ms)
+INFO:     127.0.0.1:64621 - "PATCH /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952/objectives/8f2bcb0b-ec94-42c7-93bc-4da2b0d6fe46?novel_id=41d70e43-d556-4fb2-83d1-aa000ce26f2c HTTP/1.1" 200 OK
+2026-12-03 03:41:39,207 | INFO | ai-service | POST /v1/writing/generations -> 202 (42.21 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/writing/generations HTTP/1.1" 202 Accepted
+2026-12-03 03:41:39,212 | INFO | ai-service | GET /internal/v1/writing/generations/c80e9c67-4c3e-5ff1-9c42-b5c138110f3a -> 200 (3.82 ms)
+INFO:     127.0.0.1:64621 - "GET /internal/v1/writing/generations/c80e9c67-4c3e-5ff1-9c42-b5c138110f3a HTTP/1.1" 200 OK
+2026-12-03 03:41:39,427 | INFO | ai-service | GET /internal/v1/writing/generations/c80e9c67-4c3e-5ff1-9c42-b5c138110f3a -> 200 (4.04 ms)
+INFO:     127.0.0.1:64575 - "GET /internal/v1/writing/generations/c80e9c67-4c3e-5ff1-9c42-b5c138110f3a HTTP/1.1" 200 OK
+2026-12-03 03:41:39,435 | INFO | ai-service | PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (8.32 ms)
+INFO:     127.0.0.1:64621 - "PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK
+2026-12-03 03:41:39,451 | INFO | ai-service | GET /internal/v1/writing/generations/c80e9c67-4c3e-5ff1-9c42-b5c138110f3a -> 200 (3.45 ms)
+INFO:     127.0.0.1:64575 - "GET /internal/v1/writing/generations/c80e9c67-4c3e-5ff1-9c42-b5c138110f3a HTTP/1.1" 200 OK
+2026-12-03 03:41:39,466 | INFO | ai-service | GET /v1/story-brains/by-novel/41d70e43-d556-4fb2-83d1-aa000ce26f2c -> 200 (13.93 ms)
+INFO:     127.0.0.1:64621 - "GET /v1/story-brains/by-novel/41d70e43-d556-4fb2-83d1-aa000ce26f2c HTTP/1.1" 200 OK
+2026-12-03 03:41:39,528 | INFO | fake-llm | Fake LLM returning deterministic entities
+2026-12-03 03:41:39,528 | INFO | fake-llm | Fake LLM returning deterministic narrative events
+2026-12-03 03:41:39,528 | INFO | services.event_summarizer | Event summarizer: extracted 1 events from text
+2026-12-03 03:41:39,528 | INFO | fake-llm | Fake LLM returning deterministic state transitions
+2026-12-03 03:41:39,536 | INFO | ai-service | POST /v1/revisions/94c2fc34-1db8-428e-831b-bd7475f9d8c6/analyses -> 202 (51.87 ms)
+INFO:     127.0.0.1:64575 - "POST /v1/revisions/94c2fc34-1db8-428e-831b-bd7475f9d8c6/analyses HTTP/1.1" 202 Accepted
+2026-12-03 03:41:39,555 | INFO | ai-service | GET /v1/story-brains/41d70e43-d556-4fb2-83d1-aa000ce26f2c/review-queue -> 200 (17.03 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/story-brains/41d70e43-d556-4fb2-83d1-aa000ce26f2c/review-queue HTTP/1.1" 200 OK
+2026-12-03 03:41:39,600 | INFO | ai-service | POST /v1/proposal-groups/d20fe500-557a-5f30-813c-6affbc53d8a6/accept -> 200 (44.03 ms)
+INFO:     127.0.0.1:64621 - "POST /v1/proposal-groups/d20fe500-557a-5f30-813c-6affbc53d8a6/accept HTTP/1.1" 200 OK
+2026-12-03 03:41:39,615 | INFO | ai-service | GET /v1/story-brains/by-novel/41d70e43-d556-4fb2-83d1-aa000ce26f2c -> 200 (14.31 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/story-brains/by-novel/41d70e43-d556-4fb2-83d1-aa000ce26f2c HTTP/1.1" 200 OK
+2026-12-03 03:41:39,625 | INFO | ai-service | PATCH /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952/objectives/8f2bcb0b-ec94-42c7-93bc-4da2b0d6fe46 -> 200 (8.27 ms)
+INFO:     127.0.0.1:64621 - "PATCH /v1/story-plans/3d0d2ba1-ec1a-4554-bb6e-ffffd567d952/objectives/8f2bcb0b-ec94-42c7-93bc-4da2b0d6fe46?novel_id=41d70e43-d556-4fb2-83d1-aa000ce26f2c HTTP/1.1" 200 OK
+2026-12-03 03:41:39,635 | INFO | ai-service | PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (8.44 ms)
+INFO:     127.0.0.1:64575 - "PATCH /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK
+2026-12-03 03:41:39,653 | INFO | ai-service | GET /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 -> 200 (3.38 ms)
+INFO:     127.0.0.1:64575 - "GET /v1/autonomous/runs/0c2bddfc-031f-44a3-9992-dca6aa6d7983 HTTP/1.1" 200 OK

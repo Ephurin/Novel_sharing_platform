@@ -1,0 +1,265 @@
+INFO:     Started server process [17372]
+INFO:     Waiting for application startup.
+2026-12-03 03:48:02,139 | INFO | ai-service | Starting AI service with pure-LLM entity pipeline.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8361 (Press CTRL+C to quit)
+2026-12-03 03:48:02,383 | INFO | ai-service | GET /health -> 200 (1.79 ms)
+INFO:     127.0.0.1:49867 - "GET /health HTTP/1.1" 200 OK
+2026-12-03 03:48:03,102 | INFO | ai-service | POST /v1/story-brains/bootstrap/from-manuscript -> 202 (184.17 ms)
+INFO:     127.0.0.1:49878 - "POST /v1/story-brains/bootstrap/from-manuscript HTTP/1.1" 202 Accepted
+2026-12-03 03:48:03,151 | INFO | ai-service | GET /v1/jobs/cca8b437-9643-560f-8d1c-ba48bc95c6f1 -> 200 (38.53 ms)
+INFO:     127.0.0.1:49878 - "GET /v1/jobs/cca8b437-9643-560f-8d1c-ba48bc95c6f1 HTTP/1.1" 200 OK
+2026-12-03 03:48:03,199 | INFO | fake-llm | Fake LLM returning deterministic entities
+2026-12-03 03:48:03,199 | INFO | fake-llm | Fake LLM returning deterministic narrative events
+2026-12-03 03:48:03,199 | INFO | services.event_summarizer | Event summarizer: extracted 1 events from text
+2026-12-03 03:48:03,199 | INFO | fake-llm | Fake LLM returning deterministic state transitions
+2026-12-03 03:48:04,162 | INFO | ai-service | GET /v1/jobs/cca8b437-9643-560f-8d1c-ba48bc95c6f1 -> 200 (4.36 ms)
+INFO:     127.0.0.1:49878 - "GET /v1/jobs/cca8b437-9643-560f-8d1c-ba48bc95c6f1 HTTP/1.1" 200 OK
+2026-12-03 03:48:04,187 | INFO | ai-service | GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/review-queue -> 200 (19.29 ms)
+INFO:     127.0.0.1:49878 - "GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/review-queue HTTP/1.1" 200 OK
+2026-12-03 03:48:04,210 | INFO | ai-service | GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/memory -> 200 (17.51 ms)
+INFO:     127.0.0.1:49878 - "GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/memory HTTP/1.1" 200 OK
+2026-12-03 03:48:04,223 | INFO | ai-service | GET /internal/v1/proposal-groups/c53184ce-b917-5e15-a3fe-ba90b901fcd6/novel -> 200 (8.61 ms)
+INFO:     127.0.0.1:49878 - "GET /internal/v1/proposal-groups/c53184ce-b917-5e15-a3fe-ba90b901fcd6/novel HTTP/1.1" 200 OK
+2026-12-03 03:48:04,240 | INFO | ai-service | GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/review-queue -> 200 (15.71 ms)
+INFO:     127.0.0.1:49878 - "GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/review-queue HTTP/1.1" 200 OK
+2026-12-03 03:48:04,300 | INFO | ai-service | POST /v1/proposal-groups/c53184ce-b917-5e15-a3fe-ba90b901fcd6/accept -> 200 (57.31 ms)
+INFO:     127.0.0.1:49878 - "POST /v1/proposal-groups/c53184ce-b917-5e15-a3fe-ba90b901fcd6/accept HTTP/1.1" 200 OK
+2026-12-03 03:48:04,315 | INFO | ai-service | GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/memory -> 200 (14.00 ms)
+INFO:     127.0.0.1:49884 - "GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/memory HTTP/1.1" 200 OK
+2026-12-03 03:48:04,354 | INFO | ai-service | POST /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/baseline/activate -> 200 (21.33 ms)
+INFO:     127.0.0.1:49878 - "POST /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/baseline/activate HTTP/1.1" 200 OK
+2026-12-03 03:48:04,397 | INFO | ai-service | GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/memory -> 200 (13.99 ms)
+INFO:     127.0.0.1:49878 - "GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/memory HTTP/1.1" 200 OK
+2026-12-03 03:48:04,446 | INFO | ai-service | GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/memory -> 200 (15.32 ms)
+INFO:     127.0.0.1:49878 - "GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/memory HTTP/1.1" 200 OK
+2026-12-03 03:48:04,502 | INFO | ai-service | POST /v1/writing/generations -> 202 (50.23 ms)
+INFO:     127.0.0.1:49878 - "POST /v1/writing/generations HTTP/1.1" 202 Accepted
+2026-12-03 03:48:04,516 | INFO | ai-service | GET /v1/jobs/bc93f719-8887-5538-8148-719c4f38f38e -> 200 (10.25 ms)
+INFO:     127.0.0.1:49878 - "GET /v1/jobs/bc93f719-8887-5538-8148-719c4f38f38e HTTP/1.1" 200 OK
+2026-12-03 03:48:05,529 | INFO | ai-service | GET /v1/jobs/bc93f719-8887-5538-8148-719c4f38f38e -> 200 (7.05 ms)
+INFO:     127.0.0.1:49878 - "GET /v1/jobs/bc93f719-8887-5538-8148-719c4f38f38e HTTP/1.1" 200 OK
+2026-12-03 03:48:05,576 | INFO | ai-service | GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/memory -> 200 (14.63 ms)
+INFO:     127.0.0.1:49878 - "GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/memory HTTP/1.1" 200 OK
+2026-12-03 03:48:05,617 | INFO | ai-service | POST /v1/writing/generations -> 202 (34.69 ms)
+INFO:     127.0.0.1:49878 - "POST /v1/writing/generations HTTP/1.1" 202 Accepted
+2026-12-03 03:48:05,626 | INFO | application.writing_service | Returning existing writing job 71d04732-0cc8-542a-941f-8a7a1c4d0eb8 for idempotency key robust-idem-dde5786356a6
+2026-12-03 03:48:05,627 | INFO | ai-service | POST /v1/writing/generations -> 202 (4.60 ms)
+INFO:     127.0.0.1:49878 - "POST /v1/writing/generations HTTP/1.1" 202 Accepted
+2026-12-03 03:48:05,716 | INFO | ai-service | POST /v1/story-brains/bootstrap/from-manuscript -> 202 (28.36 ms)
+INFO:     127.0.0.1:49878 - "POST /v1/story-brains/bootstrap/from-manuscript HTTP/1.1" 202 Accepted
+2026-12-03 03:48:05,805 | INFO | ai-service | POST /v1/writing/generations -> 202 (43.48 ms)
+INFO:     127.0.0.1:49878 - "POST /v1/writing/generations HTTP/1.1" 202 Accepted
+2026-12-03 03:48:05,821 | INFO | ai-service | POST /v1/writing/generations -> 202 (47.00 ms)
+INFO:     127.0.0.1:49884 - "POST /v1/writing/generations HTTP/1.1" 202 Accepted
+2026-12-03 03:48:05,834 | INFO | ai-service | GET /v1/jobs/59ad2f38-4ef0-5820-bc48-376e6d532477 -> 200 (9.33 ms)
+INFO:     127.0.0.1:49878 - "GET /v1/jobs/59ad2f38-4ef0-5820-bc48-376e6d532477 HTTP/1.1" 200 OK
+2026-12-03 03:48:06,849 | INFO | ai-service | GET /v1/jobs/59ad2f38-4ef0-5820-bc48-376e6d532477 -> 200 (7.80 ms)
+INFO:     127.0.0.1:49878 - "GET /v1/jobs/59ad2f38-4ef0-5820-bc48-376e6d532477 HTTP/1.1" 200 OK
+2026-12-03 03:48:06,859 | INFO | ai-service | GET /v1/jobs/3ad000ee-b2df-50a2-8f14-06ac13425eb9 -> 200 (6.04 ms)
+INFO:     127.0.0.1:49878 - "GET /v1/jobs/3ad000ee-b2df-50a2-8f14-06ac13425eb9 HTTP/1.1" 200 OK
+2026-12-03 03:48:07,513 | INFO | ai-service | GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/memory -> 200 (14.30 ms)
+INFO:     127.0.0.1:49878 - "GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/memory HTTP/1.1" 200 OK
+2026-12-03 03:48:07,679 | INFO | ai-service | POST /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/author-operation -> 200 (39.68 ms)
+INFO:     127.0.0.1:49878 - "POST /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/author-operation HTTP/1.1" 200 OK
+2026-12-03 03:48:07,698 | INFO | ai-service | GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/memory -> 200 (14.26 ms)
+INFO:     127.0.0.1:49878 - "GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/memory HTTP/1.1" 200 OK
+2026-12-03 03:48:07,727 | INFO | ai-service | GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/memory -> 200 (16.32 ms)
+INFO:     127.0.0.1:49878 - "GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/memory HTTP/1.1" 200 OK
+2026-12-03 03:48:07,905 | INFO | fake-llm | Fake LLM returning deterministic entities
+2026-12-03 03:48:07,905 | INFO | fake-llm | Fake LLM returning deterministic narrative events
+2026-12-03 03:48:07,906 | INFO | services.event_summarizer | Event summarizer: extracted 1 events from text
+2026-12-03 03:48:07,906 | INFO | fake-llm | Fake LLM returning deterministic state transitions
+2026-12-03 03:48:07,917 | INFO | ai-service | POST /v1/revisions/9ae35a78-d539-4cc1-a5d2-aa801dd42282/analyses -> 202 (57.03 ms)
+INFO:     127.0.0.1:49878 - "POST /v1/revisions/9ae35a78-d539-4cc1-a5d2-aa801dd42282/analyses HTTP/1.1" 202 Accepted
+2026-12-03 03:48:07,940 | INFO | ai-service | GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/review-queue -> 200 (16.35 ms)
+INFO:     127.0.0.1:49878 - "GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/review-queue HTTP/1.1" 200 OK
+2026-12-03 03:48:07,948 | INFO | ai-service | GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/entity-reviews -> 200 (3.68 ms)
+INFO:     127.0.0.1:49878 - "GET /v1/story-brains/2c691cc6-3bac-42fc-9043-2237d89fccd8/entity-reviews HTTP/1.1" 200 OK
+INFO:     Started server process [13420]
+INFO:     Waiting for application startup.
+2026-12-03 03:48:09,313 | INFO | ai-service | Starting AI service with pure-LLM entity pipeline.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8361 (Press CTRL+C to quit)
+2026-12-03 03:48:09,609 | INFO | ai-service | GET /health -> 200 (1.49 ms)
+INFO:     127.0.0.1:49931 - "GET /health HTTP/1.1" 200 OK
+2026-12-03 03:48:09,815 | INFO | ai-service | POST /v1/writing/generations -> 202 (199.33 ms)
+INFO:     127.0.0.1:49934 - "POST /v1/writing/generations HTTP/1.1" 202 Accepted
+2026-12-03 03:48:09,840 | INFO | ai-service | GET /v1/jobs/3174d013-173a-55ae-bd99-ff5a8c805796 -> 200 (20.02 ms)
+INFO:     127.0.0.1:49934 - "GET /v1/jobs/3174d013-173a-55ae-bd99-ff5a8c805796 HTTP/1.1" 200 OK
+2026-12-03 03:48:10,855 | INFO | ai-service | GET /v1/jobs/3174d013-173a-55ae-bd99-ff5a8c805796 -> 200 (7.29 ms)
+INFO:     127.0.0.1:49934 - "GET /v1/jobs/3174d013-173a-55ae-bd99-ff5a8c805796 HTTP/1.1" 200 OK
+2026-12-03 03:48:10,863 | INFO | ai-service | GET /v1/jobs/cca8b437-9643-560f-8d1c-ba48bc95c6f1 -> 200 (3.55 ms)
+INFO:     127.0.0.1:49934 - "GET /v1/jobs/cca8b437-9643-560f-8d1c-ba48bc95c6f1 HTTP/1.1" 200 OK
+2026-12-03 03:48:10,868 | INFO | ai-service | POST /v1/jobs/cca8b437-9643-560f-8d1c-ba48bc95c6f1/resume -> 202 (3.56 ms)
+INFO:     127.0.0.1:49934 - "POST /v1/jobs/cca8b437-9643-560f-8d1c-ba48bc95c6f1/resume HTTP/1.1" 202 Accepted
+2026-12-03 03:48:13,992 | INFO | fake-llm | Fake LLM returning deterministic entities
+2026-12-03 03:48:13,992 | INFO | fake-llm | Fake LLM returning deterministic narrative events
+2026-12-03 03:48:13,992 | INFO | services.event_summarizer | Event summarizer: extracted 1 events from text
+2026-12-03 03:48:13,993 | INFO | fake-llm | Fake LLM returning deterministic state transitions
+2026-12-03 03:48:14,002 | INFO | ai-service | POST /v1/revisions/ec05914d-53ba-4ebf-b1a0-02ec65016922/analyses -> 202 (43.74 ms)
+INFO:     127.0.0.1:49934 - "POST /v1/revisions/ec05914d-53ba-4ebf-b1a0-02ec65016922/analyses HTTP/1.1" 202 Accepted
+INFO:     Started server process [10708]
+INFO:     Waiting for application startup.
+2026-12-03 03:48:15,291 | INFO | ai-service | Starting AI service with pure-LLM entity pipeline.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8361 (Press CTRL+C to quit)
+2026-12-03 03:48:15,595 | INFO | ai-service | GET /health -> 200 (1.56 ms)
+INFO:     127.0.0.1:62597 - "GET /health HTTP/1.1" 200 OK
+2026-12-03 03:48:15,800 | INFO | ai-service | POST /v1/writing/generations -> 202 (179.24 ms)
+INFO:     127.0.0.1:62601 - "POST /v1/writing/generations HTTP/1.1" 202 Accepted
+2026-12-03 03:48:15,841 | INFO | ai-service | GET /v1/jobs/13758975-a5be-547d-94aa-3e2a6ffcf80e -> 200 (36.41 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/13758975-a5be-547d-94aa-3e2a6ffcf80e HTTP/1.1" 200 OK
+2026-12-03 03:48:16,671 | INFO | httpx2 | HTTP Request: POST http://127.0.0.1:18361/v1/chat/completions "HTTP/1.0 503 Service Unavailable"
+2026-12-03 03:48:16,672 | INFO | openai._base_client | Retrying request in 0.461889 seconds (retry 1 of 2)
+2026-12-03 03:48:16,854 | INFO | ai-service | GET /v1/jobs/13758975-a5be-547d-94aa-3e2a6ffcf80e -> 200 (6.85 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/13758975-a5be-547d-94aa-3e2a6ffcf80e HTTP/1.1" 200 OK
+2026-12-03 03:48:17,152 | INFO | httpx2 | HTTP Request: POST http://127.0.0.1:18361/v1/chat/completions "HTTP/1.0 503 Service Unavailable"
+2026-12-03 03:48:17,153 | INFO | openai._base_client | Retrying request in 0.931657 seconds (retry 2 of 2)
+2026-12-03 03:48:17,866 | INFO | ai-service | GET /v1/jobs/13758975-a5be-547d-94aa-3e2a6ffcf80e -> 200 (6.73 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/13758975-a5be-547d-94aa-3e2a6ffcf80e HTTP/1.1" 200 OK
+2026-12-03 03:48:18,102 | INFO | httpx2 | HTTP Request: POST http://127.0.0.1:18361/v1/chat/completions "HTTP/1.0 503 Service Unavailable"
+2026-12-03 03:48:18,103 | WARNING | core.llm_service | LLM generation failed, using local draft fallback: OpenAI request failed: Error code: 503 - stub unavailable
+2026-12-03 03:48:18,880 | INFO | ai-service | GET /v1/jobs/13758975-a5be-547d-94aa-3e2a6ffcf80e -> 200 (7.07 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/13758975-a5be-547d-94aa-3e2a6ffcf80e HTTP/1.1" 200 OK
+2026-12-03 03:48:18,982 | INFO | ai-service | POST /v1/writing/generations -> 202 (39.55 ms)
+INFO:     127.0.0.1:62601 - "POST /v1/writing/generations HTTP/1.1" 202 Accepted
+2026-12-03 03:48:18,992 | INFO | ai-service | GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 -> 200 (7.00 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 HTTP/1.1" 200 OK
+2026-12-03 03:48:20,005 | INFO | ai-service | GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 -> 200 (7.09 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 HTTP/1.1" 200 OK
+2026-12-03 03:48:21,019 | INFO | ai-service | GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 -> 200 (6.85 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 HTTP/1.1" 200 OK
+2026-12-03 03:48:22,032 | INFO | ai-service | GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 -> 200 (6.72 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 HTTP/1.1" 200 OK
+2026-12-03 03:48:22,080 | INFO | openai._base_client | Retrying request in 0.488251 seconds (retry 1 of 2)
+2026-12-03 03:48:23,044 | INFO | ai-service | GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 -> 200 (6.92 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 HTTP/1.1" 200 OK
+2026-12-03 03:48:24,057 | INFO | ai-service | GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 -> 200 (7.38 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 HTTP/1.1" 200 OK
+2026-12-03 03:48:25,070 | INFO | ai-service | GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 -> 200 (6.52 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 HTTP/1.1" 200 OK
+2026-12-03 03:48:25,597 | INFO | openai._base_client | Retrying request in 0.816813 seconds (retry 2 of 2)
+2026-12-03 03:48:26,083 | INFO | ai-service | GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 -> 200 (6.67 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 HTTP/1.1" 200 OK
+2026-12-03 03:48:27,096 | INFO | ai-service | GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 -> 200 (6.72 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 HTTP/1.1" 200 OK
+2026-12-03 03:48:28,108 | INFO | ai-service | GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 -> 200 (6.88 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 HTTP/1.1" 200 OK
+2026-12-03 03:48:29,121 | INFO | ai-service | GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 -> 200 (6.71 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 HTTP/1.1" 200 OK
+2026-12-03 03:48:29,448 | WARNING | core.llm_service | LLM generation failed, using local draft fallback: OpenAI request failed: Request timed out.
+2026-12-03 03:48:30,135 | INFO | ai-service | GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 -> 200 (7.67 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/71e62335-b060-5aaf-855b-60aaef296c37 HTTP/1.1" 200 OK
+2026-12-03 03:48:30,561 | INFO | ai-service | POST /v1/writing/generations -> 202 (38.74 ms)
+INFO:     127.0.0.1:62601 - "POST /v1/writing/generations HTTP/1.1" 202 Accepted
+2026-12-03 03:48:30,571 | INFO | ai-service | GET /v1/jobs/62359e54-f21d-5955-be25-dc48d092b58f -> 200 (7.08 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/62359e54-f21d-5955-be25-dc48d092b58f HTTP/1.1" 200 OK
+2026-12-03 03:48:31,584 | INFO | ai-service | GET /v1/jobs/62359e54-f21d-5955-be25-dc48d092b58f -> 200 (6.83 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/62359e54-f21d-5955-be25-dc48d092b58f HTTP/1.1" 200 OK
+2026-12-03 03:48:32,597 | INFO | ai-service | GET /v1/jobs/62359e54-f21d-5955-be25-dc48d092b58f -> 200 (6.96 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/62359e54-f21d-5955-be25-dc48d092b58f HTTP/1.1" 200 OK
+2026-12-03 03:48:32,706 | INFO | openai._base_client | Retrying request in 0.438218 seconds (retry 1 of 2)
+2026-12-03 03:48:33,609 | INFO | ai-service | GET /v1/jobs/62359e54-f21d-5955-be25-dc48d092b58f -> 200 (7.05 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/62359e54-f21d-5955-be25-dc48d092b58f HTTP/1.1" 200 OK
+2026-12-03 03:48:34,622 | INFO | ai-service | GET /v1/jobs/62359e54-f21d-5955-be25-dc48d092b58f -> 200 (6.82 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/62359e54-f21d-5955-be25-dc48d092b58f HTTP/1.1" 200 OK
+2026-12-03 03:48:35,188 | INFO | openai._base_client | Retrying request in 0.901893 seconds (retry 2 of 2)
+2026-12-03 03:48:35,636 | INFO | ai-service | GET /v1/jobs/62359e54-f21d-5955-be25-dc48d092b58f -> 200 (7.75 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/62359e54-f21d-5955-be25-dc48d092b58f HTTP/1.1" 200 OK
+2026-12-03 03:48:36,648 | INFO | ai-service | GET /v1/jobs/62359e54-f21d-5955-be25-dc48d092b58f -> 200 (6.05 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/62359e54-f21d-5955-be25-dc48d092b58f HTTP/1.1" 200 OK
+2026-12-03 03:48:37,661 | INFO | ai-service | GET /v1/jobs/62359e54-f21d-5955-be25-dc48d092b58f -> 200 (6.65 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/62359e54-f21d-5955-be25-dc48d092b58f HTTP/1.1" 200 OK
+2026-12-03 03:48:38,130 | WARNING | core.llm_service | LLM generation failed, using local draft fallback: OpenAI request failed: Connection error.
+2026-12-03 03:48:38,673 | INFO | ai-service | GET /v1/jobs/62359e54-f21d-5955-be25-dc48d092b58f -> 200 (6.67 ms)
+INFO:     127.0.0.1:62601 - "GET /v1/jobs/62359e54-f21d-5955-be25-dc48d092b58f HTTP/1.1" 200 OK
+INFO:     Started server process [15520]
+INFO:     Waiting for application startup.
+2026-12-03 03:48:40,055 | INFO | ai-service | Starting AI service with pure-LLM entity pipeline.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8361 (Press CTRL+C to quit)
+2026-12-03 03:48:40,333 | INFO | ai-service | GET /health -> 200 (1.54 ms)
+INFO:     127.0.0.1:62636 - "GET /health HTTP/1.1" 200 OK
+INFO:     Started server process [19276]
+INFO:     Waiting for application startup.
+2026-12-03 03:48:41,657 | INFO | ai-service | Starting AI service with pure-LLM entity pipeline.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8361 (Press CTRL+C to quit)
+2026-12-03 03:48:41,987 | INFO | ai-service | GET /health -> 200 (1.55 ms)
+INFO:     127.0.0.1:62639 - "GET /health HTTP/1.1" 200 OK
+2026-12-03 03:48:42,192 | INFO | ai-service | POST /v1/writing/generations -> 202 (187.66 ms)
+INFO:     127.0.0.1:62643 - "POST /v1/writing/generations HTTP/1.1" 202 Accepted
+2026-12-03 03:48:42,215 | INFO | ai-service | GET /v1/jobs/c21b4dea-7baf-5904-9333-f7f4a6065235 -> 200 (18.34 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/c21b4dea-7baf-5904-9333-f7f4a6065235 HTTP/1.1" 200 OK
+2026-12-03 03:48:43,108 | INFO | httpx2 | HTTP Request: POST http://127.0.0.1:18361/v1/chat/completions "HTTP/1.0 503 Service Unavailable"
+2026-12-03 03:48:43,109 | INFO | openai._base_client | Retrying request in 0.430695 seconds (retry 1 of 2)
+2026-12-03 03:48:43,227 | INFO | ai-service | GET /v1/jobs/c21b4dea-7baf-5904-9333-f7f4a6065235 -> 200 (7.08 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/c21b4dea-7baf-5904-9333-f7f4a6065235 HTTP/1.1" 200 OK
+2026-12-03 03:48:43,554 | INFO | httpx2 | HTTP Request: POST http://127.0.0.1:18361/v1/chat/completions "HTTP/1.0 503 Service Unavailable"
+2026-12-03 03:48:43,555 | INFO | openai._base_client | Retrying request in 0.842718 seconds (retry 2 of 2)
+2026-12-03 03:48:44,240 | INFO | ai-service | GET /v1/jobs/c21b4dea-7baf-5904-9333-f7f4a6065235 -> 200 (7.19 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/c21b4dea-7baf-5904-9333-f7f4a6065235 HTTP/1.1" 200 OK
+2026-12-03 03:48:44,424 | INFO | httpx2 | HTTP Request: POST http://127.0.0.1:18361/v1/chat/completions "HTTP/1.0 503 Service Unavailable"
+2026-12-03 03:48:44,424 | ERROR | application.writing_service | LLM draft generation failed for job c21b4dea-7baf-5904-9333-f7f4a6065235: Writing generation failed: OpenAI request failed: Error code: 503 - stub unavailable
+2026-12-03 03:48:45,253 | INFO | ai-service | GET /v1/jobs/c21b4dea-7baf-5904-9333-f7f4a6065235 -> 200 (7.13 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/c21b4dea-7baf-5904-9333-f7f4a6065235 HTTP/1.1" 200 OK
+2026-12-03 03:48:45,360 | INFO | ai-service | POST /v1/writing/generations -> 202 (41.17 ms)
+INFO:     127.0.0.1:62643 - "POST /v1/writing/generations HTTP/1.1" 202 Accepted
+2026-12-03 03:48:45,371 | INFO | ai-service | GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 -> 200 (7.99 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 HTTP/1.1" 200 OK
+2026-12-03 03:48:46,383 | INFO | ai-service | GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 -> 200 (6.86 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 HTTP/1.1" 200 OK
+2026-12-03 03:48:47,396 | INFO | ai-service | GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 -> 200 (6.90 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 HTTP/1.1" 200 OK
+2026-12-03 03:48:48,409 | INFO | ai-service | GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 -> 200 (6.73 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 HTTP/1.1" 200 OK
+2026-12-03 03:48:48,459 | INFO | openai._base_client | Retrying request in 0.481788 seconds (retry 1 of 2)
+2026-12-03 03:48:49,421 | INFO | ai-service | GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 -> 200 (6.70 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 HTTP/1.1" 200 OK
+2026-12-03 03:48:50,433 | INFO | ai-service | GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 -> 200 (6.93 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 HTTP/1.1" 200 OK
+2026-12-03 03:48:51,445 | INFO | ai-service | GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 -> 200 (6.31 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 HTTP/1.1" 200 OK
+2026-12-03 03:48:51,979 | INFO | openai._base_client | Retrying request in 0.812040 seconds (retry 2 of 2)
+2026-12-03 03:48:52,457 | INFO | ai-service | GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 -> 200 (6.70 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 HTTP/1.1" 200 OK
+2026-12-03 03:48:53,469 | INFO | ai-service | GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 -> 200 (6.47 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 HTTP/1.1" 200 OK
+2026-12-03 03:48:54,482 | INFO | ai-service | GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 -> 200 (6.52 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 HTTP/1.1" 200 OK
+2026-12-03 03:48:55,493 | INFO | ai-service | GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 -> 200 (6.36 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 HTTP/1.1" 200 OK
+2026-12-03 03:48:55,811 | ERROR | application.writing_service | LLM draft generation failed for job 3ce85f0e-b445-55dd-9e48-5ab807dca772: Writing generation failed: OpenAI request failed: Request timed out.
+2026-12-03 03:48:56,506 | INFO | ai-service | GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 -> 200 (6.92 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/3ce85f0e-b445-55dd-9e48-5ab807dca772 HTTP/1.1" 200 OK
+2026-12-03 03:48:56,951 | INFO | ai-service | POST /v1/writing/generations -> 202 (38.17 ms)
+INFO:     127.0.0.1:62643 - "POST /v1/writing/generations HTTP/1.1" 202 Accepted
+2026-12-03 03:48:56,961 | INFO | ai-service | GET /v1/jobs/2b4ee3c1-1313-5c3d-9394-c2eb190baabb -> 200 (7.02 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/2b4ee3c1-1313-5c3d-9394-c2eb190baabb HTTP/1.1" 200 OK
+2026-12-03 03:48:57,973 | INFO | ai-service | GET /v1/jobs/2b4ee3c1-1313-5c3d-9394-c2eb190baabb -> 200 (6.72 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/2b4ee3c1-1313-5c3d-9394-c2eb190baabb HTTP/1.1" 200 OK
+2026-12-03 03:48:58,987 | INFO | ai-service | GET /v1/jobs/2b4ee3c1-1313-5c3d-9394-c2eb190baabb -> 200 (6.53 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/2b4ee3c1-1313-5c3d-9394-c2eb190baabb HTTP/1.1" 200 OK
+2026-12-03 03:48:59,093 | INFO | openai._base_client | Retrying request in 0.432023 seconds (retry 1 of 2)
+2026-12-03 03:48:59,998 | INFO | ai-service | GET /v1/jobs/2b4ee3c1-1313-5c3d-9394-c2eb190baabb -> 200 (6.53 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/2b4ee3c1-1313-5c3d-9394-c2eb190baabb HTTP/1.1" 200 OK
+2026-12-03 03:49:01,011 | INFO | ai-service | GET /v1/jobs/2b4ee3c1-1313-5c3d-9394-c2eb190baabb -> 200 (6.74 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/2b4ee3c1-1313-5c3d-9394-c2eb190baabb HTTP/1.1" 200 OK
+2026-12-03 03:49:01,578 | INFO | openai._base_client | Retrying request in 0.993155 seconds (retry 2 of 2)
+2026-12-03 03:49:02,023 | INFO | ai-service | GET /v1/jobs/2b4ee3c1-1313-5c3d-9394-c2eb190baabb -> 200 (7.08 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/2b4ee3c1-1313-5c3d-9394-c2eb190baabb HTTP/1.1" 200 OK
+2026-12-03 03:49:03,036 | INFO | ai-service | GET /v1/jobs/2b4ee3c1-1313-5c3d-9394-c2eb190baabb -> 200 (6.69 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/2b4ee3c1-1313-5c3d-9394-c2eb190baabb HTTP/1.1" 200 OK
+2026-12-03 03:49:04,048 | INFO | ai-service | GET /v1/jobs/2b4ee3c1-1313-5c3d-9394-c2eb190baabb -> 200 (6.48 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/2b4ee3c1-1313-5c3d-9394-c2eb190baabb HTTP/1.1" 200 OK
+2026-12-03 03:49:04,615 | ERROR | application.writing_service | LLM draft generation failed for job 2b4ee3c1-1313-5c3d-9394-c2eb190baabb: Writing generation failed: OpenAI request failed: Connection error.
+2026-12-03 03:49:05,060 | INFO | ai-service | GET /v1/jobs/2b4ee3c1-1313-5c3d-9394-c2eb190baabb -> 200 (6.62 ms)
+INFO:     127.0.0.1:62643 - "GET /v1/jobs/2b4ee3c1-1313-5c3d-9394-c2eb190baabb HTTP/1.1" 200 OK
+INFO:     Started server process [23200]
+INFO:     Waiting for application startup.
+2026-12-03 03:49:06,427 | INFO | ai-service | Starting AI service with pure-LLM entity pipeline.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8361 (Press CTRL+C to quit)
+2026-12-03 03:49:06,724 | INFO | ai-service | GET /health -> 200 (1.52 ms)
+INFO:     127.0.0.1:51304 - "GET /health HTTP/1.1" 200 OK

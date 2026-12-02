@@ -1,0 +1,873 @@
+{"level":30,"time":1796241836583,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 001_auth_user_wallet.sql"}
+{"level":30,"time":1796241836618,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 002_novels.sql"}
+{"level":30,"time":1796241836634,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 003_chapters.sql"}
+{"level":30,"time":1796241836671,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 004_content_control.sql"}
+{"level":30,"time":1796241836675,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 005_reports_description.sql"}
+{"level":30,"time":1796241836706,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 006_reading_interactions.sql"}
+{"level":30,"time":1796241836744,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 007_wallet_transactions.sql"}
+{"level":30,"time":1796241836797,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 008_authoring_context.sql"}
+{"level":30,"time":1796241836815,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 009_chapter_revisions.sql"}
+{"level":30,"time":1796241836830,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 010_analysis_outbox.sql"}
+{"level":30,"time":1796241836836,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 011_outbox_claim_token.sql"}
+{"level":30,"time":1796241836845,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 012_novel_engagement.sql"}
+{"level":30,"time":1796241836854,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 012_reports_unique_open.sql"}
+{"level":30,"time":1796241836862,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 013_novel_review_text.sql"}
+{"level":30,"time":1796241836869,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 014_novel_editorial_metadata.sql"}
+{"level":30,"time":1796241836875,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 015_author_workflow.sql"}
+{"level":30,"time":1796241836894,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 016_author_launch_checklist.sql"}
+{"level":30,"time":1796241836903,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 017_transactional_moderation_evidence.sql"}
+{"level":30,"time":1796241836970,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 018_admin_operations.sql"}
+{"level":30,"time":1796241836977,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 019_admin_job_retries.sql"}
+{"level":30,"time":1796241836991,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 020_story_brain_bible.sql"}
+{"level":30,"time":1796241836998,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 021_novel_notification_subscriptions.sql"}
+{"level":30,"time":1796241837002,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 021_story_bible_author_ownership.sql"}
+{"level":30,"time":1796241837012,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 022_chapter_reads.sql"}
+{"level":30,"time":1796241837015,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 023_verified_chapter_reads.sql"}
+{"level":30,"time":1796241837023,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 024_chapter_reader_workspace.sql"}
+{"level":30,"time":1796241837027,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 025_admin_novel_draft_sync.sql"}
+{"level":30,"time":1796241837041,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 026_reading_bookmark_entries.sql"}
+{"level":30,"time":1796241837048,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 027_reading_bookmark_lines.sql"}
+{"level":30,"time":1796241837054,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 028_social_follow_reverse_index.sql"}
+{"level":30,"time":1796241837058,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 029_publication_review_source.sql"}
+{"level":30,"time":1796241837070,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 030_google_sign_in.sql"}
+{"level":30,"time":1796241837083,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 031_pending_email_registrations.sql"}
+{"level":30,"time":1796241837087,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 032_registration_confirmation_links.sql"}
+{"level":30,"time":1796241837090,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 033_pending_registration_channel.sql"}
+{"level":30,"time":1796241837101,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 034_bound_pending_registrations.sql"}
+{"level":30,"time":1796241837107,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 035_registration_delivery_mailbox_key.sql"}
+{"level":30,"time":1796241837112,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 036_accent_insensitive_search.sql"}
+{"level":30,"time":1796241837117,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 037_chapter_content_published_updated_at.sql"}
+{"level":30,"time":1796241837120,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 038_discussion_report_targets.sql"}
+{"level":30,"time":1796241837195,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 039_discussions.sql"}
+{"level":30,"time":1796241837198,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 040_discussion_feedback_category_label.sql"}
+{"level":30,"time":1796241837203,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 041_forum_category_curation.sql"}
+{"level":30,"time":1796241837210,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 042_deposit_session_gateway.sql"}
+{"level":30,"time":1796241837215,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 042_moderator_role.sql"}
+{"level":30,"time":1796241837219,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 043_user_access_version.sql"}
+{"level":30,"time":1796241837222,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 044_chapter_notifications_moderator_capability.sql"}
+{"level":30,"time":1796241837228,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 045_admin_jobs_notice_sanction_idx.sql"}
+{"level":30,"time":1796241837241,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 046_moderation_escalations.sql"}
+{"level":30,"time":1796241837245,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 047_moderation_escalations_hide_action.sql"}
+{"level":30,"time":1796241837251,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 048_appeal_google_challenge.sql"}
+{"level":30,"time":1796241837262,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 049_appeal_google_rate_limits.sql"}
+{"level":30,"time":1796241837298,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 050_novel_selection.sql"}
+{"level":30,"time":1796241837313,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 051_selection_reconsiderations.sql"}
+{"level":30,"time":1796241837335,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 052_novel_featured_placements.sql"}
+{"level":30,"time":1796241837345,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 053_url_identifiers.sql"}
+{"level":30,"time":1796241837363,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 054_url_identifiers_require_values.sql"}
+{"level":30,"time":1796241837366,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 055_url_identifiers_validate_values.sql"}
+{"level":30,"time":1796241837370,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 056_url_identifiers_not_null.sql"}
+{"level":30,"time":1796241837390,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 057_moderation_review_url_numbers.sql"}
+{"level":30,"time":1796241837404,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 058_fixture_url_aliases.sql"}
+{"level":30,"time":1796241837408,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 059_restore_profile_identifier_policy.sql"}
+{"level":30,"time":1796241837413,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"Applied migration 060_reserve_historical_url_identifiers.sql"}
+{"level":30,"time":1796241837414,"pid":14856,"hostname":"DESKTOP-M8EQ0MT","msg":"PostgreSQL connection closed"}
+TAP version 13
+# Subtest: AI Copilot LLM Provider Health Check & Privacy Guard
+    # Subtest: recognizes models with models/ prefix from Google OpenAI endpoint
+    ok 1 - recognizes models with models/ prefix from Google OpenAI endpoint
+      ---
+      duration_ms: 23.2441
+      type: 'test'
+      ...
+    # Subtest: recognizes models without prefix from standard OpenAI endpoint
+    ok 2 - recognizes models without prefix from standard OpenAI endpoint
+      ---
+      duration_ms: 0.6682
+      type: 'test'
+      ...
+    # Subtest: reports ready=false when configured model is absent
+    ok 3 - reports ready=false when configured model is absent
+      ---
+      duration_ms: 0.7617
+      type: 'test'
+      ...
+    # Subtest: deterministic privacy canary: strips character notes and private author notes from outbound prompt
+    ok 4 - deterministic privacy canary: strips character notes and private author notes from outbound prompt
+      ---
+      duration_ms: 1.5945
+      type: 'test'
+      ...
+    # Subtest: fails closed when BUDGET_GUARD_MODE=proxy has invalid or external URL
+    ok 5 - fails closed when BUDGET_GUARD_MODE=proxy has invalid or external URL
+      ---
+      duration_ms: 0.973
+      type: 'test'
+      ...
+    1..5
+ok 1 - AI Copilot LLM Provider Health Check & Privacy Guard
+  ---
+  duration_ms: 28.7027
+  type: 'suite'
+  ...
+# Subtest: Node.js AI Gateway Service (P6.5 Hardening)
+    # Subtest: AIGatewayService forwards headers with tenant, user, and service token
+    ok 1 - AIGatewayService forwards headers with tenant, user, and service token
+      ---
+      duration_ms: 23.2749
+      type: 'test'
+      ...
+    # Subtest: AIGatewayService builds query parameters correctly for context-preview
+    ok 2 - AIGatewayService builds query parameters correctly for context-preview
+      ---
+      duration_ms: 0.8655
+      type: 'test'
+      ...
+    # Subtest: AIGatewayService propagates remote AI errors as AppError with correct status code
+    ok 3 - AIGatewayService propagates remote AI errors as AppError with correct status code
+      ---
+      duration_ms: 0.9007
+      type: 'test'
+      ...
+    # Subtest: AIGatewayService maps network connection failures to 502 AI_SERVICE_UNAVAILABLE
+    ok 4 - AIGatewayService maps network connection failures to 502 AI_SERVICE_UNAVAILABLE
+      ---
+      duration_ms: 0.3474
+      type: 'test'
+      ...
+    # Subtest: assertNovelOwnership enforces author access control with 403 FORBIDDEN
+    ok 5 - assertNovelOwnership enforces author access control with 403 FORBIDDEN
+      ---
+      duration_ms: 0.3683
+      type: 'test'
+      ...
+    # Subtest: Canonical chapter cutoff derivation from DB record overrides client cutoff
+    ok 6 - Canonical chapter cutoff derivation from DB record overrides client cutoff
+      ---
+      duration_ms: 0.1691
+      type: 'test'
+      ...
+    # Subtest: Cross-author proposal group resolution enforces 403 FORBIDDEN when novel belongs to another author
+    ok 7 - Cross-author proposal group resolution enforces 403 FORBIDDEN when novel belongs to another author
+      ---
+      duration_ms: 0.604
+      type: 'test'
+      ...
+    # Subtest: Cross-author single proposal resolution enforces 403 FORBIDDEN for reject and edit-and-accept
+    ok 8 - Cross-author single proposal resolution enforces 403 FORBIDDEN for reject and edit-and-accept
+      ---
+      duration_ms: 0.6491
+      type: 'test'
+      ...
+    # Subtest: Cross-author story plan read enforces 403 FORBIDDEN when novel belongs to another author
+    ok 9 - Cross-author story plan read enforces 403 FORBIDDEN when novel belongs to another author
+      ---
+      duration_ms: 0.6767
+      type: 'test'
+      ...
+    # Subtest: Story Brain freshness check fails closed with 503 when AI service is unavailable
+    ok 10 - Story Brain freshness check fails closed with 503 when AI service is unavailable
+      ---
+      duration_ms: 0.4282
+      type: 'test'
+      ...
+    1..10
+ok 2 - Node.js AI Gateway Service (P6.5 Hardening)
+  ---
+  duration_ms: 30.1125
+  type: 'suite'
+  ...
+# Subtest: failed idea resume preserves upstream 409 code instead of success
+ok 3 - failed idea resume preserves upstream 409 code instead of success
+  ---
+  duration_ms: 0.4935
+  type: 'test'
+  ...
+# Subtest: P2-07E AIGatewayService forwards world-rule amendment endpoints correctly
+ok 4 - P2-07E AIGatewayService forwards world-rule amendment endpoints correctly
+  ---
+  duration_ms: 1.3337
+  type: 'test'
+  ...
+# Subtest: P2-07E assertNovelOwnership author access control logic demonstration
+ok 5 - P2-07E assertNovelOwnership author access control logic demonstration
+  ---
+  duration_ms: 0.2339
+  type: 'test'
+  ...
+# Subtest: P2-06A AIGatewayService forwards brainstorming endpoint correctly
+ok 6 - P2-06A AIGatewayService forwards brainstorming endpoint correctly
+  ---
+  duration_ms: 0.4242
+  type: 'test'
+  ...
+# Subtest: AI-PIPE-01B Author Writing IDE & Canonical P1 Loop Contract
+    # Subtest: Checkpoint B1: Manual autosave contract updates chapter draft without creating AI_DRAFT_ACCEPT revision or outbox event
+    ok 1 - Checkpoint B1: Manual autosave contract updates chapter draft without creating AI_DRAFT_ACCEPT revision or outbox event
+      ---
+      duration_ms: 0.7446
+      type: 'test'
+      ...
+    # Subtest: Checkpoint B2: AI generation reject/dismiss leaves canon revision and Story Brain unchanged
+    ok 2 - Checkpoint B2: AI generation reject/dismiss leaves canon revision and Story Brain unchanged
+      ---
+      duration_ms: 0.1519
+      type: 'test'
+      ...
+    # Subtest: Checkpoint B3: Canonical P1 writing generation and accept-draft contract
+    ok 3 - Checkpoint B3: Canonical P1 writing generation and accept-draft contract
+      ---
+      duration_ms: 15.6921
+      type: 'test'
+      ...
+    # Subtest: Checkpoint B4: Story Brain closed-loop feedback advances version
+    ok 4 - Checkpoint B4: Story Brain closed-loop feedback advances version
+      ---
+      duration_ms: 0.5513
+      type: 'test'
+      ...
+    # Subtest: Checkpoint C: Story Bible context preview observes updated character/fact constraints
+    ok 5 - Checkpoint C: Story Bible context preview observes updated character/fact constraints
+      ---
+      duration_ms: 0.4848
+      type: 'test'
+      ...
+    1..5
+ok 7 - AI-PIPE-01B Author Writing IDE & Canonical P1 Loop Contract
+  ---
+  duration_ms: 18.8805
+  type: 'suite'
+  ...
+# Subtest: Autonomous Controller Gateway & Contract Tests
+    # Subtest: Cross-author autonomous run access enforces 403 FORBIDDEN
+    ok 1 - Cross-author autonomous run access enforces 403 FORBIDDEN
+      ---
+      duration_ms: 18.1519
+      type: 'test'
+      ...
+    # Subtest: Single-writer conflict returns 409 ACTIVE_RUN_CONFLICT
+    ok 2 - Single-writer conflict returns 409 ACTIVE_RUN_CONFLICT
+      ---
+      duration_ms: 0.5556
+      type: 'test'
+      ...
+    # Subtest: Deterministic quality gate: strict fail-closed on brain freshness and non-empty patch
+    ok 3 - Deterministic quality gate: strict fail-closed on brain freshness and non-empty patch
+      ---
+      duration_ms: 0.3109
+      type: 'test'
+      ...
+    # Subtest: Scoped proposal acceptance: ignores unrelated pending proposals in review queue
+    ok 4 - Scoped proposal acceptance: ignores unrelated pending proposals in review queue
+      ---
+      duration_ms: 0.2252
+      type: 'test'
+      ...
+    # Subtest: Crash recovery: detects already-accepted revision and avoids duplicate acceptDraft
+    ok 5 - Crash recovery: detects already-accepted revision and avoids duplicate acceptDraft
+      ---
+      duration_ms: 0.1205
+      type: 'test'
+      ...
+    # Subtest: Intentional completion gate terminates on terminal objective or all objectives done
+    ok 6 - Intentional completion gate terminates on terminal objective or all objectives done
+      ---
+      duration_ms: 0.2115
+      type: 'test'
+      ...
+    1..6
+ok 8 - Autonomous Controller Gateway & Contract Tests
+  ---
+  duration_ms: 20.7273
+  type: 'suite'
+  ...
+# {"level":30,"time":1796241842215,"pid":5752,"hostname":"DESKTOP-M8EQ0MT","msg":"PostgreSQL connection closed"}
+# Subtest: AX01 mounted Gateway: active owner scope, trusted actor, idempotency and upstream 409
+ok 9 - AX01 mounted Gateway: active owner scope, trusted actor, idempotency and upstream 409
+  ---
+  duration_ms: 90.9116
+  type: 'test'
+  ...
+# Subtest: entity review list keeps only the checkpoint of each chapter head revision
+ok 10 - entity review list keeps only the checkpoint of each chapter head revision
+  ---
+  duration_ms: 1.6847
+  type: 'test'
+  ...
+# Subtest: a re-analysis of the head after Canon moved hides the older checkpoint of that chapter
+ok 11 - a re-analysis of the head after Canon moved hides the older checkpoint of that chapter
+  ---
+  duration_ms: 0.2107
+  type: 'test'
+  ...
+# Subtest: entity review list passes through non-list payloads and legacy rows without chapter scope
+ok 12 - entity review list passes through non-list payloads and legacy rows without chapter scope
+  ---
+  duration_ms: 0.2472
+  type: 'test'
+  ...
+# Subtest: Phase D: Manuscript Import & Canonical Provenance Contract Tests
+    # Subtest: Checkpoint D1: Import never maps chapterId to revision_id
+    ok 1 - Checkpoint D1: Import never maps chapterId to revision_id
+      ---
+      duration_ms: 0.9856
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D2: Bootstrap never sends placeholder content_hash
+    ok 2 - Checkpoint D2: Bootstrap never sends placeholder content_hash
+      ---
+      duration_ms: 0.2169
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D3: Canonical revision metadata is preserved per chapter
+    ok 3 - Checkpoint D3: Canonical revision metadata is preserved per chapter
+      ---
+      duration_ms: 0.3091
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D4: Malformed/failed revision provenance blocks bootstrap
+    ok 4 - Checkpoint D4: Malformed/failed revision provenance blocks bootstrap
+      ---
+      duration_ms: 0.5407
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D5: Partial chapter import is reported honestly
+    ok 5 - Checkpoint D5: Partial chapter import is reported honestly
+      ---
+      duration_ms: 0.3633
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D6: Story Brain bootstrap receives revisions in correct narrative order
+    ok 6 - Checkpoint D6: Story Brain bootstrap receives revisions in correct narrative order
+      ---
+      duration_ms: 0.2544
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D7: Proposal accept uses current brain_version
+    ok 7 - Checkpoint D7: Proposal accept uses current brain_version
+      ---
+      duration_ms: 0.2175
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D8: Rejected proposal is not materialized into canon
+    ok 8 - Checkpoint D8: Rejected proposal is not materialized into canon
+      ---
+      duration_ms: 0.632
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D9: Vietnamese Unicode SHA-256 fixture matches backend contract
+    ok 9 - Checkpoint D9: Vietnamese Unicode SHA-256 fixture matches backend contract
+      ---
+      duration_ms: 0.2126
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D10: Requirement A - Ordinary author snapshot creates INCREMENTAL_ANALYSIS outbox
+    ok 10 - Checkpoint D10: Requirement A - Ordinary author snapshot creates INCREMENTAL_ANALYSIS outbox
+      ---
+      duration_ms: 0.3179
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D11: Requirement B - Bootstrap-owned snapshot creates BOOTSTRAP revision without competing generic outbox event
+    ok 11 - Checkpoint D11: Requirement B - Bootstrap-owned snapshot creates BOOTSTRAP revision without competing generic outbox event
+      ---
+      duration_ms: 0.2035
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D12: Requirement C - Single bootstrap analysis lineage prevents duplicate proposal groups
+    ok 12 - Checkpoint D12: Requirement C - Single bootstrap analysis lineage prevents duplicate proposal groups
+      ---
+      duration_ms: 0.1441
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D13: Requirement D - Pre-baseline bootstrap proposals stay review-controlled and un-materialized by generic outbox
+    ok 13 - Checkpoint D13: Requirement D - Pre-baseline bootstrap proposals stay review-controlled and un-materialized by generic outbox
+      ---
+      duration_ms: 0.1525
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D14: Requirement E - Rejected bootstrap proposal stays rejected/non-canonical and target is not materialized
+    ok 14 - Checkpoint D14: Requirement E - Rejected bootstrap proposal stays rejected/non-canonical and target is not materialized
+      ---
+      duration_ms: 0.1838
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D15: Requirement F - After baseline activation, normal P1 AI_DRAFT_ACCEPT creates outbox and Story Brain advances
+    ok 15 - Checkpoint D15: Requirement F - After baseline activation, normal P1 AI_DRAFT_ACCEPT creates outbox and Story Brain advances
+      ---
+      duration_ms: 0.1844
+      type: 'test'
+      ...
+    # Subtest: Checkpoint D16: Safety constraint - Active Story Brain rejects subsequent MANUSCRIPT_BOOTSTRAP snapshots
+    ok 16 - Checkpoint D16: Safety constraint - Active Story Brain rejects subsequent MANUSCRIPT_BOOTSTRAP snapshots
+      ---
+      duration_ms: 0.2707
+      type: 'test'
+      ...
+    1..16
+ok 13 - Phase D: Manuscript Import & Canonical Provenance Contract Tests
+  ---
+  duration_ms: 6.978
+  type: 'suite'
+  ...
+# Subtest: AI-PIPE-01 P1 Node Gateway & Acceptance Flow
+    # Subtest: P1-Gateway: Forward manuscript bootstrap with tenant & service authentication
+    ok 1 - P1-Gateway: Forward manuscript bootstrap with tenant & service authentication
+      ---
+      duration_ms: 15.8412
+      type: 'test'
+      ...
+    # Subtest: P1-Gateway: Context preview derives canonical cutoff and returns Story Brain package
+    ok 2 - P1-Gateway: Context preview derives canonical cutoff and returns Story Brain package
+      ---
+      duration_ms: 0.6861
+      type: 'test'
+      ...
+    # Subtest: P1-Gateway: AI Writing generation creates queued job with pinned brain version
+    ok 3 - P1-Gateway: AI Writing generation creates queued job with pinned brain version
+      ---
+      duration_ms: 0.5187
+      type: 'test'
+      ...
+    # Subtest: P1-Accept: Patch application and content hash update contract
+    ok 4 - P1-Accept: Patch application and content hash update contract
+      ---
+      duration_ms: 0.1766
+      type: 'test'
+      ...
+    # Subtest: P2-Gateway: Forward bootstrap from idea with tenant & service authentication
+    ok 5 - P2-Gateway: Forward bootstrap from idea with tenant & service authentication
+      ---
+      duration_ms: 0.4889
+      type: 'test'
+      ...
+    # Subtest: P2B-Gateway: Forward Story Plan creation, activation, and objective update
+    ok 6 - P2B-Gateway: Forward Story Plan creation, activation, and objective update
+      ---
+      duration_ms: 0.7511
+      type: 'test'
+      ...
+    # Subtest: P2B-Gateway: Non-owner cannot read another novel plan by UUID (403 FORBIDDEN)
+    ok 7 - P2B-Gateway: Non-owner cannot read another novel plan by UUID (403 FORBIDDEN)
+      ---
+      duration_ms: 0.495
+      type: 'test'
+      ...
+    # Subtest: P1-Gateway: Author operation consistency check forwards with actor/tenant and returns findings
+    ok 8 - P1-Gateway: Author operation consistency check forwards with actor/tenant and returns findings
+      ---
+      duration_ms: 0.5745
+      type: 'test'
+      ...
+    1..8
+ok 14 - AI-PIPE-01 P1 Node Gateway & Acceptance Flow
+  ---
+  duration_ms: 20.9797
+  type: 'suite'
+  ...
+# Subtest: DB01–DB12 real SQL persistence, review integrity and concurrent admission
+    # Subtest: DB01/02 completed recovery and repeated read are read-only, JSON context redacted
+    ok 1 - DB01/02 completed recovery and repeated read are read-only, JSON context redacted
+      ---
+      duration_ms: 18.4992
+      type: 'test'
+      ...
+    # Subtest: DB03/04/07 reject persists, never reappears or accepts; manuscript/Canon/outbox unchanged
+    ok 2 - DB03/04/07 reject persists, never reappears or accepts; manuscript/Canon/outbox unchanged
+      ---
+      duration_ms: 54.0094
+      type: 'test'
+      ...
+# [OutboxProcessor] Event 168f15c7-46bf-40d2-8108-2da30167dc02 (INCREMENTAL_ANALYSIS) failed (attempt 1): AI service returned HTTP 503: Offline fixture: analysis dispatch disabled
+    # Subtest: DB05/06/08 valid accept creates one immutable revision/outbox; duplicate no-op; reject refused
+    ok 3 - DB05/06/08 valid accept creates one immutable revision/outbox; duplicate no-op; reject refused
+      ---
+      duration_ms: 59.2276
+      type: 'test'
+      ...
+    # Subtest: DB09/10 SQL chapter, actor and tenant isolation, including system-tenant legacy job
+    ok 4 - DB09/10 SQL chapter, actor and tenant isolation, including system-tenant legacy job
+      ---
+      duration_ms: 26.283
+      type: 'test'
+      ...
+    # Subtest: DB11 stale Canon/hash/revision and authoritative pointer are fail-closed
+    ok 5 - DB11 stale Canon/hash/revision and authoritative pointer are fail-closed
+      ---
+      duration_ms: 65.8157
+      type: 'test'
+      ...
+    # Subtest: newest scoped job uses SQL ordering and actor/tenant filters
+    ok 6 - newest scoped job uses SQL ordering and actor/tenant filters
+      ---
+      duration_ms: 19.6496
+      type: 'test'
+      ...
+    # Subtest: DB12 concurrent Accept/Reject cannot both commit
+    ok 7 - DB12 concurrent Accept/Reject cannot both commit
+      ---
+      duration_ms: 68.8933
+      type: 'test'
+      ...
+# {"level":30,"time":1796241845348,"pid":1420,"hostname":"DESKTOP-M8EQ0MT","msg":"PostgreSQL connection closed"}
+    1..7
+ok 15 - DB01–DB12 real SQL persistence, review integrity and concurrent admission
+  ---
+  duration_ms: 559.4654
+  type: 'test'
+  ...
+# {"level":30,"time":1796241845351,"pid":1420,"hostname":"DESKTOP-M8EQ0MT","msg":"MongoDB connection closed"}
+# {"level":30,"time":1796241845980,"pid":6464,"hostname":"DESKTOP-M8EQ0MT","msg":"PostgreSQL connection closed"}
+# Subtest: recovery is bounded, actor/tenant scoped and omits prompt/private context
+ok 16 - recovery is bounded, actor/tenant scoped and omits prompt/private context
+  ---
+  duration_ms: 2.238
+  type: 'test'
+  ...
+# Subtest: newest accepted/dismissed jobs do not resurrect older drafts
+ok 17 - newest accepted/dismissed jobs do not resurrect older drafts
+  ---
+  duration_ms: 0.3092
+  type: 'test'
+  ...
+# Subtest: failed/in-progress/unvalidated jobs are not usable completed drafts
+ok 18 - failed/in-progress/unvalidated jobs are not usable completed drafts
+  ---
+  duration_ms: 0.4808
+  type: 'test'
+  ...
+# Subtest: revision, hash, Canon and unsnapshotted manuscript drift are stale
+ok 19 - revision, hash, Canon and unsnapshotted manuscript drift are stale
+  ---
+  duration_ms: 0.5902
+  type: 'test'
+  ...
+# Subtest: dismiss is durable/idempotent and uses chapter writer admission
+ok 20 - dismiss is durable/idempotent and uses chapter writer admission
+  ---
+  duration_ms: 0.7581
+  type: 'test'
+  ...
+# Subtest: accepted and in-progress jobs cannot be dismissed
+ok 21 - accepted and in-progress jobs cannot be dismissed
+  ---
+  duration_ms: 0.9661
+  type: 'test'
+  ...
+# Subtest: cross-user read/discard fail ownership before disclosure or mutation
+ok 22 - cross-user read/discard fail ownership before disclosure or mutation
+  ---
+  duration_ms: 0.8179
+  type: 'test'
+  ...
+# Subtest: controller validates chapter/novel scope and returns no-store for owner
+ok 23 - controller validates chapter/novel scope and returns no-store for owner
+  ---
+  duration_ms: 0.4305
+  type: 'test'
+  ...
+# {"level":30,"time":1796241845981,"pid":6464,"hostname":"DESKTOP-M8EQ0MT","msg":"MongoDB connection closed"}
+# Subtest: Accept Draft Server-to-Server Trust Contract (P0/P1 Hardening)
+    # Subtest: calls authenticated /internal/v1/writing/generations/{id} route with service token and headers
+    ok 1 - calls authenticated /internal/v1/writing/generations/{id} route with service token and headers
+      ---
+      duration_ms: 35.899
+      type: 'test'
+      ...
+    # Subtest: rejects with 400 NOVEL_MISMATCH if generation novel does not match chapter novel
+    ok 2 - rejects with 400 NOVEL_MISMATCH if generation novel does not match chapter novel
+      ---
+      duration_ms: 6.1188
+      type: 'test'
+      ...
+    # Subtest: rejects raw JSON envelopes even if an old generation claims validation passed
+    ok 3 - rejects raw JSON envelopes even if an old generation claims validation passed
+      ---
+      duration_ms: 6.6675
+      type: 'test'
+      ...
+    # Subtest: rejects with 400 CHAPTER_MISMATCH if generation chapter does not match target chapter
+    ok 4 - rejects with 400 CHAPTER_MISMATCH if generation chapter does not match target chapter
+      ---
+      duration_ms: 4.7838
+      type: 'test'
+      ...
+    # Subtest: rejects with 403 FORBIDDEN if generation belongs to another tenant or actor
+    ok 5 - rejects with 403 FORBIDDEN if generation belongs to another tenant or actor
+      ---
+      duration_ms: 4.7032
+      type: 'test'
+      ...
+# [OutboxProcessor] Event a1715778-87d2-4886-bd71-1c7916b189fc (INCREMENTAL_ANALYSIS) failed (attempt 1): res.text is not a function
+    # Subtest: rejects with 409 GENERATION_NOT_COMPLETED if generation status is not completed
+    ok 6 - rejects with 409 GENERATION_NOT_COMPLETED if generation status is not completed
+      ---
+      duration_ms: 5.638
+      type: 'test'
+      ...
+    # Subtest: rejects with 422 GENERATION_VALIDATION_FAILED if validation_status is not passed
+    ok 7 - rejects with 422 GENERATION_VALIDATION_FAILED if validation_status is not passed
+      ---
+      duration_ms: 5.125
+      type: 'test'
+      ...
+    # Subtest: dismissed persisted draft cannot be accepted or create a revision/outbox
+    ok 8 - dismissed persisted draft cannot be accepted or create a revision/outbox
+      ---
+      duration_ms: 7.7525
+      type: 'test'
+      ...
+    # Subtest: rejects a failed rewrite insertion without creating a revision, outbox event or draft mutation
+    ok 9 - rejects a failed rewrite insertion without creating a revision, outbox event or draft mutation
+      ---
+      duration_ms: 12.5768
+      type: 'test'
+      ...
+    # Subtest: rejects with 422 INVALID_PATCH if patch structure is missing or malformed
+    ok 10 - rejects with 422 INVALID_PATCH if patch structure is missing or malformed
+      ---
+      duration_ms: 4.8787
+      type: 'test'
+      ...
+    # Subtest: rejects with 409 BRAIN_VERSION_CONFLICT if current Story Brain has advanced beyond generation brain_version_used
+    ok 11 - rejects with 409 BRAIN_VERSION_CONFLICT if current Story Brain has advanced beyond generation brain_version_used
+      ---
+      duration_ms: 4.5742
+      type: 'test'
+      ...
+    # Subtest: rejects with 404 STORY_BRAIN_NOT_FOUND if Story Brain route returns 404 when brain is required
+    ok 12 - rejects with 404 STORY_BRAIN_NOT_FOUND if Story Brain route returns 404 when brain is required
+      ---
+      duration_ms: 4.5671
+      type: 'test'
+      ...
+    # Subtest: rejects with 409 OBJECTIVE_INTENT_REQUIRED if P3 controller idempotency_key is malformed
+    ok 13 - rejects with 409 OBJECTIVE_INTENT_REQUIRED if P3 controller idempotency_key is malformed
+      ---
+      duration_ms: 5.4568
+      type: 'test'
+      ...
+    # Subtest: rejects with 409 OBJECTIVE_INTENT_SUPERSEDED if P3 controller intent changed or plan missing
+    ok 14 - rejects with 409 OBJECTIVE_INTENT_SUPERSEDED if P3 controller intent changed or plan missing
+      ---
+      duration_ms: 6.3197
+      type: 'test'
+      ...
+    # Subtest: rejects with 404 BASE_REVISION_NOT_FOUND if base revision does not belong to chapter
+    ok 15 - rejects with 404 BASE_REVISION_NOT_FOUND if base revision does not belong to chapter
+      ---
+      duration_ms: 7.0973
+      type: 'test'
+      ...
+    # Subtest: rejects with 409 STALE_BASE_REVISION if base revision is no longer current latest revision
+    ok 16 - rejects with 409 STALE_BASE_REVISION if base revision is no longer current latest revision
+      ---
+      duration_ms: 7.218
+      type: 'test'
+      ...
+    # Subtest: rejects with 409 CONTENT_HASH_MISMATCH if base revision content hash does not match generation
+    ok 17 - rejects with 409 CONTENT_HASH_MISMATCH if base revision content hash does not match generation
+      ---
+      duration_ms: 8.4145
+      type: 'test'
+      ...
+# {"level":30,"time":1796241847193,"pid":460,"hostname":"DESKTOP-M8EQ0MT","msg":"PostgreSQL connection closed"}
+    1..17
+ok 24 - Accept Draft Server-to-Server Trust Contract (P0/P1 Hardening)
+  ---
+  duration_ms: 271.9294
+  type: 'suite'
+  ...
+# {"level":30,"time":1796241847196,"pid":460,"hostname":"DESKTOP-M8EQ0MT","msg":"MongoDB connection closed"}
+# Subtest: Gate AI-PIPE-01A: PostgreSQL Production Persistence & Idempotency Integration
+    # Subtest: Checkpoint 08: acceptDraft persists chapter_revisions with source_type=AI_DRAFT_ACCEPT in PostgreSQL
+    ok 1 - Checkpoint 08: acceptDraft persists chapter_revisions with source_type=AI_DRAFT_ACCEPT in PostgreSQL
+      ---
+      duration_ms: 29.9287
+      type: 'test'
+      ...
+    # Subtest: Checkpoint 09: chapters.latest_revision_id is updated in PostgreSQL
+    ok 2 - Checkpoint 09: chapters.latest_revision_id is updated in PostgreSQL
+      ---
+      duration_ms: 1.6763
+      type: 'test'
+      ...
+    # Subtest: Checkpoint 10: revision_outbox_events row exists with event_type=INCREMENTAL_ANALYSIS
+    ok 3 - Checkpoint 10: revision_outbox_events row exists with event_type=INCREMENTAL_ANALYSIS
+      ---
+      duration_ms: 1.6354
+      type: 'test'
+      ...
+    # Subtest: Checkpoint 14: acceptDraft is idempotent and returns existing revision without duplicate insertion
+    ok 4 - Checkpoint 14: acceptDraft is idempotent and returns existing revision without duplicate insertion
+      ---
+      duration_ms: 13.7172
+      type: 'test'
+      ...
+    # Subtest: Checkpoint 15: Author-control semantics - unaccepted draft does not alter canonical chapter revision
+    ok 5 - Checkpoint 15: Author-control semantics - unaccepted draft does not alter canonical chapter revision
+      ---
+      duration_ms: 2.6222
+      type: 'test'
+      ...
+# {"level":30,"time":1796241848310,"pid":20960,"hostname":"DESKTOP-M8EQ0MT","msg":"PostgreSQL connection closed"}
+    1..5
+ok 25 - Gate AI-PIPE-01A: PostgreSQL Production Persistence & Idempotency Integration
+  ---
+  duration_ms: 173.1134
+  type: 'suite'
+  ...
+# {"level":30,"time":1796241848313,"pid":20960,"hostname":"DESKTOP-M8EQ0MT","msg":"MongoDB connection closed"}
+# Subtest: Story Brain approved memory -> editable Story Bible
+    # Subtest: imports only approved characters, events and relations, preserving manual enrichment and IDs
+    ok 1 - imports only approved characters, events and relations, preserving manual enrichment and IDs
+      ---
+      duration_ms: 72.8156
+      type: 'test'
+      ...
+    # Subtest: does not resurrect deleted profiles; corrected/retired Canon events disappear without deleting manual events
+    ok 2 - does not resurrect deleted profiles; corrected/retired Canon events disappear without deleting manual events
+      ---
+      duration_ms: 48.3077
+      type: 'test'
+      ...
+    # Subtest: a character the author removed from memory leaves the Story Bible (demo walkthrough 2026-11-18)
+    ok 3 - a character the author removed from memory leaves the Story Bible (demo walkthrough 2026-11-18)
+      ---
+      duration_ms: 34.1751
+      type: 'test'
+      ...
+    # Subtest: untouched projected characters and events retract and reappear under their original Bible IDs
+    ok 4 - untouched projected characters and events retract and reappear under their original Bible IDs
+      ---
+      duration_ms: 45.2474
+      type: 'test'
+      ...
+    # Subtest: author-edited character name survives Canon correction, retirement and reappearance
+    ok 5 - author-edited character name survives Canon correction, retirement and reappearance
+      ---
+      duration_ms: 68.287
+      type: 'test'
+      ...
+    # Subtest: author-edited character role survives Canon correction, retirement and reappearance
+    ok 6 - author-edited character role survives Canon correction, retirement and reappearance
+      ---
+      duration_ms: 61.6555
+      type: 'test'
+      ...
+    # Subtest: author-edited character personality survives Canon correction, retirement and reappearance
+    ok 7 - author-edited character personality survives Canon correction, retirement and reappearance
+      ---
+      duration_ms: 60.2092
+      type: 'test'
+      ...
+    # Subtest: author-edited character description survives Canon correction, retirement and reappearance
+    ok 8 - author-edited character description survives Canon correction, retirement and reappearance
+      ---
+      duration_ms: 58.0534
+      type: 'test'
+      ...
+    # Subtest: author-edited character notes survives Canon correction, retirement and reappearance
+    ok 9 - author-edited character notes survives Canon correction, retirement and reappearance
+      ---
+      duration_ms: 57.5862
+      type: 'test'
+      ...
+    # Subtest: author-edited event title survives Canon correction, retirement and reappearance
+    ok 10 - author-edited event title survives Canon correction, retirement and reappearance
+      ---
+      duration_ms: 57.9918
+      type: 'test'
+      ...
+    # Subtest: author-edited event summary survives Canon correction, retirement and reappearance
+    ok 11 - author-edited event summary survives Canon correction, retirement and reappearance
+      ---
+      duration_ms: 57.6735
+      type: 'test'
+      ...
+    # Subtest: author-edited event chapterId survives Canon correction, retirement and reappearance
+    ok 12 - author-edited event chapterId survives Canon correction, retirement and reappearance
+      ---
+      duration_ms: 58.2601
+      type: 'test'
+      ...
+    # Subtest: author-edited event eventOrder survives Canon correction, retirement and reappearance
+    ok 13 - author-edited event eventOrder survives Canon correction, retirement and reappearance
+      ---
+      duration_ms: 58.2539
+      type: 'test'
+      ...
+    # Subtest: author PATCH and GET routes retain enriched rows after Canon withdrawal
+    ok 14 - author PATCH and GET routes retain enriched rows after Canon withdrawal
+      ---
+      duration_ms: 152.6178
+      type: 'test'
+      ...
+    # Subtest: concurrent author edits and Canon retirement keep the author content visible
+    ok 15 - concurrent author edits and Canon retirement keep the author content visible
+      ---
+      duration_ms: 51.3462
+      type: 'test'
+      ...
+    # Subtest: failed author edits do not promote untouched projections
+    ok 16 - failed author edits do not promote untouched projections
+      ---
+      duration_ms: 35.6143
+      type: 'test'
+      ...
+    # Subtest: upgrade repairs previously hidden author edits while keeping untouched projections and tombstones
+    ok 17 - upgrade repairs previously hidden author edits while keeping untouched projections and tombstones
+      ---
+      duration_ms: 58.6601
+      type: 'test'
+      ...
+    # Subtest: rejects mismatched novel snapshots and unauthorized reads before synchronization
+    ok 18 - rejects mismatched novel snapshots and unauthorized reads before synchronization
+      ---
+      duration_ms: 12.422
+      type: 'test'
+      ...
+    # Subtest: bad imports roll back all rows and the sync checkpoint
+    ok 19 - bad imports roll back all rows and the sync checkpoint
+      ---
+      duration_ms: 16.2684
+      type: 'test'
+      ...
+    # Subtest: explicit identity merge keeps both author biographies and moves manual relationships
+    ok 20 - explicit identity merge keeps both author biographies and moves manual relationships
+      ---
+      duration_ms: 52.5635
+      type: 'test'
+      ...
+# {"level":30,"time":1796241850046,"pid":24800,"hostname":"DESKTOP-M8EQ0MT","msg":"PostgreSQL connection closed"}
+    # Subtest: explicit merge transfers author ownership to an untouched target without leaving a duplicate
+    ok 21 - explicit merge transfers author ownership to an untouched target without leaving a duplicate
+      ---
+      duration_ms: 47.5856
+      type: 'test'
+      ...
+    1..21
+ok 26 - Story Brain approved memory -> editable Story Bible
+  ---
+  duration_ms: 1194.2203
+  type: 'suite'
+  ...
+1..26
+# tests 117
+# suites 9
+# pass 117
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10413.2223
+{"isolatedDatabase":"ephurin_test_admin_backend_1796241836102","cleanedUp":true,"exitCode":0}
+
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_narrative_foundation, Create Narrative Memory foundation tables.
+INFO  [alembic.runtime.migration] Running upgrade 0001_narrative_foundation -> 0002_state_projection, Add confirmed transitions, participants and rebuildable state projections.
+INFO  [alembic.runtime.migration] Running upgrade 0002_state_projection -> 0003_manuscript_bootstrap, Add durable manuscript bootstrap jobs.
+INFO  [alembic.runtime.migration] Running upgrade 0003_manuscript_bootstrap -> 0004_writing_generations, Add durable writing generations.
+INFO  [alembic.runtime.migration] Running upgrade 0004_writing_generations -> 0005_revision_provenance, Add revision provenance and fact chapter number.
+INFO  [alembic.runtime.migration] Running upgrade 0005_revision_provenance -> 0006_fix_revision_provenance, Fix revision provenance schema with revision_id and unique constraint.
+INFO  [alembic.runtime.migration] Running upgrade 0006_fix_revision_provenance -> 0007_semantic_memory_foundation, Add semantic-memory chunk and embedding storage.
+INFO  [alembic.runtime.migration] Running upgrade 0007_semantic_memory_foundation -> 0008_story_plans, Add story_plans and story_plan_objectives storage.
+INFO  [alembic.runtime.migration] Running upgrade 0008_story_plans -> 0009_autonomous_runs
+INFO  [alembic.runtime.migration] Running upgrade 0009_autonomous_runs -> 0010_fact_supersession, Keep fact revision history while projecting only the current source occurrence.
+INFO  [alembic.runtime.migration] Running upgrade 0010_fact_supersession -> 0011_entity_candidate_audit, Persist candidate decisions separately from approved narrative memory.
+INFO  [alembic.runtime.migration] Running upgrade 0011_entity_candidate_audit -> 0012_entity_guidance, Author extraction guidance, kept outside approved narrative memory.
+INFO  [alembic.runtime.migration] Running upgrade 0012_entity_guidance -> 0013_objective_intent, Monotone objective intent epoch for accept-commit fencing.
+INFO  [alembic.runtime.migration] Running upgrade 0013_objective_intent -> 0014_entity_profiles, Additive author profile and private audit ledger (AX-01).
+INFO  [alembic.runtime.migration] Running upgrade 0014_entity_profiles -> 0015_provenance_timestamp, Align provenance timestamp nullability without inventing historical data.
+INFO  [alembic.runtime.migration] Running upgrade 0015_provenance_timestamp -> 0016_entity_profile_audit_timestamp, Require real audit timestamps without rewriting historical audit data.
+INFO  [alembic.runtime.migration] Running upgrade 0016_entity_profile_audit_timestamp -> 0017_plan_edit, Plan receipts and unique active plan; adopt validated ORM-created fresh schema.

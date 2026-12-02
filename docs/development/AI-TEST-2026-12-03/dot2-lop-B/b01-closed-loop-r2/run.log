@@ -1,0 +1,23 @@
+================================================================================
+STARTING GATE AI-PIPE-01 — P1 CLOSED-LOOP SYSTEM VALIDATION
+================================================================================
+[PASS] Checkpoint 01: Start with disposable novel/manuscript fixture
+[PASS] Checkpoint 02: Import/bootstrap manuscript through production-compatible path
+[PASS] Checkpoint 03: Confirm immutable chapter/revision provenance exists
+[PASS] Checkpoint 04: Confirm extraction produces real narrative structures/proposals
+[PASS] Checkpoint 05: Resolve/review proposals required to activate Story Brain
+[PASS] Checkpoint 06: Confirm Story Brain is active and has concrete version
+[PASS] Checkpoint 07: Request context preview for target chapter and record baseline
+[PASS] Checkpoint 08: Start AI Writing generation through application API
+[PASS] Checkpoint 09: Poll real writing job until terminal state
+[PASS] Checkpoint 10: Confirm deterministic validation/consistency results attached
+[PASS] Checkpoint 11: Accept draft through canonical accept-draft path
+[PASS] Checkpoint 12: Verify persistence (revision row, AI_DRAFT_ACCEPT, outbox event)
+[PASS] Checkpoint 13: Allow/process incremental analysis path
+[PASS] Checkpoint 14: Confirm Story Brain/proposal state changes after accepted revision
+[PASS] Checkpoint 15: Run second context preview/generation and prove updated state observed
+================================================================================
+GATE VERDICT: P1_CLOSED_LOOP_PASS (15/15 checkpoints passed in 8.51 ms)
+Evidence written to: ~\Documents\GitHub\ephurin-ai-test\docs\development\AI-TEST-2026-12-03\dot2-lop-B\b01-closed-loop-r2\b01-closed-loop.json
+================================================================================
+
