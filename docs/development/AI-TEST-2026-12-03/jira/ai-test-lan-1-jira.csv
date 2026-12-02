@@ -1,0 +1,979 @@
+﻿Summary,Issue Type,Status,Priority,Description,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels
+[AI-L1][A1] ai-service pytest (không postgres),Task,Done,Medium,"Mục tiêu: ai-service pytest (không postgres)
+
+Lớp kiểm thử: Lớp A: unit/integration
+
+Cách chạy: Chạy pytest/node trong môi trường tạm (DB ephurin_test_*), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 3/3 lượt.
+- Lượt 1: 664/706 đạt, 0 lỗi, 42 bỏ qua, 25 giây → PASS
+- Lượt 2: 664/706 đạt, 0 lỗi, 42 bỏ qua, 24 giây → PASS
+- Lượt 3: 664/706 đạt, 0 lỗi, 42 bỏ qua, 24 giây → PASS
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot1-lop-A/a1-ai-service-pytest-r1.log; docs/development/AI-TEST-2026-12-03/dot1-lop-A/a1-ai-service-pytest-r2.log; docs/development/AI-TEST-2026-12-03/dot1-lop-A/a1-ai-service-pytest-r3.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-a-unit,result-pass,feature-writing-draft,feature-story-brain,feature-setup,feature-idea-outline,feature-brainstorm,feature-manuscript-import,feature-consistency,feature-autonomous,feature-context-retrieval,author-in-control,feature-infrastructure,,
+[AI-L1][A2] ai-service pytest postgres_integration,Task,In Progress,Medium,"Mục tiêu: ai-service pytest postgres_integration
+
+Lớp kiểm thử: Lớp A: unit/integration
+
+Cách chạy: Chạy pytest/node trong môi trường tạm (DB ephurin_test_*), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 0/3 lượt.
+- Lượt 1: 445/462 đạt, 7 lỗi, 10 bỏ qua, 135 giây → FAIL
+- Lượt 2: 445/462 đạt, 7 lỗi, 10 bỏ qua, 139 giây → FAIL
+- Lượt 3: 445/462 đạt, 7 lỗi, 10 bỏ qua, 137 giây → FAIL
+
+Ghi chú: tests.test_entity_profile_remediation.TestProfileRemediation::test_h01_generation_without_character_or_events[legacy-v1-False-postgres]; tests.test_entity_profile_remediation.TestProfileRemediation::test_h01_generation_without_character_or_events[legacy-v1-True-postgres]; tests.test_entity_profile_remediation.TestProfileRemediation::test_h01_generation_without_character_or_events[balanced-scope-v1-True-postgres]; tests.test_entity_profile_remediation.TestProfileRemediation::test_h02_homonym_uuid_and_ambiguous_name[True-postgres]; tests.test_entity_profile_remediation.TestProfileRemediation::test_h02_homonym_uuid_and_ambiguous_name[False-postgres]; tests.test_entity_profile_remediation.TestP…
+
+Đánh giá: Fail
+
+Phân loại: AI-T01 (Script test cũ). Test sinh nội dung trên PostgreSQL nhưng không tạo bản ghi nền tảng (novels.author_id = ACTOR, chapters, chapter_revisions có content_hash khớp). Từ 2026-11-08 (000827dc, Ephurin) worker kiểm tra quyền qua writing_authority_snapshot và từ chối đúng thiết kế. Test sửa lần cuối 2026-10-27 (47b194bb, Ephurin). CI không đặt AX01_TEST_DATABASE_URL nên các test này luôn bị bỏ qua trên CI, lỗi không lộ …
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot1-lop-A/a2-ai-service-postgres-r1.log; docs/development/AI-TEST-2026-12-03/dot1-lop-A/a2-ai-service-postgres-r2.log; docs/development/AI-TEST-2026-12-03/dot1-lop-A/a2-ai-service-postgres-r3.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-a-unit,result-fail,feature-writing-draft,feature-story-brain,feature-setup,feature-idea-outline,feature-brainstorm,feature-manuscript-import,feature-consistency,feature-autonomous,feature-context-retrieval,author-in-control,feature-infrastructure,ai-t01,script-test-cu
+[AI-L1][A3] backend AI tests (run-isolated-tests),Task,Done,Medium,"Mục tiêu: backend AI tests (run-isolated-tests)
+
+Lớp kiểm thử: Lớp A: unit/integration
+
+Cách chạy: Chạy pytest/node trong môi trường tạm (DB ephurin_test_*), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 3/3 lượt.
+- Lượt 1: 117/117 đạt, 0 lỗi, 0 bỏ qua, 14 giây → PASS
+- Lượt 2: 117/117 đạt, 0 lỗi, 0 bỏ qua, 14 giây → PASS
+- Lượt 3: 117/117 đạt, 0 lỗi, 0 bỏ qua, 14 giây → PASS
+
+Ghi chú: DB tạm: ephurin_test_admin_backend_<timestamp> (đã xoá: True)
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot1-lop-A/a3-backend-ai-tests-r1.log; docs/development/AI-TEST-2026-12-03/dot1-lop-A/a3-backend-ai-tests-r2.log; docs/development/AI-TEST-2026-12-03/dot1-lop-A/a3-backend-ai-tests-r3.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-a-unit,result-pass,feature-copilot,feature-writing-draft,feature-story-brain,feature-manuscript-import,feature-autonomous,author-in-control,,,,,,,
+"[AI-L1][B01] run_ai_pipe_01 (closed loop, trong bộ nhớ)",Task,Done,Medium,"Mục tiêu: run_ai_pipe_01 (closed loop, trong bộ nhớ)
+
+Lớp kiểm thử: Lớp B: pipeline API
+
+Cách chạy: Chạy script pipeline của nhóm nguyên bản trên bộ máy tạm (backend + ai-service, LLM giả), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 3/3 lượt.
+- Lượt 1: 15/15 đạt, 0 lỗi, 0 bỏ qua, 1 giây → PASS
+- Lượt 2: 15/15 đạt, 0 lỗi, 0 bỏ qua, 1 giây → PASS
+- Lượt 3: 15/15 đạt, 0 lỗi, 0 bỏ qua, 1 giây → PASS
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/b01-closed-loop-r1/run.log; docs/development/AI-TEST-2026-12-03/dot2-lop-B/b01-closed-loop-r2/run.log; docs/development/AI-TEST-2026-12-03/dot2-lop-B/b01-closed-loop-r3/run.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-api,result-pass,feature-writing-draft,feature-story-brain,feature-manuscript-import,,,,,,,,,,
+[AI-L1][B02] run_ai_pipe_01a + verify_01 (persistence),Task,Done,Medium,"Mục tiêu: run_ai_pipe_01a + verify_01 (persistence)
+
+Lớp kiểm thử: Lớp B: pipeline API
+
+Cách chạy: Chạy script pipeline của nhóm nguyên bản trên bộ máy tạm (backend + ai-service, LLM giả), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 3/3 lượt.
+- Lượt 1: 15/15 đạt, 0 lỗi, 0 bỏ qua, 45 giây → PASS
+- Lượt 2: 15/15 đạt, 0 lỗi, 0 bỏ qua, 45 giây → PASS
+- Lượt 3: 15/15 đạt, 0 lỗi, 0 bỏ qua, 45 giây → PASS
+
+Ghi chú: DB tạm: ephurin_test_aib0201a_4e74a5f65ab8 (đã xoá: True) | verifier: PASS
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/b02-01a-r1/run.log; docs/development/AI-TEST-2026-12-03/dot2-lop-B/b02-01a-r2/run.log; docs/development/AI-TEST-2026-12-03/dot2-lop-B/b02-01a-r3/run.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-api,result-pass,feature-writing-draft,feature-story-brain,feature-manuscript-import,author-in-control,,,,,,,,,
+[AI-L1][B03] run_ai_pipe_01b (main E2E),Task,In Progress,Medium,"Mục tiêu: run_ai_pipe_01b (main E2E)
+
+Lớp kiểm thử: Lớp B: pipeline API
+
+Cách chạy: Chạy script pipeline của nhóm nguyên bản trên bộ máy tạm (backend + ai-service, LLM giả), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 0/3 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 38 giây → FAIL
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 39 giây → FAIL
+- Lượt 3: 1/1 đạt, 0 lỗi, 0 bỏ qua, 36 giây → FAIL
+
+Ghi chú: exit 1 | DB tạm: ephurin_test_aib0301b_13b2a028a7f4 (đã xoá: True)
+
+Đánh giá: Fail
+
+Phân loại: AI-T02 (Script test cũ). Script gửi PATCH /chapters/:id với content mà không có expectedVersion; từ 2026-10-21/23 (d8272a50 karasunosu, 8fd156f4 Ephurin) backend bắt buộc đọc phiên bản bản nháp trước khi lưu (428 DRAFT_VERSION_REQUIRED, quy tắc C04). Các bước sau (từ chối/chấp nhận bản nháp AI, Story Brain) không chạy tới. Script sửa lần cuối 2026-11-03 (9f4e22c3) nhưng chỉ về giới hạn xuất bản.
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/b03-01b-r1/run.log; docs/development/AI-TEST-2026-12-03/dot2-lop-B/b03-01b-r2/run.log; docs/development/AI-TEST-2026-12-03/dot2-lop-B/b03-01b-r3/run.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-api,result-fail,feature-writing-draft,feature-story-brain,ai-t02,script-test-cu,,,,,,,,,
+[AI-L1][B04] run_ai_pipe_02a + verify (idea bootstrap),Task,Done,Medium,"Mục tiêu: run_ai_pipe_02a + verify (idea bootstrap)
+
+Lớp kiểm thử: Lớp B: pipeline API
+
+Cách chạy: Chạy script pipeline của nhóm nguyên bản trên bộ máy tạm (backend + ai-service, LLM giả), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 3/3 lượt.
+- Lượt 1: 13/13 đạt, 0 lỗi, 0 bỏ qua, 43 giây → PASS
+- Lượt 2: 13/13 đạt, 0 lỗi, 0 bỏ qua, 44 giây → PASS
+- Lượt 3: 13/13 đạt, 0 lỗi, 0 bỏ qua, 42 giây → PASS
+
+Ghi chú: DB tạm: ephurin_test_aib0402a_fdeba4871d5c (đã xoá: True) | verifier: PASS
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/b04-02a-r1/run.log; docs/development/AI-TEST-2026-12-03/dot2-lop-B/b04-02a-r2/run.log; docs/development/AI-TEST-2026-12-03/dot2-lop-B/b04-02a-r3/run.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-api,result-pass,feature-setup,feature-idea-outline,,,,,,,,,,,
+[AI-L1][B05] run_ai_pipe_02b + verify (outline planning),Task,Done,Medium,"Mục tiêu: run_ai_pipe_02b + verify (outline planning)
+
+Lớp kiểm thử: Lớp B: pipeline API
+
+Cách chạy: Chạy script pipeline của nhóm nguyên bản trên bộ máy tạm (backend + ai-service, LLM giả), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 3/3 lượt.
+- Lượt 1: 16/16 đạt, 0 lỗi, 0 bỏ qua, 44 giây → PASS
+- Lượt 2: 16/16 đạt, 0 lỗi, 0 bỏ qua, 43 giây → PASS
+- Lượt 3: 16/16 đạt, 0 lỗi, 0 bỏ qua, 43 giây → PASS
+
+Ghi chú: DB tạm: ephurin_test_aib0502b_2096fea5a59f (đã xoá: True) | verifier: PASS
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/b05-02b-r1/run.log; docs/development/AI-TEST-2026-12-03/dot2-lop-B/b05-02b-r2/run.log; docs/development/AI-TEST-2026-12-03/dot2-lop-B/b05-02b-r3/run.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-api,result-pass,feature-idea-outline,author-in-control,,,,,,,,,,,
+[AI-L1][B06] run_ai_pipe_03a + verify (autonomous),Task,Done,Medium,"Mục tiêu: run_ai_pipe_03a + verify (autonomous)
+
+Lớp kiểm thử: Lớp B: pipeline API
+
+Cách chạy: Chạy script pipeline của nhóm nguyên bản trên bộ máy tạm (backend + ai-service, LLM giả), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 3/3 lượt.
+- Lượt 1: 18/18 đạt, 0 lỗi, 0 bỏ qua, 58 giây → PASS
+- Lượt 2: 18/18 đạt, 0 lỗi, 0 bỏ qua, 58 giây → PASS
+- Lượt 3: 18/18 đạt, 0 lỗi, 0 bỏ qua, 58 giây → PASS
+
+Ghi chú: DB tạm: ephurin_test_aib0603a_d26f78154033 (đã xoá: True) | verifier: PASS
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/b06-03a-r1/run.log; docs/development/AI-TEST-2026-12-03/dot2-lop-B/b06-03a-r2/run.log; docs/development/AI-TEST-2026-12-03/dot2-lop-B/b06-03a-r3/run.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-api,result-pass,feature-autonomous,author-in-control,,,,,,,,,,,
+[AI-L1][B07] verify_ctx_rd_01_live_acceptance (qua wrapper),Task,In Progress,Medium,"Mục tiêu: verify_ctx_rd_01_live_acceptance (qua wrapper)
+
+Lớp kiểm thử: Lớp B: pipeline API
+
+Cách chạy: Chạy script pipeline của nhóm nguyên bản trên bộ máy tạm (backend + ai-service, LLM giả), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 0/3 lượt.
+- Lượt 1: 5/8 đạt, 3 lỗi, 0 bỏ qua, 7 giây → FAIL
+- Lượt 2: 5/8 đạt, 3 lỗi, 0 bỏ qua, 7 giây → FAIL
+- Lượt 3: 5/8 đạt, 3 lỗi, 0 bỏ qua, 7 giây → FAIL
+
+Ghi chú: exit 1 | DB tạm: ephurin_test_aictx_750798489f86 (đã xoá: True)
+
+Đánh giá: Fail
+
+Phân loại: AI-T03 (Script test cũ). Harness sinh nội dung trực tiếp qua WritingService với repository PostgreSQL nhưng không tạo bản ghi nền tảng thuộc tác giả; từ 2026-11-08 lớp kiểm quyền writing_authority_snapshot từ chối. Script sửa lần cuối 2026-10-01 (4d073497, Ephurin). Phần lấy ngữ cảnh (preview, routing, budget, temporal) vẫn đạt.
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/b08-ctx-rd-01-r1/run.log; docs/development/AI-TEST-2026-12-03/dot2-lop-B/b08-ctx-rd-01-r2/run.log; docs/development/AI-TEST-2026-12-03/dot2-lop-B/b08-ctx-rd-01-r3/run.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-api,result-fail,feature-context-retrieval,ai-t03,script-test-cu,,,,,,,,,,
+[AI-L1][R01] Tác giả quyết định: đề xuất chưa duyệt không vào bộ nhớ chính thức,Task,Done,Medium,"Mục tiêu: Tác giả quyết định: đề xuất chưa duyệt không vào bộ nhớ chính thức
+
+Lớp kiểm thử: Lớp B: ca độ bền
+
+Cách chạy: scripts/ai_robustness.py trên bộ máy tạm; lỗi LLM giả lập bằng scripts/ai_fake_llm_stub.py (503, treo, tắt), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 3/3 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 1.4 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 1.5 giây → PASS
+- Lượt 3: 1/1 đạt, 0 lỗi, 0 bỏ qua, 1.5 giây → PASS
+
+Ghi chú: {""job_status"": ""waiting_review"", ""pending_proposals"": 4, ""memory_status_before_accept"": 200, ""memory_counts_before_accept"": {""entities"": 0, ""aliases"": 0, ""mentions"": 0, ""events"": 0, ""facts"": 0, ""relations"": 0, ""transitions"": 0, ""provenance"": 0}, ""memory_counts_after_accept"": {""entities"": 2, ""aliases"": 0, ""mentions"": 0, ""events"": 1, ""facts"": 1, ""relations"": 0, ""transitions"": 0, ""provenance"": 4}, ""pending_proposal_ids_in_memory_before_accept"": [], ""brain_version"": 2}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r1/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r2/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r3/robustness.json (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-robustness,result-pass,feature-manuscript-import,author-in-control,,,,,,,,,,,
+[AI-L1][R02] Tác giả quyết định: bản nháp AI chưa chấp nhận không đổi chương và bộ nhớ,Task,Done,Medium,"Mục tiêu: Tác giả quyết định: bản nháp AI chưa chấp nhận không đổi chương và bộ nhớ
+
+Lớp kiểm thử: Lớp B: ca độ bền
+
+Cách chạy: scripts/ai_robustness.py trên bộ máy tạm; lỗi LLM giả lập bằng scripts/ai_fake_llm_stub.py (503, treo, tắt), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 3/3 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 1.2 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 1.2 giây → PASS
+- Lượt 3: 1/1 đạt, 0 lỗi, 0 bỏ qua, 1.2 giây → PASS
+
+Ghi chú: {""job_status"": ""completed"", ""validation"": ""passed"", ""has_patch"": true, ""chapter_unchanged"": true, ""memory_unchanged"": true}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r1/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r2/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r3/robustness.json (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-robustness,result-pass,feature-writing-draft,author-in-control,,,,,,,,,,,
+[AI-L1][R03] Gửi lại cùng yêu cầu viết (idempotent) trả cùng job,Task,Done,Medium,"Mục tiêu: Gửi lại cùng yêu cầu viết (idempotent) trả cùng job
+
+Lớp kiểm thử: Lớp B: ca độ bền
+
+Cách chạy: scripts/ai_robustness.py trên bộ máy tạm; lỗi LLM giả lập bằng scripts/ai_fake_llm_stub.py (503, treo, tắt), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 3/3 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.1 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.1 giây → PASS
+- Lượt 3: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.1 giây → PASS
+
+Ghi chú: {""statuses"": [202, 202], ""job_ids"": [""5c6c57fc-9c22-5304-915e-90e53c4f1443"", ""5c6c57fc-9c22-5304-915e-90e53c4f1443""], ""rows_with_key"": 1}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r1/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r2/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r3/robustness.json (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-robustness,result-pass,feature-writing-draft,,,,,,,,,,,,
+[AI-L1][R04] Gửi lại bootstrap cùng khoá: không tạo job mới,Task,Done,Medium,"Mục tiêu: Gửi lại bootstrap cùng khoá: không tạo job mới
+
+Lớp kiểm thử: Lớp B: ca độ bền
+
+Cách chạy: scripts/ai_robustness.py trên bộ máy tạm; lỗi LLM giả lập bằng scripts/ai_fake_llm_stub.py (503, treo, tắt), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 3/3 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.0 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.0 giây → PASS
+- Lượt 3: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.0 giây → PASS
+
+Ghi chú: {""status"": 202, ""same_job"": true, ""body"": """"}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r1/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r2/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r3/robustness.json (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-robustness,result-pass,feature-manuscript-import,,,,,,,,,,,,
+[AI-L1][R05] Hai yêu cầu viết đồng thời trên cùng truyện,Task,Done,Medium,"Mục tiêu: Hai yêu cầu viết đồng thời trên cùng truyện
+
+Lớp kiểm thử: Lớp B: ca độ bền
+
+Cách chạy: scripts/ai_robustness.py trên bộ máy tạm; lỗi LLM giả lập bằng scripts/ai_fake_llm_stub.py (503, treo, tắt), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 3/3 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 1.2 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 1.2 giây → PASS
+- Lượt 3: 1/1 đạt, 0 lỗi, 0 bỏ qua, 1.2 giây → PASS
+
+Ghi chú: {""statuses"": [202, 202], ""job_final_status"": [""completed"", ""completed""], ""chapter_unchanged"": true}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r1/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r2/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r3/robustness.json (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-robustness,result-pass,feature-writing-draft,,,,,,,,,,,,
+[AI-L1][R06] Phân quyền: độc giả và tác giả không sở hữu truyện bị 403,Task,Done,Medium,"Mục tiêu: Phân quyền: độc giả và tác giả không sở hữu truyện bị 403
+
+Lớp kiểm thử: Lớp B: ca độ bền
+
+Cách chạy: scripts/ai_robustness.py trên bộ máy tạm; lỗi LLM giả lập bằng scripts/ai_fake_llm_stub.py (503, treo, tắt), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 3/3 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.6 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.6 giây → PASS
+- Lượt 3: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.6 giây → PASS
+
+Ghi chú: {""reader_generation"": 403, ""reader_memory"": 403, ""reader_copilot"": 403, ""other_author_memory"": 403, ""other_author_brainstorm"": 403, ""other_author_generation"": 403}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r1/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r2/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r3/robustness.json (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-robustness,result-pass,feature-copilot,feature-writing-draft,feature-story-brain,feature-brainstorm,,,,,,,,,
+"[AI-L1][R07] TC-AI-05 kiểm tra nhất quán: có cảnh báo, không tự sửa",Task,Done,Medium,"Mục tiêu: TC-AI-05 kiểm tra nhất quán: có cảnh báo, không tự sửa
+
+Lớp kiểm thử: Lớp B: ca độ bền
+
+Cách chạy: scripts/ai_robustness.py trên bộ máy tạm; lỗi LLM giả lập bằng scripts/ai_fake_llm_stub.py (503, treo, tắt), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 3/3 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.3 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.3 giây → PASS
+- Lượt 3: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.3 giây → PASS
+
+Ghi chú: {""status"": 200, ""findings"": [{""description"": ""Mâu thuẫn thực thể: Tiêu Viêm được ghi nhận còn sống trong Story Brain nhưng bản thảo nêu tiêu viêm đã hy sinh"", ""evidence"": ""Tiêu Viêm đã hy sinh"", ""revision_id"": ""7e390b0b-f603-4ef5-876f-d9771b073e8c"", ""entity_id"": ""5724b3e9-f724-4a94-9ad2-ffc6faea08a8""}], ""entity_used"": ""Tiêu Viêm"", ""memory_unchanged"": true, ""chapter_unchanged"": true}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r1/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r2/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r3/robustness.json (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-robustness,result-pass,feature-consistency,,,,,,,,,,,,
+"[AI-L1][R08] Chương tiếng Việt có dấu, dài ~30.000 ký tự: phân tích lại hoàn tất",Task,Done,Medium,"Mục tiêu: Chương tiếng Việt có dấu, dài ~30.000 ký tự: phân tích lại hoàn tất
+
+Lớp kiểm thử: Lớp B: ca độ bền
+
+Cách chạy: scripts/ai_robustness.py trên bộ máy tạm; lỗi LLM giả lập bằng scripts/ai_fake_llm_stub.py (503, treo, tắt), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 3/3 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.2 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.2 giây → PASS
+- Lượt 3: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.2 giây → PASS
+
+Ghi chú: {""status"": 200, ""chars"": 25226, ""response_keys"": [""analysis_run_id"", ""deduplicated"", ""job_id"", ""proposal_count"", ""status""], ""proposals_for_revision"": 4, ""entity_reviews_for_revision"": 0, ""vietnamese_names_found"": [""Hải Ba Đông"", ""Tiêu Viêm""], ""text_is_nfc"": true}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r1/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r2/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r3/robustness.json (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-robustness,result-pass,feature-story-brain,,,,,,,,,,,,
+"[AI-L1][R09] AI service tắt rồi khởi động lại: lỗi nhanh khi tắt, chạy lại được sau đó",Task,Done,Medium,"Mục tiêu: AI service tắt rồi khởi động lại: lỗi nhanh khi tắt, chạy lại được sau đó
+
+Lớp kiểm thử: Lớp B: ca độ bền
+
+Cách chạy: scripts/ai_robustness.py trên bộ máy tạm; lỗi LLM giả lập bằng scripts/ai_fake_llm_stub.py (503, treo, tắt), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 3/3 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 2.9 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 2.9 giây → PASS
+- Lượt 3: 1/1 đạt, 0 lỗi, 0 bỏ qua, 2.9 giây → PASS
+
+Ghi chú: {""while_down"": {""status"": 502, ""seconds"": 0.01, ""code"": ""{\""success\"":false,\""data\"":null,\""error\"":{\""code\"":\""AI_SERVICE_UNAVAILABLE\"",\""message\"":\""Could not reach AI Service: fetch faile""}, ""after_restart"": {""status"": 202, ""job"": ""completed""}, ""resume_finished_job"": 202}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r1/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r2/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r3/robustness.json (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-robustness,result-pass,feature-writing-draft,feature-manuscript-import,,,,,,,,,,,
+"[AI-L1][R10] TC-AI-04/06 Copilot: gợi ý được; 503, treo, tắt đều trả AI_001 trong 5 giây",Task,Done,Medium,"Mục tiêu: TC-AI-04/06 Copilot: gợi ý được; 503, treo, tắt đều trả AI_001 trong 5 giây
+
+Lớp kiểm thử: Lớp B: ca độ bền
+
+Cách chạy: scripts/ai_robustness.py trên bộ máy tạm; lỗi LLM giả lập bằng scripts/ai_fake_llm_stub.py (503, treo, tắt), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 3/3 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 3.1 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 3.1 giây → PASS
+- Lượt 3: 1/1 đạt, 0 lỗi, 0 bỏ qua, 3.1 giây → PASS
+
+Ghi chú: {""ok"": {""status"": 200, ""seconds"": 0.01, ""code"": null, ""reason"": null}, ""503"": {""status"": 503, ""seconds"": 0.01, ""code"": ""AI_001"", ""reason"": ""provider_http_503""}, ""hang"": {""status"": 503, ""seconds"": 3.01, ""code"": ""AI_001"", ""reason"": ""timeout""}, ""off"": {""status"": 503, ""seconds"": 0.01, ""code"": ""AI_001"", ""reason"": ""unreachable""}, ""author_save_after"": 200, ""draft_version_used"": 0}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r1/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r2/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r3/robustness.json (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-robustness,result-pass,feature-copilot,,,,,,,,,,,,
+"[AI-L1][R11a] LLM của ai-service lỗi, cấu hình mặc định: không đưa văn bản giữ chỗ ra như bản nháp AI",Task,In Progress,Medium,"Mục tiêu: LLM của ai-service lỗi, cấu hình mặc định: không đưa văn bản giữ chỗ ra như bản nháp AI
+
+Lớp kiểm thử: Lớp B: ca độ bền
+
+Cách chạy: scripts/ai_robustness.py trên bộ máy tạm; lỗi LLM giả lập bằng scripts/ai_fake_llm_stub.py (503, treo, tắt), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 0/3 lượt.
+- Lượt 1: 0/1 đạt, 1 lỗi, 0 bỏ qua, 26.4 giây → FAIL
+- Lượt 2: 0/1 đạt, 1 lỗi, 0 bỏ qua, 26.4 giây → FAIL
+- Lượt 3: 0/1 đạt, 1 lỗi, 0 bỏ qua, 26.1 giây → FAIL
+
+Ghi chú: {""llm_local_fallback"": ""mặc định (true)"", ""503"": {""start_status"": 202, ""job_status"": ""completed"", ""validation"": ""passed"", ""seconds"": 3.3, ""error"": """", ""placeholder_draft_offered"": true, ""chapter_unchanged"": true}, ""hang"": {""start_status"": 202, ""job_status"": ""completed"", ""validation"": ""passed"", ""seconds"": 11.2, ""error"": """", ""placeholder_draft_offered"": true, ""chapter_unchanged"": true}, ""off"": {""start_status"": 202, ""job_status"": ""completed"", ""validation"": ""passed"", ""seconds"": 8.1, ""error"": """", ""placeholder_draft_offered"": true, ""chapter_unchanged"": true}}
+
+Đánh giá: Fail
+
+Phân loại: AI-P01 (Lỗi sản phẩm). Khi LLM thật lỗi, LLMService (ai-service/core/llm_service.py dòng 940-951) dùng dự phòng cục bộ (LLM_LOCAL_FALLBACK mặc định true, chỉ tắt khi có budget guard hoặc AI_EXECUTION_MODE=live_free_tier) và trả câu giữ chỗ 'Đoạn văn tự động bổ sung dựa trên hướng dẫn: ...'. Job báo completed, validation passed, giao diện hiện như một bản nháp AI và cho bấm Chấp nhận. Tác giả không được báo AI đang lỗi;…
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r1/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r2/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r3/robustness.json (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-robustness,result-fail,feature-writing-draft,ai-p01,loi-san-pham,,,,,,,,,,
+"[AI-L1][R11b] LLM của ai-service lỗi, tắt dự phòng cục bộ: job thất bại có mã lỗi, chương không đổi",Task,Done,Medium,"Mục tiêu: LLM của ai-service lỗi, tắt dự phòng cục bộ: job thất bại có mã lỗi, chương không đổi
+
+Lớp kiểm thử: Lớp B: ca độ bền
+
+Cách chạy: scripts/ai_robustness.py trên bộ máy tạm; lỗi LLM giả lập bằng scripts/ai_fake_llm_stub.py (503, treo, tắt), 3 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 3/3 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 26.4 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 26.4 giây → PASS
+- Lượt 3: 1/1 đạt, 0 lỗi, 0 bỏ qua, 26.4 giây → PASS
+
+Ghi chú: {""llm_local_fallback"": ""false"", ""503"": {""start_status"": 202, ""job_status"": ""failed"", ""validation"": ""pending"", ""seconds"": 3.3, ""error"": ""{\""message\"": \""Writing generation failed: OpenAI request failed: Error code: 503 - stub unavailable\""}"", ""placeholder_draft_offered"": false, ""chapter_unchanged"": true}, ""hang"": {""start_status"": 202, ""job_status"": ""failed"", ""validation"": ""pending"", ""seconds"": 11.2, ""error"": ""{\""message\"": \""Writing generation failed: OpenAI request failed: Request timed out.\""}"", ""placeholder_draft_offered"": false, ""chapter_unchanged"": true}, ""off"": {""start_status"": 202, ""job_status"": ""failed"", ""validation"": ""pending"", ""seconds"": 8.1, ""error"": ""{\""message\"": \""Writing gener…
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r1/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r2/robustness.json; docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r3/robustness.json (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-b-robustness,result-pass,feature-writing-draft,,,,,,,,,,,,
+[AI-L1][UI-AI-01] Tạo bản nháp AI rồi chấp nhận,Task,Done,Medium,"Mục tiêu: Tạo bản nháp AI rồi chấp nhận
+
+Lớp kiểm thử: Lớp C: Selenium (Chrome, Edge)
+
+Cách chạy: tests/selenium/test_ai_studio.py --ai-stack, thao tác hoàn toàn qua giao diện, đối chiếu DB tạm; Chrome và Edge, mỗi trình duyệt 2 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 4/4 lượt.
+- Lượt 1 Chrome: 1/1 đạt, 0 lỗi, 0 bỏ qua, 4.4 giây → PASS
+- Lượt 1 Edge: 1/1 đạt, 0 lỗi, 0 bỏ qua, 4.2 giây → PASS
+- Lượt 2 Chrome: 1/1 đạt, 0 lỗi, 0 bỏ qua, 4.2 giây → PASS
+- Lượt 2 Edge: 1/1 đạt, 0 lỗi, 0 bỏ qua, 4.2 giây → PASS
+
+Ghi chú: {""actual"": ""Bản nháp \""Tiêu Viêm thở dài một hơi, chậm rãi thu hồi Dị Hỏa, ánh mắt …\""; sau khi chấp nhận: 1 revision AI_DRAFT_ACCEPT chứa đoạn AI và là revision mới nhất của chương"", ""screenshot"": ""01-UI-AI-01.png""}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot3-lop-C/chrome-r1/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/edge-r1/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/chrome-r2/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/edge-r2/pytest.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-c-selenium,result-pass,feature-writing-draft,author-in-control,selenium-chrome-edge,,,,,,,,,,
+[AI-L1][UI-AI-02] Tạo bản nháp AI rồi từ chối,Task,Done,Medium,"Mục tiêu: Tạo bản nháp AI rồi từ chối
+
+Lớp kiểm thử: Lớp C: Selenium (Chrome, Edge)
+
+Cách chạy: tests/selenium/test_ai_studio.py --ai-stack, thao tác hoàn toàn qua giao diện, đối chiếu DB tạm; Chrome và Edge, mỗi trình duyệt 2 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 4/4 lượt.
+- Lượt 1 Chrome: 1/1 đạt, 0 lỗi, 0 bỏ qua, 6.5 giây → PASS
+- Lượt 1 Edge: 1/1 đạt, 0 lỗi, 0 bỏ qua, 5.2 giây → PASS
+- Lượt 2 Chrome: 1/1 đạt, 0 lỗi, 0 bỏ qua, 5.4 giây → PASS
+- Lượt 2 Edge: 1/1 đạt, 0 lỗi, 0 bỏ qua, 5.2 giây → PASS
+
+Ghi chú: {""actual"": ""Bản nháp biến khỏi khung trợ lý; nội dung chương và revision đầu không đổi; 0 revision AI"", ""screenshot"": ""02-UI-AI-02.png""}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot3-lop-C/chrome-r1/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/edge-r1/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/chrome-r2/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/edge-r2/pytest.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-c-selenium,result-pass,feature-writing-draft,author-in-control,selenium-chrome-edge,,,,,,,,,,
+"[AI-L1][UI-AI-03] Phân tích lại chương: đề xuất chờ duyệt, bộ nhớ chưa đổi",Task,Done,Medium,"Mục tiêu: Phân tích lại chương: đề xuất chờ duyệt, bộ nhớ chưa đổi
+
+Lớp kiểm thử: Lớp C: Selenium (Chrome, Edge)
+
+Cách chạy: tests/selenium/test_ai_studio.py --ai-stack, thao tác hoàn toàn qua giao diện, đối chiếu DB tạm; Chrome và Edge, mỗi trình duyệt 2 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 4/4 lượt.
+- Lượt 1 Chrome: 1/1 đạt, 0 lỗi, 0 bỏ qua, 3.5 giây → PASS
+- Lượt 1 Edge: 1/1 đạt, 0 lỗi, 0 bỏ qua, 3.4 giây → PASS
+- Lượt 2 Chrome: 1/1 đạt, 0 lỗi, 0 bỏ qua, 4.1 giây → PASS
+- Lượt 2 Edge: 1/1 đạt, 0 lỗi, 0 bỏ qua, 4.1 giây → PASS
+
+Ghi chú: {""actual"": ""1 đề xuất chờ duyệt, thông báo \""Bộ nhớ chỉ thay đổi sau khi bạn duyệt\""; bộ nhớ (thực thể/dữ kiện/sự kiện) giữ nguyên {'entities': 2, 'facts': 1, 'events': 1}"", ""screenshot"": ""03-UI-AI-03.png""}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot3-lop-C/chrome-r1/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/edge-r1/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/chrome-r2/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/edge-r2/pytest.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-c-selenium,result-pass,feature-story-brain,author-in-control,selenium-chrome-edge,,,,,,,,,,
+[AI-L1][UI-AI-04] Duyệt nhóm đề xuất thì bộ nhớ được cập nhật,Task,Done,Medium,"Mục tiêu: Duyệt nhóm đề xuất thì bộ nhớ được cập nhật
+
+Lớp kiểm thử: Lớp C: Selenium (Chrome, Edge)
+
+Cách chạy: tests/selenium/test_ai_studio.py --ai-stack, thao tác hoàn toàn qua giao diện, đối chiếu DB tạm; Chrome và Edge, mỗi trình duyệt 2 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 4/4 lượt.
+- Lượt 1 Chrome: 1/1 đạt, 0 lỗi, 0 bỏ qua, 4.1 giây → PASS
+- Lượt 1 Edge: 1/1 đạt, 0 lỗi, 0 bỏ qua, 4.1 giây → PASS
+- Lượt 2 Chrome: 1/1 đạt, 0 lỗi, 0 bỏ qua, 4.1 giây → PASS
+- Lượt 2 Edge: 1/1 đạt, 0 lỗi, 0 bỏ qua, 4.1 giây → PASS
+
+Ghi chú: {""actual"": ""Chờ duyệt 1 → 0; bộ nhớ {'entities': 2, 'facts': 1, 'events': 1} → {'entities': 2, 'facts': 1, 'events': 2}"", ""screenshot"": ""04-UI-AI-04.png""}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot3-lop-C/chrome-r1/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/edge-r1/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/chrome-r2/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/edge-r2/pytest.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-c-selenium,result-pass,feature-story-brain,selenium-chrome-edge,,,,,,,,,,,
+[AI-L1][UI-AI-05] Loại đề xuất thì bộ nhớ giữ nguyên,Task,Done,Medium,"Mục tiêu: Loại đề xuất thì bộ nhớ giữ nguyên
+
+Lớp kiểm thử: Lớp C: Selenium (Chrome, Edge)
+
+Cách chạy: tests/selenium/test_ai_studio.py --ai-stack, thao tác hoàn toàn qua giao diện, đối chiếu DB tạm; Chrome và Edge, mỗi trình duyệt 2 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 4/4 lượt.
+- Lượt 1 Chrome: 1/1 đạt, 0 lỗi, 0 bỏ qua, 4.5 giây → PASS
+- Lượt 1 Edge: 1/1 đạt, 0 lỗi, 0 bỏ qua, 4.5 giây → PASS
+- Lượt 2 Chrome: 1/1 đạt, 0 lỗi, 0 bỏ qua, 4.5 giây → PASS
+- Lượt 2 Edge: 1/1 đạt, 0 lỗi, 0 bỏ qua, 5.9 giây → PASS
+
+Ghi chú: {""actual"": ""Chờ duyệt 1 → 0; bộ nhớ giữ nguyên {'entities': 2, 'facts': 1, 'events': 1}"", ""screenshot"": ""05-UI-AI-05.png""}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot3-lop-C/chrome-r1/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/edge-r1/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/chrome-r2/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/edge-r2/pytest.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-c-selenium,result-pass,feature-story-brain,author-in-control,selenium-chrome-edge,,,,,,,,,,
+[AI-L1][UI-AI-06] Cẩm nang thế giới hiện dữ liệu đã duyệt,Task,Done,Medium,"Mục tiêu: Cẩm nang thế giới hiện dữ liệu đã duyệt
+
+Lớp kiểm thử: Lớp C: Selenium (Chrome, Edge)
+
+Cách chạy: tests/selenium/test_ai_studio.py --ai-stack, thao tác hoàn toàn qua giao diện, đối chiếu DB tạm; Chrome và Edge, mỗi trình duyệt 2 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 4/4 lượt.
+- Lượt 1 Chrome: 1/1 đạt, 0 lỗi, 0 bỏ qua, 3.1 giây → PASS
+- Lượt 1 Edge: 1/1 đạt, 0 lỗi, 0 bỏ qua, 3.1 giây → PASS
+- Lượt 2 Chrome: 1/1 đạt, 0 lỗi, 0 bỏ qua, 3.1 giây → PASS
+- Lượt 2 Edge: 1/1 đạt, 0 lỗi, 0 bỏ qua, 3.1 giây → PASS
+
+Ghi chú: {""actual"": ""Cẩm Nang Thế Giới hiện 1/2 thực thể đã duyệt: Tiêu Viêm"", ""screenshot"": ""06-UI-AI-06.png""}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot3-lop-C/chrome-r1/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/edge-r1/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/chrome-r2/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/edge-r2/pytest.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-c-selenium,result-pass,feature-story-brain,selenium-chrome-edge,,,,,,,,,,,
+[AI-L1][UI-AI-07] Nhập bản thảo vào truyện mới rồi kích hoạt Story Brain,Task,Done,Medium,"Mục tiêu: Nhập bản thảo vào truyện mới rồi kích hoạt Story Brain
+
+Lớp kiểm thử: Lớp C: Selenium (Chrome, Edge)
+
+Cách chạy: tests/selenium/test_ai_studio.py --ai-stack, thao tác hoàn toàn qua giao diện, đối chiếu DB tạm; Chrome và Edge, mỗi trình duyệt 2 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 4/4 lượt.
+- Lượt 1 Chrome: 1/1 đạt, 0 lỗi, 0 bỏ qua, 9.3 giây → PASS
+- Lượt 1 Edge: 1/1 đạt, 0 lỗi, 0 bỏ qua, 10.2 giây → PASS
+- Lượt 2 Chrome: 1/1 đạt, 0 lỗi, 0 bỏ qua, 10.4 giây → PASS
+- Lượt 2 Edge: 1/1 đạt, 0 lỗi, 0 bỏ qua, 11.3 giây → PASS
+
+Ghi chú: {""actual"": ""\""Kết quả nhập: 2/2 chương hoàn tất\""; DB 2 chương; Story Brain trước khi kích hoạt: importing. Trang báo \""đã duyệt hết\"" (có) nhưng lần kích hoạt đầu bị từ chối: \""Thông báo Chưa thể kích hoạt bộ nhớ: còn đề xuất từ các chương đã trích xuất đang chờ duyệt ở tab “Chờ duyệt”.\""; tác giả duyệt 1 nhóm và loại 1 nhóm đã cũ trong IDE rồi kích hoạt lại → active"", ""screenshot"": ""07-UI-AI-07.png""}
+
+Đánh giá: Pass
+
+Phân loại: AI-P03 (Lỗi sản phẩm). Mức thấp, về trải nghiệm. Sau khi nhập, trang Nhập bản thảo hiện 'Hàng đợi duyệt đề xuất Story Brain (0 nhóm) – Tất cả các đề xuất đối chiếu đã được duyệt! Bạn có thể kích hoạt baseline ngay bây giờ' và bật nút Kích hoạt, nhưng máy chủ từ chối (409 BASELINE_REVIEW_REQUIRED): đề xuất của các chương đã trích xuất chỉ hiện ở tab Chờ duyệt trong IDE. Tác giả phải sang IDE duyệt (một nhóm trở thành 'c…
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot3-lop-C/chrome-r1/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/edge-r1/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/chrome-r2/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/edge-r2/pytest.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-c-selenium,result-pass,feature-manuscript-import,author-in-control,ai-p03,selenium-chrome-edge,,,,,,,,,
+[AI-L1][UI-AI-08] Nhập bản thảo nối tiếp vào truyện đã có Story Brain,Task,In Progress,Medium,"Mục tiêu: Nhập bản thảo nối tiếp vào truyện đã có Story Brain
+
+Lớp kiểm thử: Lớp C: Selenium (Chrome, Edge)
+
+Cách chạy: tests/selenium/test_ai_studio.py --ai-stack, thao tác hoàn toàn qua giao diện, đối chiếu DB tạm; Chrome và Edge, mỗi trình duyệt 2 lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 0/4 lượt.
+- Lượt 1 Chrome: 0/1 đạt, 1 lỗi, 0 bỏ qua, 3.2 giây → FAIL
+- Lượt 1 Edge: 0/1 đạt, 1 lỗi, 0 bỏ qua, 3.2 giây → FAIL
+- Lượt 2 Chrome: 0/1 đạt, 1 lỗi, 0 bỏ qua, 3.2 giây → FAIL
+- Lượt 2 Edge: 0/1 đạt, 1 lỗi, 0 bỏ qua, 3.4 giây → FAIL
+
+Ghi chú: {""actual"": ""LỖI: Nhập dở dang: \""Kết quả nhập: 0/2 chương hoàn tất\"", DB đã tạo chương [4]; thông báo: \""Lỗi khi tạo snapshot revision cho chương \""Chương 4: Rời sa mạc\"" (2415f403-501d-47e8-aff2-0583add984c8): Cannot create bootstrap snapshot for a novel with an act\"""", ""screenshot"": ""08-UI-AI-08.png""}
+
+Đánh giá: Fail
+
+Phân loại: AI-P02 (Lỗi sản phẩm). Trang Nhập bản thảo cho chọn và hiển thị 'Nối tiếp: Chương 4–5' với truyện đã kích hoạt Story Brain, rồi khi xác nhận thì dừng ở chương đầu: 'Lỗi khi tạo snapshot revision cho chương ""Chương 4: …"": Cannot create bootstrap snapshot for a novel with an active Story Brain baseline'. Kết quả 0/2 nhưng DB đã tạo chương 4 (có revision), chương 5 không được nhập: dữ liệu dở dang, thông báo kỹ thuật tiến…
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot3-lop-C/chrome-r1/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/edge-r1/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/chrome-r2/pytest.log; docs/development/AI-TEST-2026-12-03/dot3-lop-C/edge-r2/pytest.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-c-selenium,result-fail,feature-manuscript-import,ai-p02,selenium-chrome-edge,loi-san-pham,,,,,,,,,
+[AI-L1][P-provision] p1_final stage provision,Task,Done,Medium,"Mục tiêu: p1_final stage provision
+
+Lớp kiểm thử: Lớp P: p1_final_acceptance
+
+Cách chạy: scripts/p1_final_acceptance.py --builtin-fake theo thứ tự REPRODUCE.md, 2 lượt, xoá container/volume sau mỗi lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 2/2 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.4 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.4 giây → PASS
+
+Ghi chú: {""exit_code"": 0}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r1/stage-provision.log; docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r2/stage-provision.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-p-acceptance,result-pass,feature-brainstorm,feature-consistency,,,,,,,,,,,
+[AI-L1][P-bridge-config] p1_final stage bridge-config,Task,Done,Medium,"Mục tiêu: p1_final stage bridge-config
+
+Lớp kiểm thử: Lớp P: p1_final_acceptance
+
+Cách chạy: scripts/p1_final_acceptance.py --builtin-fake theo thứ tự REPRODUCE.md, 2 lượt, xoá container/volume sau mỗi lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 2/2 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.1 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0.1 giây → PASS
+
+Ghi chú: {""exit_code"": 0}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r1/stage-provision.log; docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r2/stage-provision.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-p-acceptance,result-pass,feature-brainstorm,feature-consistency,,,,,,,,,,,
+[AI-L1][P-db-up] p1_final stage db-up,Task,Done,Medium,"Mục tiêu: p1_final stage db-up
+
+Lớp kiểm thử: Lớp P: p1_final_acceptance
+
+Cách chạy: scripts/p1_final_acceptance.py --builtin-fake theo thứ tự REPRODUCE.md, 2 lượt, xoá container/volume sau mỗi lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 2/2 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 10.8 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 11.4 giây → PASS
+
+Ghi chú: {""exit_code"": 0}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r1/stage-provision.log; docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r2/stage-provision.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-p-acceptance,result-pass,feature-brainstorm,feature-consistency,,,,,,,,,,,
+[AI-L1][P-up] p1_final stage up,Task,Done,Medium,"Mục tiêu: p1_final stage up
+
+Lớp kiểm thử: Lớp P: p1_final_acceptance
+
+Cách chạy: scripts/p1_final_acceptance.py --builtin-fake theo thứ tự REPRODUCE.md, 2 lượt, xoá container/volume sau mỗi lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 2/2 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 50.7 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 15.9 giây → PASS
+
+Ghi chú: {""exit_code"": 0}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r1/stage-provision.log; docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r2/stage-provision.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-p-acceptance,result-pass,feature-brainstorm,feature-consistency,,,,,,,,,,,
+[AI-L1][P-runtime-proof] p1_final stage runtime-proof,Task,Done,Medium,"Mục tiêu: p1_final stage runtime-proof
+
+Lớp kiểm thử: Lớp P: p1_final_acceptance
+
+Cách chạy: scripts/p1_final_acceptance.py --builtin-fake theo thứ tự REPRODUCE.md, 2 lượt, xoá container/volume sau mỗi lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 2/2 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 8.9 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 9.0 giây → PASS
+
+Ghi chú: {""exit_code"": 0}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r1/stage-provision.log; docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r2/stage-provision.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-p-acceptance,result-pass,feature-brainstorm,feature-consistency,,,,,,,,,,,
+[AI-L1][P-web-build] p1_final stage web-build,Task,Done,Medium,"Mục tiêu: p1_final stage web-build
+
+Lớp kiểm thử: Lớp P: p1_final_acceptance
+
+Cách chạy: scripts/p1_final_acceptance.py --builtin-fake theo thứ tự REPRODUCE.md, 2 lượt, xoá container/volume sau mỗi lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 2/2 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 43.9 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 43.8 giây → PASS
+
+Ghi chú: {""exit_code"": 0}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r1/stage-provision.log; docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r2/stage-provision.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-p-acceptance,result-pass,feature-brainstorm,feature-consistency,,,,,,,,,,,
+[AI-L1][P-web-assets] p1_final stage web-assets,Task,In Progress,Medium,"Mục tiêu: p1_final stage web-assets
+
+Lớp kiểm thử: Lớp P: p1_final_acceptance
+
+Cách chạy: scripts/p1_final_acceptance.py --builtin-fake theo thứ tự REPRODUCE.md, 2 lượt, xoá container/volume sau mỗi lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 0/2 lượt.
+- Lượt 1: 0/1 đạt, 1 lỗi, 0 bỏ qua, 5.1 giây → FAIL
+- Lượt 2: 0/1 đạt, 1 lỗi, 0 bỏ qua, 5.1 giây → FAIL
+
+Ghi chú: {""exit_code"": 1}
+
+Đánh giá: Fail
+
+Phân loại: AI-E01 (Môi trường). Fixture seed() kích hoạt baseline ngay sau bootstrap. Với --builtin-fake (theo yêu cầu; script mô tả cờ này là 'for Brainstorm acceptance (bridge-config only)', thêm ở f287b0f0 2026-11-13) LLM giả trong ai-service sinh đề xuất, nên máy chủ từ chối đúng thiết kế: 409 BASELINE_REVIEW_REQUIRED (quy tắc có từ aa11632c 2026-09-19). Ở cấu hình REPRODUCE.md mặc định (budget-gateway → fake-upstream) fixt…
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r1/stage-provision.log; docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r2/stage-provision.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-p-acceptance,result-fail,feature-brainstorm,feature-consistency,ai-e01,moi-truong,,,,,,,,,
+[AI-L1][P-web-units] p1_final stage web-units,Task,Done,Medium,"Mục tiêu: p1_final stage web-units
+
+Lớp kiểm thử: Lớp P: p1_final_acceptance
+
+Cách chạy: scripts/p1_final_acceptance.py --builtin-fake theo thứ tự REPRODUCE.md, 2 lượt, xoá container/volume sau mỗi lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 2/2 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 3.1 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 2.8 giây → PASS
+
+Ghi chú: {""exit_code"": 0}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r1/stage-provision.log; docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r2/stage-provision.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-p-acceptance,result-pass,feature-brainstorm,feature-consistency,,,,,,,,,,,
+[AI-L1][P-web-mounted] p1_final stage web-mounted,Task,Done,Medium,"Mục tiêu: p1_final stage web-mounted
+
+Lớp kiểm thử: Lớp P: p1_final_acceptance
+
+Cách chạy: scripts/p1_final_acceptance.py --builtin-fake theo thứ tự REPRODUCE.md, 2 lượt, xoá container/volume sau mỗi lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 2/2 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 69.6 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 59.4 giây → PASS
+
+Ghi chú: {""exit_code"": 0}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r1/stage-provision.log; docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r2/stage-provision.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-p-acceptance,result-pass,feature-brainstorm,feature-consistency,,,,,,,,,,,
+[AI-L1][P-ai-unit] p1_final stage ai-unit,Task,Done,Medium,"Mục tiêu: p1_final stage ai-unit
+
+Lớp kiểm thử: Lớp P: p1_final_acceptance
+
+Cách chạy: scripts/p1_final_acceptance.py --builtin-fake theo thứ tự REPRODUCE.md, 2 lượt, xoá container/volume sau mỗi lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 2/2 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 25.0 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 25.9 giây → PASS
+
+Ghi chú: {""exit_code"": 0}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r1/stage-provision.log; docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r2/stage-provision.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-p-acceptance,result-pass,feature-brainstorm,feature-consistency,,,,,,,,,,,
+[AI-L1][P-ai-postgres] p1_final stage ai-postgres,Task,In Progress,Medium,"Mục tiêu: p1_final stage ai-postgres
+
+Lớp kiểm thử: Lớp P: p1_final_acceptance
+
+Cách chạy: scripts/p1_final_acceptance.py --builtin-fake theo thứ tự REPRODUCE.md, 2 lượt, xoá container/volume sau mỗi lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 0/2 lượt.
+- Lượt 1: 0/1 đạt, 1 lỗi, 0 bỏ qua, 151.2 giây → FAIL
+- Lượt 2: 0/1 đạt, 1 lỗi, 0 bỏ qua, 142.4 giây → FAIL
+
+Ghi chú: {""exit_code"": 1}
+
+Đánh giá: Fail
+
+Phân loại: AI-T04 (Script test cũ). Stage ai-postgres chạy pytest postgres_integration trên DB hồi quy chưa migrate (migration chỉ chạy ở backend-regression, đứng sau): 308 đạt, 142 lỗi 'relation ""users"" does not exist'. Bằng chứng gốc của nhóm (final-fe-acceptance/evidence/commands-and-exits.json, 2026-10-24) cũng có ai-postgres lần đầu exit 1, các lần sau đạt khi backend-regression đã chạy. Cùng bộ test này ở Đợt 1 (A2, DB đã mig…
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r1/stage-provision.log; docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r2/stage-provision.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-p-acceptance,result-fail,feature-brainstorm,feature-consistency,ai-t04,script-test-cu,,,,,,,,,
+[AI-L1][P-backend-regression] p1_final stage backend-regression,Task,Done,Medium,"Mục tiêu: p1_final stage backend-regression
+
+Lớp kiểm thử: Lớp P: p1_final_acceptance
+
+Cách chạy: scripts/p1_final_acceptance.py --builtin-fake theo thứ tự REPRODUCE.md, 2 lượt, xoá container/volume sau mỗi lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 2/2 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 28.8 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 27.9 giây → PASS
+
+Ghi chú: {""exit_code"": 0}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r1/stage-provision.log; docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r2/stage-provision.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-p-acceptance,result-pass,feature-brainstorm,feature-consistency,,,,,,,,,,,
+[AI-L1][P-provider-before] p1_final stage provider-before,Task,Done,Medium,"Mục tiêu: p1_final stage provider-before
+
+Lớp kiểm thử: Lớp P: p1_final_acceptance
+
+Cách chạy: scripts/p1_final_acceptance.py --builtin-fake theo thứ tự REPRODUCE.md, 2 lượt, xoá container/volume sau mỗi lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 2/2 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 3.8 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 3.8 giây → PASS
+
+Ghi chú: {""exit_code"": 0}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r1/stage-provision.log; docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r2/stage-provision.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-p-acceptance,result-pass,feature-brainstorm,feature-consistency,,,,,,,,,,,
+[AI-L1][P-browser-review] p1_final stage browser-review,Task,In Progress,Medium,"Mục tiêu: p1_final stage browser-review
+
+Lớp kiểm thử: Lớp P: p1_final_acceptance
+
+Cách chạy: scripts/p1_final_acceptance.py --builtin-fake theo thứ tự REPRODUCE.md, 2 lượt, xoá container/volume sau mỗi lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 0/2 lượt.
+- Lượt 1: 0/1 đạt, 1 lỗi, 0 bỏ qua, 4.8 giây → FAIL
+- Lượt 2: 0/1 đạt, 1 lỗi, 0 bỏ qua, 4.9 giây → FAIL
+
+Ghi chú: {""exit_code"": 1}
+
+Đánh giá: Fail
+
+Phân loại: AI-E01 (Môi trường). Fixture seed() kích hoạt baseline ngay sau bootstrap. Với --builtin-fake (theo yêu cầu; script mô tả cờ này là 'for Brainstorm acceptance (bridge-config only)', thêm ở f287b0f0 2026-11-13) LLM giả trong ai-service sinh đề xuất, nên máy chủ từ chối đúng thiết kế: 409 BASELINE_REVIEW_REQUIRED (quy tắc có từ aa11632c 2026-09-19). Ở cấu hình REPRODUCE.md mặc định (budget-gateway → fake-upstream) fixt…
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r1/stage-provision.log; docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r2/stage-provision.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-p-acceptance,result-fail,feature-brainstorm,feature-consistency,ai-e01,moi-truong,,,,,,,,,
+[AI-L1][P-provider-after] p1_final stage provider-after,Task,Done,Medium,"Mục tiêu: p1_final stage provider-after
+
+Lớp kiểm thử: Lớp P: p1_final_acceptance
+
+Cách chạy: scripts/p1_final_acceptance.py --builtin-fake theo thứ tự REPRODUCE.md, 2 lượt, xoá container/volume sau mỗi lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 2/2 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 3.8 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 3.7 giây → PASS
+
+Ghi chú: {""exit_code"": 0}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r1/stage-provision.log; docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r2/stage-provision.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-p-acceptance,result-pass,feature-brainstorm,feature-consistency,,,,,,,,,,,
+[AI-L1][P-cleanup-owned] p1_final stage cleanup-owned,Task,Done,Medium,"Mục tiêu: p1_final stage cleanup-owned
+
+Lớp kiểm thử: Lớp P: p1_final_acceptance
+
+Cách chạy: scripts/p1_final_acceptance.py --builtin-fake theo thứ tự REPRODUCE.md, 2 lượt, xoá container/volume sau mỗi lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 2/2 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0 giây → PASS
+
+Ghi chú: {""exit_code"": 0}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r1/stage-provision.log; docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r2/stage-provision.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-p-acceptance,result-pass,feature-brainstorm,feature-consistency,,,,,,,,,,,
+[AI-L1][P-down-volumes] xoá container và volume (DB tạm) của project,Task,Done,Medium,"Mục tiêu: xoá container và volume (DB tạm) của project
+
+Lớp kiểm thử: Lớp P: p1_final_acceptance
+
+Cách chạy: scripts/p1_final_acceptance.py --builtin-fake theo thứ tự REPRODUCE.md, 2 lượt, xoá container/volume sau mỗi lượt.
+
+Kết quả mong đợi: đạt ở mọi lượt chạy; với ca của tác giả: AI không ghi vào chương hoặc bộ nhớ chính thức khi tác giả chưa duyệt.
+
+Kết quả thực tế (lần kiểm thử AI 1, mã nguồn b460c2aa): đạt 2/2 lượt.
+- Lượt 1: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0 giây → PASS
+- Lượt 2: 1/1 đạt, 0 lỗi, 0 bỏ qua, 0 giây → PASS
+
+Ghi chú: {""containers_left"": [], ""volumes_left"": []}
+
+Đánh giá: Pass
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r1/stage-provision.log; docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r2/stage-provision.log (chi tiết: docs/development/AI-TEST-2026-12-03/README.md)",storycraft-ai-test,ai-test-lan-1,layer-p-acceptance,result-pass,feature-brainstorm,feature-consistency,,,,,,,,,,,
+[AI-L1][TC-AI-01..03] Ca kiểm thử AI chưa có API (chưa triển khai),Task,To Do,Low,"Mục tiêu: TC-AI-01, TC-AI-02, TC-AI-03
+
+Đánh giá: N/A. Ba ca này chưa có API trong backend và ai-service; theo yêu cầu không viết test giả. Không tính vào tỉ lệ đạt.
+
+Đề xuất: Kiểm lại khi có API.
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/features.csv",storycraft-ai-test,ai-test-lan-1,result-n-a,chua-trien-khai,ai-n01,,,,,,,,,,,,
+[AI-T01] Sửa test_entity_profile_remediation theo lớp kiểm quyền writing_authority_snapshot,Task,To Do,Medium,"Mã: AI-T01 · Nhóm: Script test cũ · Lớp: A2
+
+Ca kiểm thử: ai-service tests/test_entity_profile_remediation.py: 6 test h01/h02/h03 (WRITING_CONTEXT_AUTHORITY_DENIED) và h04 (IndexError do không có job hoàn tất)
+
+Số lần lỗi: mỗi lượt A2 đều 7 lỗi · Không ổn định (flaky): không (lỗi ở mọi lượt)
+
+Mô tả: Test sinh nội dung trên PostgreSQL nhưng không tạo bản ghi nền tảng (novels.author_id = ACTOR, chapters, chapter_revisions có content_hash khớp). Từ 2026-11-08 (000827dc, Ephurin) worker kiểm tra quyền qua writing_authority_snapshot và từ chối đúng thiết kế. Test sửa lần cuối 2026-10-27 (47b194bb, Ephurin). CI không đặt AX01_TEST_DATABASE_URL nên các test này luôn bị bỏ qua trên CI, lỗi không lộ ra.
+
+Bước tái hiện: Trong ai-service: tạo 1 DB ephurin_test_*, chạy migration backend và alembic upgrade head, đặt TEST_DATABASE_URL = AX01_TEST_DATABASE_URL = DB đó, chạy python -m pytest -o addopts= -m postgres_integration tests/test_entity_profile_remediation.py
+
+Đề xuất sửa: Tệp của Ephurin, không tự sửa. Đề xuất: fixture chèn novels/chapters/chapter_revisions thuộc ACTOR với nội dung và content_hash khớp revision dùng để sinh, rồi thêm AX01_TEST_DATABASE_URL vào workflow p8-cutover để CI chạy nhóm này.
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot1-lop-A/a2-ai-service-postgres-r*.xml (đầy đủ: docs/development/AI-TEST-2026-12-03/README.md mục Lỗi)
+
+Phát hiện ở lần kiểm thử AI 1, mã nguồn b460c2aa.",storycraft-ai-test,ai-test-lan-1,script-test-cu,ai-t01,follow-up,,,,,,,,,,,,
+[AI-T02] Sửa run_ai_pipe_01b: gửi expectedVersion khi lưu chương (428 DRAFT_VERSION_REQUIRED),Task,To Do,Medium,"Mã: AI-T02 · Nhóm: Script test cũ · Lớp: B
+
+Ca kiểm thử: scripts/run_ai_pipe_01b_main_e2e.py bước E2E-B1 (autosave)
+
+Số lần lỗi: mọi lượt · Không ổn định (flaky): không
+
+Mô tả: Script gửi PATCH /chapters/:id với content mà không có expectedVersion; từ 2026-10-21/23 (d8272a50 karasunosu, 8fd156f4 Ephurin) backend bắt buộc đọc phiên bản bản nháp trước khi lưu (428 DRAFT_VERSION_REQUIRED, quy tắc C04). Các bước sau (từ chối/chấp nhận bản nháp AI, Story Brain) không chạy tới. Script sửa lần cuối 2026-11-03 (9f4e22c3) nhưng chỉ về giới hạn xuất bản.
+
+Bước tái hiện: Chạy script với --backend-url/--ai-service-url/--db-url của một bộ máy tạm có ai-service; bước E2E-B1 trả 428.
+
+Đề xuất sửa: Script đọc GET /chapters/:id lấy draftVersion rồi gửi expectedVersion trong PATCH, như IDE đang làm. Phần chấp nhận/từ chối bản nháp AI qua giao diện được kiểm riêng ở lớp C (Selenium).
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/b03-01b-r*/run.log (đầy đủ: docs/development/AI-TEST-2026-12-03/README.md mục Lỗi)
+
+Phát hiện ở lần kiểm thử AI 1, mã nguồn b460c2aa.",storycraft-ai-test,ai-test-lan-1,script-test-cu,ai-t02,follow-up,,,,,,,,,,,,
+[AI-T03] Sửa verify_ctx_rd_01_live_acceptance: tạo bản ghi nền tảng thuộc tác giả trước khi sinh,Task,To Do,Medium,"Mã: AI-T03 · Nhóm: Script test cũ · Lớp: B
+
+Ca kiểm thử: scripts/verify_ctx_rd_01_live_acceptance.py: Legacy smoke và Balanced-scope smoke (generation_status = failed)
+
+Số lần lỗi: mọi lượt (2 trên 8 kiểm tra; readiness, temporal safety, fallback/rollback đạt) · Không ổn định (flaky): không
+
+Mô tả: Harness sinh nội dung trực tiếp qua WritingService với repository PostgreSQL nhưng không tạo bản ghi nền tảng thuộc tác giả; từ 2026-11-08 lớp kiểm quyền writing_authority_snapshot từ chối. Script sửa lần cuối 2026-10-01 (4d073497, Ephurin). Phần lấy ngữ cảnh (preview, routing, budget, temporal) vẫn đạt.
+
+Bước tái hiện: DATABASE_URL trỏ DB ephurin_test_* trống, chạy python scripts/ai_run_ctx_rd_01.py <thư mục>; xem legacy-smoke.json: preview_success true, generation_status failed.
+
+Đề xuất sửa: Tệp của Ephurin, không tự sửa. Bổ sung novels/chapters/chapter_revisions thuộc actor của harness trước khi gọi start_generation.
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/b08-ctx-rd-01-r*/legacy-smoke.json, balanced-smoke.json, run.log (đầy đủ: docs/development/AI-TEST-2026-12-03/README.md mục Lỗi)
+
+Phát hiện ở lần kiểm thử AI 1, mã nguồn b460c2aa.",storycraft-ai-test,ai-test-lan-1,script-test-cu,ai-t03,follow-up,,,,,,,,,,,,
+"[AI-P01] LLM lỗi (503/treo/tắt) nhưng ai-service trả câu giữ chỗ như bản nháp AI, tác giả vẫn bấm Chấp nhận được",Bug,To Do,High,"Mã: AI-P01 · Nhóm: Lỗi sản phẩm · Lớp: B (độ bền)
+
+Ca kiểm thử: R11a: nhà cung cấp LLM của ai-service trả 503 / treo quá timeout / tắt, cấu hình mặc định
+
+Số lần lỗi: mọi lượt, cả 3 tình huống · Không ổn định (flaky): không
+
+Mô tả: Khi LLM thật lỗi, LLMService (ai-service/core/llm_service.py dòng 940-951) dùng dự phòng cục bộ (LLM_LOCAL_FALLBACK mặc định true, chỉ tắt khi có budget guard hoặc AI_EXECUTION_MODE=live_free_tier) và trả câu giữ chỗ 'Đoạn văn tự động bổ sung dựa trên hướng dẫn: ...'. Job báo completed, validation passed, giao diện hiện như một bản nháp AI và cho bấm Chấp nhận. Tác giả không được báo AI đang lỗi; mã AI_PROVIDER_UNAVAILABLE đã có trong writing_service.py nhưng bị bỏ qua. Có từ aa11632c (2026-09-19, Ephurin). Khi đặt LLM_LOCAL_FALLBACK=false (R11b) job thất bại đúng cách trong 3–11 giây, chương không đổi.
+
+Bước tái hiện: ai-service với LLM_PROVIDER=openai, LLM_BASE_URL trỏ một máy chủ trả 503 (hoặc treo, hoặc cổng đóng), không đặt LLM_LOCAL_FALLBACK; POST /api/v1/ai/writing/generations rồi GET /api/v1/ai/jobs/:id: status completed, draft là câu giữ chỗ.
+
+Đề xuất sửa: Không tự sửa (mã của Ephurin, cần người phụ trách quyết định). Hướng sửa: mặc định LLM_LOCAL_FALLBACK=false ngoài môi trường test; nếu giữ dự phòng thì đánh dấu job (ví dụ validation_status=failed hoặc cờ degraded) và giao diện báo AI không khả dụng, không cho chấp nhận câu giữ chỗ.
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot2-lop-B/r-robustness-r*/robustness.json (R11a, R11b), ai-service.log ('using local draft fallback') (đầy đủ: docs/development/AI-TEST-2026-12-03/README.md mục Lỗi)
+
+Phát hiện ở lần kiểm thử AI 1, mã nguồn b460c2aa.",storycraft-ai-test,ai-test-lan-1,loi-san-pham,ai-p01,bug,,,,,,,,,,,,
+"[AI-P02] Nhập bản thảo nối tiếp vào truyện đã có Story Brain lỗi giữa chừng, dữ liệu dở dang, thông báo tiếng Anh",Bug,To Do,High,"Mã: AI-P02 · Nhóm: Lỗi sản phẩm · Lớp: C
+
+Ca kiểm thử: UI-AI-08: Nhập bản thảo nối tiếp (Chương 4–5) vào truyện đã có Story Brain đang hoạt động
+
+Số lần lỗi: mọi lượt, cả Chrome và Edge · Không ổn định (flaky): không
+
+Mô tả: Trang Nhập bản thảo cho chọn và hiển thị 'Nối tiếp: Chương 4–5' với truyện đã kích hoạt Story Brain, rồi khi xác nhận thì dừng ở chương đầu: 'Lỗi khi tạo snapshot revision cho chương ""Chương 4: …"": Cannot create bootstrap snapshot for a novel with an active Story Brain baseline'. Kết quả 0/2 nhưng DB đã tạo chương 4 (có revision), chương 5 không được nhập: dữ liệu dở dang, thông báo kỹ thuật tiếng Anh.
+
+Bước tái hiện: Tác giả có truyện đã kích hoạt Story Brain (3 chương) → Sáng tác → Nhập bản thảo → tải tệp .txt có 'Chương 4: …' và 'Chương 5: …' → Xác nhận nhập 2 chương.
+
+Đề xuất sửa: Không tự sửa. Hướng sửa: với truyện đã có baseline thì chặn ngay ở bước 1–2 (hoặc chuyển sang luồng thêm chương + phân tích tăng dần thay vì bootstrap), không tạo chương nào khi biết sẽ thất bại; thông báo tiếng Việt cho tác giả.
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot3-lop-C/<trình duyệt>-r*/screenshots/*UI-AI-08*.png, selenium-evidence.json (đầy đủ: docs/development/AI-TEST-2026-12-03/README.md mục Lỗi)
+
+Phát hiện ở lần kiểm thử AI 1, mã nguồn b460c2aa.",storycraft-ai-test,ai-test-lan-1,loi-san-pham,ai-p02,bug,,,,,,,,,,,,
+"[AI-P03] Sau khi nhập bản thảo, nút Kích hoạt Story Brain bật dù máy chủ còn đề xuất chờ duyệt (409)",Bug,To Do,Low,"Mã: AI-P03 · Nhóm: Lỗi sản phẩm · Lớp: C
+
+Ca kiểm thử: UI-AI-07 (đạt): kích hoạt Story Brain sau khi nhập bản thảo vào truyện mới
+
+Số lần lỗi: quan sát ở mọi lượt (test vẫn đạt vì đi hết luồng) · Không ổn định (flaky): không
+
+Mô tả: Mức thấp, về trải nghiệm. Sau khi nhập, trang Nhập bản thảo hiện 'Hàng đợi duyệt đề xuất Story Brain (0 nhóm) – Tất cả các đề xuất đối chiếu đã được duyệt! Bạn có thể kích hoạt baseline ngay bây giờ' và bật nút Kích hoạt, nhưng máy chủ từ chối (409 BASELINE_REVIEW_REQUIRED): đề xuất của các chương đã trích xuất chỉ hiện ở tab Chờ duyệt trong IDE. Tác giả phải sang IDE duyệt (một nhóm trở thành 'cũ' và phải loại), rồi quay lại đúng URL ?jobId=…&step=3 để kích hoạt; nút 'Kích hoạt bộ nhớ sau duyệt' trong IDE không hiện vì IDE không biết job do trang nhập tạo. Nguyên tắc tác giả quyết định vẫn được giữ: Story Brain không tự kích hoạt.
+
+Bước tái hiện: Truyện mới → Nhập bản thảo 2 chương → Xác nhận → bấm Kích hoạt Story Brain Baseline: toast 'Chưa thể kích hoạt bộ nhớ: còn đề xuất … ở tab Chờ duyệt'.
+
+Đề xuất sửa: Trang nhập hiển thị cùng hàng đợi mà máy chủ dùng để chặn (hoặc liên kết thẳng tới tab Chờ duyệt), và chỉ bật nút Kích hoạt khi máy chủ không còn đề xuất chờ duyệt; IDE nhận job đang chờ để hiện nút Kích hoạt.
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot3-lop-C/<trình duyệt>-r*/selenium-evidence.json (UI-AI-07, cột actual) (đầy đủ: docs/development/AI-TEST-2026-12-03/README.md mục Lỗi)
+
+Phát hiện ở lần kiểm thử AI 1, mã nguồn b460c2aa.",storycraft-ai-test,ai-test-lan-1,loi-san-pham,ai-p03,bug,,,,,,,,,,,,
+[AI-E01] Fixture p1_final kích hoạt baseline bị 409 khi chạy với --builtin-fake,Task,To Do,Medium,"Mã: AI-E01 · Nhóm: Môi trường · Lớp: P
+
+Ca kiểm thử: p1_final stage web-assets và browser-review (fixture web/tests/helpers/p1-fixtures.mjs)
+
+Số lần lỗi: 2/2 lượt, cả 2 stage (409 BASELINE_REVIEW_REQUIRED, mỗi lượt 1 đề xuất chờ duyệt) · Không ổn định (flaky): không
+
+Mô tả: Fixture seed() kích hoạt baseline ngay sau bootstrap. Với --builtin-fake (theo yêu cầu; script mô tả cờ này là 'for Brainstorm acceptance (bridge-config only)', thêm ở f287b0f0 2026-11-13) LLM giả trong ai-service sinh đề xuất, nên máy chủ từ chối đúng thiết kế: 409 BASELINE_REVIEW_REQUIRED (quy tắc có từ aa11632c 2026-09-19). Ở cấu hình REPRODUCE.md mặc định (budget-gateway → fake-upstream) fixture không gặp đề xuất. Không phải lỗi sản phẩm: chính là nguyên tắc tác giả duyệt trước khi kích hoạt.
+
+Bước tái hiện: p1_final_acceptance.py provision → bridge-config --builtin-fake → db-up → up → web-assets (hoặc browser-review): AssertionError ... baseline/activate 409 BASELINE_REVIEW_REQUIRED.
+
+Đề xuất sửa: Chạy các stage trình duyệt không kèm --builtin-fake, hoặc cho fixture duyệt các nhóm đề xuất trước khi kích hoạt (tệp do trungtoto sửa gần nhất, 175409cc). Không tự sửa.
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r*/p1-web-assets.log, p1-browser-review.log (đầy đủ: docs/development/AI-TEST-2026-12-03/README.md mục Lỗi)
+
+Phát hiện ở lần kiểm thử AI 1, mã nguồn b460c2aa.",storycraft-ai-test,ai-test-lan-1,moi-truong,ai-e01,follow-up,,,,,,,,,,,,
+[AI-T04] Sửa thứ tự p1_final: ai-postgres chạy trước khi DB hồi quy được migrate,Task,To Do,Medium,"Mã: AI-T04 · Nhóm: Script test cũ · Lớp: P
+
+Ca kiểm thử: p1_final stage ai-postgres theo thứ tự REPRODUCE.md
+
+Số lần lỗi: 2/2 lượt (cả 2 lượt: 308 đạt, 18 bỏ qua, 142 lỗi) · Không ổn định (flaky): không
+
+Mô tả: Stage ai-postgres chạy pytest postgres_integration trên DB hồi quy chưa migrate (migration chỉ chạy ở backend-regression, đứng sau): 308 đạt, 142 lỗi 'relation ""users"" does not exist'. Bằng chứng gốc của nhóm (final-fe-acceptance/evidence/commands-and-exits.json, 2026-10-24) cũng có ai-postgres lần đầu exit 1, các lần sau đạt khi backend-regression đã chạy. Cùng bộ test này ở Đợt 1 (A2, DB đã migrate) đạt 445/462, chỉ còn AI-T01.
+
+Bước tái hiện: Chạy các stage đúng thứ tự REPRODUCE.md trên project mới: ai-postgres trước backend-regression.
+
+Đề xuất sửa: Đổi thứ tự trong REPRODUCE.md (backend-regression trước ai-postgres) hoặc để ai-postgres tự migrate DB hồi quy. Không tự sửa.
+
+Bằng chứng: docs/development/AI-TEST-2026-12-03/dot4-p1-final/p1-final-r*/p1-ai-postgres.log (đầy đủ: docs/development/AI-TEST-2026-12-03/README.md mục Lỗi)
+
+Phát hiện ở lần kiểm thử AI 1, mã nguồn b460c2aa.",storycraft-ai-test,ai-test-lan-1,script-test-cu,ai-t04,follow-up,,,,,,,,,,,,
