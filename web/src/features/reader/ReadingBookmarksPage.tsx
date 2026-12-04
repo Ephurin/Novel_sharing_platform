@@ -18,7 +18,8 @@ export function ReadingBookmarksList({ novelId, base = '/reader', onOpen }: { no
   const showUndo = undoEntry && !bookmarks.items.some(item => item.bookmarkId === undoEntry.bookmarkId);
   return <Stack gap="md">
     {bookmarks.pending && <LoadingState label="Đang tải đoạn đã đánh dấu…" />}
-    {bookmarks.error && <ErrorState retryLabel="Thử lại" error={bookmarks.error} onRetry={bookmarks.retry} />}
+    {bookmarks.error && <ErrorState retryLabel="Thử lại" error={bookmarks.error} onRetry={bookmarks.retry}
+      fallback="Chưa tải được đoạn đã đánh dấu. Vui lòng thử lại." />}
     {showUndo && <div className="sc-reading-bookmark-undo" role="status">
       <span>Đã bỏ đánh dấu một đoạn trong {undoEntry.novelTitle}.</span>
       <button type="button" className="sc-button sc-button-soft" disabled={bookmarks.saving} onClick={() => {

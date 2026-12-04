@@ -455,7 +455,7 @@ test('HomeScreen keeps search input mounted and focused across empty results, di
     const errInitIdx = await page2.evaluate(() => window.__activeSearchRequests()[0].index);
     await page2.evaluate((idx) => window.__rejectRequest(idx, 'Mất kết nối máy chủ'), errInitIdx);
 
-    await expect(page2.getByText('Mất kết nối máy chủ')).toBeVisible();
+    await expect(page2.getByText('Chưa tải được kết quả tìm kiếm. Vui lòng thử lại.')).toBeVisible();
     const retryInput = page2.getByRole('textbox', { name: 'Tìm kiếm tác phẩm' });
     await expect(retryInput).toBeVisible();
 
@@ -469,7 +469,7 @@ test('HomeScreen keeps search input mounted and focused across empty results, di
       novels: SAMPLE_NOVELS
     });
     await expect(page2.getByText('Ánh Trăng Cũ')).toBeVisible();
-    await expect(page2.getByText('Mất kết nối máy chủ')).toHaveCount(0);
+    await expect(page2.getByText('Chưa tải được kết quả tìm kiếm. Vui lòng thử lại.')).toHaveCount(0);
 
     // Scenario 4: Authenticated session preserves "Đọc tiếp" and does not spam listHistory on search edits
     const page3 = await context.newPage();

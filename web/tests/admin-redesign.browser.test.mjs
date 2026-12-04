@@ -323,7 +323,8 @@ test(
             : route.continue()
         );
         await goto('/admin/novels');
-        await page.getByText(/Lỗi kiểm thử có thể thử lại/).waitFor();
+        await page.getByText('Đã xảy ra lỗi hệ thống. Vui lòng thử lại sau.').waitFor();
+        assert.equal(await page.getByText('Lỗi kiểm thử có thể thử lại').count(), 0);
         fail = false;
         await page.getByRole('button', { name: 'Thử lại', exact: true }).click();
         await page.locator('tbody tr').first().waitFor();

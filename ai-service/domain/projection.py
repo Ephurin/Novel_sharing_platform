@@ -10,6 +10,10 @@ class ProjectionError(ValueError):
     """Invalid provenance or an ambiguous correction; nothing may be committed."""
 
 
+class DuplicateEventError(ProjectionError):
+    """The proposal repeats an event already present in the story."""
+
+
 _GLOBAL_SETUP_WORLD_RULE_ROOT_SOURCES = frozenset({"author_setup", "author", "model_suggestion"})
 
 # Machine-readable reason codes carried by ProjectionError for World Setup lineage.

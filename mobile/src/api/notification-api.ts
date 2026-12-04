@@ -1,4 +1,4 @@
-import { apiClient, type ApiEnvelope } from './api-client';
+import { apiClient, isCanceledRequest, type ApiEnvelope } from './api-client';
 import type { NotificationItem } from './types';
 
 export type NotificationListPage = {
@@ -15,7 +15,6 @@ export type BulkMarkReadResult = {
   targetIds: string[];
   updatedById: Record<string, NotificationItem>;
   failedCount: number;
-  firstError: unknown;
 };
 
 function toFiniteNumber(value: unknown): number | undefined {
@@ -164,14 +163,13 @@ export async function markAllNotificationsRead(seedItems: NotificationItem[] = [
 
   const targetIds = [...unreadIds];
   if (targetIds.length === 0) {
-    return { targetIds: [], updatedById: {}, failedCount: 0, firstError: null };
+    return { targetIds: [], updatedById: {}, failedCount: 0 };
   }
 
   const settled = await runWithConcurrency(targetIds, 6, (id) => markNotificationRead(id));
   const updatedById: Record<string, NotificationItem> = {};
   const fallbackReadAt = new Date().toISOString();
   let failedCount = 0;
-  let firstError: unknown = null;
 
   settled.forEach((result, index) => {
     const id = targetIds[index];
@@ -184,11 +182,10 @@ export async function markAllNotificationsRead(seedItems: NotificationItem[] = [
         createdAt: fallbackReadAt,
         readAt: fallbackReadAt
       };
-    } else {
+    } else if (!isCanceledRequest(result.reason)) {
       failedCount += 1;
-      if (firstError === null) firstError = result.reason;
     }
   });
 
-  return { targetIds, updatedById, failedCount, firstError };
+  return { targetIds, updatedById, failedCount };
 }

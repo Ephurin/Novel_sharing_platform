@@ -11,12 +11,21 @@ import { useFocusedResource } from '../state/useFocusedResource';
 
 function PersonCard({ person, user, onProfile, onChanged }: { person: Person; user: CurrentUser | null; onProfile: (id: string) => void; onChanged: () => void }) {
   const styles = useScreenStyles();
-  const [busy, setBusy] = useState(false); const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false); const [error, setError] = useState<string | null>(null);
   return <Card><GhostButton label={`${person.displayName || person.username} (@${person.username})`} onPress={() => onProfile(person.userId)} />
     {person.mutual && <Text style={styles.muted}>Bạn bè</Text>}{person.bio && <Text style={styles.muted}>{person.bio}</Text>}
     {person.followersCount != null && <Text style={styles.muted}>{person.followersCount} người theo dõi · {person.followingCount} đang theo dõi</Text>}
     {user && user.userId !== person.userId && <PrimaryButton label={person.following ? 'Bỏ theo dõi' : person.followedBy ? 'Theo dõi lại' : 'Theo dõi'} disabled={busy || user.status !== 'ACTIVE'} onPress={async () => {
-      setBusy(true); setError(''); try { await changeFollow(person.userId, person.following); onChanged(); } catch (e) { setError(getApiErrorMessage(e)); } finally { setBusy(false); }
+      setBusy(true);
+      setError(null);
+      try {
+        await changeFollow(person.userId, person.following);
+        onChanged();
+      } catch (e) {
+        setError(getApiErrorMessage(e, { operation: 'reader.follow', fallback: 'Chưa cập nhật được trạng thái theo dõi. Hãy tải lại rồi thử lại.' }));
+      } finally {
+        setBusy(false);
+      }
     }} />}{error ? <Text style={styles.error}>{error}</Text> : null}</Card>;
 }
 export function ConnectionsScreen({ user, onProfile }: { user: CurrentUser; onProfile: (id: string) => void }) {
@@ -45,9 +54,13 @@ export function CommentCard({ comment, onProfile, onOpen, focused = false, spoil
 }
 export function ThreadScreen({ commentId, user, onProfile, onLoginRequired }: { commentId: string; user: CurrentUser | null; onProfile: (id: string) => void; onLoginRequired: () => void }) {
   const styles = useScreenStyles();
-  const [page, setPage] = useState(1); const [rootId, setRootId] = useState<string>(); const [replyTo, setReplyTo] = useState<Pick<ReaderComment, 'commentId' | 'displayName'>>(); const [notice, setNotice] = useState('');
+  const [page, setPage] = useState(1); const [rootId, setRootId] = useState<string>(); const [replyTo, setReplyTo] = useState<Pick<ReaderComment, 'commentId' | 'displayName'>>(); const [notice, setNotice] = useState<string | null>(null);
   const [focusY, setFocusY] = useState<number>();
-  const thread = useFocusedResource(`${user?.userId}:${commentId}:${rootId}:${page}`, () => getThread(rootId ?? commentId, page));
+  const thread = useFocusedResource(
+    `${user?.userId}:${commentId}:${rootId}:${page}`,
+    () => getThread(rootId ?? commentId, page),
+    { operation: 'reader.privateThread.load', fallback: 'Không mở được cuộc trao đổi này.' }
+  );
   if (thread.loading) return <LoadingState label="Đang kiểm tra quyền xem…" />;
   if (thread.error) return <Screen><ErrorState message={thread.error} onRetry={thread.reload} /></Screen>;
   if (!thread.data) return null;
@@ -55,7 +68,10 @@ export function ThreadScreen({ commentId, user, onProfile, onLoginRequired }: { 
   return <Screen focusY={focusY}><Section title={privateMode ? 'Trao đổi riêng' : 'Bình luận công khai'}>
     {[root, ...replies].map(comment => <View key={comment.commentId} onLayout={event => { if (comment.commentId === commentId) setFocusY(event.nativeEvent.layout.y + 18); }} style={{ gap: 8 }}><CommentCard comment={comment} onProfile={onProfile} focused={comment.commentId === commentId} spoiler={root.isSpoiler} />
       {root.canReply && <GhostButton label={`Trả lời ${comment.displayName}`} onPress={() => { if (user) setReplyTo({ commentId: comment.commentId, displayName: comment.displayName }); else onLoginRequired(); }} />}
-      {comment.canDelete && <GhostButton label="Xóa bình luận" onPress={async () => { try { await apiClient.delete(`/comments/${comment.commentId}`); thread.reload(); } catch (e) { setNotice(getApiErrorMessage(e)); thread.reload(); } }} />}
+      {comment.canDelete && <GhostButton label="Xóa bình luận" onPress={async () => { try { await apiClient.delete(`/comments/${comment.commentId}`); thread.reload(); } catch (e) {
+        const message = getApiErrorMessage(e, { operation: 'reader.comment.delete', fallback: 'Chưa xóa được bình luận. Vui lòng thử lại.' });
+        if (message) { setNotice(message); thread.reload(); }
+      } }} />}
     </View>)}
     <Pages page={thread.data.page} pages={thread.data.pages} onChange={next => { setFocusY(undefined); setRootId(root.commentId); setPage(next); setReplyTo(undefined); }} />
     {replyTo && user && <SocialComposer key={replyTo.commentId} privateMode={privateMode} label={`Trả lời ${replyTo.displayName}`} onCancel={() => setReplyTo(undefined)} onSubmit={async input => { await postReply(replyTo.commentId, input); setReplyTo(undefined); setRootId(root.commentId); setPage(Math.max(1, Math.ceil((root.repliesCount + 1) / 5))); thread.reload(); }} />}

@@ -10,9 +10,9 @@ test('bootstrap job status and stage are shown in Vietnamese', () => {
 });
 
 test('failed job errors are author-facing and point to the retry button', () => {
-  assert.match(jobErrorLabel('BUDGET_GUARD_DENIED'), /Thử lại từ chương còn dở/);
-  assert.match(jobErrorLabel('BUDGET_GUARD_DENIED RPM_LIMIT_EXCEEDED retry_after=12'), /giới hạn tần suất/);
-  assert.equal(jobErrorLabel('Entity checkpoint source changed'), 'Entity checkpoint source changed');
+  assert.match(jobErrorLabel({ code: 'BUDGET_GUARD_DENIED' }), /Thử lại từ chương còn dở/);
+  assert.match(jobErrorLabel({ code: 'PROVIDER_RATE_LIMITED' }), /giới hạn tần suất/);
+  assert.equal(jobErrorLabel({ message: 'Entity checkpoint source changed' }), 'Trích xuất chưa hoàn tất. Hãy thử lại từ chương còn dở.');
 });
 
 test('a resume refused because the chapter is not settled explains what to do', () => {

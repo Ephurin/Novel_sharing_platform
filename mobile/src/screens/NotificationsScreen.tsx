@@ -133,7 +133,7 @@ export function NotificationsScreen({
       }
     } catch (caughtError) {
       if (!mountedRef.current || reqSeq !== loadSeqRef.current) return;
-      setError(getApiErrorMessage(caughtError));
+      setError(getApiErrorMessage(caughtError, { operation: 'notifications.load', fallback: 'Chưa tải được thông báo. Vui lòng thử lại.' }));
     } finally {
       if (mountedRef.current && reqSeq === loadSeqRef.current) {
         setLoading(false);
@@ -165,7 +165,7 @@ export function NotificationsScreen({
       }
     } catch (caughtError) {
       if (!mountedRef.current || reqSeq !== loadSeqRef.current) return;
-      setActionError(getApiErrorMessage(caughtError));
+      setActionError(getApiErrorMessage(caughtError, { operation: 'notifications.loadMore', fallback: 'Chưa tải được thêm thông báo. Vui lòng thử lại.' }));
     } finally {
       if (mountedRef.current) {
         setLoadingMore(false);
@@ -202,7 +202,7 @@ export function NotificationsScreen({
       await syncUnreadFromServer(fallbackNext);
     } catch (caughtError) {
       if (!mountedRef.current) return;
-      setActionError(getApiErrorMessage(caughtError));
+      setActionError(getApiErrorMessage(caughtError, { operation: 'notifications.markRead', fallback: 'Chưa đánh dấu được thông báo này là đã đọc.' }));
     } finally {
       if (mountedRef.current) {
         setMarkingIds((prev) => {
@@ -237,16 +237,11 @@ export function NotificationsScreen({
         );
       }
       if (result.failedCount > 0) {
-        const prefix =
-          succeededCount > 0 ? `Đã đánh dấu ${succeededCount} thông báo, nhưng ` : '';
-        const detail = result.firstError ? `: ${getApiErrorMessage(result.firstError)}` : '';
-        setActionError(
-          `${prefix}không thể cập nhật ${result.failedCount}/${result.targetIds.length} thông báo${detail}`
-        );
+        setActionError(`Chưa đánh dấu đã đọc ${result.failedCount}/${result.targetIds.length} thông báo.`);
       }
     } catch (caughtError) {
       if (!mountedRef.current) return;
-      setActionError(getApiErrorMessage(caughtError));
+      setActionError(getApiErrorMessage(caughtError, { operation: 'notifications.markAll', fallback: 'Chưa đánh dấu được tất cả thông báo là đã đọc.' }));
     } finally {
       if (mountedRef.current) {
         const fallbackRemaining = Math.max(
@@ -291,8 +286,11 @@ export function NotificationsScreen({
         const unread = notification.status === 'UNREAD';
         const commentId = notification.payload?.commentId;
         const isMarking = Boolean(markingIds[notification.notificationId]);
-        const detailText =
-          notification.content?.trim() ||
+        const detailText = notification.type === 'CHAPTER_SCHEDULE'
+          ? (notification.title === 'Chương chưa thể gửi duyệt theo lịch'
+              ? 'Hãy mở tác phẩm để kiểm tra điều kiện gửi duyệt và đặt lịch lại.'
+              : 'Mở tác phẩm để kiểm tra trạng thái chương.')
+          : notification.content?.trim() ||
           notification.body?.trim() ||
           NOTIFICATION_TYPE_LABELS[notification.type] ||
           notification.type;

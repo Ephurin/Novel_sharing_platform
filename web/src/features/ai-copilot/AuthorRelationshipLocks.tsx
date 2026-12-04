@@ -91,13 +91,13 @@ export function AuthorRelationshipLocks({
             );
           } else if (err.status === 422) {
             setErrorMsg(
-              `Dữ liệu không hợp lệ (422): ${getApiErrorMessage(err)}`
+              `${getApiErrorMessage(err)}`
             );
           } else {
             setErrorMsg(getApiErrorMessage(err));
           }
         } else {
-          setErrorMsg(String(err));
+          setErrorMsg(getApiErrorMessage(err));
         }
         throw err;
       }

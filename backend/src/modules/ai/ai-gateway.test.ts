@@ -114,6 +114,29 @@ describe('Node.js AI Gateway Service (P6.5 Hardening)', () => {
     }
   });
 
+  test('AIGatewayService preserves supported recovery reasons and legacy errors', async () => {
+    const originalFetch = globalThis.fetch;
+    const gateway = new AIGatewayService();
+    try {
+      for (const detail of [
+        { code: 'INVALID_EVIDENCE', message: 'Diagnostic', reason: 'alias_quote_required' },
+        { code: 'INVALID_PROJECTION', message: 'Diagnostic', reason: 'duplicate_event' },
+        { code: 'INVALID_PROJECTION', message: 'Legacy diagnostic' }
+      ]) {
+        globalThis.fetch = async () => Response.json({ detail }, { status: 422 });
+        await assert.rejects(() => gateway.forwardRequest({ method: 'POST', path: '/v1/proposal-groups/test/accept' }), error => {
+          assert.ok(error instanceof AppError);
+          assert.equal(error.httpStatus, 422);
+          assert.equal(error.code, detail.code);
+          assert.deepEqual(error.details, detail);
+          return true;
+        });
+      }
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
   test('AIGatewayService maps network connection failures to 502 AI_SERVICE_UNAVAILABLE', async () => {
     const originalFetch = globalThis.fetch;
     globalThis.fetch = (async () => {

@@ -32,7 +32,7 @@ import {PlanningStudio,type MemoryTab,type PlanningStep} from '../ai-copilot/Pla
 import { ChapterSchedule } from '../author-projects/ChapterSchedule';
 import { RevisionHistory, snapshotDraft } from './RevisionHistory';
 import { useAuthStore } from '../auth/useAuthStore';
-import { useDraftPersistence } from './useDraftPersistence';
+import { DraftSaveError, useDraftPersistence } from './useDraftPersistence';
 import { resolveAuthorContext, writeAuthorContext } from './author-context';
 import { Alert, Button, Group, Text } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
@@ -79,7 +79,7 @@ import {
   codePointToUtf16Offset,
   type WritingGenerationJob
 } from '../ai-copilot/ai-copilot-api';
-import { getApiErrorMessage } from '../../shared/api/api-client';
+import { apiResponseError, getApiErrorMessage } from '../../shared/api/api-client';
 import { chapterPublicationLabel, publishCopy, publishedToast } from './publish-copy';
 import { chapterPublicationDecision } from '../novels/publication-review';
 import { useReadingFonts } from '../../theme/load-reading-fonts';
@@ -184,9 +184,9 @@ export function AuthorWritingIde() {
   const [content, setContent] = useState('');
   const [isVip, setIsVip] = useState(false);
   const [priceCoins, setPriceCoins] = useState(15);
-  const [autosaveStatus, setAutosaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
-  const [lastSavedTime, setLastSavedTime] = useState<string>('');
+  const [draftLoadFailure, setDraftLoadFailure] = useState('');
   const [reloadServerConfirmOpen, setReloadServerConfirmOpen] = useState(false);
+  const [reloadServerPending, setReloadServerPending] = useState(false);
 
   // UI Interactive Panels & Modals State
   const [sidebarOpen, setSidebarOpen] = useState(() => window.matchMedia('(min-width: 901px)').matches);
@@ -416,7 +416,7 @@ export function AuthorWritingIde() {
   async function openPlanning(step:PlanningStep='idea'){const session=writingSession.current;try{await persistence.flush();if(session!==writingSession.current)return;
     // The chapter list feeds Planning's "written chapters" (memory entry, future-event target); re-read it after the flush.
     void queryClient.invalidateQueries({ queryKey: ['author', 'chapters', activeNovelId] });
-    if(window.matchMedia('(max-width: 900px)').matches)setSidebarOpen(false);sidebarAutoHiddenByAiRef.current=false;setRightPanel(null);setPlanningStep(step);setPlanningMounted(true);setPlanning(true);setMemoryPanelOpen(false);setStoryBibleOpen(false);}catch{showToast('Bản nháp chưa lưu xong. Hãy thử lưu trước khi mở lập kế hoạch.');}}
+    if(window.matchMedia('(max-width: 900px)').matches)setSidebarOpen(false);sidebarAutoHiddenByAiRef.current=false;setRightPanel(null);setPlanningStep(step);setPlanningMounted(true);setPlanning(true);setMemoryPanelOpen(false);setStoryBibleOpen(false);}catch{ /* Save feedback stays with the draft. */ }}
   const activeDraftScope = `${user?.userId}:${activeChapterId}`;
   const writingScope = `${user?.userId}:${activeNovelId}:${activeChapterId}`;
   const writingSession = useRef<object>({});
@@ -539,12 +539,15 @@ export function AuthorWritingIde() {
     if (chapterQuery.data) {
       const ch = chapterQuery.data;
       if (loadedChapter.current === activeDraftScope) return;
-      loadedChapter.current = activeDraftScope;
-      const value = persistence.initialize(ch);
-      if (!value) return;
-      setTitle(value.title); setContent(value.content); setIsVip(value.isVip); setPriceCoins(value.priceCoins);
-      setAutosaveStatus('saved');
-      setLastSavedTime(new Date().toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }));
+      if (ch.chapterId !== activeChapterId) { setDraftLoadFailure(activeDraftScope); return; }
+      try {
+        const value = persistence.initialize(ch);
+        loadedChapter.current = activeDraftScope;
+        setDraftLoadFailure('');
+        setTitle(value.title); setContent(value.content); setIsVip(value.isVip); setPriceCoins(value.priceCoins);
+      } catch {
+        setDraftLoadFailure(activeDraftScope);
+      }
     }
   }, [chapterQuery.data, activeChapterId, user?.userId]);
 
@@ -644,7 +647,10 @@ export function AuthorWritingIde() {
     applyStudioEdit(newContent, start + prefix.length, start + prefix.length);
   };
 
-  useEffect(() => { setAutosaveStatus(persistence.status); if (persistence.status === 'saved') setLastSavedTime(new Date().toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })); }, [persistence.status]);
+  const autosaveStatus = persistence.status;
+  const lastSavedTime = persistence.savedAt ? new Date(persistence.savedAt).toLocaleTimeString('vi-VN', {
+    timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  }) : undefined;
   const triggerAutosave = (newTitle: string, newContent: string, newIsVip: boolean, newPrice: number) => persistence.queue({ title: newTitle, content: newContent, isVip: newIsVip, priceCoins: newIsVip ? Math.max(1, newPrice) : 0 });
   const handleTitleChange = (val: string) => {
     if (isAcceptingAi || loadedChapter.current !== activeDraftScope) return;
@@ -754,8 +760,20 @@ export function AuthorWritingIde() {
       if(actor!==useAuthStore.getState().user?.userId||session!==writingSession.current)return;
       queryClient.invalidateQueries({queryKey:['author','chapters',novel,actor]});
       openStudioChapter(novel, newChap.chapterId, newChap.slug);setPlanning(false);showToast(`Đã tạo ${newChap.title}`);
-    },onError:(err:unknown)=>{const attempt=creationAttempt.current;if(attempt?.actor===useAuthStore.getState().user?.userId&&attempt?.session===writingSession.current)showToast(`Lỗi: ${getApiErrorMessage(err)}`);}
+    },
+    onError: (error: unknown) => {
+      if (error instanceof DraftSaveError || (!planning && chaptersQuery.data?.length === 0)) return;
+      const attempt = creationAttempt.current;
+      if (attempt?.actor !== useAuthStore.getState().user?.userId || attempt?.session !== writingSession.current) return;
+      const message = getApiErrorMessage(error, { fallback: 'Chưa tạo được chương. Vui lòng thử lại.' });
+      if (message) showToast(message, 'error');
+    }
   });
+  const showChapterCreationError = createChapterMutation.isError && !(createChapterMutation.error instanceof DraftSaveError)
+    && creationAttempt.current?.actor === user?.userId && creationAttempt.current?.session === writingSession.current;
+  const chapterCreationError = showChapterCreationError
+    ? getApiErrorMessage(createChapterMutation.error, { fallback: 'Chưa tạo được chương. Vui lòng thử lại.' })
+    : null;
 
   // Publish Chapter Mutation
   const publishMutation = useMutation({
@@ -775,6 +793,7 @@ export function AuthorWritingIde() {
       showToast(publishedToast(res.moderationRequired, novelQuery.data?.status));
     },
     onError: (err: unknown) => {
+      if (err instanceof DraftSaveError) return;
       showToast(`Lỗi gửi duyệt: ${getApiErrorMessage(err)}`);
     }
   });
@@ -903,8 +922,10 @@ export function AuthorWritingIde() {
       } else if (status === 'failed' || status === 'dismissed' || status === 'completed') {
         setIsGeneratingAi(false);
         // Live retest 2 (R1): a failed validation (e.g. a far too short draft) showed "Không rõ nguyên nhân".
-        const failedCheck = (updated.validations ?? []).find(v => !v.passed)?.message;
-        showToast(`Tác vụ AI thất bại: ${updated.error?.message || failedCheck || 'Không rõ nguyên nhân'}`);
+        const failedCheck = (updated.validations ?? []).find(check => !check.passed);
+        setAiRecoveryMessage(getApiErrorMessage(apiResponseError(500, { error: updated.error ?? failedCheck }), {
+          fallback: 'Tác vụ AI chưa hoàn tất. Bạn có thể tiếp tục viết và thử lại sau.'
+        }));
       } else if (attempt < POLL_FAST_ATTEMPTS + POLL_SLOW_ATTEMPTS) {
         // Free-tier generations can queue for minutes: poll every second, then every 3 s, up to ~5 min.
         pollTimerRef.current = window.setTimeout(() => {
@@ -965,9 +986,8 @@ export function AuthorWritingIde() {
       queryClient.invalidateQueries({ queryKey: ['author', 'chapters', activeNovelId] });
       showToast('Đã chấp nhận bản thảo AI. Story Brain sẽ phân tích chương; bộ nhớ chỉ cập nhật sau khi bạn duyệt trong Story Brain.', 'success');
     } catch (err: unknown) {
-      if (writingSession.current !== session) return;
+      if (writingSession.current !== session || err instanceof DraftSaveError) return;
       setAiRecoveryMessage(`Không thể chấp nhận bản nháp: ${getApiErrorMessage(err)}`);
-      showToast(`Chấp nhận bản thảo thất bại: ${getApiErrorMessage(err)}`);
     } finally {
       if (writingSession.current === session) setIsAcceptingAi(false);
     }
@@ -1011,7 +1031,57 @@ export function AuthorWritingIde() {
   }, [chaptersQuery.data, chapterSearch]);
 
   const canSchedule = ['DRAFT','REJECTED'].includes(chapterQuery.data?.status ?? '');
-  const openSchedule = async () => { try { await persistence.flush(); setScheduleOpen(true); } catch { showToast('Lưu bản nháp thành công trước khi đặt lịch.'); } };
+  const openSchedule = async () => {
+    if (!studioReady) return;
+    const session = writingSession.current;
+    try {
+      await persistence.flush();
+      if (session === writingSession.current) setScheduleOpen(true);
+    } catch { /* Save feedback stays with the draft. */ }
+  };
+  async function reloadDraft() {
+    const session = writingSession.current;
+    setReloadServerPending(true);
+    try {
+      const result = await chapterQuery.refetch();
+      if (session !== writingSession.current) return;
+      if (!result.isSuccess || result.data.chapterId !== activeChapterId) {
+        setDraftLoadFailure(activeDraftScope);
+        return;
+      }
+      const value = persistence.initialize(result.data, true);
+      loadedChapter.current = activeDraftScope;
+      setDraftLoadFailure('');
+      setTitle(value.title); setContent(value.content); setIsVip(value.isVip); setPriceCoins(value.priceCoins);
+    } catch {
+      if (session === writingSession.current) setDraftLoadFailure(activeDraftScope);
+    } finally {
+      setReloadServerPending(false);
+      setReloadServerConfirmOpen(false);
+    }
+  }
+
+  function requestDraftReload() {
+    if (persistence.activeDirty) {
+      setPublishModalOpen(false);
+      setHistoryOpen(false);
+      setReloadServerConfirmOpen(true);
+    } else {
+      void reloadDraft();
+    }
+  }
+
+  const draftNeedsReload = draftLoadFailure === activeDraftScope || (!studioReady && chapterQuery.isError);
+  const draftMessage = draftNeedsReload ? 'Chưa tải được bản nháp từ máy chủ. Vui lòng thử lại.' : persistence.error;
+  const draftFeedback = draftMessage ? <Alert color="red" role="alert" title="Bản nháp">
+    {draftMessage}
+    <Group mt="xs">
+      {draftNeedsReload
+        ? <Button size="xs" variant="light" loading={reloadServerPending} onClick={requestDraftReload}>Thử lại</Button>
+        : <Button size="xs" variant="light" onClick={() => void persistence.flush().catch(() => {})}>Thử lưu lại</Button>}
+      {!draftNeedsReload && persistence.canReload && <Button size="xs" variant="default" onClick={requestDraftReload}>Tải bản máy chủ</Button>}
+    </Group>
+  </Alert> : null;
   const manuscriptActions = <>{focusMode && <>{canSchedule && <Menu.Item onClick={openSchedule}>Lên lịch</Menu.Item>}<Menu.Item onClick={() => setHistoryOpen(true)} disabled={!chapterQuery.data}>Lịch sử bản thảo</Menu.Item></>}<Menu.Item onClick={() => setExportOpen(true)}>Xuất bản thảo</Menu.Item></>;
 
   const sidebarToggle = !focusMode && !planning && (
@@ -1386,7 +1456,7 @@ export function AuthorWritingIde() {
           <Breadcrumbs className="is-compact" items={[{ label: novelQuery.data?.title || 'Tác phẩm', to: activeNovelId ? managedNovelHref('/author/novels/:novelId', { novelId: activeNovelId, slug: activeNovelSlug }) : authorHomeCrumb.to }, { label: title || 'Chương mới' }]} />
 
           {/* Autosave Indicator */}
-          {!planning && <SaveStatus className="inline-flex shrink-0" status={activeChapterId && chapterQuery.data && loadedChapter.current === activeDraftScope ? autosaveStatus : 'idle'} dirty={persistence.dirty} savedAt={lastSavedTime} />}
+          {!planning && <SaveStatus className="inline-flex shrink-0" status={activeChapterId && chapterQuery.data && loadedChapter.current === activeDraftScope ? autosaveStatus : 'idle'} dirty={persistence.activeDirty} savedAt={lastSavedTime} announce={!draftMessage} />}
         </div>
 
         {/* Right: Word count and Studio tools */}
@@ -1476,7 +1546,7 @@ export function AuthorWritingIde() {
           BEGIN: MainWorkspace
          ────────────────────────────────────────── */}
       {scheduleOpen && <ChapterSchedule chapterId={activeChapterId} novelId={activeNovelId} onClose={() => setScheduleOpen(false)} />}
-      {historyOpen && <RevisionHistory chapterId={activeChapterId} content={content} onClose={() => setHistoryOpen(false)} onRestore={async next => { await persistence.flush(); setContent(next); triggerAutosave(title, next, isVip, priceCoins); await persistence.flush(); showToast('Đã khôi phục và lưu phiên bản bản thảo.'); }} />}
+      {historyOpen && <RevisionHistory chapterId={activeChapterId} content={content} saveFeedback={persistence.blocker.state !== 'blocked' ? draftFeedback : null} onClose={() => setHistoryOpen(false)} onRestore={async next => { await persistence.flush(); setContent(next); triggerAutosave(title, next, isVip, priceCoins); await persistence.flush(); showToast('Đã khôi phục và lưu phiên bản bản thảo.'); }} />}
       {/* C03/V2-06: one "Thêm" sheet holds the phone's secondary actions; desktop and tablet never open it. */}
       <AnimatedModal opened={isPhone && moreOpen && !planning} onClose={() => setMoreOpen(false)} title="Thêm công cụ" side="right" className="sc-studio-more-sheet">
         <div className="sc-studio-more" onClick={(event) => { if ((event.target as HTMLElement).closest('[data-closes-sheet]')) setMoreOpen(false); }}>
@@ -1493,29 +1563,20 @@ export function AuthorWritingIde() {
           </section>
         </div>
       </AnimatedModal>
-      {persistence.error && <Alert color="red" title="Bản nháp chưa được lưu">{persistence.error}<Group mt="xs"><Button size="xs" variant="light" onClick={() => void persistence.flush().catch(() => {})}>Thử lưu lại</Button><Button size="xs" variant="default" onClick={async () => { if (persistence.dirty) { setReloadServerConfirmOpen(true); return; } const result = await chapterQuery.refetch(); if (result.data) { const value = persistence.initialize(result.data, true); if (value) { setTitle(value.title); setContent(value.content); setIsVip(value.isVip); setPriceCoins(value.priceCoins); } } }}>Tải bản máy chủ</Button></Group></Alert>}
-      <AnimatedModal opened={reloadServerConfirmOpen} onClose={() => setReloadServerConfirmOpen(false)} title="Tải lại bản máy chủ?" size="sm" centered>
+      {!publishModalOpen && !historyOpen && persistence.blocker.state !== 'blocked' && draftFeedback}
+      <AnimatedModal opened={reloadServerConfirmOpen} onClose={() => !reloadServerPending && setReloadServerConfirmOpen(false)}
+        closeOnEscape={!reloadServerPending} closeOnClickOutside={!reloadServerPending} withCloseButton={!reloadServerPending}
+        title="Tải lại bản máy chủ?" size="sm" centered>
         <p className="text-body mb-4">Tải bản máy chủ sẽ thay thế nội dung chưa lưu đang hiển thị. Hãy xuất bản đang viết trước nếu cần giữ.</p>
         <Group justify="flex-end">
-          <Button variant="default" onClick={() => setReloadServerConfirmOpen(false)}>Hủy</Button>
-          <Button color="red" onClick={async () => {
-            setReloadServerConfirmOpen(false);
-            const result = await chapterQuery.refetch();
-            if (result.data) {
-              const value = persistence.initialize(result.data, true);
-              if (value) {
-                setTitle(value.title);
-                setContent(value.content);
-                setIsVip(value.isVip);
-                setPriceCoins(value.priceCoins);
-              }
-            }
-          }}>Xác nhận tải bản máy chủ</Button>
+          <Button variant="default" disabled={reloadServerPending} onClick={() => setReloadServerConfirmOpen(false)}>Hủy</Button>
+          <Button color="red" loading={reloadServerPending} onClick={() => void reloadDraft()}>Xác nhận tải bản máy chủ</Button>
         </Group>
       </AnimatedModal>
-      {persistence.recovery && <Alert title="Có bản lưu trên máy chưa đồng bộ" color="orange"><Text size="sm">Bản lưu lúc {formatDateTime(persistence.recovery.savedAt)}. Nội dung máy chủ vẫn được giữ nguyên.</Text><Group mt="xs"><Button size="xs" onClick={() => { const value = persistence.recovery!.value; setTitle(value.title); setContent(value.content); setIsVip(value.isVip); setPriceCoins(value.priceCoins); persistence.dismissRecovery(); triggerAutosave(value.title, value.content, value.isVip, value.priceCoins); }}>Khôi phục vào trình soạn thảo</Button><Button size="xs" variant="default" onClick={persistence.dismissRecovery}>Bỏ bản lưu trên máy</Button></Group></Alert>}
+      {persistence.recovery && <Alert title="Có bản lưu trên máy chưa đồng bộ" color="orange"><Text size="sm">Bản lưu lúc {formatDateTime(persistence.recovery.savedAt)}. Nội dung máy chủ vẫn được giữ nguyên.</Text><Group mt="xs"><Button size="xs" onClick={() => { const value = persistence.recovery!.value; setTitle(value.title); setContent(value.content); setIsVip(value.isVip); setPriceCoins(value.priceCoins); triggerAutosave(value.title, value.content, value.isVip, value.priceCoins); }}>Khôi phục vào trình soạn thảo</Button><Button size="xs" variant="default" onClick={persistence.dismissRecovery}>Bỏ bản lưu trên máy</Button></Group></Alert>}
       <AnimatedModal opened={persistence.blocker.state === 'blocked'} onClose={() => persistence.blocker.reset?.()} title="Bản nháp chưa lưu xong" size="md" centered>
-        <p className="text-body">Bạn có thể lưu trước khi rời trang hoặc giữ bản dự phòng trên máy để khôi phục sau.</p>
+        <p className="text-body">{persistence.backupConfirmed ? 'Bạn có thể lưu trước khi rời trang hoặc dùng bản dự phòng trên máy để khôi phục sau.' : 'Hãy lưu bản nháp trước khi rời trang để giữ các thay đổi.'}</p>
+        {draftFeedback && <Alert color="red" role="alert">{draftMessage}</Alert>}
         <Group mt="md" justify="flex-end">
           <Button variant="default" onClick={() => persistence.blocker.reset?.()}>Ở lại</Button>
           <Button variant="subtle" onClick={() => { persistence.abandon(); persistence.blocker.proceed?.(); }}>Rời trang</Button>
@@ -1688,19 +1749,17 @@ export function AuthorWritingIde() {
               <p className="text-body text-stone-600 mb-6 leading-relaxed">
                 Tác phẩm của bạn chưa có chương nào. Bạn có thể bắt đầu sáng tác ngay bằng cách tạo chương đầu tiên.
               </p>
-              {createChapterMutation.isError && (
+              {chapterCreationError && (
                 <Alert
                   color="red"
+                  role="alert"
                   title="Không thể tạo chương"
                   mb="md"
                   w="100%"
                   withCloseButton
                   onClose={() => createChapterMutation.reset()}
                 >
-                  <Text size="sm">Đã xảy ra lỗi trong quá trình tạo chương mới. Hãy kiểm tra thông báo và thử lại.</Text>
-                  <Text size="xs" c="dimmed" mt={4}>
-                    Bạn có thể thử lại để tiếp tục tạo chương an toàn với cùng mã yêu cầu.
-                  </Text>
+                  <Text size="sm">{chapterCreationError}</Text>
                 </Alert>
               )}
               <Button
@@ -1710,7 +1769,7 @@ export function AuthorWritingIde() {
                 loading={createChapterMutation.isPending}
                 leftSection={<span className="material-symbols-outlined text-[18px]">add_circle</span>}
               >
-                {createChapterMutation.isError ? 'Thử lại tạo chương' : 'Tạo chương đầu tiên'}
+                {chapterCreationError ? 'Thử lại tạo chương' : 'Tạo chương đầu tiên'}
               </Button>
               <Button size="sm" variant="subtle" mt="xs" onClick={() => void openPlanning()}>Lập kế hoạch truyện trước</Button>
             </div>
@@ -2230,8 +2289,9 @@ export function AuthorWritingIde() {
 
             {/* Validation Checklist */}
             <PublishChecklist scope={activeDraftScope} title={title} content={content} isVip={isVip} price={priceCoins}
-              saved={autosaveStatus === 'saved' && !persistence.dirty} saving={autosaveStatus === 'saving'} error={autosaveStatus === 'error'} scheduledAt={chapterQuery.data?.publicationSchedule?.status === 'PENDING' ? chapterQuery.data.publicationSchedule.scheduledAt : undefined} />
+              saved={autosaveStatus === 'saved' && !persistence.activeDirty} saving={autosaveStatus === 'saving'} error={autosaveStatus === 'error'} scheduledAt={chapterQuery.data?.publicationSchedule?.status === 'PENDING' ? chapterQuery.data.publicationSchedule.scheduledAt : undefined} />
 
+            {!historyOpen && persistence.blocker.state !== 'blocked' && draftFeedback}
             {/* Moderation Notice */}
             <div className="p-2.5 rounded-lg bg-primary-50/60 border border-primary-100 text-meta text-stone-600 leading-relaxed mb-5 flex items-start gap-2">
               <span className="material-symbols-outlined text-primary-600 text-[16px] shrink-0 mt-0.5">info</span>
@@ -2254,7 +2314,7 @@ export function AuthorWritingIde() {
               </button>
               <button
                 onClick={() => publishMutation.mutate()}
-                disabled={publishMutation.isPending || awaitingPublicationReview || !titleReady || !contentReady}
+                disabled={publishMutation.isPending || awaitingPublicationReview || !studioReady || !titleReady || !contentReady}
                 className="px-4 py-1.5 rounded-lg bg-primary-600 text-white hover:bg-primary-700 font-semibold transition-all shadow-sm shadow-primary-200  disabled:opacity-50"
                 type="button"
               >

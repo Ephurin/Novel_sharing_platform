@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button, Group, Stack, Text } from '@mantine/core';
 import { AnimatedProgress } from './AnimatedProgress';
-import { coverCrop, renderCoverImage, validateCoverImage } from './cover-image';
+import { coverCrop, getCoverErrorMessage, renderCoverImage, validateCoverImage } from './cover-image';
 import './workspace-tools.css';
 
 /** Inline editor also works inside existing author dialogs without nesting focus traps. */
@@ -13,7 +13,7 @@ export function CoverCropEditor({ file, onConfirm, onCancel }: { file: File; onC
   useEffect(() => {
     generation.current++;
     setSource(''); setSize({ width: 0, height: 0 }); setZoom(1); setX(0.5); setY(0.5); setError(''); setBusy(false);
-    try { validateCoverImage(file); } catch (reason) { setError((reason as Error).message); return; }
+    try { validateCoverImage(file); } catch (reason) { setError(getCoverErrorMessage(reason) ?? ''); return; }
     const url = URL.createObjectURL(file); setSource(url);
     return () => { generation.current++; URL.revokeObjectURL(url); };
   }, [file]);
@@ -25,7 +25,7 @@ export function CoverCropEditor({ file, onConfirm, onCancel }: { file: File; onC
       const fileToUpload = await renderCoverImage(image.current, file.name, crop);
       if (version !== generation.current) return;
       await onConfirm(fileToUpload);
-    } catch (reason) { if (version === generation.current) setError(reason instanceof Error ? reason.message : 'Không lưu được ảnh.'); }
+    } catch (reason) { if (version === generation.current) setError(getCoverErrorMessage(reason) ?? ''); }
     finally { if (version === generation.current) setBusy(false); }
   };
   return <section className="sc-cover-crop" aria-label="Cắt ảnh bìa"><Stack gap="sm">

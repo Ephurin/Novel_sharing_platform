@@ -6,10 +6,11 @@ import { FilterPresets, useUrlFilters, useWorkspacePreference, stringArray, useL
 import { ActiveFilterChips, AnimatedCollection, AnimatedNumber, LoadedImage, ProjectLayout, ProjectMotionCard, ResultsSurface, SuggestionReveal } from '../../shared/components/AuthorAdminMotion';
 import { ImageLightbox, useUpdatedItems } from '../../shared/components/InteractionWidgets';
 import { useToast } from '../../shared/components/ToastProvider';
+import { getApiErrorMessage } from '../../shared/api/api-client';
 import { LoadingState } from '../../shared/components/PageStates';
 import { uploadImage } from '../../shared/components/ImageUpload';
 import { CoverCropEditor } from '../../shared/components/CoverCropEditor';
-import { prepareCoverImage } from '../../shared/components/cover-image';
+import { getCoverErrorMessage, prepareCoverImage } from '../../shared/components/cover-image';
 import { WorkspacePreview } from '../../shared/components/WorkspacePreview';
 import { ReactionIcon } from '../../shared/components/InteractionWidgets';
 import { AuthorNavbar } from '../../shared/components/AuthorTheme';
@@ -60,6 +61,7 @@ export function AuthorProjectsPage() {
 
   // Modal State for New Project
   const [createModalOpen, setCreateModalOpen] = useState(false);
+  const [showProjectValidation, setShowProjectValidation] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newGenres, setNewGenres] = useState<string[]>([]);
   const [newSynopsis, setNewSynopsis] = useState('');
@@ -153,17 +155,11 @@ export function AuthorProjectsPage() {
   // Create Project Mutation
   const coverUpload = useMutation({
     mutationFn: async ({ file, cropped }: { file: File; cropped?: boolean }) => uploadImage(cropped ? file : await prepareCoverImage(file)),
-    onSuccess: (url, input) => { setNewCoverUrl(url); if (!input.cropped) setCoverSource(input.file); },
-    onError: (error: Error) => showToast(error.message)
+    onSuccess: (url, input) => { setNewCoverUrl(url); if (!input.cropped) setCoverSource(input.file); }
   });
   const createProjectMutation = useMutation({
     mutationFn: async () => {
       const trimmedTitle = newTitle.trim();
-      if (!trimmedTitle || trimmedTitle.length < 2) {
-        throw new Error('Vui lòng nhập tên tác phẩm (tối thiểu 2 ký tự).');
-      }
-      if (trimmedTitle.length > NOVEL_TITLE_MAX) throw new Error(`Tên tác phẩm tối đa ${NOVEL_TITLE_MAX} ký tự.`);
-      if (newSynopsis.trim().length < NOVEL_SYNOPSIS_MIN) throw new Error(`Giới thiệu cần tối thiểu ${NOVEL_SYNOPSIS_MIN} ký tự.`);
 
       const cleanedGenres = newGenres.map((g) => g.trim()).filter(Boolean);
       const novel = await createNovel({
@@ -182,6 +178,7 @@ export function AuthorProjectsPage() {
       await queryClient.invalidateQueries({ queryKey: ['author-projects'] });
       await queryClient.invalidateQueries({ queryKey: ['novel-genres'] });
       setCreateModalOpen(false);
+      setShowProjectValidation(false);
       setNewTitle('');
       setNewGenres([]);
       setNewSynopsis('');
@@ -189,11 +186,17 @@ export function AuthorProjectsPage() {
       setCoverSource(null);
       showToast('Đã tạo tác phẩm mới thành công!');
       navigate(managedNovelHref('/author/novels/:novelId', novel));
-    },
-    onError: (err: any) => {
-      showToast('Lỗi tạo tác phẩm: ' + (err?.message || 'Không thể tạo tác phẩm'));
     }
   });
+  const titleError = newTitle.trim().length < 2 ? 'Vui lòng nhập tên tác phẩm (tối thiểu 2 ký tự).'
+    : newTitle.trim().length > NOVEL_TITLE_MAX ? `Tên tác phẩm tối đa ${NOVEL_TITLE_MAX} ký tự.` : '';
+  const synopsisError = newSynopsis.trim().length < NOVEL_SYNOPSIS_MIN
+    ? `Giới thiệu cần ít nhất ${NOVEL_SYNOPSIS_MIN} ký tự.` : '';
+  const createError = createProjectMutation.isError ? getApiErrorMessage(createProjectMutation.error, {
+    operation: 'novel.create', fallback: 'Chưa tạo được tác phẩm. Vui lòng kiểm tra thông tin và thử lại.'
+  }) : null;
+  const coverError = coverUpload.isError && !coverToCrop && !coverUpload.variables?.cropped
+    ? getCoverErrorMessage(coverUpload.error) : null;
 
   // UI walkthrough (UI-3): "Viết tiếp" opens the chapter the author edited last, not the chapter
   // remembered in this browser (which could be an old one) or the first chapter.
@@ -739,8 +742,15 @@ export function AuthorProjectsPage() {
       >
             {/* Modal Form */}
             <form
+              noValidate
               onSubmit={(e) => {
                 e.preventDefault();
+                setShowProjectValidation(true);
+                if (titleError || synopsisError) {
+                  createProjectMutation.reset();
+                  e.currentTarget.querySelector<HTMLElement>(titleError ? '#create-novel-title' : '#create-novel-synopsis')?.focus();
+                  return;
+                }
                 if (!coverUpload.isPending && !coverToCrop) createProjectMutation.mutate();
               }}
               className="flex flex-col gap-4"
@@ -752,6 +762,8 @@ export function AuthorProjectsPage() {
                 </label>
                 <input
                   id="create-novel-title"
+                  aria-invalid={Boolean(showProjectValidation && titleError)}
+                  aria-describedby="create-novel-title-hint"
                   type="text"
                   required
                   minLength={2}
@@ -761,8 +773,9 @@ export function AuthorProjectsPage() {
                   placeholder="Tên tác phẩm"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-meta text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-primary-600 focus:bg-surface-container-lowest border-0 transition-colors"
                 />
-                <p className="text-meta text-stone-500">
-                  Vui lòng nhập tên tác phẩm (tối thiểu 2 ký tự)
+                <p id="create-novel-title-hint" className={showProjectValidation && titleError ? 'text-meta text-danger' : 'text-meta text-stone-500'}
+                  role={showProjectValidation && titleError ? 'alert' : undefined}>
+                  {showProjectValidation && titleError ? titleError : 'Tối thiểu 2 ký tự.'}
                 </p>
               </div>
 
@@ -788,12 +801,15 @@ export function AuthorProjectsPage() {
                 </div>
                 <textarea
                   id="create-novel-synopsis"
+                  aria-invalid={Boolean(showProjectValidation && synopsisError)}
+                  aria-describedby={showProjectValidation && synopsisError ? 'create-novel-synopsis-error' : undefined}
                   rows={5}
                   value={newSynopsis}
                   onChange={(e) => setNewSynopsis(e.target.value)}
                   placeholder="Giới thiệu tác phẩm"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-meta text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-primary-600 focus:bg-surface-container-lowest border-0 resize-none transition-colors leading-relaxed"
                 />
+                {showProjectValidation && synopsisError && <p id="create-novel-synopsis-error" className="text-meta text-danger" role="alert">{synopsisError}</p>}
               </div>
 
               {/* Field 4: Ảnh bìa tác phẩm */}
@@ -883,6 +899,8 @@ export function AuthorProjectsPage() {
               </div>
 
               {coverToCrop && <CoverCropEditor file={coverToCrop} onCancel={() => setCoverToCrop(null)} onConfirm={async file => { await coverUpload.mutateAsync({ file, cropped: true }); setCoverToCrop(null); }} />}
+              {coverError && <p className="text-meta text-danger" role="alert">{coverError}</p>}
+              {createError && <p className="text-meta text-danger" role="alert">{createError}</p>}
               {/* Info Notice Box */}
               <div className="rounded-xl bg-primary-50 p-2.5 flex items-start gap-2.5">
                 <span className="material-symbols-outlined text-primary-600 text-[18px] shrink-0 mt-0.5">
@@ -904,7 +922,7 @@ export function AuthorProjectsPage() {
                 </button>
                 <button
                   type="submit"
-                  disabled={createProjectMutation.isPending || coverUpload.isPending || !!coverToCrop || newTitle.trim().length < 2}
+                  disabled={createProjectMutation.isPending || coverUpload.isPending || !!coverToCrop}
                   className="px-5 py-2 rounded-lg bg-primary-600 hover:bg-primary-700 disabled:opacity-50 text-white font-semibold text-meta shadow-2xs transition-colors cursor-pointer flex items-center gap-1.5"
                 >
                   {createProjectMutation.isPending && (

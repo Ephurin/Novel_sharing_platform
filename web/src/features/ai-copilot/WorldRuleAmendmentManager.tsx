@@ -994,7 +994,7 @@ function ProposeAmendmentForm({
       if (!res.ok) {
         // Refresh failed (e.g. GET /memory 503) -> DO NOT clear 409!
         setError(
-          `Không thể làm mới phiên bản máy chủ (${res.error}). Cảnh báo xung đột 409 và bản nháp được giữ nguyên; vui lòng thử lại.`
+          `Không thể làm mới phiên bản máy chủ (${res.error}). Bản nháp đang sửa vẫn còn. Hãy thử tải lại.`
         );
         return;
       }
@@ -1002,7 +1002,7 @@ function ProposeAmendmentForm({
       if (res.historyErrors[rule.fact_id]) {
         // History GET for target rule failed -> DO NOT clear 409!
         setError(
-          `Không thể tải trạng thái quy tắc (${res.historyErrors[rule.fact_id]}). Cảnh báo xung đột 409 và bản nháp được giữ nguyên; vui lòng thử lại.`
+          `Không thể tải trạng thái quy tắc (${res.historyErrors[rule.fact_id]}). Bản nháp đang sửa vẫn còn. Hãy thử tải lại.`
         );
         return;
       }
@@ -1074,7 +1074,7 @@ function ProposeAmendmentForm({
       if (err instanceof ApiClientError && (err.status === 503 || err.status === 504)) {
         setIs503Uncertain(true);
         setError(
-          `Kết nối máy chủ vẫn gián đoạn (${err.status}). Kết quả chưa xác định (Ambiguous Outcome); bản nháp của bạn được bảo toàn an toàn.`
+          `Kết nối máy chủ vẫn gián đoạn (${err.status}). Kết quả chưa xác định; bản nháp của bạn được bảo toàn an toàn.`
         );
       } else if (err instanceof ApiClientError && err.status === 409) {
         try {
@@ -1094,7 +1094,7 @@ function ProposeAmendmentForm({
         setIs409Conflict(true);
         setIs503Uncertain(false);
         setError(
-          `${getApiErrorMessage(err)}. Xung đột phiên bản bộ nhớ truyện (409): Trạng thái máy chủ đã thay đổi. Bản nháp được giữ nguyên; vui lòng làm mới phiên bản máy chủ.`
+          `Xung đột phiên bản bộ nhớ truyện: Trạng thái máy chủ đã thay đổi. Bản nháp được giữ nguyên; vui lòng làm mới phiên bản máy chủ.`
         );
       } else {
         setError(`Không thể đối chiếu máy chủ: ${getApiErrorMessage(err)}`);
@@ -1149,13 +1149,13 @@ function ProposeAmendmentForm({
       if (err instanceof ApiClientError && (err.status === 503 || err.status === 504)) {
         setIs503Uncertain(true);
         setError(
-          `Kết nối máy chủ vẫn gián đoạn (${err.status}). Kết quả chưa xác định (Ambiguous Outcome); bản nháp mới của bạn vẫn được bảo toàn an toàn.`
+          `Kết nối máy chủ vẫn gián đoạn (${err.status}). Kết quả chưa xác định; bản nháp mới của bạn vẫn được bảo toàn an toàn.`
         );
       } else if (err instanceof ApiClientError && err.status === 409) {
         setIs409Conflict(true);
         setIs503Uncertain(false);
         setError(
-          `${getApiErrorMessage(err)}. Xung đột phiên bản bộ nhớ truyện (409): Trạng thái máy chủ đã thay đổi. Bản nháp mới của bạn được giữ nguyên.`
+          `Xung đột phiên bản bộ nhớ truyện: Trạng thái máy chủ đã thay đổi. Bản nháp mới của bạn được giữ nguyên.`
         );
       } else {
         setError(`Không thể xác nhận yêu cầu trước: ${getApiErrorMessage(err)}`);
@@ -1216,13 +1216,13 @@ function ProposeAmendmentForm({
       if (e instanceof ApiClientError && (e.status === 503 || e.status === 504)) {
         setIs503Uncertain(true);
         setError(
-          `${getApiErrorMessage(e)}. Kết nối vẫn bị gián đoạn (${e.status}). Trạng thái chưa xác định (Ambiguous Outcome); bản nháp của bạn được bảo toàn an toàn.`
+          `Kết nối vẫn bị gián đoạn. Chưa xác nhận được kết quả gửi. Nội dung bạn đang sửa vẫn còn trên trang.`
         );
       } else if (e instanceof ApiClientError && e.status === 409) {
         setIs409Conflict(true);
         setIs503Uncertain(false);
         setError(
-          `${getApiErrorMessage(e)}. Xung đột phiên bản bộ nhớ truyện (409): Dữ liệu vừa được cập nhật ở một phiên làm việc khác. Bản nháp của bạn được bảo toàn an toàn; vui lòng làm mới phiên bản máy chủ trước khi gửi lại.`
+          `Bộ nhớ truyện đã thay đổi. Hãy tải bản máy chủ để đối chiếu trước khi gửi lại.`
         );
       } else {
         setError(getApiErrorMessage(e));
@@ -1294,12 +1294,12 @@ function ProposeAmendmentForm({
       if (e instanceof ApiClientError && e.status === 409) {
         setIs409Conflict(true);
         setError(
-          `${getApiErrorMessage(e)}. Xung đột phiên bản bộ nhớ truyện (409): Dữ liệu vừa được cập nhật ở một phiên làm việc khác. Bản nháp của bạn được bảo toàn an toàn; vui lòng làm mới phiên bản máy chủ trước khi gửi lại.`
+          `Bộ nhớ truyện đã thay đổi. Hãy tải bản máy chủ để đối chiếu trước khi gửi lại.`
         );
       } else if (e instanceof ApiClientError && (e.status === 503 || e.status === 504)) {
         setIs503Uncertain(true);
         setError(
-          `${getApiErrorMessage(e)}. Kết nối gián đoạn (${e.status}). Yêu cầu có thể đã được máy chủ tiếp nhận; vui lòng kiểm tra đồng bộ trước khi gửi lại.`
+          `Kết nối gián đoạn. Yêu cầu có thể đã được máy chủ tiếp nhận; vui lòng kiểm tra đồng bộ trước khi gửi lại.`
         );
       } else {
         setError(getApiErrorMessage(e));
@@ -1500,14 +1500,14 @@ function PendingProposalDecisionView({
       const res = await onRefreshLatest();
       if (!res.ok) {
         setError(
-          `Không thể làm mới phiên bản máy chủ (${res.error}). Cảnh báo xung đột 409 và quyết định được giữ nguyên; vui lòng thử lại.`
+          `Không thể làm mới phiên bản máy chủ (${res.error}). Thông tin bạn đang nhập vẫn còn. Hãy thử tải lại.`
         );
         return;
       }
 
       if (res.historyErrors[rule.fact_id]) {
         setError(
-          `Không thể tải trạng thái lịch sử đề xuất (${res.historyErrors[rule.fact_id]}). Cảnh báo xung đột 409 và quyết định được giữ nguyên; vui lòng thử lại.`
+          `Không thể tải trạng thái lịch sử đề xuất (${res.historyErrors[rule.fact_id]}). Thông tin bạn đang nhập vẫn còn. Hãy thử tải lại.`
         );
         return;
       }
@@ -1594,7 +1594,7 @@ function PendingProposalDecisionView({
         const targetStatusLabel = target.status === 'accepted' ? 'ĐÃ CHẤP THUẬN' : 'ĐÃ TỪ CHỐI';
         const myDecisionLabel = submitted.decision === 'accept' ? 'chấp thuận' : 'từ chối';
         setError(
-          `Xung đột quyết định (Competing Decision): Đề xuất đã được quyết định bởi phiên làm việc khác với trạng thái "${targetStatusLabel}" (Lý do: "${target.reason || 'Không có'}"). Quyết định "${myDecisionLabel}" của bạn không thể áp dụng. Bản nháp quyết định được bảo toàn; vui lòng kiểm tra lại.`
+          `Xung đột quyết định: Đề xuất đã được quyết định bởi phiên làm việc khác với trạng thái "${targetStatusLabel}" (Lý do: "${target.reason || 'Không có'}"). Quyết định "${myDecisionLabel}" của bạn không thể áp dụng. Bản nháp quyết định được bảo toàn; vui lòng kiểm tra lại.`
         );
         return;
       }
@@ -1620,13 +1620,13 @@ function PendingProposalDecisionView({
       if (err instanceof ApiClientError && (err.status === 503 || err.status === 504)) {
         setIs503Uncertain(true);
         setError(
-          `Kết nối máy chủ vẫn gián đoạn (${err.status}). Kết quả chưa xác định (Ambiguous Outcome); bản nháp của bạn được bảo toàn an toàn.`
+          `Kết nối máy chủ vẫn gián đoạn (${err.status}). Kết quả chưa xác định; bản nháp của bạn được bảo toàn an toàn.`
         );
       } else if (err instanceof ApiClientError && err.status === 409) {
         setIs409Conflict(true);
         setIs503Uncertain(false);
         setError(
-          `${getApiErrorMessage(err)}. Xung đột phiên bản (409): Trạng thái đề xuất đã thay đổi trên máy chủ.`
+          `Xung đột phiên bản: Trạng thái đề xuất đã thay đổi trên máy chủ.`
         );
       } else {
         setError(`Không thể đối chiếu máy chủ: ${getApiErrorMessage(err)}`);
@@ -1683,13 +1683,13 @@ function PendingProposalDecisionView({
       if (err instanceof ApiClientError && (err.status === 503 || err.status === 504)) {
         setIs503Uncertain(true);
         setError(
-          `Kết nối máy chủ vẫn gián đoạn (${err.status}). Kết quả chưa xác định (Ambiguous Outcome); ghi chú lý do mới của bạn vẫn được bảo toàn.`
+          `Kết nối máy chủ vẫn gián đoạn (${err.status}). Kết quả chưa xác định; ghi chú lý do mới của bạn vẫn được bảo toàn.`
         );
       } else if (err instanceof ApiClientError && err.status === 409) {
         setIs409Conflict(true);
         setIs503Uncertain(false);
         setError(
-          `${getApiErrorMessage(err)}. Xung đột phiên bản bộ nhớ truyện (409): Trạng thái đề xuất đã thay đổi trên máy chủ.`
+          `Xung đột phiên bản bộ nhớ truyện: Trạng thái đề xuất đã thay đổi trên máy chủ.`
         );
       } else {
         setError(`Không thể xác nhận quyết định trước: ${getApiErrorMessage(err)}`);
@@ -1748,13 +1748,13 @@ function PendingProposalDecisionView({
       if (e instanceof ApiClientError && (e.status === 503 || e.status === 504)) {
         setIs503Uncertain(true);
         setError(
-          `${getApiErrorMessage(e)}. Kết nối vẫn bị gián đoạn (${e.status}). Trạng thái chưa xác định (Ambiguous Outcome); bản nháp được bảo toàn.`
+          `Kết nối vẫn bị gián đoạn. Chưa xác nhận được kết quả. Nội dung bạn đang sửa vẫn còn trên trang.`
         );
       } else if (e instanceof ApiClientError && e.status === 409) {
         setIs409Conflict(true);
         setIs503Uncertain(false);
         setError(
-          `${getApiErrorMessage(e)}. Xung đột phiên bản bộ nhớ truyện (409): Đề xuất đã thay đổi trạng thái ở phiên khác.`
+          `Xung đột phiên bản bộ nhớ truyện: Đề xuất đã thay đổi trạng thái ở phiên khác.`
         );
       } else {
         setError(getApiErrorMessage(e));
@@ -1824,12 +1824,12 @@ function PendingProposalDecisionView({
       if (e instanceof ApiClientError && e.status === 409) {
         setIs409Conflict(true);
         setError(
-          `${getApiErrorMessage(e)}. Xung đột phiên bản bộ nhớ truyện (409): Trạng thái đã thay đổi ở một phiên làm việc khác. Bản sửa được bảo lưu; vui lòng làm mới phiên bản máy chủ trước khi gửi lại.`
+          `Xung đột phiên bản bộ nhớ truyện: Trạng thái đã thay đổi ở một phiên làm việc khác. Bản sửa được bảo lưu; vui lòng làm mới phiên bản máy chủ trước khi gửi lại.`
         );
       } else if (e instanceof ApiClientError && (e.status === 503 || e.status === 504)) {
         setIs503Uncertain(true);
         setError(
-          `${getApiErrorMessage(e)}. Kết nối gián đoạn (${e.status}). Quyết định có thể đã được tiếp nhận; vui lòng kiểm tra đồng bộ máy chủ.`
+          `Kết nối gián đoạn. Quyết định có thể đã được tiếp nhận; vui lòng kiểm tra đồng bộ máy chủ.`
         );
       } else {
         setError(getApiErrorMessage(e));
@@ -1862,7 +1862,7 @@ function PendingProposalDecisionView({
       setError('');
     } catch (e) {
       setError(
-        `Không thể tải lại trạng thái đề xuất: ${getApiErrorMessage(e)}. Cảnh báo xung đột quyết định và bản nháp được giữ nguyên.`
+        `Không thể tải lại trạng thái đề xuất từ máy chủ. Hãy thử lại để đối chiếu. Nội dung đang nhập vẫn còn.`
       );
     } finally {
       setRefreshingCompeting(false);

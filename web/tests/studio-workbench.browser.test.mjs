@@ -24,7 +24,13 @@ test('Studio workbench: undo, literal replacements, formatting, notes, scenes, e
       const page = await context.newPage(), errors = []; page.on('pageerror', error => errors.push(error.message));
       let version = 1, savedContent = 'An gặp Bình. Anam đứng ngoài.\n\n---\n\n**Cảnh hai**\n\nAn nói “Xin chào 🌙”.', conflict = false;
       const initial = savedContent;
-      const chapter = () => ({ chapterId: 'chapter-1', novelId: 'novel-1', title: 'Chương thử', chapterNumber: 1, status: 'DRAFT', content: savedContent, isVip: false, priceCoins: 0, draftVersion: version, draft: { content: savedContent, title: 'Chương thử', version } });
+      const originalSavedAt = '2026-11-02T03:15:00Z';
+      const nextSavedAt = '2026-11-02T05:42:00Z';
+      let savedAt = originalSavedAt, malformedAck = false, blockedSave = false;
+      let draftWrites = 0, draftReads = 0;
+      let snapshotFails = false, snapshotRequests = 0;
+      const schedule = { status: 'PENDING', scheduledAt: '2099-01-01T12:00:00Z' };
+      const chapter = () => ({ chapterId: 'chapter-1', novelId: 'novel-1', title: 'Chương thử', chapterNumber: 1, status: 'DRAFT', content: savedContent, isVip: false, priceCoins: 0, draftVersion: version, draft: { content: savedContent, title: 'Chương thử', version, updatedAt: savedAt }, publicationSchedule: schedule });
       const otherChapter = { chapterId: 'chapter-2', novelId: 'novel-1', title: 'Chương thứ hai', chapterNumber: 2, status: 'DRAFT', content: 'Nội dung của chương khác.', isVip: false, priceCoins: 0, draftVersion: 1 };
       await page.addInitScript(() => { window.testConfig = { accounts: [{ token: 'fixture-token', userId: 'author-1', novelId: 'novel-1', chapterIds: ['chapter-1','chapter-2'] }] }; });
       await page.route('**/api/v1/**', async route => {
@@ -32,12 +38,30 @@ test('Studio workbench: undo, literal replacements, formatting, notes, scenes, e
         if (url.pathname.endsWith('/novels/me')) data = [{ novelId: 'novel-1', title: 'Truyện thử' }];
         else if (url.pathname.endsWith('/novels/novel-1/chapters')) data = [chapter(), otherChapter];
         else if (url.pathname.endsWith('/novels/novel-1')) data = { novelId: 'novel-1', title: 'Truyện thử' };
+        else if (url.pathname.endsWith('/chapters/chapter-1/schedule') && method === 'DELETE') {
+          return route.fulfill({ status: 409, json: { error: { code: 'SCHEDULE_STATE' } } });
+        }
+        else if (url.pathname.endsWith('/chapters/chapter-1/revisions/snapshot') && method === 'POST') {
+          snapshotRequests++;
+          if (snapshotFails) return route.fulfill({ status: 503, json: { error: { code: 'SYS_001' } } });
+        }
+        else if (url.pathname.endsWith('/chapters/chapter-1/revisions')) {
+          data = [{ revisionId: 'revision-1', content: 'Bản đã lưu trước đó.', createdAt: originalSavedAt, wordCount: 5 }];
+        }
         else if (url.pathname.endsWith('/chapters/chapter-1')) {
           if (method === 'PATCH') {
             const body = route.request().postDataJSON();
+            draftWrites++;
+            if (blockedSave) return route.fulfill({ status: 503, json: { error: { code: 'SYS_001', message: 'raw system marker' } } });
             if (conflict || body.expectedVersion !== version) return route.fulfill({ status: 409, json: { error: { message: 'Xung đột phiên bản' } } });
-            savedContent = body.content; version++;
-          }
+            savedContent = body.content;
+            savedAt = nextSavedAt;
+            version++;
+            if (malformedAck) {
+              malformedAck = false;
+              return route.fulfill({ json: { data: { ...chapter(), draft: null } } });
+            }
+          } else draftReads++;
           data = chapter();
         }
         else if (url.pathname.endsWith('/chapters/chapter-2')) data = otherChapter;
@@ -48,13 +72,23 @@ test('Studio workbench: undo, literal replacements, formatting, notes, scenes, e
         const editor = page.locator('textarea.sc-manuscript');
         const rich = page.getByRole('textbox', { name: 'Nội dung bản thảo', exact: true });
         await expect(editor).toHaveValue(initial);
+        await expect(page.locator('.sc-save-time')).toHaveText('· 10:15');
         // Phones keep chapter settings in the "Thêm" sheet (C03/V2-06).
         if (mobile) await page.getByRole('button',{name:'Thêm',exact:true}).click();
         await page.locator('.sc-studio-settings-controls').getByRole('button',{name:'Lịch sử bản thảo',exact:true}).click();
         await expect(page.getByRole('dialog',{name:'Lịch sử bản thảo',exact:true})).toBeVisible();await page.keyboard.press('Escape');
         if (mobile) await page.getByRole('button',{name:'Thêm',exact:true}).click();
         await page.locator('.sc-studio-settings-controls').getByRole('button',{name:'Lên lịch',exact:true}).click();
-        await expect(page.getByRole('dialog',{name:'Lên lịch xuất bản chương',exact:true})).toBeVisible();await page.keyboard.press('Escape');
+        const scheduleDialog = page.getByRole('dialog', { name: 'Lên lịch xuất bản chương', exact: true });
+        await expect(scheduleDialog).toBeVisible();
+        await scheduleDialog.getByLabel('Ngày giờ gửi duyệt').fill('2000-01-01T12:00');
+        await expect(scheduleDialog.getByText('Hãy chọn thời gian trong tương lai.', { exact: true })).toBeVisible();
+        const cancellation = page.waitForResponse(response => response.request().method() === 'DELETE' && response.url().endsWith('/chapters/chapter-1/schedule'));
+        await scheduleDialog.getByRole('button', { name: 'Hủy lịch', exact: true }).click();
+        assert.equal((await cancellation).status(), 409);
+        await expect(scheduleDialog.getByRole('alert')).toContainText('Trạng thái chương đã thay đổi.');
+        await expect(scheduleDialog.getByText(/^Lịch hiện tại:/)).toBeVisible();
+        await page.keyboard.press('Escape');
         if (!mobile) { await page.screenshot({path:path.join(output,'compact-desktop.png')});assert.ok(await page.locator('.sc-studio-command-row').evaluate(el => el.getBoundingClientRect().height <= 48));assert.ok(await page.locator('.sc-format-toolbar').evaluate(el => el.getBoundingClientRect().height <= 56)); }
         if (mobile) await page.evaluate(() => window.setTheme('dark'));
         await rich.focus(); await page.keyboard.press('Control+f');
@@ -207,8 +241,66 @@ test('Studio workbench: undo, literal replacements, formatting, notes, scenes, e
         await page.getByRole('combobox', { name: 'Định dạng xuất', exact: true }).selectOption('txt');
         const chosenDownload = page.waitForEvent('download');await page.getByRole('button', { name: 'Xuất tệp', exact: true }).click();assert.match((await chosenDownload).suggestedFilename(), /\.txt$/);
         await rich.press('Control+a');await rich.press('Control+Backslash');
+        if (!mobile) {
+          await expect.poll(() => page.locator('.sc-save-status').getAttribute('data-status')).toBe('saved');
+          const readsBefore = draftReads, writesBefore = draftWrites;
+          malformedAck = true;
+          await rich.fill('Đã gửi nhưng phản hồi lưu thiếu dữ liệu.');
+          await rich.focus();await page.keyboard.press('Control+s');
+          const saveError = page.getByRole('alert').filter({ hasText: 'Chưa thể lưu bản nháp.' });
+          await expect(saveError).toHaveCount(1);
+          await expect(page.locator('.sc-save-status')).toHaveAttribute('data-status', 'error');
+          await expect(editor).toHaveValue('Đã gửi nhưng phản hồi lưu thiếu dữ liệu.');
+          await saveError.getByRole('button', { name: 'Thử lưu lại' }).click();
+          await expect(page.locator('.sc-save-status')).toHaveAttribute('data-status', 'saved');
+          await expect(page.locator('.sc-save-time')).toHaveText('· 12:42');
+          assert.equal(draftReads, readsBefore + 1);
+          assert.equal(draftWrites, writesBefore + 1);
+
+          blockedSave = true;
+          await page.evaluate(() => {
+            const setItem = Storage.prototype.setItem;
+            Storage.prototype.setItem = function (key, value) {
+              if (key === 'storycraft-draft:author-1:chapter-1') throw new DOMException('Test storage blocked', 'QuotaExceededError');
+              return setItem.call(this, key, value);
+            };
+          });
+          await rich.fill('Giữ nội dung khi không có bản dự phòng.');
+          await rich.focus();await page.keyboard.press('Control+s');
+          await expect(saveError).toContainText('Nội dung vẫn ở trên trang này.');
+          await expect(saveError).not.toContainText('Có bản dự phòng trên máy.');
+          await expect(page.getByText('raw system marker')).toHaveCount(0);
+          await expect(editor).toHaveValue('Giữ nội dung khi không có bản dự phòng.');
+
+          snapshotFails = true;
+          await page.locator('.sc-studio-settings-controls').getByRole('button', { name: 'Lịch sử bản thảo', exact: true }).click();
+          const history = page.getByRole('dialog', { name: 'Lịch sử bản thảo', exact: true });
+          const historyAlerts = history.getByRole('alert');
+          await history.getByRole('button', { name: 'Lưu mốc hiện tại' }).click();
+          await expect(historyAlerts.filter({ hasText: 'Chưa lưu được mốc bản thảo' })).toBeVisible();
+          await expect(historyAlerts.filter({ hasText: 'Chưa thể lưu bản nháp.' })).toHaveCount(1);
+          await history.getByRole('radio').check();
+          const restore = history.getByRole('button', { name: 'Khôi phục bản đã chọn' });
+          await restore.click();
+          await expect(historyAlerts.filter({ hasText: 'Chưa khôi phục được bản thảo' })).toBeVisible();
+          await expect(historyAlerts.filter({ hasText: 'Chưa lưu được mốc bản thảo' })).toHaveCount(0);
+          snapshotFails = false;
+          const writesBeforeRestore = draftWrites;
+          await restore.click();
+          await expect.poll(() => draftWrites).toBeGreaterThan(writesBeforeRestore);
+          await expect(restore).toBeEnabled();
+          await expect(historyAlerts).toHaveCount(1);
+          await expect(historyAlerts).toContainText('Chưa thể lưu bản nháp.');
+          assert.equal(snapshotRequests, 3);
+          await expect(editor).toHaveValue('Giữ nội dung khi không có bản dự phòng.');
+          await page.keyboard.press('Escape');
+
+          blockedSave = false;
+          await saveError.getByRole('button', { name: 'Thử lưu lại' }).click();
+          await expect(page.locator('.sc-save-status')).toHaveAttribute('data-status', 'saved');
+        }
         conflict = true;await rich.fill('Bản đang sửa khi có xung đột');await rich.focus();await page.keyboard.press('Control+s');
-        await expect(page.getByText('Có thay đổi từ phiên khác.', { exact: false })).toBeVisible();
+        await expect(page.getByRole('alert').filter({ hasText: 'Hãy đối chiếu với bản trên máy chủ' })).toHaveCount(1);
         await expect(editor).toHaveValue('Bản đang sửa khi có xung đột');assert.notEqual(savedContent, 'Bản đang sửa khi có xung đột');
         await page.screenshot({ path: path.join(output, `${mobile ? 'mobile-dark' : 'desktop-light'}-studio.png`) });
         assert.deepEqual(errors, []);

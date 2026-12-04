@@ -1,7 +1,7 @@
 import { Alert, Button, Group, PasswordInput, Stack, Text, useComputedColorScheme } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
-import { ApiClientError } from '../../shared/api/api-client';
+import { ApiClientError, getApiErrorMessage } from '../../shared/api/api-client';
 import { getGoogleChallenge, loginWithGoogle } from './auth-api';
 import type { AuthSession } from './auth-types';
 
@@ -54,12 +54,13 @@ export function GoogleSignIn({ blocked, mode = 'login', onBusyChange, onSession 
   const sending = useRef(false);
   const onCredential = useRef<(credential: string) => void>(() => {});
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
   const [scriptFailed, setScriptFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [linkCredential, setLinkCredential] = useState<string | null>(null);
   const [password, setPassword] = useState('');
-  const { data: challenge, refetch } = useQuery({
+  const { data: challenge, error: challengeError, isFetching: challengeLoading, refetch } = useQuery({
     queryKey: ['auth', 'google-challenge'],
     queryFn: getGoogleChallenge,
     retry: false,
@@ -72,7 +73,8 @@ export function GoogleSignIn({ blocked, mode = 'login', onBusyChange, onSession 
     sending.current = true;
     onBusyChange(true);
     setBusy(true);
-    setError('');
+    setError(null);
+    setPasswordError(null);
     try {
       const session = await loginWithGoogle(credential, proof);
       setLinkCredential(null);
@@ -81,15 +83,21 @@ export function GoogleSignIn({ blocked, mode = 'login', onBusyChange, onSession 
     } catch (caught) {
       if (caught instanceof ApiClientError && caught.code === 'AUTH_GOOGLE_LINK_REQUIRED') {
         setLinkCredential(credential);
-      } else if (caught instanceof ApiClientError && caught.code.startsWith('AUTH_GOOGLE_')) {
-        setError(caught.message);
-        if (caught.code === 'AUTH_GOOGLE_CHALLENGE' || caught.code === 'AUTH_GOOGLE_CREDENTIAL') {
+      } else {
+        const feedback = getApiErrorMessage(caught, {
+          operation: 'auth.google', fallback: 'Chưa thể đăng nhập bằng Google. Hãy thử lại hoặc dùng cách đăng nhập khác.'
+        });
+        const code = caught instanceof ApiClientError ? caught.code : undefined;
+        if (code === 'AUTH_GOOGLE_LINK_PASSWORD') {
+          setPasswordError(feedback);
+        } else {
+          setError(feedback);
+        }
+        if (code === 'AUTH_GOOGLE_CHALLENGE' || code === 'AUTH_GOOGLE_CREDENTIAL') {
           setLinkCredential(null);
           setPassword('');
-          if (caught.code === 'AUTH_GOOGLE_CHALLENGE') void refetch();
+          if (code === 'AUTH_GOOGLE_CHALLENGE') void refetch();
         }
-      } else {
-        setError('Không thể đăng nhập bằng Google lúc này. Hãy thử lại.');
       }
     } finally {
       sending.current = false;
@@ -148,15 +156,20 @@ export function GoogleSignIn({ blocked, mode = 'login', onBusyChange, onSession 
         <button
           type="button"
           className="sc-auth-google-btn"
-          disabled={blocked}
-          onClick={() => setNotConfiguredNotice(true)}
+          disabled={blocked || challengeLoading}
+          onClick={() => {
+            setNotConfiguredNotice(true);
+            if (challengeError) void refetch();
+          }}
         >
           <span className="sc-auth-google-g" aria-hidden="true">G</span>
           <span>{googleLabel}</span>
         </button>
         {notConfiguredNotice && (
           <Text size="xs" c="dimmed" ta="center" mt={6} role="status">
-            Đăng nhập Google chưa được cấu hình trên môi trường này (thiếu GOOGLE_OAUTH_CLIENT_ID).
+            {challengeError
+              ? getApiErrorMessage(challengeError, { operation: 'auth.google', fallback: 'Chưa thể tải đăng nhập Google. Vui lòng thử lại.' })
+              : 'Đăng nhập Google hiện chưa khả dụng. Bạn có thể đăng nhập bằng tài khoản StoryCraft.'}
           </Text>
         )}
       </div>
@@ -180,22 +193,31 @@ export function GoogleSignIn({ blocked, mode = 'login', onBusyChange, onSession 
         </Button>
       )}
       {busy && <Text role="status" size="sm">Đang xác thực với Google…</Text>}
-      {error && <Alert color="red" role="alert">{error}</Alert>}
+      {error && !linkCredential && <Alert color="red" role="alert">{error}</Alert>}
       {linkCredential && (
         <Stack component="form" gap="xs" onSubmit={(event) => {
           event.preventDefault();
           if (password) void submit(linkCredential, password);
+          else setPasswordError('Vui lòng nhập mật khẩu StoryCraft.');
         }}>
           <Text size="sm">Email này đã có tài khoản. Nhập mật khẩu StoryCraft để liên kết với Google.</Text>
           <PasswordInput label="Mật khẩu StoryCraft" autoComplete="current-password"
-            value={password} onChange={(event) => setPassword(event.currentTarget.value)} />
+            error={passwordError}
+            aria-invalid={Boolean(passwordError) || undefined}
+            value={password} onChange={(event) => {
+              setPassword(event.currentTarget.value);
+              setPasswordError(null);
+              setError(null);
+            }} />
+          {error && <Alert color="red" role="alert">{error}</Alert>}
           <Group justify="flex-end">
             <Button type="button" variant="subtle" disabled={busy} onClick={() => {
               setLinkCredential(null);
               setPassword('');
-              setError('');
+              setError(null);
+              setPasswordError(null);
             }}>Hủy</Button>
-            <Button type="submit" loading={busy} disabled={!password || blocked}>Liên kết Google</Button>
+            <Button type="submit" loading={busy} disabled={blocked}>Liên kết Google</Button>
           </Group>
         </Stack>
       )}

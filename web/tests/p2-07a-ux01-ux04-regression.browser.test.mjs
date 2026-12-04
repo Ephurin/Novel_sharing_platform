@@ -68,7 +68,7 @@ test('P2-07A Regression: UX-01 Mobile Sidebar pointer safety & UX-04 Zero-chapte
       const send = (data, status = 200) => route.fulfill({
         status,
         contentType: 'application/json',
-        body: JSON.stringify({ data, meta: { totalPages: 1 } })
+        body: JSON.stringify({ success: true, data, error: null, meta: { totalPages: 1 } })
       });
       const fail = (code, status = 404, message = code) => route.fulfill({
         status,
@@ -215,7 +215,7 @@ test('P2-07A Regression: UX-01 Mobile Sidebar pointer safety & UX-04 Zero-chapte
 
     const searchInput = sidebar.getByPlaceholder('Tìm kiếm chương...');
     const addChapterBtn = sidebar.getByRole('button', { name: /Thêm chương mới/ });
-    const firstChapterItem = sidebar.getByRole('button', { name: /Chương 1/ });
+    const firstChapterItem = sidebar.getByRole('button', { name: /Chương 1/i });
 
     // Focus close button as entry point
     await closeSidebarBtn.focus();
@@ -356,8 +356,8 @@ test('P2-07A Regression: UX-01 Mobile Sidebar pointer safety & UX-04 Zero-chapte
 
     // Verify error Alert is displayed in Empty State and Toast notification
     await expect(emptyState.getByText('Không thể tạo chương')).toBeVisible();
-    // main's ToastProvider also mirrors the text in an aria-live region; check the visible toast.
-    await expect(zeroChapterPage.locator('.sc-toast-message').getByText('Máy chủ đang bận xử lý (503 Service Unavailable)')).toBeVisible();
+    await expect(emptyState.getByRole('alert')).toContainText('Chưa tạo được chương. Vui lòng thử lại.');
+    await expect(zeroChapterPage.locator('.sc-toast[data-tone="error"]')).toHaveCount(0);
     const retryBtn = emptyState.getByRole('button', { name: 'Thử lại tạo chương' });
     await expect(retryBtn).toBeVisible();
 

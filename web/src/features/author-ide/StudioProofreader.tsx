@@ -21,7 +21,9 @@ export function StudioProofreader({ content, disabled, onApply, onClose }: {
       }) : [];
       onApply(content, after, issues); setIgnored({ text: after, ids: preserved });
       setMessage(`Đã áp dụng ${issues.length} đề xuất. Dùng Ctrl+Z trong bản thảo để hoàn tác.`);
-    } catch (error) { setMessage(error instanceof Error ? error.message : 'Không áp dụng được thay đổi.'); }
+    } catch {
+      setMessage('Chưa áp dụng được thay đổi. Hãy kiểm tra lại bản thảo rồi thử lại.');
+    }
   };
   return <AnimatedModal opened onClose={onClose} title="Kiểm tra dấu câu & khoảng trắng" size="lg" centered>
     <p className="text-meta">Đây là gợi ý trình bày, không phải kiểm tra ngữ pháp. Không tự sửa văn bản; dấu · biểu thị khoảng trắng trong phần so sánh.</p>

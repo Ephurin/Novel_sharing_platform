@@ -1,147 +1,288 @@
 import { useEffect, useRef, useState } from 'react';
 import { useBlocker } from 'react-router-dom';
-import { updateChapter } from '../novels/novel-api';
+import { getChapter, updateChapter } from '../novels/novel-api';
 import type { Chapter } from '../novels/novel-types';
 import { ApiClientError } from '../../shared/api/api-client';
 
 export type DraftBuffer = { title: string; content: string; isVip: boolean; priceCoins: number };
+type SavedDraft = { value: DraftBuffer; version: number; savedAt?: string };
 type Backup = { value: DraftBuffer; version: number; savedAt: string };
-type Slot = { version: number; saved: DraftBuffer; pending?: DraftBuffer; inFlight?: DraftBuffer; running?: Promise<void>; conflict?: boolean; retired?: boolean };
-const same = (a: DraftBuffer, b: DraftBuffer) => JSON.stringify(a) === JSON.stringify(b);
-// #136: transient save failures retry automatically with backoff; a 409 conflict never does.
+type Slot = {
+  saved: SavedDraft;
+  recovery?: Backup;
+  backupConfirmed: boolean;
+  pending?: DraftBuffer;
+  inFlight?: DraftBuffer;
+  uncertainWrite?: DraftBuffer;
+  running?: Promise<void>;
+  timer?: ReturnType<typeof setTimeout>;
+  retryAttempt: number;
+  conflict?: boolean;
+  error?: string;
+};
+
+export class DraftSaveError extends Error {}
+
+const conflictMessage = 'Chưa thể lưu bản nháp. Hãy đối chiếu với bản trên máy chủ trước khi lưu lại.';
 export const retryDelayMs = (attempt: number) => Math.min(30000, 2000 * 2 ** attempt);
+
+function same(a: DraftBuffer, b: DraftBuffer) {
+  return a.title === b.title && a.content === b.content && a.isVip === b.isVip && a.priceCoins === b.priceCoins;
+}
+
+function isBuffer(value: unknown): value is DraftBuffer {
+  return typeof value === 'object' && value !== null &&
+    'title' in value && typeof value.title === 'string' &&
+    'content' in value && typeof value.content === 'string' &&
+    'isVip' in value && typeof value.isVip === 'boolean' &&
+    'priceCoins' in value && Number.isSafeInteger(value.priceCoins);
+}
+
+function isVersion(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+}
+
+function isTimestamp(value: unknown): value is string {
+  return typeof value === 'string' && Number.isFinite(Date.parse(value));
+}
+
+function readChapterDraft(chapter: Chapter | null | undefined, id: string, requireDraft = false): SavedDraft | undefined {
+  if (chapter?.chapterId !== id || (requireDraft && !chapter.draft)) return;
+  const draft = chapter.draft;
+  const value = {
+    title: draft ? draft.title : chapter.title,
+    content: draft ? draft.content : chapter.content ?? '',
+    isVip: chapter.isVip,
+    priceCoins: chapter.priceCoins
+  };
+  const version = draft ? draft.version : chapter.draftVersion ?? 0;
+  if (!isBuffer(value) || !isVersion(version) ||
+      (draft && chapter.draftVersion != null && chapter.draftVersion !== version)) return;
+  return { value, version, savedAt: isTimestamp(draft?.updatedAt) ? draft.updatedAt : undefined };
+}
+
+function readBackup(key: string): Backup | undefined {
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(key) ?? 'null');
+    if (typeof stored === 'object' && stored !== null &&
+        'value' in stored && isBuffer(stored.value) &&
+        'version' in stored && isVersion(stored.version) &&
+        'savedAt' in stored && isTimestamp(stored.savedAt)) {
+      return { value: stored.value, version: stored.version, savedAt: stored.savedAt };
+    }
+  } catch { /* In-memory draft remains available. */ }
+}
+
+function removeBackup(key: string) {
+  try { localStorage.removeItem(key); } catch { /* In-memory draft remains available. */ }
+}
+
+function clearTimer(slot: Slot) {
+  clearTimeout(slot.timer);
+  slot.timer = undefined;
+}
+
+function isTransient(cause: unknown) {
+  return !(cause instanceof ApiClientError) ||
+    cause.status === 0 || cause.status === 408 || cause.status === 429 || cause.status >= 500;
+}
+
 export function useDraftPersistence(userId: string, chapterId: string) {
   const slots = useRef(new Map<string, Slot>());
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const retryTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const retryAttempt = useRef(0);
   const account = useRef({ userId });
   if (account.current.userId !== userId) {
-    // Retire the old session synchronously: a debounce/response from it must not
-    // dispatch a queued write with the next account's authentication token.
-    if (timer.current) clearTimeout(timer.current);
-    if (retryTimer.current) clearTimeout(retryTimer.current);
-    retryAttempt.current = 0;
-    for (const slot of slots.current.values()) { slot.retired = true; slot.pending = undefined; }
-    slots.current = new Map();
+    for (const slot of slots.current.values()) clearTimer(slot);
+    slots.current.clear();
     account.current = { userId };
   }
   const session = account.current;
-  const current = useRef(chapterId); current.current = chapterId;
   const mounted = useRef(true);
-  const [status, setStatus] = useState<'saved' | 'saving' | 'error'>('saved');
-  const [error, setError] = useState('');
-  const [recovery, setRecovery] = useState<Backup | null>(null);
-  const [dirty, setDirty] = useState(false);
+  const [, redraw] = useState(0);
+  const notify = () => { if (mounted.current && account.current === session) redraw(previous => previous + 1); };
   const key = (id: string) => `storycraft-draft:${userId}:${id}`;
-  const update = () => { if (mounted.current) setDirty([...slots.current.values()].some(slot => Boolean(slot.pending || slot.running))); };
-  const notify = (id: string, value: typeof status, message='') => { if (account.current !== session) return; update(); if (mounted.current && current.current === id) { setStatus(value); setError(message); } };
+  const isActive = (id: string, slot: Slot) => mounted.current && account.current === session && slots.current.get(id) === slot;
+
+  function acknowledge(id: string, slot: Slot, saved: SavedDraft) {
+    slot.saved = saved;
+    slot.retryAttempt = 0;
+    if (slot.pending && same(slot.pending, saved.value)) slot.pending = undefined;
+    const stored = readBackup(key(id));
+    if (stored && same(stored.value, saved.value)) removeBackup(key(id));
+  }
+
+  async function reconcile(id: string, slot: Slot, attempted: DraftBuffer) {
+    const readback = readChapterDraft(await getChapter(id), id);
+    if (!isActive(id, slot)) return;
+    if (!readback) throw new Error('Invalid draft readback');
+    if (readback.version > slot.saved.version && same(readback.value, attempted)) {
+      acknowledge(id, slot, readback);
+    } else if (readback.version !== slot.saved.version || !same(readback.value, slot.saved.value)) {
+      slot.conflict = true;
+      throw new DraftSaveError(conflictMessage);
+    }
+    slot.uncertainWrite = undefined;
+  }
+
   async function drain(id: string): Promise<void> {
-    if (account.current !== session || !mounted.current) return;
     const slot = slots.current.get(id);
-    if (!slot) return;
-    if (slot.running) { await slot.running; if (slot.pending) return drain(id); return; }
-    if (slot.conflict) throw Error('Bản nháp có xung đột. Hãy tải bản máy chủ hoặc xuất bản đang viết.');
-    const run = async () => {
-      while (slot.pending && !slot.retired && mounted.current && account.current === session) {
-        const value = slot.pending; slot.pending = undefined;
-        slot.inFlight = value;
-        notify(id, 'saving');
+    if (!slot || !isActive(id, slot)) return;
+    if (slot.running) {
+      await slot.running;
+      if (slot.pending && isActive(id, slot)) return drain(id);
+      return;
+    }
+    if (slot.conflict) throw new DraftSaveError(conflictMessage);
+    clearTimer(slot);
+    async function savePending() {
+      if (!slot) return;
+      while (slot.pending && isActive(id, slot)) {
+        slot.error = undefined;
+        notify();
         try {
-          const result = await updateChapter(id, { ...value, autosave: true, expectedVersion: slot.version });
-          slot.version = result.draftVersion ?? result.draft?.version ?? slot.version;
-          slot.saved = value;
-          if (!slot.pending && !slot.retired && mounted.current) {
-            try { const backup = JSON.parse(localStorage.getItem(key(id)) ?? 'null') as Backup | null; if (backup && same(backup.value, value)) localStorage.removeItem(key(id)); } catch { /* In-memory draft remains available. */ }
+          if (slot.uncertainWrite) await reconcile(id, slot, slot.uncertainWrite);
+          if (!isActive(id, slot) || !slot.pending) return;
+          const value = slot.pending;
+          if (same(value, slot.saved.value)) {
+            acknowledge(id, slot, slot.saved);
+            return;
           }
-          retryAttempt.current = 0;
-          notify(id, slot.pending ? 'saving' : 'saved');
+          slot.pending = undefined;
+          slot.inFlight = value;
+          const updated = await updateChapter(id, { ...value, autosave: true, expectedVersion: slot.saved.version });
+          if (!isActive(id, slot)) return;
+          const saved = readChapterDraft(updated, id, true);
+          if (!saved || saved.version <= slot.saved.version || !same(saved.value, value)) {
+            throw new Error('Invalid draft acknowledgement');
+          }
+          acknowledge(id, slot, saved);
         } catch (cause) {
-          if (!slot.retired) slot.pending ??= value;
-          slot.conflict = cause instanceof ApiClientError && cause.status === 409;
-          const delay = slot.conflict || slot.retired ? 0 : scheduleRetry(id);
-          notify(id, 'error', slot.conflict ? 'Có thay đổi từ phiên khác. Bản trên máy được giữ lại; chưa ghi đè bản máy chủ.'
-            : `Không lưu được bản nháp. Nội dung vẫn ở trên trang này; tự thử lưu lại sau ${Math.round(delay / 1000)} giây, hoặc bấm “Thử lưu lại”.`);
-          throw cause;
+          if (!isActive(id, slot)) return;
+          slot.pending ??= slot.inFlight;
+          slot.conflict ||= cause instanceof ApiClientError && cause.status === 409;
+          const retry = !slot.conflict && isTransient(cause);
+          if (retry && slot.inFlight) slot.uncertainWrite = slot.inFlight;
+          const delay = retry ? retryDelayMs(slot.retryAttempt++) : 0;
+          const next = slot.backupConfirmed ? 'Có bản dự phòng trên máy.' : 'Nội dung vẫn ở trên trang này.';
+          slot.error = slot.conflict ? conflictMessage : delay
+            ? `Chưa thể lưu bản nháp. ${next} Hệ thống tự thử lưu lại sau ${Math.round(delay / 1000)} giây.`
+            : 'Chưa thể lưu bản nháp. Vui lòng thử lại.';
+          if (delay) slot.timer = setTimeout(() => { void drain(id).catch(() => {}); }, delay);
+          throw new DraftSaveError(slot.error);
         } finally {
           slot.inFlight = undefined;
+          notify();
         }
       }
-    };
-    slot.running = run(); update();
-    try { await slot.running; } finally { slot.running = undefined; update(); }
+    }
+    if (!slot.pending) return;
+    slot.running = savePending();
+    try { await slot.running; }
+    finally { slot.running = undefined; notify(); }
   }
-  function scheduleRetry(id: string) {
-    const delay = retryDelayMs(retryAttempt.current);
-    retryAttempt.current += 1;
-    if (retryTimer.current) clearTimeout(retryTimer.current);
-    retryTimer.current = setTimeout(() => {
-      retryTimer.current = undefined;
-      if (account.current === session && mounted.current) void drain(id).catch(() => {});
-    }, delay);
-    return delay;
-  }
-  function initialize(chapter: Chapter, force=false) {
-    if (account.current !== session) throw Error('Phiên tài khoản đã thay đổi.');
+
+  function initialize(chapter: Chapter, force = false): DraftBuffer {
+    if (account.current !== session) throw new DraftSaveError();
     const id = chapter.chapterId;
     const existing = slots.current.get(id);
-    if (existing && (!force || existing.running)) { setRecovery(null); setStatus(existing.conflict ? 'error' : existing.pending || existing.running ? 'saving' : 'saved'); return existing.pending ?? existing.inFlight ?? existing.saved; }
-    const value: DraftBuffer = { title: chapter.draft?.title ?? chapter.title, content: chapter.draft?.content ?? chapter.content ?? '', isVip: chapter.isVip, priceCoins: chapter.priceCoins };
-    slots.current.set(id, { version: chapter.draft?.version ?? chapter.draftVersion ?? 0, saved: value });
-    let backup: Backup | null = null;
-    try { const stored = JSON.parse(localStorage.getItem(key(id)) ?? 'null') as Backup | null;
-      if (stored?.value && typeof stored.value.title === 'string' && typeof stored.value.content === 'string' && typeof stored.value.isVip === 'boolean' && typeof stored.value.priceCoins === 'number' && !same(stored.value, value)) backup = stored;
-    } catch { /* Corrupt/unavailable storage must not prevent writing. */ }
-    setRecovery(backup); setStatus('saved'); setError(''); update(); return value;
+    if (existing && (!force || existing.running)) {
+      return existing.pending ?? existing.inFlight ?? existing.saved.value;
+    }
+    const saved = readChapterDraft(chapter, id);
+    if (!saved) throw new DraftSaveError('Chưa tải được bản nháp. Vui lòng thử lại.');
+    if (existing) clearTimer(existing);
+    const stored = readBackup(key(id));
+    const recovery = stored && !same(stored.value, saved.value) ? stored : undefined;
+    slots.current.set(id, { saved, recovery, backupConfirmed: false, retryAttempt: 0 });
+    notify();
+    return saved.value;
   }
+
   function queue(value: DraftBuffer) {
     if (account.current !== session) return;
-    const id = chapterId, slot = slots.current.get(id);
+    const slot = slots.current.get(chapterId);
     if (!slot) return;
-    if (timer.current) clearTimeout(timer.current);
-    if (same(value, slot.saved) && !slot.running) { slot.pending = undefined; try { localStorage.removeItem(key(id)); } catch {} setStatus('saved'); update(); return; }
-    slot.pending = { ...value };
-    try { localStorage.setItem(key(id), JSON.stringify({ value, version: slot.version, savedAt: new Date().toISOString() })); }
-    catch { setError('Không thể lưu dự phòng trên máy. Hãy giữ trang mở cho đến khi lưu thành công.'); }
-    setStatus(slot.conflict ? 'error' : 'saving'); update();
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => { void drain(id).catch(() => {}); }, 1200);
+    clearTimer(slot);
+    slot.recovery = undefined;
+    if (same(value, slot.saved.value) && !slot.running && !slot.uncertainWrite && !slot.conflict) {
+      slot.pending = undefined;
+      slot.backupConfirmed = false;
+      slot.error = undefined;
+      removeBackup(key(chapterId));
+    } else {
+      slot.pending = { ...value };
+      slot.backupConfirmed = false;
+      try {
+        localStorage.setItem(key(chapterId), JSON.stringify({ value, version: slot.saved.version, savedAt: new Date().toISOString() }));
+        slot.backupConfirmed = true;
+      } catch { /* Keep the newest change in memory. */ }
+      if (!slot.conflict) slot.timer = setTimeout(() => { void drain(chapterId).catch(() => {}); }, 1200);
+    }
+    notify();
   }
+
   async function flush() {
-    if (account.current !== session) throw Error('Phiên tài khoản đã thay đổi.');
-    if (timer.current) clearTimeout(timer.current);
-    if (retryTimer.current) { clearTimeout(retryTimer.current); retryTimer.current = undefined; }
-    await Promise.all([...slots.current.keys()].map(id => drain(id)));
-    if (account.current !== session) throw Error('Phiên tài khoản đã thay đổi.');
-    return slots.current.get(chapterId)?.version ?? 0;
+    if (account.current !== session) throw new DraftSaveError();
+    const pending = [...slots.current.entries()];
+    for (const [, slot] of pending) clearTimer(slot);
+    await Promise.all(pending.map(([id]) => drain(id)));
+    if (account.current !== session || !mounted.current) throw new DraftSaveError();
+    return slots.current.get(chapterId)?.saved.version ?? 0;
   }
+
   function abandon() {
     if (account.current !== session) return;
-    if (timer.current) clearTimeout(timer.current);
-    if (retryTimer.current) clearTimeout(retryTimer.current);
-    for (const slot of slots.current.values()) { slot.retired = true; slot.pending = undefined; }
+    for (const slot of slots.current.values()) clearTimer(slot);
     slots.current.clear();
-    update();
+    notify();
   }
-  function dismissRecovery() { if (account.current !== session) return; try { localStorage.removeItem(key(chapterId)); } catch {} setRecovery(null); }
-  useEffect(() => { setRecovery(null); setError(''); setStatus('saved'); update(); }, [userId]);
+
+  function dismissRecovery() {
+    if (account.current !== session) return;
+    const slot = slots.current.get(chapterId);
+    if (!slot?.recovery) return;
+    removeBackup(key(chapterId));
+    slot.recovery = undefined;
+    notify();
+  }
+
+  const hasChanges = (slot: Slot) => Boolean(slot.pending || slot.inFlight || slot.running);
+  const dirty = [...slots.current.values()].some(hasChanges);
+  const current = slots.current.get(chapterId);
+  const activeDirty = Boolean(current && hasChanges(current));
+  const error = current?.error ?? (activeDirty && !current?.backupConfirmed
+    ? 'Chưa tạo được bản dự phòng trên máy. Hãy giữ trang mở cho đến khi lưu thành công.'
+    : [...slots.current.values()].find(slot => slot.error)?.error ?? '');
+  const status: 'error' | 'saving' | 'saved' | 'idle' = current?.error ? 'error' : activeDirty ? 'saving' : current ? 'saved' : 'idle';
+  const blocker = useBlocker(({ currentLocation, nextLocation }) => dirty && currentLocation.pathname + currentLocation.search !== nextLocation.pathname + nextLocation.search);
+
   useEffect(() => {
     mounted.current = true;
-    const beforeUnload = (event: BeforeUnloadEvent) => { if ([...slots.current.values()].some(slot => slot.pending || slot.running)) { event.preventDefault(); event.returnValue = ''; } };
+    const beforeUnload = (event: BeforeUnloadEvent) => {
+      if ([...slots.current.values()].some(hasChanges)) { event.preventDefault(); event.returnValue = ''; }
+    };
     window.addEventListener('beforeunload', beforeUnload);
-    // Coming back online retries a failed save at once instead of waiting for the backoff.
-    const online = () => { for (const [id, slot] of slots.current) if (slot.pending && !slot.running && !slot.conflict) void drain(id).catch(() => {}); };
-    window.addEventListener('online', online);
-    return () => { mounted.current = false; if (timer.current) clearTimeout(timer.current); if (retryTimer.current) clearTimeout(retryTimer.current); window.removeEventListener('beforeunload', beforeUnload); window.removeEventListener('online', online); };
+    return () => {
+      mounted.current = false;
+      for (const slot of slots.current.values()) clearTimer(slot);
+      window.removeEventListener('beforeunload', beforeUnload);
+    };
   }, []);
-  const blocker = useBlocker(({ currentLocation, nextLocation }) => dirty && currentLocation.pathname + currentLocation.search !== nextLocation.pathname + nextLocation.search);
+
   useEffect(() => {
     const resume = () => {
-      if (account.current !== session || !mounted.current) return;
-      for (const [id, slot] of slots.current) if (slot.pending && !slot.conflict && !slot.retired) void drain(id).catch(() => {});
+      if (account.current !== session) return;
+      for (const [id, slot] of slots.current) {
+        if (slot.pending && !slot.conflict && !slot.running) void drain(id).catch(() => {});
+      }
     };
     window.addEventListener('online', resume);
     return () => window.removeEventListener('online', resume);
   }, [userId]);
-  return { initialize, queue, flush, status, error, recovery, dismissRecovery, abandon, blocker, dirty };
+
+  return {
+    initialize, queue, flush, status, error, recovery: current?.recovery ?? null,
+    savedAt: current?.saved.savedAt, canReload: Boolean(current?.error),
+    backupConfirmed: dirty && [...slots.current.values()].every(slot => !hasChanges(slot) || slot.backupConfirmed),
+    dismissRecovery, abandon, blocker, dirty, activeDirty
+  };
 }

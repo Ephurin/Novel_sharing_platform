@@ -23,7 +23,7 @@ import {
 } from './wallet-api';
 import { makeChart, type PeriodType } from './wallet-earnings';
 import { useAuthStore } from '../auth/useAuthStore';
-import { getApiErrorMessage } from '../../shared/api/api-client';
+import { ApiClientError, getApiErrorMessage } from '../../shared/api/api-client';
 import { LoadingState, ErrorState } from '../../shared/components/PageStates';
 
 interface DisplayTransaction {
@@ -127,9 +127,6 @@ export function WalletPage() {
       await queryClient.invalidateQueries({ queryKey: ['wallet'] });
       await queryClient.invalidateQueries({ queryKey: ['wallet-transactions'] });
       await queryClient.invalidateQueries({ queryKey: ['admin-withdraw'] });
-    },
-    onError: (err: unknown) => {
-      showToast(`Rút xu thất bại: ${getApiErrorMessage(err)}`, 'error');
     }
   });
 
@@ -156,11 +153,21 @@ export function WalletPage() {
       setDepositModalOpen(false);
       await queryClient.invalidateQueries({ queryKey: ['wallet'] });
       await queryClient.invalidateQueries({ queryKey: ['wallet-transactions'] });
-    },
-    onError: (err: unknown) => {
-      showToast(`Nạp thử nghiệm thất bại: ${getApiErrorMessage(err)}`, 'error');
     }
   });
+
+  const withdrawError = withdrawMutation.isError
+    ? withdrawMutation.error instanceof ApiClientError && withdrawMutation.error.code === 'PAYMENT_003'
+      ? 'Số dư xu không đủ. Hãy nhập số xu thấp hơn.'
+      : getApiErrorMessage(withdrawMutation.error, {
+        operation: 'wallet.withdraw',
+        fallback: 'Chưa xác nhận được yêu cầu rút xu. Hãy kiểm tra lịch sử ví trước khi thử lại.'
+      })
+    : null;
+  const depositError = depositMutation.isError ? getApiErrorMessage(depositMutation.error, {
+    operation: 'wallet.deposit',
+    fallback: 'Chưa xác nhận được kết quả nạp xu. Hãy kiểm tra lịch sử ví trước khi thử lại.'
+  }) : null;
 
   // Transactions come only from the wallet API.
   const combinedTransactions = useMemo<DisplayTransaction[]>(() => {
@@ -875,7 +882,7 @@ export function WalletPage() {
       {isAuthor && (
         <AnimatedModal
           opened={withdrawModalOpen}
-          onClose={() => setWithdrawModalOpen(false)}
+          onClose={() => { if (withdrawMutation.isError) if (withdrawMutation.isError) withdrawMutation.reset(); setWithdrawModalOpen(false); }}
           title="Yêu cầu rút xu mô phỏng"
           size="md"
           centered
@@ -978,11 +985,12 @@ export function WalletPage() {
                 </div>
               </div>
 
+              {withdrawError && <p className="text-meta text-error" role="alert">{withdrawError}</p>}
               {/* Actions */}
               <div className="flex items-center justify-end gap-2 pt-1 mt-1">
                 <button
                   type="button"
-                  onClick={() => setWithdrawModalOpen(false)}
+                  onClick={() => { withdrawMutation.reset(); setWithdrawModalOpen(false); }}
                   className="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-meta transition-colors"
                 >
                   Hủy
@@ -1004,7 +1012,7 @@ export function WalletPage() {
       {/* 6. Modal: Nạp xu thử nghiệm */}
       <AnimatedModal
         opened={depositModalOpen}
-        onClose={() => setDepositModalOpen(false)}
+        onClose={() => { if (depositMutation.isError) if (depositMutation.isError) depositMutation.reset(); setDepositModalOpen(false); }}
         title="Nạp xu thử nghiệm"
         size="sm"
         centered
@@ -1056,11 +1064,12 @@ export function WalletPage() {
             </span>
           </div>
           {depositPackagesQuery.isError && <p className="text-meta text-error" role="alert">Không tải được các gói xu.</p>}
+          {depositError && <p className="text-meta text-error" role="alert">{depositError}</p>}
 
           <div className="flex items-center justify-end gap-2 pt-1">
             <button
               type="button"
-              onClick={() => setDepositModalOpen(false)}
+              onClick={() => { depositMutation.reset(); setDepositModalOpen(false); }}
               className="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface text-meta"
             >
               Hủy

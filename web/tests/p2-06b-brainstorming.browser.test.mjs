@@ -131,7 +131,7 @@ test('P2-06B Regression: AI Brainstorming UI Draft-Only Adoption & Invariant Lif
         route.fulfill({
           status,
           contentType: 'application/json',
-          body: JSON.stringify({ data, meta: { totalPages: 1 } }),
+          body: JSON.stringify({ success: true, data, error: null, meta: { totalPages: 1 } }),
         });
 
       const fail = (code, status = 404, message = code) =>
@@ -537,10 +537,7 @@ test('P2-06B Regression: AI Brainstorming UI Draft-Only Adoption & Invariant Lif
     await page.waitForLoadState('networkidle');
 
     // Re-enter planning studio if needed
-    if (await planModeBtn.isVisible()) {
-      await planModeBtn.click();
-      await page.waitForTimeout(500);
-    }
+    await openPlanning(page);
 
     // Switch to 'Thế giới' step and verify rule survived reload
     await navStep('Thế giới').click();
@@ -574,7 +571,8 @@ test('P2-06B Regression: AI Brainstorming UI Draft-Only Adoption & Invariant Lif
     // Error alert should be visible with safe retry button
     const errorAlert = page.locator('[data-testid="brainstorm-error-alert"]');
     await expect(errorAlert).toBeVisible({ timeout: 5000 });
-    await expect(errorAlert).toContainText('RATE_LIMIT_EXCEEDED');
+    await expect(errorAlert).toContainText('Đã chạm giới hạn yêu cầu AI');
+    await expect(errorAlert).not.toContainText('RATE_LIMIT_EXCEEDED');
 
     const safeRetryBtn = page.locator('[data-testid="brainstorm-safe-retry-btn"]');
     await expect(safeRetryBtn).toBeVisible();

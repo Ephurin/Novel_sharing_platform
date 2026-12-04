@@ -189,7 +189,7 @@ test('comments keep application surfaces over reading paper and support GIF, emo
           await form.getByRole('checkbox', { name: 'Bình luận này chứa spoiler', exact: true }).check();
           failCreate = true;
           await form.getByRole('button', { name: 'Gửi bình luận', exact: true }).click();
-          await expect(section.getByRole('alert')).toContainText('Chưa gửi bình luận.');
+          await expect(section.getByRole('alert')).toHaveText('Chưa gửi được bình luận. Vui lòng thử lại.');
           await expect(input).toHaveText('Rất thích chương này.👍🇻🇳');
           failCreate = false;
           await form.getByRole('button', { name: 'Gửi bình luận', exact: true }).click();
@@ -214,7 +214,7 @@ test('comments keep application surfaces over reading paper and support GIF, emo
           await posted.getByRole('button', { name: 'Lưu bình luận', exact: true }).click();
           await expect(posted.getByRole('button', { name: 'Có spoiler · Bấm để xem', exact: true })).toBeVisible();
           const like = spoiler.getByRole('button', { name: 'Thích bình luận', exact: true }), dislike = spoiler.getByRole('button', { name: 'Không thích bình luận', exact: true });
-          failVote = true; await like.click(); await expect(spoiler.getByRole('alert')).toContainText('Chưa lưu phản ứng.');
+          failVote = true; await like.click(); await expect(spoiler.getByRole('alert')).toHaveText('Chưa cập nhật được lượt bình chọn. Vui lòng thử lại.');
           await expect(like).toHaveAttribute('aria-pressed', 'false');
           failVote = false; await like.click(); await expect(like).toHaveAttribute('aria-pressed', 'true'); await expect(like).toHaveText('thumb_up3');
           await dislike.click(); await expect(dislike).toHaveAttribute('aria-pressed', 'true'); await expect(like).toHaveAttribute('aria-pressed', 'false');

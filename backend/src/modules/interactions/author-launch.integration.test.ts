@@ -155,7 +155,13 @@ test('author launch checklist: scheduled publication, profile metadata, notifica
     const comment=await req('/chapters/'+chapter+'/comments','POST',{content:'Reader chapter comment'},readerToken);
     assert.equal((await req('/reports','POST',{targetType:'COMMENT',targetId:comment.body.data.commentId,reason:'Checklist report'},authorToken)).status,201);
     const locked=await create();await req('/chapters/'+locked+'/schedule','POST',await plan(locked),authorToken);await due(locked);
-    await pool.query("update users set status='LOCKED' where user_id=$1",[author]);await scheduler.publishDueChapters();assert.equal((await pool.query('select status from chapter_publication_schedules where chapter_id=$1',[locked])).rows[0].status,'FAILED');
+    await pool.query("update users set status='LOCKED' where user_id=$1", [author]);
+    await scheduler.publishDueChapters();
+    const lockedSchedule = (await pool.query('select status,error,schedule_id from chapter_publication_schedules where chapter_id=$1', [locked])).rows[0];
+    assert.equal(lockedSchedule.status, 'FAILED');
+    assert.equal(lockedSchedule.error, 'Chưa thể gửi duyệt theo lịch. Hãy mở tác phẩm để kiểm tra điều kiện gửi duyệt.');
+    const notices = (await pool.query('select content from notification_events where event_key=$1', ['schedule:' + lockedSchedule.schedule_id])).rows;
+    assert.deepEqual(notices, [{ content: lockedSchedule.error }]);
     assert.equal((await req(profile,'PATCH',{bio:'Blocked'},authorToken)).status,403);
   } finally {
     if(server) {server.closeAllConnections();await new Promise<void>(resolve=>server!.close(()=>resolve()));}

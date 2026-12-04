@@ -60,6 +60,9 @@ export function CommentsSection({ kind, id, authorFeedback }: CommentTarget & { 
     }
   });
   const canComment = user?.status === 'ACTIVE';
+  const createError = create.isError ? getApiErrorMessage(create.error, {
+    operation: 'reader.comment.send', fallback: 'Chưa gửi được bình luận. Vui lòng thử lại.'
+  }) : null;
   const commentsRef = useStoryCraftAutoAnimate<HTMLDivElement>();
   return <Paper ref={section} withBorder p="md" mt="lg" className="sc-comments" component="section" aria-label={kind === 'novel' ? 'Bình luận tác phẩm' : 'Bình luận chương'}>
     <Group justify="space-between" mb="md">
@@ -71,9 +74,9 @@ export function CommentsSection({ kind, id, authorFeedback }: CommentTarget & { 
         onSubmit={draft => create.mutate({ target: { kind, id }, draft, account: user.userId, scope })} />
         : <Text size="sm" c="dimmed">{!user ? <><Link to={navigationHref("/login")}>Đăng nhập</Link> để bình luận.</> : 'Tài khoản đang hoạt động mới được bình luận.'}</Text>}
       {notice && <Text role="status" size="sm">{notice}</Text>}
-      {create.isError && <Alert color="red">{getApiErrorMessage(create.error)}</Alert>}
+      {createError && <Alert color="red" role="alert">{createError}</Alert>}
       {authorFeedback}
-      {selectedCommentId && position.isError && <Alert color="orange" role="status">Không mở được bình luận này. Bình luận có thể đã bị xóa hoặc không còn hiển thị.</Alert>}
+      {selectedCommentId && position.isError && <Alert color="orange" role="status">Không mở được bình luận này.</Alert>}
       {query.isPending && <LoadingState label="Đang tải bình luận…" />}
       {query.isError && <ErrorState title="Không tải được bình luận" error={query.error} onRetry={() => void query.refetch()} />}
       {query.data?.totalItems === 0 && <EmptyState title="Chưa có bình luận" description="Các bình luận đã duyệt sẽ xuất hiện tại đây." />}
@@ -117,6 +120,9 @@ function CommentItem({ comment, onChanged, onReply, showContext = true, forceSpo
     },
     onSuccess: async result => { setReaction(result); await onChanged(); }
   });
+  const voteError = vote.isError ? getApiErrorMessage(vote.error, {
+    operation: 'reader.comment.vote', fallback: 'Chưa cập nhật được lượt bình chọn. Vui lòng thử lại.'
+  }) : null;
   const active = user?.status === 'ACTIVE';
   const counts = reaction ?? comment;
   const spoiler = Boolean(comment.isSpoiler || forceSpoiler);
@@ -170,7 +176,7 @@ function CommentItem({ comment, onChanged, onReply, showContext = true, forceSpo
     </div>}
     {management.form}
     {management.feedback}
-    {vote.error && <Alert mt="sm" color="red">{getApiErrorMessage(vote.error)}</Alert>}
+    {voteError && <Alert mt="sm" color="red" role="alert">{voteError}</Alert>}
   </Paper>;
 }
 
@@ -209,6 +215,9 @@ export function CommentThread({ comment, onChanged, showContext = true, focus }:
       await onChanged();
     }
   });
+  const replyError = create.isError ? getApiErrorMessage(create.error, {
+    operation: 'reader.comment.reply', fallback: 'Chưa gửi được trả lời. Vui lòng thử lại.'
+  }) : null;
   const accountKey = user?.userId ?? 'guest';
   const threadRef = useStoryCraftAutoAnimate<HTMLDivElement>();
   const repliesRef = useStoryCraftAutoAnimate<HTMLDivElement>();
@@ -229,7 +238,7 @@ export function CommentThread({ comment, onChanged, showContext = true, focus }:
         privateMode={Boolean(comment.audience && comment.audience !== 'PUBLIC')} label={replyTarget.parentCommentId ? `Trả lời @${replyTarget.displayName}` : 'Trả lời bình luận'} autoFocus submitLabel="Gửi trả lời" pending={create.isPending}
         onSubmit={draft => { if (user) create.mutate({ draft, account: user.userId, targetId: replyTarget.commentId }); }} onCancel={() => { setReplyTarget(null); setDraft(emptyComment); create.reset(); }} />}
       {notice && <Text role="status" size="sm">{notice}</Text>}
-      {create.isError && <Alert color="red">{getApiErrorMessage(create.error)}</Alert>}
+      {replyError && <Alert color="red" role="alert">{replyError}</Alert>}
     </Stack>}
   </Stack>;
 }

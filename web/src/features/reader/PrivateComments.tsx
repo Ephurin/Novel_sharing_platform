@@ -2,7 +2,7 @@ import { Alert, Avatar, Button, Group, Menu, Pagination, Stack, Text, Title } fr
 import { useEffect, useId, useRef, useState } from 'react';
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocation } from 'react-router-dom';
-import { apiClient, getApiErrorMessage, type ApiEnvelope } from '../../shared/api/api-client';
+import { ApiClientError, apiClient, getApiErrorMessage, type ApiEnvelope } from '../../shared/api/api-client';
 import { EmptyState, ErrorState, LoadingState } from '../../shared/components/PageStates';
 import { useAuthStore } from '../auth/useAuthStore';
 import { ManuscriptContent } from '../../shared/components/ManuscriptContent';
@@ -111,10 +111,17 @@ function usePrivateRefresh() {
   };
 }
 
+function isPrivateThreadMissing(error: unknown): boolean {
+  return error instanceof ApiClientError && error.status === 404;
+}
+
 function FocusedPrivateThread({ focus, onChanged, showContext }: {
   focus: PrivateFocus; onChanged: () => Promise<unknown>; showContext?: boolean;
 }) {
-  if (focus.isError) return <ErrorState title="Không còn quyền xem cuộc trao đổi này" error={focus.error} onRetry={() => void focus.refetch()} />;
+  if (focus.isError) {
+    if (isPrivateThreadMissing(focus.error)) return <Alert color="red" role="alert">Không mở được cuộc trao đổi này.</Alert>;
+    return <ErrorState title="Chưa tải được cuộc trao đổi" error={focus.error} onRetry={() => void focus.refetch()} />;
+  }
   if (focus.isPending || !focus.data) return <Text size="sm" role="status">Đang tải cuộc trao đổi…</Text>;
   const { root, page } = focus.data;
   return <Stack gap="xs">
@@ -191,6 +198,7 @@ function PrivateComposer({ target, anchor, author = false, replyTo, savedDraft, 
   });
   if (user?.status !== 'ACTIVE') return null;
   const disabled = create.isPending || !draft.content.trim() || missingSelection || removedAll;
+  const createError = create.isError ? getApiErrorMessage(create.error, { operation: 'reader.privateComment.send', fallback: 'Chưa gửi được góp ý. Vui lòng thử lại.' }) : null;
   return <Stack component="form" gap={8} className="sc-private-chat-compose" onSubmit={event => {
     event.preventDefault();
     if (disabled || sending.current) return;
@@ -216,7 +224,7 @@ function PrivateComposer({ target, anchor, author = false, replyTo, savedDraft, 
           aria-label={replyTo ? 'Gửi trả lời' : 'Gửi riêng'} title={replyTo ? 'Gửi trả lời' : 'Gửi riêng'}><CommentIcon name="send" /></Button>
       </Group>
     </Group>
-    {create.isError && <Alert color="red">{getApiErrorMessage(create.error)}</Alert>}
+    {createError && <Alert color="red" role="alert">{createError}</Alert>}
   </Stack>;
 }
 
@@ -338,7 +346,9 @@ export function ParagraphDiscussion({ chapter, paragraphId, focus, discussions, 
       stickToBottom.current = element.scrollHeight - element.scrollTop - element.clientHeight < 32;
     }}>
       <Stack gap="xs">
-        {focus?.isError && <ErrorState title="Không còn quyền xem cuộc trao đổi này" error={focus.error} onRetry={() => void focus.refetch()} />}
+        {focus?.isError && (isPrivateThreadMissing(focus.error)
+          ? <Alert color="red" role="alert">Không mở được cuộc trao đổi này.</Alert>
+          : <ErrorState title="Chưa tải được cuộc trao đổi" error={focus.error} onRetry={() => void focus.refetch()} />)}
         {focus?.isPending && <Text size="sm" role="status">Đang tải cuộc trao đổi…</Text>}
         {paragraphId && discussions.isPending && <Text size="sm" role="status">Đang tải trao đổi…</Text>}
         {paragraphId && discussions.isError && <ErrorState title="Không tải được trao đổi" error={discussions.error} onRetry={() => void discussions.refetch()} />}

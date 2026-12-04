@@ -1,3 +1,4 @@
+import { getApiErrorMessage, isCanceledRequest } from '../../shared/api/api-client';
 import { useResourceId } from '../../app/ResourceRoute';
 import { managedNovelHref } from '../../shared/routes';
 import { AnimatedStepper, ResultsSurface } from '../../shared/components/AuthorAdminMotion';
@@ -395,8 +396,8 @@ export function ManuscriptImportPage() {
       setSearchParams({ jobId: result.job_id, step: '3' });
       showToast('Đã bắt đầu phân tích Story Brain AI! Đang tiến hành quét các chương...');
     },
-    onError: (err: any) => {
-      showToast('Lỗi Story Brain: ' + (err?.message || 'Không thể bắt đầu phân tích AI'), 'error');
+    onError: (err: unknown) => {
+      showToast((getApiErrorMessage(err, { fallback: 'Chưa bắt đầu được phân tích AI. Vui lòng thử lại.' }) ?? ''), 'error');
     }
   });
 
@@ -414,7 +415,7 @@ export function ManuscriptImportPage() {
       ]);
       showToast('Đã duyệt nhóm đề xuất AI!');
     },
-    onError: (err: any) => showToast('Lỗi duyệt đề xuất: ' + (err?.message || 'Thất bại'), 'error')
+    onError: (err: unknown) => showToast((getApiErrorMessage(err, { fallback: 'Chưa duyệt được đề xuất. Vui lòng thử lại.' }) ?? ''), 'error')
   });
 
   const rejectMutation = useMutation({
@@ -424,7 +425,7 @@ export function ManuscriptImportPage() {
       await queryClient.invalidateQueries({ queryKey: ['manuscript-review-queue', novelId] });
       showToast('Đã từ chối đề xuất AI.');
     },
-    onError: (err: any) => showToast('Lỗi từ chối đề xuất: ' + (err?.message || 'Thất bại'), 'error')
+    onError: (err: unknown) => showToast((getApiErrorMessage(err, { fallback: 'Chưa lưu được quyết định từ chối. Vui lòng thử lại.' }) ?? ''), 'error')
   });
 
   const nextChapterMutation = useMutation({
@@ -433,8 +434,8 @@ export function ManuscriptImportPage() {
       queryClient.invalidateQueries({ queryKey: ['manuscript-bootstrap-job', jobId] });
       showToast('Đang phân tích chương tiếp theo…');
     },
-    onError: (err: any) =>
-      showToast(nextChapterBlockedMessage(err) ?? 'Không thể tiếp tục: ' + (err?.message || 'Thất bại'), 'error')
+    onError: (err: unknown) =>
+      showToast(nextChapterBlockedMessage(err) ?? (getApiErrorMessage(err, { fallback: 'Chưa thể tiếp tục phân tích. Vui lòng thử lại.' }) ?? ''), 'error')
   });
 
   const awaitingRunId =
@@ -461,8 +462,8 @@ export function ManuscriptImportPage() {
       queryClient.invalidateQueries({ queryKey: ['import-entity-reviews', novelId] });
       queryClient.invalidateQueries({ queryKey: ['manuscript-review-queue', novelId] });
     },
-    onError: (err: any) =>
-      showToast('Không lưu được bước duyệt nhân vật: ' + (err?.message || 'Thất bại'), 'error')
+    onError: (err: unknown) =>
+      showToast((getApiErrorMessage(err, { fallback: 'Chưa lưu được bước duyệt nhân vật. Vui lòng thử lại.' }) ?? ''), 'error')
   });
   const autoAdvancedFor = useRef<string | null>(null);
 
@@ -472,7 +473,7 @@ export function ManuscriptImportPage() {
       queryClient.invalidateQueries({ queryKey: ['manuscript-bootstrap-job', jobId] });
       showToast('Đang thử lại từ chương còn dở…');
     },
-    onError: (err: any) => showToast('Không thể thử lại: ' + (err?.message || 'Thất bại'), 'error')
+    onError: (err: unknown) => showToast((getApiErrorMessage(err, { fallback: 'Chưa khởi động lại được tác vụ. Vui lòng thử lại sau.' }) ?? ''), 'error')
   });
 
   const activateMutation = useMutation({
@@ -482,9 +483,9 @@ export function ManuscriptImportPage() {
       queryClient.invalidateQueries({ queryKey: ['story-brain-summary', novelId] });
       queryClient.invalidateQueries({ queryKey: ['manuscript-bootstrap-job', jobId] });
     },
-    onError: (err: any) =>
+    onError: (err: unknown) =>
       showToast(
-        baselineActivationBlockedMessage(err) ?? 'Lỗi kích hoạt baseline: ' + (err?.message || 'Thất bại'),
+        baselineActivationBlockedMessage(err) ?? (getApiErrorMessage(err, { fallback: 'Chưa kích hoạt được bộ nhớ. Hãy kiểm tra bước duyệt.' }) ?? ''),
         'error'
       )
   });
@@ -536,7 +537,8 @@ export function ManuscriptImportPage() {
       }
 
       setCurrentStep(3);
-    } catch (err: any) {
+    } catch (err) {
+      if (isCanceledRequest(err)) return;
       if (err instanceof ManuscriptImportError) {
         setImportSummary({
           total: toImport.length,
@@ -551,10 +553,9 @@ export function ManuscriptImportPage() {
           total: toImport.length,
           completed: [],
           unattempted: toImport.length,
-          message: err?.message || 'Không thể xác định kết quả nhập.'
+          message: getApiErrorMessage(err, { fallback: 'Chưa xác nhận được kết quả nhập. Hãy kiểm tra các chương trước khi thử lại.' }) ?? undefined
         });
       }
-      showToast('Lỗi nhập chương: ' + (err?.message || 'Không thể nhập toàn bộ chương'), 'error');
     } finally {
       setIsImporting(false);
     }
@@ -963,9 +964,9 @@ export function ManuscriptImportPage() {
             {job.progress.current.toLocaleString('vi-VN')}/{job.progress.total.toLocaleString('vi-VN')} chương • Giai đoạn:{' '}
             <strong className="text-stone-700">{jobStageLabel(job.progress.stage)}</strong>
           </span>
-          {job.error?.message && (
+          {job.status === 'failed' && (
             <div className="p-2.5 rounded-lg bg-rose-50 text-rose-700 text-meta border border-rose-200">
-              {jobErrorLabel(job.error.message)}
+              {jobErrorLabel(job.error)}
             </div>
           )}
           {job.status === 'failed' && (

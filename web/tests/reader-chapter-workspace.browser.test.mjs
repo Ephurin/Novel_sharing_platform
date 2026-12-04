@@ -21,7 +21,7 @@ test('chapter tools support persistent preferences, precise bookmarks, navigatio
       const page = await context.newPage(), errors = [];
       page.on('pageerror', error => errors.push(error.message));
       let preferences = { fontFamily: 'Be Vietnam Pro', fontSize: 18, background: 'LIGHT', lineHeight: 1.8, margin: 24, textAlign: 'LEFT' };
-      let bookmarks = [], failBookmark = false, failPreferences = false, unlocked = false;
+      let bookmarks = [], failBookmark = false, failPreferences = false, unlocked = false, unlockAttempts = 0;
       let privateRequests = 0, pendingSaves = 0, maximumSaves = 0;
       await page.addInitScript(({ role, theme }) => {
         localStorage.setItem('storycraft-theme', theme);
@@ -57,7 +57,12 @@ test('chapter tools support persistent preferences, precise bookmarks, navigatio
           bookmarks = bookmarks.filter(item => item.bookmarkId !== url.pathname.split('/').at(-1));
           return route.fulfill({ status: 204 });
         } else if (url.pathname.endsWith('/reading/novels/novel-1')) data = { novelId: 'novel-1', title: 'Hành trình qua những mùa gió', authorName: 'Người kể chuyện', authorId: 'author-1', coverImageUrl: '/missing-cover.jpg', synopsis: 'Giới thiệu.', chapters };
-        else if (url.pathname.endsWith('/chapters/c-3/unlock')) { unlocked = true; data = { unlocked: true }; }
+        else if (url.pathname.endsWith('/chapters/c-3/unlock')) {
+          unlockAttempts += 1;
+          if (unlockAttempts === 1) return route.fulfill({ status: 402, json: { success: false, error: { code: 'PAYMENT_003', message: 'Insufficient Coins balance' } } });
+          unlocked = true;
+          data = { unlocked: true };
+        }
         else if (url.pathname.endsWith('/wallet/me')) data = { walletId: 'wallet-1', coinsBalance: 120, lockedCoins: 0 };
         else if (url.pathname.includes('/reading/chapters/')) {
           const chapter = chapters.find(item => url.pathname.endsWith('/' + item.chapterId));
@@ -164,7 +169,7 @@ test('chapter tools support persistent preferences, precise bookmarks, navigatio
         if (role === 'READER') {
           failBookmark = true;
           await page.locator('.sc-reading-bookmark-action').click();
-          await expect(page.locator('.sc-toast-message').last()).toContainText('Chưa lưu dấu trang.');
+          await expect(page.locator('.sc-toast-message').last()).toContainText('Chưa lưu được dấu đọc. Vui lòng thử lại.');
           await expect(page.locator('.sc-reading-bookmark-action')).toHaveAttribute('aria-pressed', 'false');
           failBookmark = false;
         }
@@ -266,7 +271,12 @@ test('chapter tools support persistent preferences, precise bookmarks, navigatio
           // UAT 2026-11-20 (BUG-001): the price and the balance are shown before coins are spent.
           await expect(page.getByText('Mở khóa chương này với 10 xu.', { exact: false })).toBeVisible();
           await expect(page.getByTestId('unlock-balance')).toContainText('Số dư hiện tại: 120 xu');
-          await page.getByRole('button', { name: 'Mở khóa · 10 xu', exact: true }).click();
+          const unlock = page.getByRole('button', { name: 'Mở khóa · 10 xu', exact: true });
+          await unlock.click();
+          await expect(page.getByRole('alert').getByText('Số dư xu không đủ.', { exact: true })).toBeVisible();
+          await expect(page.getByText('Số dư xu không đủ.', { exact: true })).toHaveCount(1);
+          await expect(page.getByText('Insufficient Coins balance')).toHaveCount(0);
+          await unlock.click();
           await expect(prose).toBeVisible(); await showTools();
           await expect(rail.getByRole('button', { name: 'Chương sau', exact: true })).toBeDisabled();
           await rail.getByRole('link', { name: 'Về trang truyện', exact: true }).click();

@@ -17,7 +17,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { getUnreadNotificationCount } from './src/api/notification-api';
 import type { CurrentUser } from './src/api/types';
 import { AppIcon } from './src/components/Icons';
-import { Card, PrimaryButton, Screen, useScreenStyles } from './src/components/Screen';
+import { Card, ErrorState, GhostButton, PrimaryButton, Screen, useScreenStyles } from './src/components/Screen';
 import { AuthScreen } from './src/screens/AuthScreen';
 import { CommentsScreen } from './src/screens/CommentsScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
@@ -27,7 +27,7 @@ import { NovelDetailScreen } from './src/screens/NovelDetailScreen';
 import { ProfileScreen } from './src/screens/ProfileScreen';
 import { ReaderScreen } from './src/screens/ReaderScreen';
 import { WalletScreen } from './src/screens/WalletScreen';
-import { restoreSession } from './src/state/session';
+import { clearSession, restoreSession } from './src/state/session';
 import { darkColors, lightColors } from './src/theme/colors';
 import {
   resolveStoryCraftFontFamily,
@@ -119,12 +119,40 @@ function StoryCraftAppShell({ fontsReady }: { fontsReady: boolean }) {
   const systemScheme = useColorScheme();
   const [bootstrapping, setBootstrapping] = useState(true);
   const [user, setUser] = useState<CurrentUser | null>(null);
+  const [sessionNotice, setSessionNotice] = useState<string | null>(null);
+  const [restoreError, setRestoreError] = useState<string | null>(null);
+  const [restoreAttempt, setRestoreAttempt] = useState(0);
+  const [discardingSession, setDiscardingSession] = useState(false);
+  const restoreRequest = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    restoreSession()
-      .then((session) => setUser(session?.user ?? null))
-      .finally(() => setBootstrapping(false));
-  }, []);
+    const request = new AbortController();
+    restoreRequest.current = request;
+    void restoreSession(request.signal).then((result) => {
+      if (request.signal.aborted || result.kind === 'superseded') return;
+      if (result.kind === 'authenticated') setUser(result.user);
+      if (result.kind === 'guest') setSessionNotice(result.notice ?? null);
+      setRestoreError(result.kind === 'failed' ? result.message : null);
+      setBootstrapping(false);
+    });
+    return () => request.abort();
+  }, [restoreAttempt]);
+
+  async function continueAsGuest() {
+    restoreRequest.current?.abort();
+    setBootstrapping(false);
+    setDiscardingSession(true);
+    try {
+      await clearSession();
+      setUser(null);
+      setSessionNotice(null);
+      setRestoreError(null);
+    } catch {
+      setRestoreError('Chưa thể xóa phiên đăng nhập trên thiết bị. Hãy thử lại.');
+    } finally {
+      setDiscardingSession(false);
+    }
+  }
 
   const navigationTheme = useMemo(() => {
     const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
@@ -142,7 +170,7 @@ function StoryCraftAppShell({ fontsReady }: { fontsReady: boolean }) {
     };
   }, [palette, scheme]);
 
-  if (!hydrated || bootstrapping || !fontsReady) {
+  if (!hydrated || (bootstrapping && !restoreError) || !fontsReady) {
     const preHydrationScheme = hydrated ? scheme : systemScheme === 'dark' ? 'dark' : 'light';
     const bootPalette = preHydrationScheme === 'dark' ? darkColors : lightColors;
 
@@ -173,6 +201,17 @@ function StoryCraftAppShell({ fontsReady }: { fontsReady: boolean }) {
     );
   }
 
+  if (restoreError) {
+    return <Screen>
+      <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+      <ErrorState message={restoreError} retrying={bootstrapping} onRetry={discardingSession ? undefined : () => {
+        setBootstrapping(true);
+        setRestoreAttempt((attempt) => attempt + 1);
+      }} />
+      <GhostButton label="Tiếp tục với tư cách khách" loading={discardingSession} onPress={() => void continueAsGuest()} />
+    </Screen>;
+  }
+
   const headerTitleFont = resolveStoryCraftFontFamily('600', fontsLoaded);
 
   return (
@@ -198,7 +237,9 @@ function StoryCraftAppShell({ fontsReady }: { fontsReady: boolean }) {
         <Stack.Screen name="Auth" options={{ title: 'Tài khoản StoryCraft' }}>
           {({ navigation }) => (
             <AuthScreen
+              sessionNotice={sessionNotice}
               onAuthenticated={(nextUser) => {
+                setSessionNotice(null);
                 setUser(nextUser);
                 if (navigation.canGoBack()) navigation.goBack();
                 else navigation.navigate('MainTabs');

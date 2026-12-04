@@ -74,7 +74,16 @@ export function useReadingBookmarks(novelId?: string, { loadAll = false } = {}) 
       await client.invalidateQueries({ queryKey: ['reader-bookmarks', variables.account] });
       if (useAuthStore.getState().user?.userId === variables.account) success(variables.operation);
     },
-    onError: (error, variables) => { if (useAuthStore.getState().user?.userId === variables.account) showToast(getApiErrorMessage(error), 'error'); }
+    onError: (error, { account, operation }) => {
+      if (useAuthStore.getState().user?.userId !== account) return;
+      const message = getApiErrorMessage(error, {
+        operation: 'reader.bookmark.update',
+        fallback: operation.type === 'save'
+          ? 'Chưa lưu được dấu đọc. Vui lòng thử lại.'
+          : 'Chưa bỏ được dấu đọc. Vui lòng thử lại.'
+      });
+      if (message) showToast(message, 'error');
+    }
   });
   const update = async (operation: Operation): Promise<boolean> => {
     if (userId) {

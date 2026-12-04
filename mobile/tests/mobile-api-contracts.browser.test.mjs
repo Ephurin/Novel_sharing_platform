@@ -65,9 +65,42 @@ function createHarnessPlugin() {
 
       build.onResolve({ filter: /^react-native$/ }, () => ({ path: 'react-native', namespace: 'rn-shim' }));
       build.onResolve({ filter: /^@react-navigation\/native$/ }, () => ({ path: 'navigation', namespace: 'rn-shim' }));
+      build.onResolve({ filter: /^@react-navigation\/(bottom-tabs|native-stack)$/ }, () => ({ path: 'navigator', namespace: 'rn-shim' }));
       build.onResolve({ filter: /^@react-native-community\/netinfo$/ }, () => ({ path: 'netinfo', namespace: 'rn-shim' }));
       build.onLoad({ filter: /^navigation$/, namespace: 'rn-shim' }, () => ({
-        contents: 'export const useIsFocused = () => true;',
+        contents: `
+          export const useIsFocused = () => true;
+          export const useFocusEffect = () => {};
+          export const NavigationContainer = ({ children }) => children;
+          export const DarkTheme = { colors: {} };
+          export const DefaultTheme = { colors: {} };
+        `,
+        loader: 'js'
+      }));
+      build.onLoad({ filter: /^navigator$/, namespace: 'rn-shim' }, () => ({
+        contents: `
+          import { Children } from 'react';
+          const Screen = () => null;
+          const Navigator = ({ children }) => Children.toArray(children)[0].props.children({ navigation: {} });
+          export const createBottomTabNavigator = () => ({ Navigator, Screen });
+          export const createNativeStackNavigator = createBottomTabNavigator;
+        `,
+        loader: 'js'
+      }));
+      build.onResolve({ filter: /^expo-status-bar$/ }, () => ({ path: 'status-bar', namespace: 'rn-shim' }));
+      build.onLoad({ filter: /^status-bar$/, namespace: 'rn-shim' }, () => ({
+        contents: 'export const StatusBar = () => null;',
+        loader: 'js'
+      }));
+      build.onResolve({ filter: /^@expo-google-fonts\/be-vietnam-pro$/ }, () => ({ path: 'fonts', namespace: 'rn-shim' }));
+      build.onLoad({ filter: /^fonts$/, namespace: 'rn-shim' }, () => ({
+        contents: `
+          export const BeVietnamPro_400Regular = 400;
+          export const BeVietnamPro_500Medium = 500;
+          export const BeVietnamPro_600SemiBold = 600;
+          export const BeVietnamPro_700Bold = 700;
+          export const useFonts = () => [true, null];
+        `,
         loader: 'js'
       }));
       build.onLoad({ filter: /^netinfo$/, namespace: 'rn-shim' }, () => ({
@@ -239,6 +272,8 @@ function createHarnessPlugin() {
           export function SafeAreaView({ children }) {
             return React.createElement('div', { 'data-rn': 'SafeAreaView' }, children);
           }
+          export const SafeAreaProvider = ({ children }) => children;
+          export const useSafeAreaInsets = () => ({ bottom: 0 });
         `,
         loader: 'js'
       }));
@@ -258,10 +293,11 @@ function createHarnessPlugin() {
   };
 }
 
-async function buildBundle() {
+async function buildBundle({ includeApp = false } = {}) {
   const entryCode = `
     import * as React from 'react';
     import { createRoot } from 'react-dom/client';
+    ${includeApp ? "import App from './App';" : ''}
     import { apiClient, ApiClientError } from './src/api/api-client';
     import { StoryCraftThemeProvider } from './src/theme/ThemeProvider';
     import { ReaderScreen, resolveMobileReaderFontFamily, resolveReaderPaperTone } from './src/screens/ReaderScreen';
@@ -279,12 +315,17 @@ async function buildBundle() {
       markAllNotificationsRead
     } from './src/api/notification-api';
     import { lightColors } from './src/theme/colors';
+    import { persistSession, restoreSession } from './src/state/session';
+    import AsyncStorage from '@react-native-async-storage/async-storage';
 
     window.__helpers = {
       resolveMobileReaderFontFamily,
       resolveReaderPaperTone,
       lightPalette: lightColors,
       ApiClientError,
+      persistSession,
+      restoreSession,
+      sessionStorage: AsyncStorage,
       fetchUnreadNotificationCount,
       getUnreadNotificationCount,
       listNotificationsPage,
@@ -402,6 +443,7 @@ async function buildBundle() {
       );
 
     window.__mountAuth = () => mountElement(React.createElement(AuthScreen, { onAuthenticated: () => {} }));
+    ${includeApp ? 'window.__mountApp = () => mountElement(React.createElement(App));' : ''}
     window.__mountComments = (chapterId) =>
       mountElement(React.createElement(CommentsScreen, { target: { kind: 'chapter', id: chapterId }, user: null, onLoginRequired: () => {}, onThread: () => {}, onProfile: () => {} }));
     window.__mountWallet = () => mountElement(React.createElement(WalletScreen));
@@ -485,6 +527,10 @@ test('Mobile signup can retry an expired code without submitting the password ag
     };
     await page.goto('http://mobile-test.local/');
     await mount(false);
+    await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
+    await expect(page.getByText('Vui lòng nhập email hoặc tên đăng nhập.')).toBeVisible();
+    await expect(page.getByText('Vui lòng nhập mật khẩu.')).toBeVisible();
+    await expect(page.getByText(/Quyết định & khiếu nại/)).toBeVisible();
     await page.getByRole('tab', { name: 'Tạo tài khoản' }).click();
     await page.getByLabel('Email', { exact: true }).fill('reader@gmail.com');
     await page.getByLabel('Tên người dùng', { exact: true }).fill('reader_otp');
@@ -500,10 +546,10 @@ test('Mobile signup can retry an expired code without submitting the password ag
     await expect(page.getByLabel('Mã xác nhận', { exact: true })).toBeVisible();
     await page.getByLabel('Mã xác nhận', { exact: true }).fill('12345678');
     await page.getByRole('button', { name: 'Xác nhận email' }).click();
-    await expect(page.getByText('Mã đã hết hiệu lực.')).toBeVisible();
+    await expect(page.getByText('Mã không đúng hoặc đã hết hiệu lực. Hãy kiểm tra lại hoặc yêu cầu mã mới.')).toBeVisible();
     await page.clock.fastForward(61_000);
     await resend.click();
-    await expect(page.getByText('Chưa gửi được email.')).toBeVisible();
+    await expect(page.getByText(/Chưa gửi được email xác nhận/)).toBeVisible();
     await resend.click();
     await expect(page.getByText(/Đã gửi mã mới đến/)).toBeVisible();
     await expect(page.getByLabel('Mã xác nhận', { exact: true })).toHaveValue('');
@@ -519,6 +565,136 @@ test('Mobile signup can retry an expired code without submitting the password ag
     assert.deepEqual(requests[3].body, resendBody);
     assert.deepEqual(requests[4].body, { registrationId: SESSION_UUID, code: '87654321' });
     await expect.poll(() => page.evaluate(() => localStorage.getItem('storycraft.pending-signup'))).toBeNull();
+  } finally {
+    await browser.close();
+  }
+});
+
+test('Mobile session restore only clears the credential confirmed invalid for the active request', { timeout: 30000 }, async () => {
+  const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
+  try {
+    const page = await browser.newPage();
+    await page.route('http://mobile-test.local/', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><div id="root"></div>' }));
+    await page.goto('http://mobile-test.local/');
+    await page.addScriptTag({ content: await buildBundle() });
+    const outcome = await page.evaluate(async () => {
+      const { ApiClientError, persistSession, restoreSession, sessionStorage } = window.__helpers;
+      const storageKey = 'ephurin_mobile_access_token';
+      await persistSession('stored-token');
+      let request = 0;
+      const requestTokens = [];
+      window.__mockHandlers = {
+        'GET /auth/me': (_, config) => {
+          requestTokens.push(config.headers.Authorization);
+          if (++request === 1) throw new ApiClientError({ status: 503, code: 'SYS_001', message: 'internal exception' });
+          if (request === 2) return { role: 'ADMIN' };
+          throw new ApiClientError({ status: 401, code: 'AUTH_005', message: 'Access token expired' });
+        }
+      };
+      const temporary = await restoreSession();
+      const tokenAfterTemporary = await sessionStorage.getItem(storageKey);
+      const malformed = await restoreSession();
+      const tokenAfterMalformed = await sessionStorage.getItem(storageKey);
+      const expired = await restoreSession();
+      const tokenAfterExpired = await sessionStorage.getItem(storageKey);
+
+      await persistSession('old-token');
+      let rejectRequest;
+      let markStarted;
+      const started = new Promise((resolve) => { markStarted = resolve; });
+      window.__mockHandlers['GET /auth/me'] = () => new Promise((_, reject) => {
+        rejectRequest = reject;
+        markStarted();
+      });
+      const oldRequest = restoreSession();
+      await started;
+      await persistSession('new-token');
+      rejectRequest(new ApiClientError({ status: 401, code: 'AUTH_005', message: 'Access token expired' }));
+      const stale = await oldRequest;
+      return { temporary, malformed, expired, stale, tokenAfterTemporary, tokenAfterMalformed, tokenAfterExpired,
+        tokenAfterStale: await sessionStorage.getItem(storageKey), requestTokens };
+    });
+    assert.equal(outcome.temporary.kind, 'failed');
+    assert.equal(outcome.malformed.kind, 'failed');
+    assert.equal(outcome.expired.kind, 'guest');
+    assert.match(outcome.expired.notice, /Phiên đăng nhập đã hết hạn/);
+    assert.deepEqual(outcome.requestTokens, ['Bearer stored-token', 'Bearer stored-token', 'Bearer stored-token']);
+    assert.equal(outcome.tokenAfterTemporary, 'stored-token');
+    assert.equal(outcome.tokenAfterMalformed, 'stored-token');
+    assert.equal(outcome.tokenAfterExpired, null);
+    assert.equal(outcome.stale.kind, 'superseded');
+    assert.equal(outcome.tokenAfterStale, 'new-token');
+  } finally {
+    await browser.close();
+  }
+});
+
+test('Mobile can retry a transient session failure or leave a persistent failure while a retry is pending', { timeout: 40000 }, async () => {
+  const bundle = await buildBundle({ includeApp: true });
+  const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
+  try {
+    for (const persistent of [false, true]) {
+      const page = await browser.newPage();
+      await page.setContent('<!doctype html><div id="root"></div>');
+      await page.addScriptTag({ content: bundle });
+      await page.evaluate(async (persistent) => {
+        const { ApiClientError, persistSession } = window.__helpers;
+        await persistSession('stored-token');
+        const user = { userId: 'stored-user', username: 'reader', email: 'reader@example.test', role: 'READER', status: 'ACTIVE' };
+        let attempts = 0;
+        window.__mockHandlers = {
+          'GET /auth/me': (_, config) => {
+            if (config.headers.Authorization !== 'Bearer stored-token') throw new Error('Missing stored credential on retry');
+            attempts++;
+            if (persistent) {
+              if (attempts < 3) throw new ApiClientError({ status: 403, code: 'ADMIN_ENTITLEMENT_MISSING', message: 'Internal detail' });
+              return new Promise(resolve => { window.__completeRestore = () => resolve(user); });
+            }
+            if (attempts === 1) throw new ApiClientError({ status: 503, code: 'SYS_001', message: 'Internal detail' });
+            return user;
+          },
+          'GET /reading/search': () => [],
+          'GET /reading/history/me': () => [],
+          'GET /notifications': () => []
+        };
+        window.__mountApp();
+      }, persistent);
+
+      const retry = page.getByRole('button', { name: 'Thử lại', exact: true });
+      const guest = page.getByRole('button', { name: 'Tiếp tục với tư cách khách', exact: true });
+      const search = page.getByLabel('Tìm kiếm tác phẩm', { exact: true });
+      const storedToken = () => page.evaluate(() => window.__helpers.sessionStorage.getItem('ephurin_mobile_access_token'));
+      await expect(retry).toBeEnabled();
+      assert.equal(await storedToken(), 'stored-token');
+      await retry.click();
+
+      const requests = path => page.evaluate(path =>
+        window.__capturedRequests.filter(request => request.url === path), path);
+      if (persistent) {
+        await expect.poll(async () => (await requests('/auth/me')).length).toBe(2);
+        await expect(retry).toBeEnabled();
+        assert.equal(await storedToken(), 'stored-token');
+        await retry.click();
+        await expect.poll(() => page.evaluate(() => Boolean(window.__completeRestore))).toBe(true);
+        await expect(retry).toBeDisabled();
+        await guest.click();
+        await expect(search).toBeVisible();
+        assert.equal(await storedToken(), null);
+        assert.equal((await requests('/auth/me')).at(-1).aborted, true);
+        await page.evaluate(async () => {
+          window.__completeRestore();
+          await new Promise(requestAnimationFrame);
+        });
+        await expect(search).toBeVisible();
+        assert.equal((await requests('/reading/history/me')).length, 0);
+        assert.equal(await storedToken(), null);
+      } else {
+        await expect(search).toBeVisible();
+        await expect.poll(async () => (await requests('/reading/history/me')).length).toBeGreaterThan(0);
+        assert.equal(await storedToken(), 'stored-token');
+      }
+      await page.close();
+    }
   } finally {
     await browser.close();
   }
@@ -649,6 +825,24 @@ test('Mobile Reader, Wallet, Profile, and Notifications screens satisfy backend 
     assert.equal(parsedPref.body.fontFamily, 'Be Vietnam Pro', 'Saving A+ on mobile must preserve synced Web fontFamily');
     assert.equal(parsedPref.body.fontSize, 19);
     assert.equal(parsedPref.body.background, 'MINT');
+
+    await page.evaluate(({ novelId, chapterId }) => {
+      window.__mockHandlers = {
+        [`GET /reading/chapters/${chapterId}`]: () => ({
+          chapterId, novelId, title: 'Tiếp tục đọc', chapterNumber: 2,
+          content: 'Nội dung vẫn đọc được khi lịch sử gián đoạn.',
+          isVip: false, priceCoins: 0, wordCount: 420
+        }),
+        'GET /reading/preferences/me': () => ({ fontFamily: null, fontSize: 18, background: 'LIGHT', lineHeight: 1.8 }),
+        'PUT /reading/history/me': () => {
+          throw new window.__helpers.ApiClientError({ status: 503, code: 'SYS_001', message: 'raw history transport failure' });
+        }
+      };
+      window.__mountReader(chapterId);
+    }, { novelId: NOVEL_UUID, chapterId: `${CHAPTER_UUID}-history` });
+    await expect(page.getByText('Nội dung vẫn đọc được khi lịch sử gián đoạn.')).toBeVisible();
+    await expect(page.getByText('Chưa đồng bộ được tiến độ đọc.')).toBeVisible();
+    await expect(page.getByText('raw history transport failure')).toHaveCount(0);
 
     // 2. Verify WalletScreen renders coinsBalance, UNLOCK/DONATE/SUCCESS labels, and sends { packageCode: 'COIN_1000' }
     await page.evaluate((sessionId) => {
@@ -890,7 +1084,8 @@ test('Mobile Reader, Wallet, Profile, and Notifications screens satisfy backend 
     await expect(page.getByText('2 thông báo chưa đọc', { exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Đánh dấu đã đọc', exact: true })).toHaveCount(1);
     assert.equal(await page.evaluate(() => window.__unreadCountHistory.at(-1)), 2);
-    await expect(page.getByText(/không thể cập nhật 2\/35 thông báo/i)).toBeVisible();
+    await expect(page.getByText('Chưa đánh dấu đã đọc 2/35 thông báo.')).toBeVisible();
+    await expect(page.getByText(/Không thể cập nhật m-/)).toHaveCount(0);
     const remainingUnread = await page.evaluate(
       () => window.__notifStore.filter((item) => item.status === 'UNREAD').map((item) => item.notificationId)
     );
@@ -969,7 +1164,10 @@ test('Mobile Reader, Wallet, Profile, and Notifications screens satisfy backend 
         [`POST /chapters/${chapterId}/unlock`]: () => {
           unlockAttempt += 1;
           if (unlockAttempt === 1) {
-            throw new window.__helpers.ApiClientError({ status: 503, code: 'NETWORK_ERROR', message: 'Mất kết nối tạm thời' });
+            throw new window.__helpers.ApiClientError({ status: 0, code: 'NETWORK_ERROR', message: 'Mất kết nối tạm thời' });
+          }
+          if (unlockAttempt === 2) {
+            throw new window.__helpers.ApiClientError({ status: 402, code: 'UNKNOWN_402', message: 'Insufficient? Unknown provider response' });
           }
           throw new window.__helpers.ApiClientError({ status: 402, code: 'PAYMENT_003', message: 'Insufficient Coins balance' });
         }
@@ -979,11 +1177,17 @@ test('Mobile Reader, Wallet, Profile, and Notifications screens satisfy backend 
 
     await expect(page.getByText('Chương VIP đang khóa')).toBeVisible();
     await page.getByRole('button', { name: 'Mở khóa chương' }).click();
-    await expect(page.getByText(/Mất kết nối tạm thời/)).toBeVisible();
+    await expect(page.getByText('Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng.')).toBeVisible();
+    await expect(page.getByText(/Mất kết nối tạm thời/)).toHaveCount(0);
     assert.equal(await page.evaluate(() => window.__walletOpenedCount), 0, 'Network error must NOT jump to Wallet');
 
     await page.getByRole('button', { name: 'Mở khóa chương' }).click();
-    assert.equal(await page.evaluate(() => window.__walletOpenedCount), 1, 'Insufficient coins error MUST open Wallet');
+    await expect(page.getByText('Chưa mở khóa được chương. Vui lòng thử lại.')).toBeVisible();
+    await expect(page.getByText(/Unknown provider response|UNKNOWN_402/)).toHaveCount(0);
+    assert.equal(await page.evaluate(() => window.__walletOpenedCount), 0, 'Unknown payment error must NOT jump to Wallet');
+
+    await page.getByRole('button', { name: 'Mở khóa chương' }).click();
+    await expect.poll(() => page.evaluate(() => window.__walletOpenedCount)).toBe(1);
 
     // 7. Verify AuthScreen password visibility toggle and CommentsScreen author avatar/name rendering
     await page.evaluate(() => window.__mountAuth());

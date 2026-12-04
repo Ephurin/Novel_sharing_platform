@@ -1,6 +1,6 @@
 import { Alert, Button, Checkbox, Group, Modal, PasswordInput, Stack, Text, TextInput, useComputedColorScheme, useMantineColorScheme } from '@mantine/core';
 import { IconArrowRight, IconLock, IconMail, IconMoon, IconSun, IconUser } from '@tabler/icons-react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { LayoutGroup, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
@@ -17,6 +17,8 @@ import { ApiClientError, getApiErrorMessage } from '../api/api-client';
 import { useStoryCraftAutoAnimate } from '../hooks/useStoryCraftAutoAnimate';
 import { AuthorTheme } from './AuthorTheme';
 import './AuthLanding.css';
+
+type AuthField = 'identifier' | 'email' | 'username' | 'password' | 'confirmation' | 'code';
 
 const REMEMBER_IDENTIFIER_KEY = 'storycraft_remember_identifier';
 
@@ -50,10 +52,11 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
   const navigate = useNavigate();
   const { hash, state } = useLocation();
   const returnTo = confirmEmailFromLink ? undefined : getReturnLocation(state);
-  const queryClient = useQueryClient();
   const accessToken = useAuthStore((state) => state.accessToken);
   const user = useAuthStore((state) => state.user);
   const setSession = useAuthStore((state) => state.setSession);
+  const sessionNotice = useAuthStore((state) => state.sessionNotice);
+  const dismissSessionNotice = useAuthStore((state) => state.dismissSessionNotice);
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState(() => readRememberedIdentifier());
   const [remember, setRemember] = useState(() => Boolean(readRememberedIdentifier()));
@@ -61,7 +64,7 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [passwordConfirmation, setPasswordConfirmation] = useState('');
-  const [showPasswordMismatch, setShowPasswordMismatch] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<AuthField, string>>>({});
   const [registration, setRegistration] = useState<PendingRegistration | null>(null);
   const [restoring, setRestoring] = useState(!confirmEmailFromLink);
   const [cancelPrompt, setCancelPrompt] = useState(false);
@@ -77,8 +80,7 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
   const reduce = useReducedMotion();
   const tabGroupId = useId();
   const fieldsRef = useStoryCraftAutoAnimate<HTMLDivElement>();
-  const confirmationRef = useRef<HTMLInputElement>(null);
-  const passwordMismatch = showPasswordMismatch && password !== passwordConfirmation;
+  const formRef = useRef<HTMLFormElement>(null);
   const linkParams = new URLSearchParams(confirmEmailFromLink ? hash.slice(1) : '');
   const recoveryToken = linkParams.get('recovery');
   const recovering = recoveryToken !== null;
@@ -87,9 +89,19 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
     ? !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(recoveryToken)
     : !/^[A-Za-z0-9_-]{43}$/.test(linkToken));
   const registering = mode === 'register' || recovering;
+  const operation = recovering ? 'auth.recover' : confirmEmailFromLink ? 'auth.verifyLink'
+    : registration ? 'auth.verifyCode' : registering ? 'auth.register' : 'auth.login';
+
+  const updateField = (field: AuthField, value: string, update: (value: string) => void) => {
+    update(value);
+    setFieldErrors((current) => field === 'password'
+      ? { ...current, password: undefined, confirmation: undefined }
+      : { ...current, [field]: undefined });
+    setError(null);
+  };
 
   useEffect(() => {
-    if (confirmEmailFromLink || accessToken) return;
+    if (confirmEmailFromLink || accessToken) { setRestoring(false); return; }
     let active = true;
     void getPendingRegistration().then(pending => {
       if (!active || !pending?.registrationId) return;
@@ -127,7 +139,6 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
       else clearRememberedIdentifier();
     }
     setSession(session, persistSession);
-    queryClient.setQueryData(['auth', 'me'], session.user);
     navigate(returnTo ?? roleHomePath(session.user.role), { replace: true });
   };
 
@@ -145,13 +156,31 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
         setResendCooldown(result.resendAfterSeconds);
         setPassword('');
         setPasswordConfirmation('');
-        setShowPasswordMismatch(false);
+        setFieldErrors({});
         setError(null);
       } else {
         handleSession(result);
       }
     },
-    onError: (caughtError) => setError(getAuthErrorMessage(caughtError))
+    onError: (caughtError) => {
+      const message = getApiErrorMessage(caughtError, {
+        operation,
+        fallback: registering && !registration ? 'Chưa thể tiếp tục đăng ký. Hãy kiểm tra thông tin hoặc thử đăng nhập.'
+          : 'Chưa thể hoàn tất yêu cầu. Vui lòng thử lại.'
+      });
+      if (!message) return;
+      const code = caughtError instanceof ApiClientError ? caughtError.code : undefined;
+      const field = registration && code === 'AUTH_EMAIL_CODE' ? 'code'
+        : registering && !registration && code === 'USER_004' ? 'username'
+        : operation === 'auth.register' && (code === 'AUTH_001' || code === 'AUTH_EMAIL_DOMAIN') ? 'email'
+        : undefined;
+      if (field) {
+        setFieldErrors({ [field]: message });
+        formRef.current?.querySelector<HTMLInputElement>('input[name="' + field + '"]')?.focus();
+      } else {
+        setError(message);
+      }
+    }
   });
 
   const resendMutation = useMutation({
@@ -159,6 +188,7 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
     onMutate: () => {
       setError(null);
       setEmailResent(false);
+      setFieldErrors({});
     },
     onSuccess: (result) => {
       setRegistration(result);
@@ -167,10 +197,13 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
       setResendCooldown(result.resendAfterSeconds);
     },
     onError: (caughtError) => {
-      setError(getAuthErrorMessage(caughtError));
+      setError(getApiErrorMessage(caughtError, { operation: 'auth.resend', fallback: 'Chưa gửi lại được email. Vui lòng thử lại.' }));
       if (caughtError instanceof ApiClientError && caughtError.status === 429) {
-        const details = caughtError.details as { retryAfterSeconds?: number } | undefined;
-        if (typeof details?.retryAfterSeconds === 'number') setResendCooldown(details.retryAfterSeconds);
+        const details = caughtError.details;
+        if (details && typeof details === 'object' && 'retryAfterSeconds' in details) {
+          const seconds = details.retryAfterSeconds;
+          if (typeof seconds === 'number' && Number.isSafeInteger(seconds) && seconds > 0) setResendCooldown(seconds);
+        }
       }
     }
   });
@@ -180,7 +213,10 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
     onSuccess: () => {
       resetRegistration('register');
     },
-    onError: (caughtError) => setError(getAuthErrorMessage(caughtError))
+    onMutate: () => { setFieldErrors({}); setError(null); },
+    onError: (caughtError) => setError(getApiErrorMessage(caughtError, {
+      operation: 'auth.cancelRegistration', fallback: 'Chưa thể hủy phiên đăng ký. Vui lòng thử lại.'
+    }))
   });
 
   const isBusy = restoring || authMutation.isPending || resendMutation.isPending || cancelMutation.isPending || googleBusy;
@@ -201,7 +237,8 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
     setResendAt(0);
     setResendRemaining(0);
     setPasswordConfirmation('');
-    setShowPasswordMismatch(false);
+    setFieldErrors({});
+    dismissSessionNotice();
     setError(null);
     authMutation.reset();
   };
@@ -212,11 +249,36 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (isBusy || invalidLink || (registration && (!showCode || code.length !== 8))) return;
-    if (!registration && registering && password !== passwordConfirmation) {
-      setError(null);
-      setShowPasswordMismatch(true);
-      confirmationRef.current?.focus();
+    if (isBusy || invalidLink || (registration && !showCode)) return;
+    setError(null);
+    dismissSessionNotice();
+    const errors: Partial<Record<AuthField, string>> = {};
+    if (registration && !/^\d{8}$/.test(code)) {
+      errors.code = 'Vui lòng nhập mã xác nhận gồm 8 chữ số.';
+    } else if (recovering || !confirmEmailFromLink && !registration) {
+      if (registering) {
+        if (!username.trim()) errors.username = 'Vui lòng nhập tên đăng nhập.';
+        else if (!/^[A-Za-z0-9_]{3,50}$/.test(username)) errors.username = 'Tên đăng nhập cần 3 đến 50 ký tự, gồm chữ cái, số hoặc dấu gạch dưới.';
+        if (password && (password.length < 8 || !/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password))) {
+          errors.password = 'Mật khẩu cần ít nhất 8 ký tự, có chữ hoa, chữ thường và số.';
+        }
+        if (password !== passwordConfirmation) errors.confirmation = 'Mật khẩu xác nhận chưa khớp.';
+        if (!recovering) {
+          if (!email.trim()) errors.email = 'Vui lòng nhập địa chỉ email.';
+          else if (formRef.current?.querySelector<HTMLInputElement>('input[name="email"]')?.validity.typeMismatch || email.length > 255) {
+            errors.email = 'Địa chỉ email chưa đúng định dạng.';
+          }
+        }
+      } else if (!email.trim()) {
+        errors.identifier = 'Vui lòng nhập email hoặc tên đăng nhập.';
+      }
+      if (!password) errors.password = 'Vui lòng nhập mật khẩu.';
+    }
+    setFieldErrors(errors);
+    const invalidNames = Object.keys(errors);
+    if (invalidNames.length) {
+      const fields = event.currentTarget.querySelectorAll<HTMLInputElement>('input[name]');
+      Array.from(fields).find((field) => invalidNames.includes(field.name))?.focus();
       return;
     }
     authMutation.mutate();
@@ -352,6 +414,8 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
             id={confirmEmailFromLink || registration ? undefined : `${tabGroupId}-panel`}
             role={confirmEmailFromLink || registration ? undefined : 'tabpanel'}
             aria-labelledby={confirmEmailFromLink || registration ? undefined : `${tabGroupId}-tab-${mode}`}
+            ref={formRef}
+            noValidate
             onSubmit={handleSubmit}
           >
             <Stack gap={12} ref={fieldsRef}>
@@ -385,6 +449,8 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
                 {showCode && (
                   <TextInput
                     label="Mã xác nhận"
+                    name="code"
+                    error={fieldErrors.code}
                     description="Nhập mã 8 số trong email mới nhất."
                     inputMode="numeric"
                     autoComplete="one-time-code"
@@ -392,7 +458,7 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
                     disabled={resendMutation.isPending}
                     maxLength={8}
                     value={code}
-                    onChange={(event) => setCode(event.currentTarget.value.replace(/\D/g, ''))}
+                    onChange={(event) => updateField('code', event.currentTarget.value.replace(/\D/g, ''), setCode)}
                   />
                 )}
               </>
@@ -402,6 +468,8 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
                 {registering ? (
                   <TextInput
                     label="Tên đăng nhập"
+                    name="username"
+                    error={fieldErrors.username}
                     placeholder="Ví dụ: tacgia_vanhoa"
                     leftSection={iconUser}
                     leftSectionPointerEvents="none"
@@ -409,35 +477,42 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
                     required
                     withAsterisk={false}
                     value={username}
-                    onChange={(event) => setUsername(event.currentTarget.value)}
+                    onChange={(event) => updateField('username', event.currentTarget.value, setUsername)}
                   />
                 ) : (
                   <TextInput
                     label="Email hoặc tên đăng nhập"
+                    name="identifier"
+                    error={fieldErrors.identifier}
+                    required
+                    withAsterisk={false}
                     placeholder="Nhập email hoặc tên đăng nhập"
                     leftSection={iconUser}
                     leftSectionPointerEvents="none"
                     autoComplete="username"
                     value={email}
-                    onChange={(event) => setEmail(event.currentTarget.value)}
+                    onChange={(event) => updateField('identifier', event.currentTarget.value, setEmail)}
                   />
                 )}
                 <PasswordInput
                   label="Mật khẩu"
+                  name="password"
+                  error={fieldErrors.password}
+                  aria-invalid={Boolean(fieldErrors.password) || undefined}
                   placeholder="Nhập mật khẩu của bạn"
                   leftSection={iconLock}
                   leftSectionPointerEvents="none"
                   autoComplete={registering ? 'new-password' : 'current-password'}
-                  required={registering}
+                  required
                   withAsterisk={false}
                   visibilityToggleButtonProps={{ 'aria-label': 'Hiện hoặc ẩn mật khẩu' }}
                   value={password}
-                  onChange={(event) => setPassword(event.currentTarget.value)}
+                  onChange={(event) => updateField('password', event.currentTarget.value, setPassword)}
                 />
                 {registering && (
                   <>
                     <PasswordInput
-                      ref={confirmationRef}
+                      name="confirmation"
                       label="Nhập lại mật khẩu"
                       placeholder="Nhập lại mật khẩu của bạn"
                       leftSection={iconLock}
@@ -445,14 +520,16 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
                       autoComplete="new-password"
                       required
                       withAsterisk={false}
-                      aria-invalid={passwordMismatch || undefined}
                       visibilityToggleButtonProps={{ 'aria-label': 'Hiện hoặc ẩn mật khẩu nhập lại' }}
                       value={passwordConfirmation}
-                      onChange={(event) => setPasswordConfirmation(event.currentTarget.value)}
-                      error={passwordMismatch ? 'Hai mật khẩu chưa khớp.' : undefined}
+                      onChange={(event) => updateField('confirmation', event.currentTarget.value, setPasswordConfirmation)}
+                      error={fieldErrors.confirmation}
+                      aria-invalid={Boolean(fieldErrors.confirmation) || undefined}
                     />
                     {!recovering && <TextInput
                       label="Email"
+                      name="email"
+                      error={fieldErrors.email}
                       placeholder="ban@gmail.com"
                       leftSection={iconMail}
                       leftSectionPointerEvents="none"
@@ -461,13 +538,16 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
                       required
                       withAsterisk={false}
                       value={email}
-                      onChange={(event) => setEmail(event.currentTarget.value)}
+                      onChange={(event) => updateField('email', event.currentTarget.value, setEmail)}
                     />}
                   </>
                 )}
               </>
             )}
             {error ? <Alert color="red" role="alert">{error}</Alert> : null}
+            {!error && sessionNotice && operation === 'auth.login' && (
+              <Alert color="red" role="alert">{sessionNotice}</Alert>
+            )}
           </Stack>
           {!confirmEmailFromLink && !registration && !registering && (
             <div className="sc-auth-options-row">
@@ -498,7 +578,7 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
                 className="sc-auth-submit"
                 rightSection={<IconArrowRight size={17} stroke={2} aria-hidden="true" />}
                 loading={authMutation.isPending}
-                disabled={resendMutation.isPending || cancelMutation.isPending || googleBusy || Boolean(registration && code.length !== 8)}
+                disabled={resendMutation.isPending || cancelMutation.isPending || googleBusy}
                 fullWidth
                 mt={2}
               >
@@ -523,6 +603,9 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
 
         {!confirmEmailFromLink && !registration && !restoring && <GoogleSignIn blocked={authMutation.isPending}
           mode={mode} onBusyChange={setGoogleBusy} onSession={handleSession} />}
+        <Text size="sm" ta="center" mt="sm">
+          <Link to={navigationHref('/appeals')}>Quyết định & khiếu nại</Link>
+        </Text>
         </div>
 
         <svg className="sc-auth-wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
@@ -553,9 +636,4 @@ export function AuthLanding({ confirmEmailFromLink = false }: { confirmEmailFrom
       </Modal>
     </AuthorTheme>
   );
-}
-
-function getAuthErrorMessage(error: unknown) {
-  return error instanceof ApiClientError && /^(AUTH_EMAIL_|USER_00[45]$)/.test(error.code)
-    ? error.message : getApiErrorMessage(error);
 }

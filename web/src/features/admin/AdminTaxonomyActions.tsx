@@ -16,19 +16,17 @@ export function AdminTaxonomyActions({ kind, items }: { kind: 'genres' | 'tags';
   const term = search.trim().replace(/^#+\s*/, '').toLocaleLowerCase('vi');
   const matches = items.filter((item) => item.name.toLocaleLowerCase('vi').includes(term));
   const [name, setName] = useState('');
+  const [nameError, setNameError] = useState(false);
   const [description, setDescription] = useState('');
   const [targetId, setTargetId] = useState('');
   const [reason, setReason] = useState('');
   const mutation = useMutation({
-    mutationFn: async () => {
-      const { item, action } = selected!;
+    mutationFn: async ({ item, action }: NonNullable<typeof selected>) => {
       const path = `/admin/taxonomy/${kind}/${item.id}`;
       if (action === 'edit') {
-        if (!name.trim()) throw new Error('Vui lòng nhập tên.');
         return adminSend('patch', path, { name, description, reason });
       }
       if (action === 'merge') {
-        if (!targetId) throw new Error('Chọn danh mục đích.');
         return adminSend('post', `${path}/merge`, { targetId, confirm: true, reason });
       }
       return adminSend('delete', path, { confirm: true, reason });
@@ -46,6 +44,7 @@ export function AdminTaxonomyActions({ kind, items }: { kind: 'genres' | 'tags';
     mutation.reset();
     setReason('');
     setName(item.name);
+    setNameError(false);
     setDescription(item.description || '');
     setTargetId('');
     setSelected({ item, action });
@@ -107,7 +106,15 @@ export function AdminTaxonomyActions({ kind, items }: { kind: 'genres' | 'tags';
         pending={mutation.isPending}
         error={mutation.error}
         onClose={() => setSelected(null)}
-        onConfirm={() => mutation.mutate()}
+        onConfirm={() => {
+          if (!selected || (selected.action === 'merge' && !targetId)) return;
+          if (selected.action === 'edit' && !name.trim()) {
+            mutation.reset();
+            setNameError(true);
+            return;
+          }
+          mutation.mutate(selected);
+        }}
       >
         {selected?.action === 'edit' ? (
           <>
@@ -115,7 +122,11 @@ export function AdminTaxonomyActions({ kind, items }: { kind: 'genres' | 'tags';
               label="Tên"
               maxLength={100}
               value={name}
-              onChange={(e) => setName(e.currentTarget.value)}
+              error={nameError ? 'Vui lòng nhập tên.' : undefined}
+              onChange={(e) => {
+                setName(e.currentTarget.value);
+                setNameError(false);
+              }}
             />
             {kind === 'genres' && (
               <Textarea

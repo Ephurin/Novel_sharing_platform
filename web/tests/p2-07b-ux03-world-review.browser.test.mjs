@@ -92,7 +92,9 @@ test('P2-07B Regression: UX-03 World Setup Review Accessibility', {
     page.on('dialog', d => d.accept());
 
     await page.addInitScript(() => {
-      localStorage.setItem('ephurin_access_token', 'token-author-A');
+      if (!localStorage.getItem('ephurin_access_token')) {
+        localStorage.setItem('ephurin_access_token', 'token-author-A');
+      }
     });
 
     await page.route('**/api/v1/**', async route => {
@@ -103,7 +105,7 @@ test('P2-07B Regression: UX-03 World Setup Review Accessibility', {
       const send = (data, status = 200) => route.fulfill({
         status,
         contentType: 'application/json',
-        body: JSON.stringify({ data, meta: { totalPages: 1 } })
+        body: JSON.stringify({ success: true, data, error: null, meta: { totalPages: 1 } })
       });
       const fail = (code, status = 404, message = code) => route.fulfill({
         status,
@@ -410,7 +412,8 @@ test('P2-07B Regression: UX-03 World Setup Review Accessibility', {
     console.log('\n--- TEST 4: 409 Conflict Handling ---');
     forceConflict = true;
     await saveDecisionsBtn.click();
-    await expect(page.getByRole('alert').filter({ hasText: '409 Conflict' })).toBeVisible();
+    await expect(page.getByRole('alert').filter({ hasText: /đối chiếu|tải lại/ })).toBeVisible();
+    await expect(page.getByText('409 Conflict')).toHaveCount(0);
 
     // Choices must be retained
     await expect(page.getByLabel('Nội dung thẻ 1', { exact: true })).toHaveValue('Cấm tiệt ma công trong toàn cõi');
@@ -430,7 +433,8 @@ test('P2-07B Regression: UX-03 World Setup Review Accessibility', {
     await saveDecisionsBtn.click();
 
     // Expect 503 alert
-    await expect(page.getByRole('alert').filter({ hasText: '503 Service Unavailable' })).toBeVisible();
+    await expect(page.getByRole('alert').filter({ hasText: 'Đã xảy ra lỗi hệ thống. Vui lòng thử lại sau.' })).toBeVisible();
+    await expect(page.getByText('503 Service Unavailable')).toHaveCount(0);
     await expect(saveDecisionsBtn).toBeEnabled();
 
     // Retry submission without modifying draft

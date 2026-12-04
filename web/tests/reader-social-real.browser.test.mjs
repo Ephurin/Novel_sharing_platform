@@ -317,7 +317,7 @@ test('reader social uses real APIs: follow, mention, private replies, anchors an
     await fixture.command('detach'); await mobile.reload();
     await expect(mobile.getByText(/Đoạn gốc đã thay đổi/)).toBeVisible();
     await request(b, `/users/${a.userId}/follow`, 'DELETE'); await mobile.reload();
-    await expect(mobile.getByText('Không còn quyền xem cuộc trao đổi này')).toBeVisible();
+    await expect(mobile.getByText('Không mở được cuộc trao đổi này.')).toBeVisible();
     await expect(mobile.getByText('Only mutual friends see this.', { exact: true })).toHaveCount(0);
     await request(b, `/users/${a.userId}/follow`, 'POST');
     // Account switching in the same browser context must not restore private content.
@@ -326,7 +326,7 @@ test('reader social uses real APIs: follow, mention, private replies, anchors an
     // The init script belongs to the original account, so use a fresh page script for the switch.
     await page.addInitScript(token => localStorage.setItem('ephurin_access_token', token), outsider.token);
     await page.goto(base + deepLink);
-    await expect(page.getByText('Không còn quyền xem cuộc trao đổi này')).toBeVisible();
+    await expect(page.getByText('Không mở được cuộc trao đổi này.')).toBeVisible();
     await expect(page.getByText('Only mutual friends see this.', { exact: true })).toHaveCount(0);
     await mobile.reload(); await expect(mobile.getByText('Only mutual friends see this.', { exact: true })).toBeVisible();
     await fixture.command('vip'); await mobile.reload();

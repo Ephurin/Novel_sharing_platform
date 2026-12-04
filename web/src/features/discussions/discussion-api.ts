@@ -1,4 +1,4 @@
-import { apiClient, type ApiEnvelope } from '../../shared/api/api-client';
+import { apiClient, apiResponseError, type ApiEnvelope } from '../../shared/api/api-client';
 
 export type CursorPage<T> = {
   items: T[];
@@ -123,8 +123,7 @@ export type TopicListParams = {  /** Category slug. */
 /** Runtime returns the standard envelope; unwrap `data` and fail loudly on `success: false`. */
 function unwrap<T>(envelope: ApiEnvelope<T>): T {
   if (!envelope.success) {
-    const error = envelope.error;
-    throw new Error(error ? `${error.code}: ${error.message}` : 'Yêu cầu thất bại.');
+    throw apiResponseError(200, envelope, 'Unexpected discussion response');
   }
   return envelope.data;
 }

@@ -7,7 +7,8 @@ import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../auth/useAuthStore';
 import { getNovelStatistics, rateNovel, type NovelStatistics } from '../novels/novel-statistics-api';
-import { getApiErrorMessage } from '../../shared/api/api-client';
+import { ApiClientError, getApiErrorMessage } from '../../shared/api/api-client';
+import { ErrorState } from '../../shared/components/PageStates';
 import { Link } from 'react-router-dom';
 
 export function NovelEngagement({ novelId, authorId, onSaved }: { novelId: string; authorId: string; onSaved?: () => void }) {
@@ -42,8 +43,13 @@ export function NovelEngagement({ novelId, authorId, onSaved }: { novelId: strin
   });
   const disabled = !hasReaderCapability(user) || user?.status !== 'ACTIVE' || user?.userId === authorId;
   if (query.isPending) return <Text c="dimmed">Đang tải đánh giá…</Text>;
-  if (query.isError) return <Alert color="red">{getApiErrorMessage(query.error)} <Button variant="subtle" onClick={() => void query.refetch()}>Thử lại</Button></Alert>;
+  if (!query.data) return <ErrorState title="Chưa tải được đánh giá" error={query.error} onRetry={() => void query.refetch()} />;
   const stats = query.data;
+  const ratingError = rating.isError
+    ? rating.error instanceof ApiClientError && rating.error.code === 'INTERACTION_003'
+      ? 'Bạn không thể đánh giá tác phẩm của mình.'
+      : getApiErrorMessage(rating.error, { operation: 'reader.rating.save', fallback: 'Chưa cập nhật được đánh giá. Vui lòng thử lại.' })
+    : null;
   const numericScore = typeof score === 'number' ? score : 5;
   const scoreMood = numericScore >= 9 ? 'Kiệt tác' : numericScore >= 7 ? 'Rất đáng đọc' : numericScore >= 5 ? 'Khá ổn' : 'Cần cải thiện';
   const validScore = typeof score === 'number' && Number.isInteger(score) && score >= 1 && score <= 10;
@@ -78,6 +84,6 @@ export function NovelEngagement({ novelId, authorId, onSaved }: { novelId: strin
       </Stack>
     </form> : <Text size="sm" c="dimmed">{!user ? <><Link to={navigationHref("/login")} className="sc-review-link">Đăng nhập</Link> bằng tài khoản độc giả để đánh giá tác phẩm.</> : 'Chỉ tài khoản độc giả đang hoạt động mới được đánh giá tác phẩm.'}</Text>}
     {notice && <Text size="sm" role="status">{notice}</Text>}
-    {rating.isError ? <Alert color="red">{getApiErrorMessage(rating.error)}</Alert> : null}
+    {ratingError && <Alert color="red" role="alert">{ratingError}</Alert>}
   </Stack>;
 }

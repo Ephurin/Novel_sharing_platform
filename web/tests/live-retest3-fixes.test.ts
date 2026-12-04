@@ -24,8 +24,13 @@ test('P2: version conflicts and Vietnamese projection errors are readable', () =
   const conflict = new ApiClientError({ message: 'AI Service returned status 409', status: 409, code: 'BRAIN_VERSION_CONFLICT' });
   assert.doesNotMatch(getApiErrorMessage(conflict), /status 409/);
   assert.match(getApiErrorMessage(conflict), /Bộ nhớ truyện đã thay đổi/);
-  const dup = new ApiClientError({ message: 'Sự kiện này đã có trong bộ nhớ (chương 1: "x"). Hãy từ chối đề xuất trùng.', status: 422, code: 'INVALID_PROJECTION' });
-  assert.equal(getApiErrorMessage(dup), dup.message);
+  const dup = new ApiClientError({
+    message: 'Chi tiết kỹ thuật của đề xuất',
+    status: 422,
+    code: 'INVALID_PROJECTION',
+    details: { reason: 'duplicate_event' }
+  });
+  assert.equal(getApiErrorMessage(dup), 'Sự kiện này đã có trong bộ nhớ. Hãy từ chối đề xuất trùng.');
 });
 
 test('P3: Full auto needs active memory and a system plan, not a manuscript baseline', () => {

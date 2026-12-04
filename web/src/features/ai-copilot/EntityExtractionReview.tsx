@@ -718,7 +718,7 @@ function EntityCheckpoint({
           </Alert>
         )}
 
-        {review.review_error && <Alert color="red">{review.review_error}</Alert>}
+        {review.review_error && <Alert color="red" role="alert">Chưa phân tích xong nhân vật. Hãy kiểm tra lại các mục chờ duyệt trước khi tiếp tục.</Alert>}
 
         {staleGuidance && (
           <Alert color="yellow" icon={<IconAlertTriangle size={16} />}>

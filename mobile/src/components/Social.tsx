@@ -22,7 +22,7 @@ export function PeoplePicker({ onSelect, selected = [] }: { onSelect: (person: P
 export function SocialComposer({ privateMode = false, onSubmit, label = 'Nội dung', onCancel }: { privateMode?: boolean; onSubmit: (input: CommentInput) => Promise<unknown>; label?: string; onCancel?: () => void }) {
   const styles = useScreenStyles();
   const [draft, setDraft] = useState<CommentInput>({ content: '', mentions: [] }); const [tagging, setTagging] = useState(false);
-  const [busy, setBusy] = useState(false); const [notice, setNotice] = useState('');
+  const [busy, setBusy] = useState(false); const [notice, setNotice] = useState<string | null>(null);
   const submitting = useRef(false);
   return <View style={{ gap: 10 }}><Field label={label} value={draft.content} multiline editable={!busy} onChangeText={content => {
     if (!submitting.current) setDraft(previous => ({ ...previous, content: content.slice(0, 2000), mentions: previous.mentions?.filter(m => content.slice(0, m.end) === previous.content.slice(0, m.end)) }));
@@ -40,8 +40,10 @@ export function SocialComposer({ privateMode = false, onSubmit, label = 'Nội d
     <PrimaryButton label={busy ? 'Đang gửi…' : 'Gửi'} disabled={busy || !draft.content.trim()} onPress={async () => {
       if (submitting.current) return;
       submitting.current = true;
-      setBusy(true); setTagging(false); setNotice(''); const offset = draft.content.length - draft.content.trimStart().length;
+      setBusy(true); setTagging(false); setNotice(null); const offset = draft.content.length - draft.content.trimStart().length;
       try { await onSubmit({ content: draft.content.trim(), isSpoiler: draft.isSpoiler, ...(!privateMode ? { mentions: draft.mentions?.map(m => ({ ...m, start: m.start - offset, end: m.end - offset })) } : {}) }); setDraft({ content: '', mentions: [] }); setNotice('Đã gửi. Nội dung có thể đang chờ duyệt.'); }
-      catch (error) { setNotice(getApiErrorMessage(error)); } finally { submitting.current = false; setBusy(false); }
+      catch (error) {
+        setNotice(getApiErrorMessage(error, { operation: 'reader.comment.send', fallback: 'Chưa gửi được bình luận. Vui lòng thử lại.' }));
+      } finally { submitting.current = false; setBusy(false); }
     }} />{onCancel && <GhostButton label="Hủy" disabled={busy} onPress={onCancel} />}{notice ? <Text accessibilityLiveRegion="polite" style={styles.muted}>{notice}</Text> : null}</View>;
 }

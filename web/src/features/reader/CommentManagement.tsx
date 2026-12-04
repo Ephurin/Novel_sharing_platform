@@ -73,9 +73,13 @@ export function useCommentManagement(comment: ReaderComment, onChanged: () => Pr
       <Group mt="sm"><Button type="submit" size="xs" disabled={!reason.trim()} loading={busy}>Gửi báo cáo</Button>
         <Button size="xs" variant="subtle" disabled={busy} onClick={cancel}>Hủy</Button></Group>
     </form> : null;
+  const changeError = change.isError ? getApiErrorMessage(change.error, {
+    operation: action === 'report' ? 'reader.report.submit' : 'reader.comment.update',
+    fallback: action === 'report' ? 'Chưa gửi được báo cáo. Vui lòng thử lại.' : 'Chưa cập nhật được bình luận. Vui lòng thử lại.'
+  }) : null;
   const feedback = <>
     {notice && <Text role="status" mt="sm" size="sm">{notice}</Text>}
-    {change.error && <Alert mt="sm" color="red">{getApiErrorMessage(change.error)}</Alert>}
+    {changeError && <Alert mt="sm" color="red" role="alert">{changeError}</Alert>}
   </>;
   return { action, open, busy, canEdit, canDelete, canReport, reported, form, feedback };
 }

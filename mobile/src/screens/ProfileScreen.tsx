@@ -27,7 +27,7 @@ export function ProfileScreen({ user, onLogout, onConnections, onFeedback }: { u
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [avatarFieldError, setAvatarFieldError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<'displayName' | 'avatarUrl' | 'bio', string>>>({});
   const [notice, setNotice] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -56,6 +56,13 @@ export function ProfileScreen({ user, onLogout, onConnections, onFeedback }: { u
     void load(false);
   }, []);
 
+  const updateField = (field: keyof typeof fieldErrors, value: string, update: (value: string) => void) => {
+    update(value);
+    setFieldErrors((current) => ({ ...current, [field]: undefined }));
+    setSaveError(null);
+    setNotice(null);
+  };
+
   const save = async () => {
     if (saving) return;
     const trimmedName = displayName.trim();
@@ -65,12 +72,21 @@ export function ProfileScreen({ user, onLogout, onConnections, onFeedback }: { u
     setNotice(null);
     setSaveError(null);
 
-    if (trimmedAvatar && !/^https?:\/\//i.test(trimmedAvatar)) {
-      const msg = 'Ảnh đại diện (URL) phải bắt đầu bằng http:// hoặc https://.';
-      setAvatarFieldError(msg);
-      return;
+    const errors: typeof fieldErrors = {};
+    if (trimmedName.length > 100) errors.displayName = 'Tên hiển thị tối đa 100 ký tự.';
+    if (trimmedAvatar) {
+      try {
+        const url = new URL(trimmedAvatar);
+        if (!/^https?:\/\//i.test(trimmedAvatar) || !url.hostname) {
+          errors.avatarUrl = 'Đường dẫn ảnh đại diện phải là URL HTTP hoặc HTTPS hợp lệ.';
+        }
+      } catch {
+        errors.avatarUrl = 'Đường dẫn ảnh đại diện phải là URL HTTP hoặc HTTPS hợp lệ.';
+      }
     }
-    setAvatarFieldError(null);
+    if (trimmedBio.length > 2000) errors.bio = 'Tiểu sử tối đa 2.000 ký tự.';
+    setFieldErrors(errors);
+    if (Object.keys(errors).length) return;
 
     setSaving(true);
     try {
@@ -81,7 +97,9 @@ export function ProfileScreen({ user, onLogout, onConnections, onFeedback }: { u
       });
       setNotice('Đã lưu thông tin hồ sơ.');
     } catch (caughtError) {
-      setSaveError(getApiErrorMessage(caughtError));
+      setSaveError(getApiErrorMessage(caughtError, {
+        operation: 'profile.save', fallback: 'Chưa lưu được hồ sơ. Vui lòng thử lại.'
+      }));
     } finally {
       setSaving(false);
     }
@@ -139,27 +157,26 @@ export function ProfileScreen({ user, onLogout, onConnections, onFeedback }: { u
         <Field
           label="Tên hiển thị"
           value={displayName}
-          onChangeText={setDisplayName}
+          onChangeText={(value) => updateField('displayName', value, setDisplayName)}
+          error={fieldErrors.displayName}
           placeholder="Tên bút danh hoặc độc giả"
           editable={!saving}
         />
         <Field
           label="Ảnh đại diện (URL)"
           value={avatarUrl}
-          onChangeText={(next) => {
-            setAvatarUrl(next);
-            if (avatarFieldError) setAvatarFieldError(null);
-          }}
+          onChangeText={(value) => updateField('avatarUrl', value, setAvatarUrl)}
           placeholder="https://..."
           autoCapitalize="none"
           keyboardType="url"
           editable={!saving}
-          error={avatarFieldError}
+          error={fieldErrors.avatarUrl}
         />
         <Field
           label="Giới thiệu bản thân"
           value={bio}
-          onChangeText={setBio}
+          onChangeText={(value) => updateField('bio', value, setBio)}
+          error={fieldErrors.bio}
           placeholder="Vài dòng giới thiệu..."
           multiline
           editable={!saving}

@@ -2,7 +2,7 @@ import { paragraphCounts, type AnchorInput } from '../api/social-api';
 import { useFocusedResource } from '../state/useFocusedResource';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, Pressable, Text, View } from 'react-native';
-import { ApiClientError, getApiErrorMessage } from '../api/api-client';
+import { ApiClientError, getApiErrorMessage, isCanceledRequest } from '../api/api-client';
 import {
   getReaderChapter,
   getReaderNovel,
@@ -53,21 +53,6 @@ export function resolveReaderPaperTone(background: ReadingBackground): 'light' |
   if (background === 'SEPIA') return 'sepia';
   if (background === 'DARK' || background === 'BLACK') return 'dark';
   return 'light';
-}
-
-function isInsufficientCoinsError(error: unknown): boolean {
-  if (error instanceof ApiClientError) {
-    return (
-      error.code === 'PAYMENT_002' ||
-      error.code === 'PAYMENT_003' ||
-      error.status === 402 ||
-      /insufficient|không đủ/i.test(error.message)
-    );
-  }
-  if (error instanceof Error) {
-    return /PAYMENT_002|PAYMENT_003|insufficient|không đủ/i.test(error.message);
-  }
-  return false;
 }
 
 function extractNovelIdFromError(error: unknown): string | null {
@@ -127,6 +112,7 @@ export function ReaderScreen({
   const [unlockError, setUnlockError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [prefError, setPrefError] = useState<string | null>(null);
+  const [historyError, setHistoryError] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const [reportModalOpen, setReportModalOpen] = useState(false);
@@ -220,6 +206,7 @@ export function ReaderScreen({
     setError(null);
     setUnlockError(null);
     setPrefError(null);
+    setHistoryError(false);
     setLocked(false);
 
     try {
@@ -244,10 +231,13 @@ export function ReaderScreen({
       }
 
       if (authenticated) {
-        await syncHistory({ novelId: chapterData.novelId, chapterId: targetChapterId }, signal);
+        void syncHistory({ novelId: chapterData.novelId, chapterId: targetChapterId }, signal)
+          .catch((caughtError: unknown) => {
+            if (isCurrent() && !isCanceledRequest(caughtError)) setHistoryError(true);
+          });
       }
     } catch (caughtError) {
-      if (!isCurrent()) return;
+      if (!isCurrent() || isCanceledRequest(caughtError)) return;
 
       setChapter(null);
       if (caughtError instanceof ApiClientError && caughtError.code === 'PAYMENT_002') {
@@ -276,7 +266,10 @@ export function ReaderScreen({
           setNovelChapters([]);
         }
       } else {
-        setError(getApiErrorMessage(caughtError));
+        const message = caughtError instanceof ApiClientError && caughtError.status === 404
+          ? 'Không tìm thấy chương này.'
+          : getApiErrorMessage(caughtError, { operation: 'reader.chapter.load', fallback: 'Chưa tải được chương này. Vui lòng thử lại.' });
+        setError(message);
       }
     } finally {
       if (isCurrent()) {
@@ -347,7 +340,7 @@ export function ReaderScreen({
       await saveReadingPreferences(next);
       setNotice('Đã lưu tùy chỉnh đọc truyện.');
     } catch (caughtError) {
-      setPrefError(getApiErrorMessage(caughtError));
+      setPrefError(getApiErrorMessage(caughtError, { operation: 'reader.preferences.save', fallback: 'Chưa lưu được tùy chỉnh đọc truyện. Vui lòng thử lại.' }));
     }
   };
 
@@ -369,10 +362,12 @@ export function ReaderScreen({
       await load(targetChapterId);
     } catch (caughtError) {
       if (!mountedRef.current || activeChapterIdRef.current !== targetChapterId) return;
-      const message = getApiErrorMessage(caughtError);
-      setUnlockError(message);
-      if (isInsufficientCoinsError(caughtError)) {
+      if (isCanceledRequest(caughtError)) return;
+      if (caughtError instanceof ApiClientError && caughtError.code === 'PAYMENT_003') {
+        setUnlockError('Số dư xu không đủ.');
         onOpenWallet();
+      } else {
+        setUnlockError(getApiErrorMessage(caughtError, { operation: 'reader.chapter.unlock', fallback: 'Chưa mở khóa được chương. Vui lòng thử lại.' }));
       }
     } finally {
       if (mountedRef.current) {
@@ -397,7 +392,7 @@ export function ReaderScreen({
       setNotice('Đã gửi báo cáo chương.');
     } catch (caughtError) {
       if (!mountedRef.current || activeChapterIdRef.current !== targetChapterId) return;
-      setReportError(getApiErrorMessage(caughtError));
+      setReportError(getApiErrorMessage(caughtError, { operation: 'reader.report.submit', fallback: 'Chưa gửi được báo cáo. Vui lòng thử lại.' }));
     } finally {
       if (mountedRef.current) {
         setReporting(false);
@@ -534,6 +529,11 @@ export function ReaderScreen({
             {notice}
           </Text>
         ) : null}
+        {historyError && (
+          <Text accessibilityLiveRegion="polite" style={themed.muted}>
+            Chưa đồng bộ được tiến độ đọc.
+          </Text>
+        )}
         {prefError ? (
           <Text accessibilityLiveRegion="polite" style={themed.error}>
             {prefError}

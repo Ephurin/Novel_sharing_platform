@@ -24,7 +24,7 @@ test('moderators can inspect a submitted GIF before approving its comment', { ti
       await page.route('**/api/v1/**', async route => {
         const path = new URL(route.request().url()).pathname;
         let data = {};
-        if (path.endsWith('/auth/me')) data = { userId: 'admin-1', username: 'moderator', role: 'ADMIN', status: 'ACTIVE' };
+        if (path.endsWith('/auth/me')) data = { userId: 'admin-1', username: 'moderator', email: 'moderator@example.invalid', role: 'ADMIN', status: 'ACTIVE' };
         else if (path.endsWith('/admin/access')) data = { scope: 'MODERATOR', permissions: ['content', 'audit'] };
         else if (path.endsWith('/media/giphy-config')) data = { apiKey: 'fixture-public-key' };
         else if (path.endsWith('/resolve')) { decision = route.request().postDataJSON().decision; review.status = decision; data = { status: decision }; }

@@ -58,13 +58,14 @@ export function ChapterReader({ publicMode = false }: { publicMode?: boolean }) 
       client.invalidateQueries({ queryKey: ['reader-chapter', chapterId] }),
       client.invalidateQueries({ queryKey: ['wallet'] }),
       client.invalidateQueries({ queryKey: ['wallet-transactions'] })
-    ]),
-    onError: error => showToast(getApiErrorMessage(error), 'error')
+    ])
   });
   // UAT 2026-11-20 (BUG-001): show the price and the balance before the reader spends coins.
   const locked = chapterQuery.error instanceof ApiClientError && chapterQuery.error.code === 'PAYMENT_002';
   const lockDetails = locked ? (chapterQuery.error as ApiClientError).details as LockDetails | undefined : undefined;
-  const price = typeof lockDetails?.priceCoins === 'number' ? lockDetails.priceCoins : null;
+  const price = typeof lockDetails?.priceCoins === 'number' && Number.isFinite(lockDetails.priceCoins) && lockDetails.priceCoins > 0
+    ? lockDetails.priceCoins
+    : null;
   const walletQuery = useQuery({ queryKey: ['wallet'], queryFn: getWallet, enabled: locked && Boolean(userId), retry: false });
   const balance = walletQuery.data?.coinsBalance;
   const notEnough = price !== null && typeof balance === 'number' && balance < price;
@@ -72,7 +73,10 @@ export function ChapterReader({ publicMode = false }: { publicMode?: boolean }) 
   const report = useMutation({
     mutationFn: () => reportContent({ targetType: 'CHAPTER', targetId: chapterId, reason: 'Reader report' }),
     onSuccess: () => showToast('Đã gửi báo cáo chương.', 'success'),
-    onError: error => showToast(getApiErrorMessage(error), 'error')
+    onError: error => {
+      const message = getApiErrorMessage(error, { operation: 'reader.report.submit', fallback: 'Chưa gửi được báo cáo. Vui lòng thử lại.' });
+      if (message) showToast(message, 'error');
+    }
   });
   useReadChapterIds(chapter?.novelId ?? '', chapterQuery.isSuccess ? chapter?.chapterId : undefined);
   useEffect(() => {
@@ -84,14 +88,20 @@ export function ChapterReader({ publicMode = false }: { publicMode?: boolean }) 
     // UI-02: say which chapter is locked, only allow unlocking once the price is known,
     // say exactly how many coins are missing, and lead back to the novel rather than the catalog.
     const base = publicMode ? '/public' : '/reader';
-    const lockNovelId = lockDetails?.novelId ?? null;
-    const lockChapterTitle = lockDetails?.chapterTitle?.replace(/^\s*(?:Chương|Chapter|Ch\.)\s*\d+\s*[:.\-–—]?\s*/i, '') ?? '';
-    const lockChapterLabel = typeof lockDetails?.chapterNumber === 'number'
+    const unlockError = unlock.isError ? getApiErrorMessage(unlock.error, {
+      operation: 'reader.chapter.unlock',
+      fallback: 'Chưa mở khóa được chương. Vui lòng thử lại.'
+    }) : null;
+    const lockNovelId = typeof lockDetails?.novelId === 'string' ? lockDetails.novelId : null;
+    const lockNovelTitle = typeof lockDetails?.novelTitle === 'string' ? lockDetails.novelTitle : null;
+    const chapterTitle = typeof lockDetails?.chapterTitle === 'string' ? lockDetails.chapterTitle : '';
+    const lockChapterTitle = chapterTitle.replace(/^\s*(?:Chương|Chapter|Ch\.)\s*\d+\s*[:.\-–—]?\s*/i, '');
+    const lockChapterLabel = typeof lockDetails?.chapterNumber === 'number' && Number.isFinite(lockDetails.chapterNumber)
       ? `Chương ${lockDetails.chapterNumber}${lockChapterTitle ? `: ${lockChapterTitle}` : ''}`
-      : lockDetails?.chapterTitle ?? null;
+      : chapterTitle;
     return <section className="sc-reader-locked-chapter sc-reader-detail-section" aria-labelledby="locked-chapter-heading">
       <span className="sc-reader-locked-icon material-symbols-outlined" aria-hidden="true">lock</span>
-      {lockDetails?.novelTitle && <p className="sc-reader-locked-novel" data-testid="locked-novel-title">{lockDetails.novelTitle}</p>}
+      {lockNovelTitle && <p className="sc-reader-locked-novel" data-testid="locked-novel-title">{lockNovelTitle}</p>}
       <h1 id="locked-chapter-heading" className="text-section-title">Chương VIP đang khóa</h1>
       {lockChapterLabel && <p className="sc-reader-locked-chapter-name" data-testid="locked-chapter-name">{lockChapterLabel}</p>}
       <p>{publicMode && !userId ? 'Đăng nhập để mở khóa chương VIP.' : price !== null
@@ -111,7 +121,7 @@ export function ChapterReader({ publicMode = false }: { publicMode?: boolean }) 
         {lockNovelId
           ? <Link to={novelHref({ novelId: lockNovelId, novelSlug }, base)} className="sc-button">Về mục lục truyện</Link>
           : <Link to={navigationHref(base)} className="sc-button">Danh sách truyện</Link>}</div>
-      {unlock.isError && <p role="alert">{getApiErrorMessage(unlock.error)}</p>}
+      {unlockError && <p role="alert">{unlockError}</p>}
     </section>;
   }
   if (chapterQuery.isError && isReaderNotFound(chapterQuery.error)) return <ReaderNotFound publicMode={publicMode} />;

@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
+    "test:error-feedback": "tsx --test tests/error-feedback.test.ts",
     "test:contrast": "node --test tests/contrast.test.mjs",
     "test:auth-landing": "node --test tests/auth-landing.browser.test.mjs",
     "test:modals-tabs-a11y": "node --test tests/storycraft-modals-tabs-a11y.browser.test.mjs",

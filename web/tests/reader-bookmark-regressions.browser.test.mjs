@@ -111,7 +111,8 @@ test('a failed later bookmark page cannot offer an incorrect save and can be ret
   assert.deepEqual(writes, []);
   await page.getByRole('complementary', { name: 'Công cụ đọc chương' }).getByRole('button', { name: 'Đoạn đã đánh dấu', exact: true }).click();
   const drawer = page.getByRole('dialog', { name: 'Đoạn đã đánh dấu', exact: true });
-  await expect(drawer.getByRole('alert')).toContainText('Không tải được trang bookmark tiếp theo.');
+  await expect(drawer.getByRole('alert')).toContainText('Chưa tải được đoạn đã đánh dấu. Vui lòng thử lại.');
+  await expect(drawer.getByText('Không tải được trang bookmark tiếp theo.')).toHaveCount(0);
   fail = false;
   await drawer.getByRole('button', { name: 'Thử lại', exact: true }).click();
   await expect(drawer.locator('.sc-reading-bookmark-entry')).toHaveCount(51);
@@ -314,7 +315,7 @@ test('failed bookmark undo retains the retry affordance until restoration succee
   await expect(undoBtn).toBeVisible();
 
   await undoBtn.click();
-  await expect(page.locator('.sc-toast[data-tone="error"]')).toContainText('Không thể khôi phục bookmark lúc này.');
+  await expect(page.locator('.sc-toast[data-tone="error"]')).toContainText('Chưa lưu được dấu đọc. Vui lòng thử lại.');
   await expect(undoBanner).toBeVisible();
   await expect(undoBtn).toBeEnabled();
 

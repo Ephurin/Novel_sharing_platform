@@ -48,6 +48,8 @@ import { fullAutoBlockReason } from './full-auto-gate';
 import {
   activateBaseline,
   getBootstrapJob,
+  jobErrorLabel,
+  jobStatusLabel,
   getReviewQueue,
   getStoryBrainSummary,
   proposalKindLabel,
@@ -270,7 +272,7 @@ function ScopedAuthorMemoryPanel({
             'Xung đột phiên bản bộ nhớ (409 Conflict). Dữ liệu đã thay đổi trên máy chủ; các chỉnh sửa của bạn được bảo lưu.'
           );
         } else if (e.status === 422) {
-          setMessage(`Dữ liệu không hợp lệ (422): ${getApiErrorMessage(e)}. Các chỉnh sửa của bạn được bảo lưu.`);
+          setMessage(`${getApiErrorMessage(e)}. Các chỉnh sửa của bạn được bảo lưu.`);
         } else {
           setMessage(getApiErrorMessage(e));
         }
@@ -344,7 +346,7 @@ function ScopedAuthorMemoryPanel({
             'Xung đột phiên bản bộ nhớ (409 Conflict). Dữ liệu đã thay đổi trên máy chủ; các chỉnh sửa của bạn được bảo lưu.'
           );
         } else if (err.status === 422) {
-          setMessage(`Dữ liệu không hợp lệ (422): ${getApiErrorMessage(err)}. Các chỉnh sửa của bạn được bảo lưu.`);
+          setMessage(`${getApiErrorMessage(err)}. Các chỉnh sửa của bạn được bảo lưu.`);
         } else {
           setMessage(getApiErrorMessage(err));
         }
@@ -731,7 +733,7 @@ function ScopedAuthorMemoryPanel({
                 <Alert color="red" title="Trích xuất gián đoạn">
                   <Text size="sm">
                     Tiến trình trích xuất dừng lại tại chương {job.data.progress?.current ?? '?'}/
-                    {job.data.progress?.total ?? '?'}: {job.data.error?.message ?? ''}
+                    {job.data.progress?.total ?? '?'}. {job.data.status === 'failed' ? jobErrorLabel(job.data.error) : 'Hãy duyệt nhân vật để tiếp tục.'}
                   </Text>
                   <Button
                     mt="xs"
@@ -991,7 +993,7 @@ function ScopedAuthorMemoryPanel({
               <>{onOpenPlanning?<Button onClick={()=>onOpenPlanning("idea")}>Mở thiết lập trong Planning Studio</Button>:<SetupFoundationPanel key={novelId} novelId={novelId} allowOfflineBlueprint={allowOfflineSetupTest}/>}</>
               {job.data && (
                 <Alert>
-                  Trích xuất: {job.data.status} {job.data.error?.message ?? ''}
+                  Trích xuất · {jobStatusLabel(job.data.status)} {job.data.status === 'failed' && jobErrorLabel(job.data.error)}
                 </Alert>
               )}
               {job.data?.status === 'failed' && (
@@ -1587,13 +1589,13 @@ function EventItem({
           );
         } else if (err.status === 422) {
           setSubmitError(
-            `Dữ liệu không hợp lệ (422): ${getApiErrorMessage(err)}. Bản nháp chỉnh sửa của bạn vẫn được giữ nguyên.`
+            `${getApiErrorMessage(err)}. Bản nháp chỉnh sửa của bạn vẫn được giữ nguyên.`
           );
         } else {
           setSubmitError(getApiErrorMessage(err));
         }
       } else {
-        setSubmitError(String(err));
+        setSubmitError(getApiErrorMessage(err));
       }
     } finally {
       setIsSubmitting(false);

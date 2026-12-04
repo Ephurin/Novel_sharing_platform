@@ -49,7 +49,7 @@ export function LibraryScreen({
     try {
       setNovels(await listLibrary());
     } catch (caughtError) {
-      setError(getApiErrorMessage(caughtError));
+      setError(getApiErrorMessage(caughtError, { operation: 'reader.library.load', fallback: 'Chưa tải được tủ sách. Vui lòng thử lại.' }));
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -70,7 +70,7 @@ export function LibraryScreen({
         await removeFromLibrary(novel.novelId);
         setNovels((prev) => prev.filter((item) => item.novelId !== novel.novelId));
       } catch (caughtError) {
-        setError(getApiErrorMessage(caughtError));
+        setError(getApiErrorMessage(caughtError, { operation: 'reader.library.remove', fallback: 'Chưa bỏ được truyện khỏi tủ sách. Vui lòng thử lại.' }));
       } finally {
         setRemovingId(null);
       }

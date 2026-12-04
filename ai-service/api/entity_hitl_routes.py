@@ -14,7 +14,7 @@ from api.deps import require_service_token, get_revision_analysis_service
 from application import entity_hitl
 from application.entity_review_service import save_guidance, registry
 from application.ports import ContentHashMismatchError, RevisionNotFoundError
-from domain.errors import OptimisticLockError, IdempotencyConflictError
+from domain.errors import AliasQuoteRequiredError, OptimisticLockError, IdempotencyConflictError
 from domain.entity_profile import EntityProfilePatch
 
 
@@ -41,6 +41,10 @@ def invoke(fn, *args, **kwargs):
         raise HTTPException(404, detail={'code': 'RESOURCE_NOT_FOUND'}) from exc
     except (OptimisticLockError, IdempotencyConflictError) as exc:
         raise HTTPException(409, detail={'code': 'CHECKPOINT_CONFLICT', 'message': str(exc)}) from exc
+    except AliasQuoteRequiredError as exc:
+        raise HTTPException(422, detail={
+            'code': 'INVALID_EVIDENCE', 'message': str(exc), 'reason': 'alias_quote_required'
+        }) from exc
     except (ValueError, ContentHashMismatchError) as exc:
         raise HTTPException(422, detail={'code': 'INVALID_EVIDENCE', 'message': str(exc)}) from exc
 

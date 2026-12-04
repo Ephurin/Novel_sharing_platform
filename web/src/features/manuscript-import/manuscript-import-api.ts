@@ -1,4 +1,4 @@
-import { apiClient, type ApiEnvelope } from '../../shared/api/api-client';
+import { apiClient, apiResponseError, type ApiEnvelope, getApiErrorMessage, isCanceledRequest } from '../../shared/api/api-client';
 
 export type BootstrapRevisionInput = {
   chapter_id: string;
@@ -14,7 +14,7 @@ export type BootstrapJob = {
   stage: string;
   progress: { current: number; total: number; unit: string; stage: string };
   result: { proposal_count?: number; required_proposal_ids?: string[]; awaiting_chapter?: number; awaiting_analysis_run_id?: string } | null;
-  error: { message?: string } | null;
+  error: { code?: string; message?: string } | null;
 };
 
 export type ReviewProposal = {
@@ -288,8 +288,10 @@ export async function importChaptersBatch(
         priceCoins: ch.priceCoins ?? 0
       });
       chapterData = response.data.data;
-    } catch (err: any) {
-      throw new ManuscriptImportError(`Lỗi khi tạo chương "${ch.title}": ${err?.message || 'Không thể tạo chương'}`, [...results], i, 'create');
+    } catch (cause) {
+      if (isCanceledRequest(cause)) throw cause;
+      const message = getApiErrorMessage(cause, { fallback: 'Chưa xác nhận được chương đã được tạo. Hãy thử lại từ chương còn dở.' });
+      throw new ManuscriptImportError(message ?? 'Chưa xác nhận được kết quả nhập.', [...results], i, 'create');
     }
 
     if (onProgress) {
@@ -304,8 +306,10 @@ export async function importChaptersBatch(
         { content: ch.content, purpose: 'MANUSCRIPT_BOOTSTRAP' }
       );
       revisionData = snapResponse.data.data;
-    } catch (err: any) {
-      throw new ManuscriptImportError(`Lỗi khi tạo snapshot revision cho chương "${ch.title}" (${chapterData.chapterId}): ${err?.message || 'Không thể tạo snapshot'}`, [...results], i, 'snapshot', chapterData.chapterId);
+    } catch (cause) {
+      if (isCanceledRequest(cause)) throw cause;
+      const message = getApiErrorMessage(cause, { fallback: 'Chương đã được tạo. Hãy thử lại để lưu bản chụp nội dung.' });
+      throw new ManuscriptImportError(message ?? 'Chưa lưu được bản chụp nội dung.', [...results], i, 'snapshot', chapterData.chapterId);
     }
 
     results.push({
@@ -329,7 +333,8 @@ const JOB_STAGE_LABELS: Record<string, string> = {
   review: 'duyệt đề xuất', failed: 'dừng do lỗi', completed: 'hoàn tất'
 };
 /** Author-facing Vietnamese labels for bootstrap job status and stage (raw values stay in the API). */
-export const jobStatusLabel = (status: string) => JOB_STATUS_LABELS[status] ?? status;
+export const jobStatusLabel = (status: string) => Object.hasOwn(JOB_STATUS_LABELS, status)
+  ? JOB_STATUS_LABELS[status] : 'Đang kiểm tra trạng thái';
 export const jobStageLabel = (stage: string) => JOB_STAGE_LABELS[stage] ?? stage;
 
 const ENTITY_TYPE_LABELS: Record<string, string> = { PER: 'nhân vật', LOC: 'địa danh', ORG: 'tổ chức', ITEM: 'vật phẩm', SKILL: 'kỹ năng' };
@@ -381,12 +386,13 @@ export function summarizeProposalGroup(proposals: Array<Pick<ReviewProposal, 'pr
 }
 
 /** Author-facing text for a failed bootstrap job; the raw message stays available in the API. */
-export function jobErrorLabel(message: string): string {
-  if (/RPM_LIMIT|TPM_LIMIT|RPD_LIMIT|CONCURRENCY_LIMIT|PROVIDER_RATE_LIMITED|quota/i.test(message))
+export function jobErrorLabel(error: unknown): string {
+  const normalized = apiResponseError(500, { error });
+  if (normalized.code === 'PROVIDER_RATE_LIMITED')
     return 'AI đang chạm giới hạn tần suất của gói miễn phí. Đợi khoảng một phút rồi bấm “Thử lại từ chương còn dở”.';
-  if (/BUDGET_GUARD_DENIED|FREE_TIER_STATUS_UNVERIFIED|PROVIDER_UNAVAILABLE|PROVIDER_TIMEOUT|upstream_status|503|504/i.test(message))
+  if (['BUDGET_GUARD_DENIED', 'FREE_TIER_STATUS_UNVERIFIED', 'PROVIDER_UNAVAILABLE', 'PROVIDER_TIMEOUT'].includes(normalized.code))
     return 'AI tạm thời không phản hồi (dịch vụ quá tải hoặc chưa được bật). Các chương đã phân tích vẫn được giữ; bấm “Thử lại từ chương còn dở” sau ít phút.';
-  return message;
+  return getApiErrorMessage(normalized, { fallback: 'Trích xuất chưa hoàn tất. Hãy thử lại từ chương còn dở.' }) ?? 'Trích xuất chưa hoàn tất.';
 }
 
 /** User-facing reason the next chapter cannot be analysed yet, or null for other errors. */

@@ -2,6 +2,10 @@ class NarrativeRepositoryError(Exception):
     pass
 
 
+class AliasQuoteRequiredError(ValueError):
+    """The author must supply an exact quote linking both names."""
+
+
 class IdempotencyConflictError(NarrativeRepositoryError):
     pass
 

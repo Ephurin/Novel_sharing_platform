@@ -73,7 +73,7 @@ export function WalletScreen() {
       setWallet(walletData);
       setTransactions(transactionData);
     } catch (caughtError) {
-      setError(getApiErrorMessage(caughtError));
+      setError(getApiErrorMessage(caughtError, { operation: 'wallet.load', fallback: 'Chưa tải được ví xu. Vui lòng thử lại.' }));
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -97,7 +97,7 @@ export function WalletScreen() {
       setWallet(walletData);
       setTransactions(transactionData);
     } catch (caughtError) {
-      setActionError(getApiErrorMessage(caughtError));
+      setActionError(getApiErrorMessage(caughtError, { operation: 'wallet.deposit', fallback: 'Chưa xác nhận được kết quả nạp xu. Hãy kiểm tra lịch sử ví trước khi thử lại.' }));
     } finally {
       setDepositing(false);
     }

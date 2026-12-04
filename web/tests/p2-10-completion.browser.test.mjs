@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { chromium, expect } from '@playwright/test';
-import { openPlanning, backToDraftButton } from './helpers/studio-planning.mjs';
+import { openPlanning as enterPlanning, backToDraftButton } from './helpers/studio-planning.mjs';
 
 // P2-10 completion regressions (mocked HTTP, fake provider, no network outside the Vite origin).
 // - #133: a novel without World Setup is pointed to the existing manuscript route into memory.
@@ -61,7 +61,7 @@ test('P2-10 completion: #133 memory entry, #134 future target, #135 cross-tab ba
       const path = new URL(req.url()).pathname.replace('/api/v1', '');
       const method = req.method();
       const body = ['POST', 'PATCH', 'PUT'].includes(method) ? req.postDataJSON() : null;
-      const send = (data, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify({ data, meta: { totalPages: 1 } }) });
+      const send = (data, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify({ success: true, data, error: null, meta: { totalPages: 1 } }) });
       const fail = (code, status) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify({ error: { code, message: code } }) });
       const chapters = state.chapters.map((c, i) => ({ chapterId: chapterIds[i], novelId, chapterNumber: c.n, title: `Chương ${c.n}`, content: c.wordCount ? 'Đã viết.' : '', wordCount: c.wordCount,
         isVip: false, priceCoins: 0, status: 'DRAFT', draftVersion: 1, updatedAt: new Date().toISOString() }));
@@ -100,7 +100,7 @@ test('P2-10 completion: #133 memory entry, #134 future target, #135 cross-tab ba
   async function openPlanning(page) {
     await page.goto(`${origin}/author/ide?novelId=${novelId}&chapterId=${chapterIds[0]}`, { waitUntil: 'domcontentloaded', timeout: 90000 });
     await page.waitForLoadState('networkidle');
-    await openPlanning(page);
+    await enterPlanning(page);
     const studio = page.getByRole('region', { name: 'Planning Studio' });
     await expect(studio).toBeVisible({ timeout: 10000 });
     await expect(studio).toHaveAttribute('aria-busy', 'false', { timeout: 10000 });
