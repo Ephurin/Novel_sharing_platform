@@ -65,9 +65,42 @@ function createHarnessPlugin() {
 
       build.onResolve({ filter: /^react-native$/ }, () => ({ path: 'react-native', namespace: 'rn-shim' }));
       build.onResolve({ filter: /^@react-navigation\/native$/ }, () => ({ path: 'navigation', namespace: 'rn-shim' }));
+      build.onResolve({ filter: /^@react-navigation\/(bottom-tabs|native-stack)$/ }, () => ({ path: 'navigator', namespace: 'rn-shim' }));
       build.onResolve({ filter: /^@react-native-community\/netinfo$/ }, () => ({ path: 'netinfo', namespace: 'rn-shim' }));
       build.onLoad({ filter: /^navigation$/, namespace: 'rn-shim' }, () => ({
-        contents: 'export const useIsFocused = () => true;',
+        contents: `
+          export const useIsFocused = () => true;
+          export const useFocusEffect = () => {};
+          export const NavigationContainer = ({ children }) => children;
+          export const DarkTheme = { colors: {} };
+          export const DefaultTheme = { colors: {} };
+        `,
+        loader: 'js'
+      }));
+      build.onLoad({ filter: /^navigator$/, namespace: 'rn-shim' }, () => ({
+        contents: `
+          import { Children } from 'react';
+          const Screen = () => null;
+          const Navigator = ({ children }) => Children.toArray(children)[0].props.children({ navigation: {} });
+          export const createBottomTabNavigator = () => ({ Navigator, Screen });
+          export const createNativeStackNavigator = createBottomTabNavigator;
+        `,
+        loader: 'js'
+      }));
+      build.onResolve({ filter: /^expo-status-bar$/ }, () => ({ path: 'status-bar', namespace: 'rn-shim' }));
+      build.onLoad({ filter: /^status-bar$/, namespace: 'rn-shim' }, () => ({
+        contents: 'export const StatusBar = () => null;',
+        loader: 'js'
+      }));
+      build.onResolve({ filter: /^@expo-google-fonts\/be-vietnam-pro$/ }, () => ({ path: 'fonts', namespace: 'rn-shim' }));
+      build.onLoad({ filter: /^fonts$/, namespace: 'rn-shim' }, () => ({
+        contents: `
+          export const BeVietnamPro_400Regular = 400;
+          export const BeVietnamPro_500Medium = 500;
+          export const BeVietnamPro_600SemiBold = 600;
+          export const BeVietnamPro_700Bold = 700;
+          export const useFonts = () => [true, null];
+        `,
         loader: 'js'
       }));
       build.onLoad({ filter: /^netinfo$/, namespace: 'rn-shim' }, () => ({
@@ -239,6 +272,8 @@ function createHarnessPlugin() {
           export function SafeAreaView({ children }) {
             return React.createElement('div', { 'data-rn': 'SafeAreaView' }, children);
           }
+          export const SafeAreaProvider = ({ children }) => children;
+          export const useSafeAreaInsets = () => ({ bottom: 0 });
         `,
         loader: 'js'
       }));
@@ -258,10 +293,11 @@ function createHarnessPlugin() {
   };
 }
 
-async function buildBundle() {
+async function buildBundle({ includeApp = false } = {}) {
   const entryCode = `
     import * as React from 'react';
     import { createRoot } from 'react-dom/client';
+    ${includeApp ? "import App from './App';" : ''}
     import { apiClient, ApiClientError } from './src/api/api-client';
     import { StoryCraftThemeProvider } from './src/theme/ThemeProvider';
     import { ReaderScreen, resolveMobileReaderFontFamily, resolveReaderPaperTone } from './src/screens/ReaderScreen';
@@ -407,6 +443,7 @@ async function buildBundle() {
       );
 
     window.__mountAuth = () => mountElement(React.createElement(AuthScreen, { onAuthenticated: () => {} }));
+    ${includeApp ? 'window.__mountApp = () => mountElement(React.createElement(App));' : ''}
     window.__mountComments = (chapterId) =>
       mountElement(React.createElement(CommentsScreen, { target: { kind: 'chapter', id: chapterId }, user: null, onLoginRequired: () => {}, onThread: () => {}, onProfile: () => {} }));
     window.__mountWallet = () => mountElement(React.createElement(WalletScreen));
@@ -587,6 +624,77 @@ test('Mobile session restore only clears the credential confirmed invalid for th
     assert.equal(outcome.tokenAfterExpired, null);
     assert.equal(outcome.stale.kind, 'superseded');
     assert.equal(outcome.tokenAfterStale, 'new-token');
+  } finally {
+    await browser.close();
+  }
+});
+
+test('Mobile can retry a transient session failure or leave a persistent failure while a retry is pending', { timeout: 40000 }, async () => {
+  const bundle = await buildBundle({ includeApp: true });
+  const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
+  try {
+    for (const persistent of [false, true]) {
+      const page = await browser.newPage();
+      await page.setContent('<!doctype html><div id="root"></div>');
+      await page.addScriptTag({ content: bundle });
+      await page.evaluate(async (persistent) => {
+        const { ApiClientError, persistSession } = window.__helpers;
+        await persistSession('stored-token');
+        const user = { userId: 'stored-user', username: 'reader', email: 'reader@example.test', role: 'READER', status: 'ACTIVE' };
+        let attempts = 0;
+        window.__mockHandlers = {
+          'GET /auth/me': (_, config) => {
+            if (config.headers.Authorization !== 'Bearer stored-token') throw new Error('Missing stored credential on retry');
+            attempts++;
+            if (persistent) {
+              if (attempts < 3) throw new ApiClientError({ status: 403, code: 'ADMIN_ENTITLEMENT_MISSING', message: 'Internal detail' });
+              return new Promise(resolve => { window.__completeRestore = () => resolve(user); });
+            }
+            if (attempts === 1) throw new ApiClientError({ status: 503, code: 'SYS_001', message: 'Internal detail' });
+            return user;
+          },
+          'GET /reading/search': () => [],
+          'GET /reading/history/me': () => [],
+          'GET /notifications': () => []
+        };
+        window.__mountApp();
+      }, persistent);
+
+      const retry = page.getByRole('button', { name: 'Thử lại', exact: true });
+      const guest = page.getByRole('button', { name: 'Tiếp tục với tư cách khách', exact: true });
+      const search = page.getByLabel('Tìm kiếm tác phẩm', { exact: true });
+      const storedToken = () => page.evaluate(() => window.__helpers.sessionStorage.getItem('ephurin_mobile_access_token'));
+      await expect(retry).toBeEnabled();
+      assert.equal(await storedToken(), 'stored-token');
+      await retry.click();
+
+      const requests = path => page.evaluate(path =>
+        window.__capturedRequests.filter(request => request.url === path), path);
+      if (persistent) {
+        await expect.poll(async () => (await requests('/auth/me')).length).toBe(2);
+        await expect(retry).toBeEnabled();
+        assert.equal(await storedToken(), 'stored-token');
+        await retry.click();
+        await expect.poll(() => page.evaluate(() => Boolean(window.__completeRestore))).toBe(true);
+        await expect(retry).toBeDisabled();
+        await guest.click();
+        await expect(search).toBeVisible();
+        assert.equal(await storedToken(), null);
+        assert.equal((await requests('/auth/me')).at(-1).aborted, true);
+        await page.evaluate(async () => {
+          window.__completeRestore();
+          await new Promise(requestAnimationFrame);
+        });
+        await expect(search).toBeVisible();
+        assert.equal((await requests('/reading/history/me')).length, 0);
+        assert.equal(await storedToken(), null);
+      } else {
+        await expect(search).toBeVisible();
+        await expect.poll(async () => (await requests('/reading/history/me')).length).toBeGreaterThan(0);
+        assert.equal(await storedToken(), 'stored-token');
+      }
+      await page.close();
+    }
   } finally {
     await browser.close();
   }

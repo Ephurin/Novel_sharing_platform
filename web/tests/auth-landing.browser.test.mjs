@@ -349,3 +349,71 @@ test('Session restore keeps a credential through a temporary or malformed respon
     await server.close();
   }
 });
+
+test('Session restore lets a guest browse or sign in again even if a pending retry responds later', { timeout: 60000 }, async () => {
+  const server = await createServer({
+    root: fileURLToPath(new URL('../', import.meta.url)),
+    server: { host: '127.0.0.1', port: 0 }
+  });
+  await server.listen();
+  const base = `http://127.0.0.1:${server.httpServer.address().port}`;
+  const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome' });
+  const releaseRetry = Promise.withResolvers();
+  try {
+    const oldUser = { userId: 'old-user', email: 'old@example.test', username: 'old-user', role: 'AUTHOR', status: 'ACTIVE' };
+    const newUser = { userId: 'new-user', email: 'new@example.test', username: 'new-user', role: 'READER', status: 'ACTIVE' };
+    const denied = { status: 403, json: { success: false, error: { code: 'ADMIN_ENTITLEMENT_MISSING', message: 'Internal entitlement detail' } } };
+    const protectedPage = await browser.newPage();
+    await protectedPage.addInitScript(() => localStorage.setItem('ephurin_access_token', 'old-token'));
+    const retryStarted = Promise.withResolvers();
+    let authRequests = 0;
+    await protectedPage.route('**/api/v1/**', async (route) => {
+      const pathname = new URL(route.request().url()).pathname;
+      if (pathname.endsWith('/auth/me')) {
+        if (++authRequests === 1) return route.fulfill(denied);
+        retryStarted.resolve();
+        await releaseRetry.promise;
+        return route.fulfill({ json: { success: true, data: oldUser } });
+      }
+      if (pathname.endsWith('/auth/login')) {
+        return route.fulfill({ json: { success: true, data: { accessToken: 'new-token', user: newUser } } });
+      }
+      await route.fulfill({ json: { success: true, data: [] } });
+    });
+    await protectedPage.goto(base + '/thu-vien');
+    await expect(protectedPage.getByRole('alert')).toBeVisible();
+    assert.equal(await protectedPage.evaluate(() => localStorage.getItem('ephurin_access_token')), 'old-token');
+    await protectedPage.getByRole('button', { name: 'Thử lại', exact: true }).click();
+    await retryStarted.promise;
+    const abortedRetry = protectedPage.waitForEvent('requestfailed', request => request.url().endsWith('/auth/me'));
+    await protectedPage.getByRole('button', { name: 'Đăng nhập lại', exact: true }).click();
+    await abortedRetry;
+    await expect(protectedPage).toHaveURL(/\/dang-nhap$/);
+    assert.equal(await protectedPage.evaluate(() => localStorage.getItem('ephurin_access_token')), null);
+    await protectedPage.getByLabel('Email hoặc tên đăng nhập', { exact: true }).fill(newUser.email);
+    await protectedPage.locator('input[autocomplete=current-password]').fill('NewStoryCraft123!');
+    await protectedPage.getByRole('tabpanel').getByRole('button', { name: 'Đăng nhập', exact: true }).click();
+    await expect(protectedPage).toHaveURL(base + '/thu-vien');
+    releaseRetry.resolve();
+    await expect(protectedPage.getByRole('heading', { name: 'Thư viện của tôi' })).toBeVisible();
+    await expect(protectedPage.getByRole('button', { name: 'Tài khoản new-user', exact: true })).toBeVisible();
+    assert.equal(await protectedPage.evaluate(() =>
+      localStorage.getItem('ephurin_access_token') ?? sessionStorage.getItem('ephurin_access_token')
+    ), 'new-token');
+
+    const guestPage = await browser.newPage();
+    await guestPage.addInitScript(() => localStorage.setItem('ephurin_access_token', 'old-token'));
+    await guestPage.route('**/api/v1/**', (route) => route.fulfill(
+      route.request().url().endsWith('/auth/me') ? denied : { json: { success: true, data: [] } }
+    ));
+    await guestPage.goto(base + '/');
+    await expect(guestPage.getByRole('alert')).toBeVisible();
+    await guestPage.getByRole('button', { name: 'Tiếp tục với tư cách khách', exact: true }).click();
+    await expect(guestPage.getByRole('link', { name: /Đăng nhập/ }).first()).toBeVisible();
+    assert.equal(await guestPage.evaluate(() => localStorage.getItem('ephurin_access_token')), null);
+  } finally {
+    releaseRetry.resolve();
+    await browser.close();
+    await server.close();
+  }
+});

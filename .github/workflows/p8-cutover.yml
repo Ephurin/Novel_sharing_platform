@@ -93,6 +93,11 @@ jobs:
           npm run typecheck
       - name: Web and mobile user-facing error parity
         run: npm --prefix web run test:error-feedback
+      - name: Verify mobile session recovery
+        working-directory: mobile
+        env:
+          PLAYWRIGHT_CHANNEL: chromium
+        run: node --test --test-name-pattern 'Mobile.*session' tests/mobile-api-contracts.browser.test.mjs
 
   unit:
     runs-on: ubuntu-latest

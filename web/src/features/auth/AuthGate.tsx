@@ -61,14 +61,21 @@ function isRejectedSession(error: unknown) {
     || (error.status === 403 && error.code === 'AUTH_ACCOUNT_INACTIVE');
 }
 
-function SessionRestoreState({ error, retry }: { error: string | null; retry: () => void }) {
-  if (!error) return <LoadingState label="Đang khôi phục phiên đăng nhập…" />;
-  return <Alert color="red" role="alert">
-    <Stack align="flex-start" gap="sm">
-      {error}
-      <Button onClick={retry} variant="light">Thử lại</Button>
-    </Stack>
-  </Alert>;
+function SessionRestoreState({ error, retry, onExit, exitLabel }: {
+  error: string | null;
+  retry: () => void;
+  onExit: () => void;
+  exitLabel: string;
+}) {
+  return <Stack align="flex-start" gap="sm">
+    {error ? <Alert color="red" role="alert">
+      <Stack align="flex-start" gap="sm">
+        {error}
+        <Button onClick={retry} variant="light">Thử lại</Button>
+      </Stack>
+    </Alert> : <LoadingState label="Đang khôi phục phiên đăng nhập…" />}
+    <Button onClick={onExit} variant="subtle">{exitLabel}</Button>
+  </Stack>;
 }
 
 const roleLabels: Record<UserRole, string> = {
@@ -87,7 +94,7 @@ export function AuthGate({ children }: PropsWithChildren) {
   }
 
   if (!user) {
-    return <SessionRestoreState error={restoreError} retry={retry} />;
+    return <SessionRestoreState error={restoreError} retry={retry} onExit={clearSession} exitLabel="Đăng nhập lại" />;
   }
 
   if (user.status === 'LOCKED') {
@@ -100,10 +107,10 @@ export function AuthGate({ children }: PropsWithChildren) {
 // Public pages: guests see them without logging in, while a stored session is still restored so
 // signed-in users keep their navigation and per-user state. Mutations stay protected by the API.
 export function OptionalSession({ children }: PropsWithChildren) {
-  const { accessToken, user, restoreError, retry } = useSessionRestore();
+  const { accessToken, user, clearSession, restoreError, retry } = useSessionRestore();
 
   if (accessToken && !user) {
-    return <SessionRestoreState error={restoreError} retry={retry} />;
+    return <SessionRestoreState error={restoreError} retry={retry} onExit={clearSession} exitLabel="Tiếp tục với tư cách khách" />;
   }
 
   return children;

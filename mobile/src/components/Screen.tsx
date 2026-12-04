@@ -430,14 +430,14 @@ export function EmptyState({
   );
 }
 
-export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
+export function ErrorState({ message, onRetry, retrying = false }: { message: string; onRetry?: () => void; retrying?: boolean }) {
   const themed = useScreenStyles();
   return (
     <Card>
       <Text accessibilityLiveRegion="polite" style={themed.error}>
         {message}
       </Text>
-      {onRetry ? <GhostButton label="Thử lại" onPress={onRetry} /> : null}
+      {onRetry ? <GhostButton label="Thử lại" onPress={onRetry} loading={retrying} /> : null}
     </Card>
   );
 }
