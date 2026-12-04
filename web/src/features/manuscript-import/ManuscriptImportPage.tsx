@@ -28,6 +28,7 @@ import {
   describeProposal,
   summarizeProposalGroup,
   getBootstrapJob,
+  getManuscriptImportEligibility,
   getReviewQueue,
   getStoryBrainSummary,
   jobErrorLabel,
@@ -68,6 +69,16 @@ export function ManuscriptImportPage() {
 
   const existingChapterCount = chaptersQuery.data?.length ?? 0;
   const startingChapterNumber = existingChapterCount + 1;
+
+  // AI-P02: a novel whose Story Brain baseline is active cannot take a manuscript import (each chapter needs a
+  // bootstrap snapshot the server refuses), so say so up front and keep the confirm button off.
+  const eligibilityQuery = useQuery({
+    queryKey: ['manuscript-import-eligibility', novelId],
+    queryFn: () => getManuscriptImportEligibility(novelId),
+    enabled: Boolean(novelId)
+  });
+  const importBlockedMessage =
+    eligibilityQuery.data && !eligibilityQuery.data.allowed ? eligibilityQuery.data.message : null;
 
   const [searchParams, setSearchParams] = useSearchParams();
   const queryJobId = searchParams.get('jobId');
@@ -481,6 +492,7 @@ export function ManuscriptImportPage() {
       showToast('Đã kích hoạt Story Brain baseline thành công! Sẵn sàng trong Studio.');
       queryClient.invalidateQueries({ queryKey: ['story-brain-summary', novelId] });
       queryClient.invalidateQueries({ queryKey: ['manuscript-bootstrap-job', jobId] });
+      queryClient.invalidateQueries({ queryKey: ['manuscript-import-eligibility', novelId] });
     },
     onError: (err: any) =>
       showToast(
@@ -537,7 +549,11 @@ export function ManuscriptImportPage() {
 
       setCurrentStep(3);
     } catch (err: any) {
-      if (err instanceof ManuscriptImportError) {
+      if (err instanceof ManuscriptImportError && err.stage === 'preflight') {
+        // Nothing was created: no "stopped at chapter" line, every chapter is still unattempted.
+        setImportSummary({ total: toImport.length, completed: [], unattempted: toImport.length, message: err.message });
+        void queryClient.invalidateQueries({ queryKey: ['manuscript-import-eligibility', novelId] });
+      } else if (err instanceof ManuscriptImportError) {
         setImportSummary({
           total: toImport.length,
           completed: toImport.slice(0, err.completed.length).map((ch) => ch.title),
@@ -890,8 +906,15 @@ export function ManuscriptImportPage() {
             Đã chọn {selectedChapterIds.length.toLocaleString('vi-VN')} chương •{' '}
             {invalidChaptersCount > 0
               ? `${invalidChaptersCount.toLocaleString('vi-VN')} chương cần lưu ý`
+              : importBlockedMessage
+              ? 'Không thể nhập'
               : 'Sẵn sàng nhập trực tiếp'}
           </span>
+          {importBlockedMessage && (
+            <p role="alert" className="text-meta text-rose-700 font-semibold mt-1">
+              {importBlockedMessage}
+            </p>
+          )}
           {importProgress.total > 0 && (
             <AnimatedProgress
               value={(importProgress.current / importProgress.total) * 100}
@@ -911,7 +934,8 @@ export function ManuscriptImportPage() {
         </button>
         <button
           type="button"
-          disabled={isImporting || isReadingFile || selectedChapterIds.length === 0}
+          disabled={isImporting || isReadingFile || selectedChapterIds.length === 0 || Boolean(importBlockedMessage)}
+          title={importBlockedMessage ?? undefined}
           onClick={handleConfirmImport}
           className="flex-1 md:flex-initial px-4 py-2 rounded-lg bg-primary-600 hover:bg-primary-700 text-on-primary text-meta font-semibold shadow-2xs transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
         >
@@ -1212,7 +1236,7 @@ export function ManuscriptImportPage() {
                 </p>
               )}
               {importSummary.message && <p role="alert">{importSummary.message}</p>}
-              {importSummary.message && (
+              {importSummary.message && (importSummary.failed || importSummary.completed.length > 0) && (
                 <p>
                   {importSummary.snapshotFailed ? 'Chương đã được tạo nhưng chưa hoàn tất snapshot. ' : ''}
                   Hãy kiểm tra danh sách chương trước khi nhập lại để tránh trùng nội dung.
@@ -1263,6 +1287,11 @@ export function ManuscriptImportPage() {
                   <p className="text-body text-stone-500">
                     Hỗ trợ tệp văn bản <strong className="text-stone-700">.txt</strong> hoặc <strong className="text-stone-700">.md</strong>. Hệ thống tự động tách chương theo số thứ tự nối tiếp từ chương {startingChapterNumber.toLocaleString('vi-VN')}.
                   </p>
+                  {importBlockedMessage && (
+                    <p role="alert" className="text-meta text-rose-700 font-semibold pt-1">
+                      {importBlockedMessage}
+                    </p>
+                  )}
                   {fileName && (
                     <p className="text-meta text-primary-700 font-semibold pt-1">
                       Đã nạp: {fileName} {fileSizeStr ? `(${fileSizeStr})` : ''}

@@ -4,6 +4,7 @@ import { Router } from 'express';
 import { optionalAuth, requireAuth, requireRoles } from '../../core/security/auth.middleware.js';
 import { validateRequest } from '../../core/validation/validate.js';
 import { createChapterController, listChaptersController } from './chapters.controller.js';
+import { manuscriptImportEligibilityController } from './chapter-revisions.controller.js';
 import { createChapterSchema, novelIdParamSchema as chapterNovelIdParamSchema } from './chapters.schemas.js';
 import {
   createNovelController,
@@ -37,6 +38,12 @@ novelsRoutes.post('/', ...requireAuthor, validateRequest(createNovelSchema), cre
 novelsRoutes.get('/:novelId/chapters', optionalAuth, validateRequest(chapterNovelIdParamSchema), listChaptersController);
 novelsRoutes.get('/:novelId/earnings', ...requireAuthor, validateRequest(novelIdParamSchema), getNovelEarningsController);
 novelsRoutes.post('/:novelId/chapters', ...requireAuthor, validateRequest(createChapterSchema), createChapterController);
+novelsRoutes.get(
+  '/:novelId/manuscript-import/eligibility',
+  ...requireAuthor,
+  validateRequest(novelIdParamSchema),
+  manuscriptImportEligibilityController
+);
 novelsRoutes.get('/:novelId', optionalAuth, validateRequest(novelIdParamSchema), getNovelController);
 novelsRoutes.patch('/:novelId', ...requireAuthor, validateRequest(updateNovelSchema), updateNovelController);
 novelsRoutes.delete('/:novelId', ...requireAuthor, validateRequest(novelIdParamSchema), deleteNovelController);
