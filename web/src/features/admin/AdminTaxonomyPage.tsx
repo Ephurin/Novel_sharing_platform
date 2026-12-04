@@ -5,32 +5,24 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createGenre, createTag, getTaxonomy } from './admin-api';
 import { AdminError, AdminHeader, AdminPanel, number } from './AdminShared';
 import { EmptyState, ErrorState, LoadingState } from '../../shared/components/PageStates';
+import { ApiClientError } from '../../shared/api/api-client';
+
+type TaxonomyKind = 'genre' | 'tag';
+const duplicateName = 'Tên này đã tồn tại.';
 
 export function AdminTaxonomyPage() {
   const cache = useQueryClient();
   const [genre, setGenre] = useState('');
   const [tag, setTag] = useState('');
   const [success, setSuccess] = useState('');
+  const [validation, setValidation] = useState<{ kind: TaxonomyKind; message: string } | null>(null);
   const query = useQuery({
     queryKey: ['admin-taxonomy'],
     queryFn: getTaxonomy
   });
   const mutation = useMutation({
-    mutationFn: async ({ kind, name }: { kind: 'genre' | 'tag'; name: string }) => {
-      const normalized = name
-        .trim()
-        .replace(kind === 'tag' ? /^#+/ : /^$/, '')
-        .trim();
-      if (!normalized) throw new Error('Vui lòng nhập tên.');
-      const existing = kind === 'genre' ? query.data?.genres : query.data?.tags;
-      if (
-        existing?.some(
-          (item) => item.name.toLocaleLowerCase('vi') === normalized.toLocaleLowerCase('vi')
-        )
-      )
-        throw new Error('Tên này đã tồn tại.');
-      return kind === 'genre' ? createGenre(normalized) : createTag(normalized);
-    },
+    mutationFn: async ({ kind, name }: { kind: TaxonomyKind; name: string }) =>
+      kind === 'genre' ? createGenre(name) : createTag(name),
     onSuccess: async (_, variables) => {
       if (variables.kind === 'genre') setGenre('');
       else setTag('');
@@ -38,6 +30,26 @@ export function AdminTaxonomyPage() {
       await cache.invalidateQueries({ queryKey: ['admin-taxonomy'] });
     }
   });
+  const serverDuplicate = mutation.error instanceof ApiClientError && mutation.error.code === 'TAXONOMY_EXISTS';
+  const nameError = serverDuplicate ? { kind: mutation.variables?.kind, message: duplicateName } : validation;
+
+  function submitName(kind: TaxonomyKind, value: string) {
+    setSuccess('');
+    mutation.reset();
+    const name = (kind === 'tag' ? value.trim().replace(/^#+/, '') : value).trim();
+    const existing = kind === 'genre' ? query.data?.genres : query.data?.tags;
+    const duplicate = existing?.some((item) => item.name.toLocaleLowerCase('vi') === name.toLocaleLowerCase('vi'));
+    const message = !name ? 'Vui lòng nhập tên.' : duplicate ? duplicateName : null;
+    setValidation(message ? { kind, message } : null);
+    if (!message) mutation.mutate({ kind, name });
+  }
+
+  function editName(kind: TaxonomyKind, value: string) {
+    if (kind === 'genre') setGenre(value);
+    else setTag(value);
+    if (validation?.kind === kind) setValidation(null);
+    if (mutation.isError && mutation.variables?.kind === kind) mutation.reset();
+  }
   return (
     <>
       <AdminHeader
@@ -50,7 +62,7 @@ export function AdminTaxonomyPage() {
           {success}
         </Alert>
       )}
-      <AdminError error={mutation.error} />
+      {!serverDuplicate && <AdminError error={mutation.error} />}
       {query.isLoading && <LoadingState label="Đang tải danh mục..." />}
       {query.isError && <ErrorState error={query.error} onRetry={() => void query.refetch()} />}
       {query.data && (
@@ -64,8 +76,7 @@ export function AdminTaxonomyPage() {
               className="admin-toolbar"
               onSubmit={(e) => {
                 e.preventDefault();
-                setSuccess('');
-                mutation.mutate({ kind: 'genre', name: genre });
+                submitName('genre', genre);
               }}
             >
               <TextInput
@@ -74,7 +85,8 @@ export function AdminTaxonomyPage() {
                 placeholder="Nhập thể loại mới..."
                 value={genre}
                 maxLength={100}
-                onChange={(e) => setGenre(e.currentTarget.value)}
+                error={nameError?.kind === 'genre' ? nameError.message : undefined}
+                onChange={(e) => editName('genre', e.currentTarget.value)}
               />
               <Button
                 type="submit"
@@ -102,8 +114,7 @@ export function AdminTaxonomyPage() {
               className="admin-toolbar"
               onSubmit={(e) => {
                 e.preventDefault();
-                setSuccess('');
-                mutation.mutate({ kind: 'tag', name: tag });
+                submitName('tag', tag);
               }}
             >
               <TextInput
@@ -112,7 +123,8 @@ export function AdminTaxonomyPage() {
                 placeholder="Nhập thẻ mới..."
                 value={tag}
                 maxLength={100}
-                onChange={(e) => setTag(e.currentTarget.value)}
+                error={nameError?.kind === 'tag' ? nameError.message : undefined}
+                onChange={(e) => editName('tag', e.currentTarget.value)}
               />
               <Button
                 type="submit"
