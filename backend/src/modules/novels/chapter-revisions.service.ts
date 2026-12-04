@@ -115,6 +115,28 @@ async function checkStoryBrainActive(novelId: string, actorId: string, protectAn
   }
 }
 
+export const ACTIVE_STORY_BRAIN_BOOTSTRAP_CODE = 'CANNOT_BOOTSTRAP_ACTIVE_STORY_BRAIN';
+export const ACTIVE_STORY_BRAIN_BOOTSTRAP_MESSAGE =
+  'Truyện này đã kích hoạt Story Brain nên không nhập bản thảo được nữa: nhập bản thảo chỉ dùng để khởi tạo bộ nhớ cho truyện. Hãy thêm chương mới trong Studio.';
+
+export type ManuscriptImportEligibility =
+  | { allowed: true }
+  | { allowed: false; code: typeof ACTIVE_STORY_BRAIN_BOOTSTRAP_CODE; message: string };
+
+/**
+ * AI-P02: whether a manuscript import may start. Every imported chapter needs a MANUSCRIPT_BOOTSTRAP snapshot,
+ * which createSnapshot refuses once a Story Brain baseline is active; the import page asks first, with the same
+ * rule, so it never creates a chapter it cannot finish importing.
+ */
+export async function getManuscriptImportEligibility(auth: AuthContext, novelId: string): Promise<ManuscriptImportEligibility> {
+  const novel = await getNovel(novelId);
+  assertOwner(novel, auth);
+  if (await checkStoryBrainActive(novelId, auth.userId, true)) {
+    return { allowed: false, code: ACTIVE_STORY_BRAIN_BOOTSTRAP_CODE, message: ACTIVE_STORY_BRAIN_BOOTSTRAP_MESSAGE };
+  }
+  return { allowed: true };
+}
+
 export async function createSnapshot(
   auth: AuthContext,
   chapterId: string,
@@ -158,11 +180,7 @@ async function createSnapshotUnderLease(
     // its provenance is insufficient for automatic author snapshots.
     const isBrainActive = await checkStoryBrainActive(chapter.novelId,auth.userId,true);
     if (isBrainActive) {
-      throw new AppError(
-        409,
-        'CANNOT_BOOTSTRAP_ACTIVE_STORY_BRAIN',
-        'Cannot create bootstrap snapshot for a novel with an active Story Brain baseline'
-      );
+      throw new AppError(409, ACTIVE_STORY_BRAIN_BOOTSTRAP_CODE, ACTIVE_STORY_BRAIN_BOOTSTRAP_MESSAGE);
     }
   }
 

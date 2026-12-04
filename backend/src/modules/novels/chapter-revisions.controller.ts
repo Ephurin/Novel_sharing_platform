@@ -5,6 +5,7 @@ import {
   acceptDraft,
   createSnapshot,
   getInternalRevision,
+  getManuscriptImportEligibility,
   getRevision,
   listRevisions
 } from './chapter-revisions.service.js';
@@ -22,6 +23,16 @@ export const snapshotChapterController: RequestHandler = async (request, respons
     const chapterId = String(request.params.chapterId);
     const revision = await createSnapshot(auth, chapterId, request.body);
     response.status(201).json(successResponse(revision));
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const manuscriptImportEligibilityController: RequestHandler = async (request, response, next) => {
+  try {
+    const auth = requireRequestAuth(request);
+    const result = await getManuscriptImportEligibility(auth, String(request.params.novelId));
+    response.status(200).json(successResponse(result));
   } catch (error) {
     next(error);
   }

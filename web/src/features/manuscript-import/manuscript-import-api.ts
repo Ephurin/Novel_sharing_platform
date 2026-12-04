@@ -260,7 +260,15 @@ export interface ImportedChapterResult {
 }
 
 export class ManuscriptImportError extends Error {
-  constructor(message: string, public readonly completed: ImportedChapterResult[], public readonly failedIndex: number, public readonly stage: 'create' | 'snapshot', public readonly createdChapterId?: string) { super(message); this.name = 'ManuscriptImportError'; }
+  constructor(message: string, public readonly completed: ImportedChapterResult[], public readonly failedIndex: number, public readonly stage: 'preflight' | 'create' | 'snapshot', public readonly createdChapterId?: string) { super(message); this.name = 'ManuscriptImportError'; }
+}
+
+export type ManuscriptImportEligibility = { allowed: true } | { allowed: false; code: string; message: string };
+
+/** AI-P02: asks the server whether every chapter can get its bootstrap snapshot (no active Story Brain baseline). */
+export async function getManuscriptImportEligibility(novelId: string): Promise<ManuscriptImportEligibility> {
+  const response = await apiClient.get<ApiEnvelope<ManuscriptImportEligibility>>(`/novels/${novelId}/manuscript-import/eligibility`);
+  return response.data.data;
 }
 
 export async function importChaptersBatch(
@@ -268,6 +276,18 @@ export async function importChaptersBatch(
   chapters: Array<{ title: string; content: string; isVip?: boolean; priceCoins?: number }>,
   onProgress?: (current: number, total: number, stage?: string) => void
 ): Promise<ImportedChapterResult[]> {
+  // AI-P02: refuse before the first chapter is created. Otherwise a novel with an active Story Brain got
+  // chapter 1 created and then its snapshot refused, leaving a half-imported manuscript.
+  let eligibility: ManuscriptImportEligibility;
+  try {
+    eligibility = await getManuscriptImportEligibility(novelId);
+  } catch (err: any) {
+    throw new ManuscriptImportError(`Không kiểm tra được trạng thái Story Brain của truyện, chưa nhập chương nào: ${err?.message || 'lỗi không xác định'}`, [], 0, 'preflight');
+  }
+  if (!eligibility.allowed) {
+    throw new ManuscriptImportError(eligibility.message, [], 0, 'preflight');
+  }
+
   const results: ImportedChapterResult[] = [];
   for (let i = 0; i < chapters.length; i++) {
     const ch = chapters[i];
