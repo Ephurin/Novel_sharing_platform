@@ -36,8 +36,9 @@ export function ChapterSchedule({ chapterId, novelId, onClose }: { chapterId: st
   const previewDate = new Date(date);
   const previewTime = Number.isFinite(previewDate.getTime()) ? formatDateTime(previewDate) : null;
   const futureDate = previewDate.getTime() > Date.now();
-  const invalidDate = Boolean(date && !futureDate) || (save.error instanceof ApiClientError && save.error.code === 'SCHEDULE_DATE');
-  const scheduleError = save.isError && !invalidDate ? getApiErrorMessage(save.error, {
+  const rejectedDate = save.variables === false && save.error instanceof ApiClientError && save.error.code === 'SCHEDULE_DATE';
+  const invalidDate = Boolean(date && !futureDate) || rejectedDate;
+  const scheduleError = save.isError && !rejectedDate ? getApiErrorMessage(save.error, {
     operation: 'chapter.schedule',
     fallback: save.variables ? 'Chưa hủy được lịch đăng. Hãy kiểm tra trạng thái chương.' : 'Chưa đặt được lịch đăng. Hãy kiểm tra bản nháp và thử lại.'
   }) : null;
@@ -48,7 +49,10 @@ export function ChapterSchedule({ chapterId, novelId, onClose }: { chapterId: st
       {chapter.data && <>
         <Text fw={600}>{chapter.data.draft?.title ?? chapter.data.title}</Text>
         {current?.status === 'PENDING' && <Text size="sm">Lịch hiện tại: {formatDateTime(current.scheduledAt)}</Text>}
-        <TextInput type="datetime-local" label="Ngày giờ gửi duyệt" value={date} onChange={event => { setDate(event.currentTarget.value); save.reset(); }} required
+        <TextInput type="datetime-local" label="Ngày giờ gửi duyệt" value={date} disabled={save.isPending} onChange={event => {
+          setDate(event.currentTarget.value);
+          if (save.variables === false) save.reset();
+        }} required
           error={invalidDate ? 'Hãy chọn thời gian trong tương lai.' : undefined}
           description={`Múi giờ: ${Intl.DateTimeFormat().resolvedOptions().timeZone}. Sửa bản nháp sẽ hủy lịch cũ.`} />
         {previewTime && futureDate && <FeedbackReveal key={date}><Text size="sm" c="dimmed" role="status"><FeedbackIcon icon="event_available" /> Dự kiến: {previewTime} (Asia/Bangkok)</Text></FeedbackReveal>}

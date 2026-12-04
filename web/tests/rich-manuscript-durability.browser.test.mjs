@@ -84,8 +84,11 @@ test('S09 real AuthorWritingIde: rich manuscript durability, IME, notes isolatio
         const winner = pasted + '\nTab thứ nhất lưu trước.'; await select(pasted.length); await page.keyboard.insertText('\nTab thứ nhất lưu trước.'); await save(winner);
         const stale = tab.locator('textarea.sc-manuscript'); await stale.evaluate(el => el.dispatchEvent(new CustomEvent('studio-select-source', { detail: { start: el.value.length, end: el.value.length }, cancelable: true })));
         await tab.keyboard.insertText('\nTab thứ hai còn bản nháp.'); await tab.locator('[data-studio-rich-editor]').press('Control+s');
-        await expect(tab.getByText('Có thay đổi từ phiên khác. Bản trên máy được giữ lại; chưa ghi đè bản máy chủ.')).toBeVisible(); assert.equal((await readback(chapter)).draft.content, winner);
+        await expect(tab.getByRole('alert').filter({ hasText: 'Chưa thể lưu bản nháp. Hãy đối chiếu với bản trên máy chủ trước khi lưu lại.' })).toBeVisible();
+        assert.equal((await readback(chapter)).draft.content, winner);
         assert.ok(await tab.evaluate(key => localStorage.getItem(key)?.includes('Tab thứ hai còn bản nháp.'), `storycraft-draft:${first.userId}:${chapter}`));
+        await page.reload();
+        await expect(canonical).toHaveValue(winner);
         await tab.evaluate(() => document.fonts.ready); await expect(tab.locator('html')).toHaveAttribute('data-theme', profile.theme); await tab.screenshot({ path: fileURLToPath(new URL(`${name}-409-conflict.png`, evidence)) }); await tab.close();
         await page.reload(); await expect(canonical).toHaveValue(winner); await page.evaluate(() => document.fonts.ready); await expect(page.locator('html')).toHaveAttribute('data-theme', profile.theme); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
         await page.screenshot({ path: fileURLToPath(new URL(`${name}-durable-rich.png`, evidence)) }); assert.deepEqual(errors, []);

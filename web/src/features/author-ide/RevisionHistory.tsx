@@ -50,8 +50,9 @@ export function RevisionHistory({ chapterId, content, saveFeedback, onRestore, o
       onClose();
     }
   });
-  const failure = snapshot.error ?? (restore.error instanceof DraftSaveError ? null : restore.error);
-  const errorMessage = failure && getApiErrorMessage(failure);
+  const restoreFailure = restore.error instanceof DraftSaveError && saveFeedback ? null : restore.error;
+  const failure = snapshot.error ?? restoreFailure;
+  const errorMessage = failure && getApiErrorMessage(failure, { fallback: 'Hãy thử lại.' });
   const chosen = revisions.data?.find(item => item.revisionId === selected);
   const currentWords = countWords(content);
 
@@ -60,11 +61,15 @@ export function RevisionHistory({ chapterId, content, saveFeedback, onRestore, o
       <Stack>
         <Group justify="space-between">
           <Text size="sm" c="dimmed">Khôi phục vào bản nháp; bản đã phát hành được giữ nguyên.</Text>
-          <AnimatedSaveButton variant="light" size="xs" loading={snapshot.isPending} saved={snapshot.isSuccess} disabled={restore.isPending} onClick={() => snapshot.mutate()}>Lưu mốc hiện tại</AnimatedSaveButton>
+          <AnimatedSaveButton variant="light" size="xs" loading={snapshot.isPending} saved={snapshot.isSuccess} disabled={restore.isPending} onClick={() => {
+            restore.reset();
+            snapshot.mutate();
+          }}>Lưu mốc hiện tại</AnimatedSaveButton>
         </Group>
         {revisions.isPending && <LoadingState />}
         {revisions.isError && <ErrorState error={revisions.error} onRetry={() => void revisions.refetch()} />}
-        {saveFeedback ?? (errorMessage && <Alert color="red" role="alert">{errorMessage}</Alert>)}
+        {saveFeedback}
+        {errorMessage && <Alert color="red" role="alert" title={snapshot.error ? 'Chưa lưu được mốc bản thảo' : 'Chưa khôi phục được bản thảo'}>{errorMessage}</Alert>}
         {snapshot.isSuccess && <Text size="sm" c="dimmed" role="status">Đã lưu mốc hiện tại vào lịch sử.</Text>}
         {revisions.data?.length === 0 && <Text c="dimmed">Chưa có mốc lưu. Lưu một mốc để so sánh và khôi phục sau.</Text>}
         {/* UI-16: a list of save points with time, size and source instead of a bare dropdown. */}
@@ -96,7 +101,10 @@ export function RevisionHistory({ chapterId, content, saveFeedback, onRestore, o
               <Textarea label="Phiên bản đã chọn" value={chosen.content} readOnly minRows={12} maxRows={18} autosize />
               <Textarea label="Bản đang viết" value={content} readOnly minRows={12} maxRows={18} autosize />
             </SimpleGrid>
-            <Group mt="sm" justify="space-between"><CopyTextButton value={chosen.content} label="Sao chép phiên bản" /><Button disabled={snapshot.isPending} loading={restore.isPending} onClick={() => restore.mutate()}>Khôi phục bản đã chọn</Button></Group>
+            <Group mt="sm" justify="space-between"><CopyTextButton value={chosen.content} label="Sao chép phiên bản" /><Button disabled={snapshot.isPending} loading={restore.isPending} onClick={() => {
+              snapshot.reset();
+              restore.mutate();
+            }}>Khôi phục bản đã chọn</Button></Group>
           </FeedbackReveal>
         )}
       </Stack>
