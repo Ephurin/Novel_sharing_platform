@@ -6,7 +6,7 @@ from dataclasses import replace
 
 import pytest
 
-from application.semantic_memory_service import SemanticMemoryMaterializationService
+from application.semantic_memory_service import SemanticMemoryMaterializationService, refresh_semantic_memory_safely
 from domain.embeddings import EmbeddingProviderError, l2_normalize
 from domain.models import EventMemorySource, SemanticMemoryChunk, SemanticMemoryEmbedding
 from infrastructure.embedding_providers import DeterministicFakeEmbeddingProvider
@@ -163,6 +163,26 @@ def test_l2_normalize_rejects_invalid_vectors() -> None:
         l2_normalize([1.0, 2.0], expected_dimension=3)
     with pytest.raises(EmbeddingProviderError, match="zero norm"):
         l2_normalize([0.0, 0.0], expected_dimension=2)
+
+
+@pytest.mark.parametrize("fails", [False, True])
+def test_refresh_logs_outcome(caplog, fails):
+    source = make_source()
+    service = SemanticMemoryMaterializationService(
+        FakeSemanticMemoryRepository([source]),
+        FailingProvider() if fails else DeterministicFakeEmbeddingProvider(),
+    )
+    with caplog.at_level("INFO", logger="application.semantic_memory_service"):
+        result = refresh_semantic_memory_safely(service, source.novel_id)
+    assert source.novel_id in caplog.text
+    if fails:
+        assert result == {"status": "fallback", "reason": "EmbeddingProviderError"}
+        assert "WARNING" in caplog.text
+        assert "refresh failed" in caplog.text
+    else:
+        assert result["status"] == "ok"
+        assert "INFO" in caplog.text
+        assert "chunks=1 embedded=1 reused=0 fresh=1 stale=0 missing=0" in caplog.text
 
 
 def test_materialization_is_idempotent_and_persists_l2_normalized_embedding() -> None:
