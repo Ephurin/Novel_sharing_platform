@@ -1,0 +1,107 @@
+{
+  "batch": "dot3-lop-C",
+  "source": {
+    "sha": "b460c2aae926aa6a7e3b8d1c7b6efde2c14b4269",
+    "tracked_dirty": false
+  },
+  "rounds": 2,
+  "finished": "2026-12-03T04:35:47+07:00",
+  "shared_fingerprint_before": "755f24309ea66a7663a1541e7830e2ecc8232cfffcaf60530f5ed0b75fea4f92",
+  "shared_fingerprint_after": "755f24309ea66a7663a1541e7830e2ecc8232cfffcaf60530f5ed0b75fea4f92",
+  "shared_schemas": [
+    "narrative",
+    "public"
+  ],
+  "shared_tables": 78,
+  "shared_mongo_collections": 5,
+  "shared_changes": [],
+  "leftover_ephurin_test_databases": [],
+  "preexisting_ephurin_test_databases": [
+    "ephurin_test_admin_backend_1795773219004"
+  ],
+  "excluded": [
+    "tests/test_plan_edit_postgres.py::test_plan_migration_up_down_isolated_database",
+    "tests/test_revision_provenance_timestamp_migration.py",
+    "tests/test_writing_cursor_postgres.py (CURSOR_POSTGRES_CONTROL_URL không đặt)"
+  ],
+  "results": [
+    {
+      "dot": "dot3-lop-C",
+      "lop": "C-tong",
+      "bo_kiem_thu": "C Selenium AI (Chrome)",
+      "lan": 1,
+      "bat_dau": "2026-12-03T04:27:53+07:00",
+      "thoi_gian_s": 122,
+      "tong": 8,
+      "dat": 7,
+      "loi": 1,
+      "bo_qua": 0,
+      "ket_qua": "FAIL",
+      "ghi_chu": "UI-AI-08 Nhập bản thảo nối tiếp vào truyện đã có Story Brain (chrome) | DB tạm: ephurin_test_selchromeai_5603cd12cf66 (đã xoá: True)",
+      "bang_chung": "dot3-lop-C/chrome-r1/pytest.log",
+      "failed": [
+        "UI-AI-08 Nhập bản thảo nối tiếp vào truyện đã có Story Brain (chrome)"
+      ],
+      "exit_code": 1
+    },
+    {
+      "dot": "dot3-lop-C",
+      "lop": "C-tong",
+      "bo_kiem_thu": "C Selenium AI (Edge)",
+      "lan": 1,
+      "bat_dau": "2026-12-03T04:29:55+07:00",
+      "thoi_gian_s": 116,
+      "tong": 8,
+      "dat": 6,
+      "loi": 2,
+      "bo_qua": 0,
+      "ket_qua": "FAIL",
+      "ghi_chu": "UI-AI-07 Nhập bản thảo vào truyện mới rồi kích hoạt Story Brain (edge); UI-AI-08 Nhập bản thảo nối tiếp vào truyện đã có Story Brain (edge) | DB tạm: ephurin_test_seledgeai_7c4774a83b97 (đã xoá: True)",
+      "bang_chung": "dot3-lop-C/edge-r1/pytest.log",
+      "failed": [
+        "UI-AI-07 Nhập bản thảo vào truyện mới rồi kích hoạt Story Brain (edge)",
+        "UI-AI-08 Nhập bản thảo nối tiếp vào truyện đã có Story Brain (edge)"
+      ],
+      "exit_code": 1
+    },
+    {
+      "dot": "dot3-lop-C",
+      "lop": "C-tong",
+      "bo_kiem_thu": "C Selenium AI (Chrome)",
+      "lan": 2,
+      "bat_dau": "2026-12-03T04:31:52+07:00",
+      "thoi_gian_s": 120,
+      "tong": 8,
+      "dat": 7,
+      "loi": 1,
+      "bo_qua": 0,
+      "ket_qua": "FAIL",
+      "ghi_chu": "UI-AI-08 Nhập bản thảo nối tiếp vào truyện đã có Story Brain (chrome) | DB tạm: ephurin_test_selchromeai_e9a019b01961 (đã xoá: True)",
+      "bang_chung": "dot3-lop-C/chrome-r2/pytest.log",
+      "failed": [
+        "UI-AI-08 Nhập bản thảo nối tiếp vào truyện đã có Story Brain (chrome)"
+      ],
+      "exit_code": 1
+    },
+    {
+      "dot": "dot3-lop-C",
+      "lop": "C-tong",
+      "bo_kiem_thu": "C Selenium AI (Edge)",
+      "lan": 2,
+      "bat_dau": "2026-12-03T04:33:51+07:00",
+      "thoi_gian_s": 115,
+      "tong": 8,
+      "dat": 6,
+      "loi": 2,
+      "bo_qua": 0,
+      "ket_qua": "FAIL",
+      "ghi_chu": "UI-AI-07 Nhập bản thảo vào truyện mới rồi kích hoạt Story Brain (edge); UI-AI-08 Nhập bản thảo nối tiếp vào truyện đã có Story Brain (edge) | DB tạm: ephurin_test_seledgeai_bb5dc214b98e (đã xoá: True)",
+      "bang_chung": "dot3-lop-C/edge-r2/pytest.log",
+      "failed": [
+        "UI-AI-07 Nhập bản thảo vào truyện mới rồi kích hoạt Story Brain (edge)",
+        "UI-AI-08 Nhập bản thảo nối tiếp vào truyện đã có Story Brain (edge)"
+      ],
+      "exit_code": 1
+    }
+  ]
+}

@@ -1,0 +1,711 @@
+[
+  {
+    "transport": "production-spa-browser",
+    "method": "POST",
+    "path": "/api/v1/auth/register/pending",
+    "actor": "anonymous",
+    "started": "2026-12-02T22:02:00.489Z",
+    "finished": "2026-12-02T22:02:00.498Z",
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": null,
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "production-spa-browser",
+    "method": "POST",
+    "path": "/api/v1/auth/google/challenge",
+    "actor": "anonymous",
+    "started": "2026-12-02T22:02:00.553Z",
+    "finished": "2026-12-02T22:02:00.556Z",
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": null,
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "fixture-or-negative-api",
+    "method": "GET",
+    "path": "/health",
+    "actor": "anonymous",
+    "started": "2026-12-02T22:02:00.670Z",
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "OK",
+        "service": "ephurin-backend"
+      },
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "fixture-or-negative-api",
+    "method": "POST",
+    "path": "/auth/login",
+    "body": {
+      "identifier": "author-e00afc09c3b3@example.invalid",
+      "password": "[REDACTED]"
+    },
+    "actor": "anonymous",
+    "started": "2026-12-02T22:02:01.002Z",
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "user": {
+          "userId": "6dd336c9-5b8e-4ee4-8132-a8c6602a6d52",
+          "publicKey": "p1-e00afc09c3b3",
+          "email": "author-e00afc09c3b3@example.invalid",
+          "username": "p1_e00afc09c3b3",
+          "displayName": "p1_e00afc09c3b3",
+          "avatarUrl": null,
+          "role": "AUTHOR",
+          "status": "ACTIVE"
+        },
+        "accessToken": "[REDACTED]"
+      },
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "fixture-or-negative-api",
+    "method": "POST",
+    "path": "/auth/login",
+    "body": {
+      "identifier": "author-2bfd78a2a983@example.invalid",
+      "password": "[REDACTED]"
+    },
+    "actor": "anonymous",
+    "started": "2026-12-02T22:02:01.543Z",
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "user": {
+          "userId": "306f7634-ad4e-48f3-b141-ac8210199d1e",
+          "publicKey": "p1-2bfd78a2a983",
+          "email": "author-2bfd78a2a983@example.invalid",
+          "username": "p1_2bfd78a2a983",
+          "displayName": "p1_2bfd78a2a983",
+          "avatarUrl": null,
+          "role": "AUTHOR",
+          "status": "ACTIVE"
+        },
+        "accessToken": "[REDACTED]"
+      },
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "fixture-or-negative-api",
+    "method": "POST",
+    "path": "/novels",
+    "body": {
+      "title": "P1 primary manuscript 6dd336c9",
+      "synopsis": "Owned offline fixture with a synopsis long enough for the 50-character rule"
+    },
+    "actor": "6dd336c9-5b8e-4ee4-8132-a8c6602a6d52",
+    "started": "2026-12-02T22:02:01.817Z",
+    "status": 201,
+    "response": {
+      "success": true,
+      "data": {
+        "novelId": "1c3eaead-6dca-471e-b3d3-e62e14c578bd",
+        "authorId": "6dd336c9-5b8e-4ee4-8132-a8c6602a6d52",
+        "title": "P1 primary manuscript 6dd336c9",
+        "slug": "p1-primary-manuscript-6dd336c9-6bd86ca5",
+        "synopsis": "Owned offline fixture with a synopsis long enough for the 50-character rule",
+        "authorNote": null,
+        "genres": [],
+        "coverImageUrl": null,
+        "status": "DRAFT",
+        "serialStatus": "ONGOING",
+        "storyFormat": null,
+        "ageRating": "TEEN",
+        "likesCount": 0,
+        "viewsCount": 0,
+        "chaptersCount": 0,
+        "genreId": null,
+        "genre": null,
+        "createdAt": "2026-12-02T22:02:01.821Z",
+        "updatedAt": "2026-12-02T22:02:01.821Z"
+      },
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "fixture-or-negative-api",
+    "method": "POST",
+    "path": "/novels",
+    "body": {
+      "title": "P1 other manuscript 6dd336c9",
+      "synopsis": "Owned offline fixture with a synopsis long enough for the 50-character rule"
+    },
+    "actor": "6dd336c9-5b8e-4ee4-8132-a8c6602a6d52",
+    "started": "2026-12-02T22:02:01.827Z",
+    "status": 201,
+    "response": {
+      "success": true,
+      "data": {
+        "novelId": "d97708eb-6733-433f-9838-38dbe3dbbb1d",
+        "authorId": "6dd336c9-5b8e-4ee4-8132-a8c6602a6d52",
+        "title": "P1 other manuscript 6dd336c9",
+        "slug": "p1-other-manuscript-6dd336c9-f4034397",
+        "synopsis": "Owned offline fixture with a synopsis long enough for the 50-character rule",
+        "authorNote": null,
+        "genres": [],
+        "coverImageUrl": null,
+        "status": "DRAFT",
+        "serialStatus": "ONGOING",
+        "storyFormat": null,
+        "ageRating": "TEEN",
+        "likesCount": 0,
+        "viewsCount": 0,
+        "chaptersCount": 0,
+        "genreId": null,
+        "genre": null,
+        "createdAt": "2026-12-02T22:02:01.829Z",
+        "updatedAt": "2026-12-02T22:02:01.829Z"
+      },
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "fixture-or-negative-api",
+    "method": "POST",
+    "path": "/novels",
+    "body": {
+      "title": "P1 foreign manuscript 306f7634",
+      "synopsis": "Owned offline fixture with a synopsis long enough for the 50-character rule"
+    },
+    "actor": "306f7634-ad4e-48f3-b141-ac8210199d1e",
+    "started": "2026-12-02T22:02:01.834Z",
+    "status": 201,
+    "response": {
+      "success": true,
+      "data": {
+        "novelId": "0b41a59b-99ab-4d98-98b1-69c3ea2e5212",
+        "authorId": "306f7634-ad4e-48f3-b141-ac8210199d1e",
+        "title": "P1 foreign manuscript 306f7634",
+        "slug": "p1-foreign-manuscript-306f7634-43618514",
+        "synopsis": "Owned offline fixture with a synopsis long enough for the 50-character rule",
+        "authorNote": null,
+        "genres": [],
+        "coverImageUrl": null,
+        "status": "DRAFT",
+        "serialStatus": "ONGOING",
+        "storyFormat": null,
+        "ageRating": "TEEN",
+        "likesCount": 0,
+        "viewsCount": 0,
+        "chaptersCount": 0,
+        "genreId": null,
+        "genre": null,
+        "createdAt": "2026-12-02T22:02:01.837Z",
+        "updatedAt": "2026-12-02T22:02:01.837Z"
+      },
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "fixture-or-negative-api",
+    "method": "POST",
+    "path": "/novels/1c3eaead-6dca-471e-b3d3-e62e14c578bd/chapters",
+    "body": {
+      "title": "Chapter Alpha",
+      "content": "bản thảo ban đầu."
+    },
+    "actor": "6dd336c9-5b8e-4ee4-8132-a8c6602a6d52",
+    "started": "2026-12-02T22:02:01.840Z",
+    "status": 201,
+    "response": {
+      "success": true,
+      "data": {
+        "chapterId": "ef75a139-8fb4-45ff-93c6-4903b24f0c47",
+        "novelId": "1c3eaead-6dca-471e-b3d3-e62e14c578bd",
+        "slug": "chuong-1-chapter-alpha-e4897f6c",
+        "title": "Chapter Alpha",
+        "chapterNumber": 1,
+        "content": null,
+        "wordCount": 4,
+        "isVip": false,
+        "priceCoins": 0,
+        "status": "DRAFT",
+        "publicationSchedule": null,
+        "updatedAt": "2026-12-02T22:02:01.844Z",
+        "draftVersion": 1,
+        "analysisRevisionId": null
+      },
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "fixture-or-negative-api",
+    "method": "POST",
+    "path": "/novels/1c3eaead-6dca-471e-b3d3-e62e14c578bd/chapters",
+    "body": {
+      "title": "Chapter Beta",
+      "content": "chương thứ hai."
+    },
+    "actor": "6dd336c9-5b8e-4ee4-8132-a8c6602a6d52",
+    "started": "2026-12-02T22:02:01.863Z",
+    "status": 201,
+    "response": {
+      "success": true,
+      "data": {
+        "chapterId": "ca582263-7039-4a3e-b488-55239c878486",
+        "novelId": "1c3eaead-6dca-471e-b3d3-e62e14c578bd",
+        "slug": "chuong-2-chapter-beta-d3f9315f",
+        "title": "Chapter Beta",
+        "chapterNumber": 2,
+        "content": null,
+        "wordCount": 3,
+        "isVip": false,
+        "priceCoins": 0,
+        "status": "DRAFT",
+        "publicationSchedule": null,
+        "updatedAt": "2026-12-02T22:02:01.867Z",
+        "draftVersion": 1,
+        "analysisRevisionId": null
+      },
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "fixture-or-negative-api",
+    "method": "POST",
+    "path": "/novels/0b41a59b-99ab-4d98-98b1-69c3ea2e5212/chapters",
+    "body": {
+      "title": "Foreign Chapter",
+      "content": "bản thảo tác giả khác."
+    },
+    "actor": "306f7634-ad4e-48f3-b141-ac8210199d1e",
+    "started": "2026-12-02T22:02:01.876Z",
+    "status": 201,
+    "response": {
+      "success": true,
+      "data": {
+        "chapterId": "801fa0ff-29c9-42e5-805c-73827d1ca356",
+        "novelId": "0b41a59b-99ab-4d98-98b1-69c3ea2e5212",
+        "slug": "chuong-1-foreign-chapter-5ff9eb20",
+        "title": "Foreign Chapter",
+        "chapterNumber": 1,
+        "content": null,
+        "wordCount": 5,
+        "isVip": false,
+        "priceCoins": 0,
+        "status": "DRAFT",
+        "publicationSchedule": null,
+        "updatedAt": "2026-12-02T22:02:01.879Z",
+        "draftVersion": 1,
+        "analysisRevisionId": null
+      },
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "fixture-or-negative-api",
+    "method": "POST",
+    "path": "/novels/d97708eb-6733-433f-9838-38dbe3dbbb1d/chapters",
+    "body": {
+      "title": "Other Chapter",
+      "content": "bản thảo tác phẩm khác."
+    },
+    "actor": "6dd336c9-5b8e-4ee4-8132-a8c6602a6d52",
+    "started": "2026-12-02T22:02:01.888Z",
+    "status": 201,
+    "response": {
+      "success": true,
+      "data": {
+        "chapterId": "e62701f7-9af0-4037-8f6f-2fd46fc59b30",
+        "novelId": "d97708eb-6733-433f-9838-38dbe3dbbb1d",
+        "slug": "chuong-1-other-chapter-3a464b76",
+        "title": "Other Chapter",
+        "chapterNumber": 1,
+        "content": null,
+        "wordCount": 5,
+        "isVip": false,
+        "priceCoins": 0,
+        "status": "DRAFT",
+        "publicationSchedule": null,
+        "updatedAt": "2026-12-02T22:02:01.892Z",
+        "draftVersion": 1,
+        "analysisRevisionId": null
+      },
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "fixture-or-negative-api",
+    "method": "POST",
+    "path": "/chapters/ef75a139-8fb4-45ff-93c6-4903b24f0c47/revisions/snapshot",
+    "body": {
+      "content": "bản thảo ban đầu.",
+      "purpose": "MANUSCRIPT_BOOTSTRAP"
+    },
+    "actor": "6dd336c9-5b8e-4ee4-8132-a8c6602a6d52",
+    "started": "2026-12-02T22:02:01.901Z",
+    "status": 201,
+    "response": {
+      "success": true,
+      "data": {
+        "revisionId": "598e6134-1bfe-4ab1-bc5a-49daa28dd84f",
+        "novelId": "1c3eaead-6dca-471e-b3d3-e62e14c578bd",
+        "chapterId": "ef75a139-8fb4-45ff-93c6-4903b24f0c47",
+        "parentRevisionId": null,
+        "contentHash": "e4fccfbddd23fdfaf660fa83a9567f0179733d9d11ece9ce08b723c44d33238a",
+        "content": "bản thảo ban đầu.",
+        "wordCount": 4,
+        "sourceType": "BOOTSTRAP",
+        "sourceGenerationId": null,
+        "createdBy": "6dd336c9-5b8e-4ee4-8132-a8c6602a6d52",
+        "createdAt": "2026-12-02T22:02:01.906Z"
+      },
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "fixture-or-negative-api",
+    "method": "POST",
+    "path": "/ai/story-brains/bootstrap/from-manuscript",
+    "body": {
+      "novel_id": "1c3eaead-6dca-471e-b3d3-e62e14c578bd",
+      "revisions": [
+        {
+          "chapter_id": "ef75a139-8fb4-45ff-93c6-4903b24f0c47",
+          "revision_id": "598e6134-1bfe-4ab1-bc5a-49daa28dd84f",
+          "content_hash": "e4fccfbddd23fdfaf660fa83a9567f0179733d9d11ece9ce08b723c44d33238a"
+        }
+      ]
+    },
+    "actor": "6dd336c9-5b8e-4ee4-8132-a8c6602a6d52",
+    "started": "2026-12-02T22:02:01.923Z",
+    "status": 202,
+    "response": {
+      "success": true,
+      "data": {
+        "job_id": "c66d7f5f-08c5-5874-a8c2-fb907374ebc9",
+        "story_brain_id": "1c3eaead-6dca-471e-b3d3-e62e14c578bd",
+        "status": "queued"
+      },
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "fixture-or-negative-api",
+    "method": "GET",
+    "path": "/ai/jobs/c66d7f5f-08c5-5874-a8c2-fb907374ebc9",
+    "actor": "6dd336c9-5b8e-4ee4-8132-a8c6602a6d52",
+    "started": "2026-12-02T22:02:01.947Z",
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "job_id": "c66d7f5f-08c5-5874-a8c2-fb907374ebc9",
+        "novel_id": "1c3eaead-6dca-471e-b3d3-e62e14c578bd",
+        "tenant_id": "00000000-0000-0000-0000-000000000001",
+        "revisions": [
+          {
+            "chapter_id": "ef75a139-8fb4-45ff-93c6-4903b24f0c47",
+            "revision_id": "598e6134-1bfe-4ab1-bc5a-49daa28dd84f",
+            "content_hash": "e4fccfbddd23fdfaf660fa83a9567f0179733d9d11ece9ce08b723c44d33238a",
+            "status": "pending",
+            "proposal_count": 0,
+            "analysis_run_id": null,
+            "chapter_number": null
+          }
+        ],
+        "locale": "vi-VN",
+        "options": {
+          "build_embeddings": false,
+          "extract_world_rules": true,
+          "require_review_for_all": true
+        },
+        "status": "running",
+        "progress_current": 0,
+        "stage": "chapter_analysis",
+        "result": {
+          "bootstrap_input_hash": "2a0cab8baea89870c50fe8a800b85879940f6cc88f51be48e66fa5b0b255ef17"
+        },
+        "error": null,
+        "type": "bootstrap",
+        "progress": {
+          "current": 0,
+          "total": 1,
+          "unit": "chapter",
+          "stage": "chapter_analysis"
+        }
+      },
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "fixture-or-negative-api",
+    "method": "GET",
+    "path": "/ai/jobs/c66d7f5f-08c5-5874-a8c2-fb907374ebc9",
+    "actor": "6dd336c9-5b8e-4ee4-8132-a8c6602a6d52",
+    "started": "2026-12-02T22:02:02.168Z",
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "job_id": "c66d7f5f-08c5-5874-a8c2-fb907374ebc9",
+        "novel_id": "1c3eaead-6dca-471e-b3d3-e62e14c578bd",
+        "tenant_id": "00000000-0000-0000-0000-000000000001",
+        "revisions": [
+          {
+            "chapter_id": "ef75a139-8fb4-45ff-93c6-4903b24f0c47",
+            "revision_id": "598e6134-1bfe-4ab1-bc5a-49daa28dd84f",
+            "content_hash": "e4fccfbddd23fdfaf660fa83a9567f0179733d9d11ece9ce08b723c44d33238a",
+            "status": "completed",
+            "proposal_count": 0,
+            "analysis_run_id": "cf4e6d9d-043d-43f4-86cc-b193475c5b4f",
+            "chapter_number": null
+          }
+        ],
+        "locale": "vi-VN",
+        "options": {
+          "build_embeddings": false,
+          "extract_world_rules": true,
+          "require_review_for_all": true
+        },
+        "status": "waiting_review",
+        "progress_current": 1,
+        "stage": "review",
+        "result": {
+          "scene_count": 1,
+          "proposal_count": 0,
+          "bootstrap_input_hash": "2a0cab8baea89870c50fe8a800b85879940f6cc88f51be48e66fa5b0b255ef17",
+          "required_proposal_ids": [],
+          "duplicate_candidate_groups": []
+        },
+        "error": null,
+        "type": "bootstrap",
+        "progress": {
+          "current": 1,
+          "total": 1,
+          "unit": "chapter",
+          "stage": "review"
+        }
+      },
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "fixture-or-negative-api",
+    "method": "GET",
+    "path": "/ai/story-brains/1c3eaead-6dca-471e-b3d3-e62e14c578bd/entity-reviews",
+    "actor": "6dd336c9-5b8e-4ee4-8132-a8c6602a6d52",
+    "started": "2026-12-02T22:02:02.178Z",
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": [
+        {
+          "chunks": [
+            {
+              "end": 17,
+              "start": 0
+            }
+          ],
+          "counts": {
+            "candidates": 0
+          },
+          "policy": "entity-candidates-v1",
+          "status": "waiting_entity_review",
+          "aliases": [],
+          "request": {
+            "options": {
+              "extract_events": true,
+              "build_embeddings": false,
+              "extract_entities": true,
+              "check_consistency": true,
+              "extract_world_rules": true,
+              "extract_state_transitions": true
+            },
+            "novel_id": "1c3eaead-6dca-471e-b3d3-e62e14c578bd",
+            "operation": "bootstrap_manuscript",
+            "tenant_id": "00000000-0000-0000-0000-000000000001",
+            "chapter_id": "ef75a139-8fb4-45ff-93c6-4903b24f0c47",
+            "revision_id": "598e6134-1bfe-4ab1-bc5a-49daa28dd84f",
+            "content_hash": "e4fccfbddd23fdfaf660fa83a9567f0179733d9d11ece9ce08b723c44d33238a",
+            "idempotency_key": "bootstrap:c66d7f5f-08c5-5874-a8c2-fb907374ebc9:598e6134-1bfe-4ab1-bc5a-49daa28dd84f"
+          },
+          "entities": [],
+          "decisions": [],
+          "candidates": [],
+          "chapter_id": "ef75a139-8fb4-45ff-93c6-4903b24f0c47",
+          "revision_id": "598e6134-1bfe-4ab1-bc5a-49daa28dd84f",
+          "source_hash": "e4fccfbddd23fdfaf660fa83a9567f0179733d9d11ece9ce08b723c44d33238a",
+          "brain_version": 1,
+          "chapter_number": 1,
+          "review_version": 1,
+          "analysis_run_id": "cf4e6d9d-043d-43f4-86cc-b193475c5b4f",
+          "guidance_version": 0,
+          "pruned_candidates": {},
+          "known_name_decisions": 0,
+          "unanchored_discoveries": [
+            {
+              "name": "Tiêu Viêm",
+              "chunk_start": 0
+            }
+          ],
+          "provisional_identity_scope": "87bb29ebbfd7ae04b91c8a700b8a9206bbeed66f5f33cfae64025f317b7571b1",
+          "review_schema_version": 1,
+          "reviewed_decisions": [],
+          "pending_candidate_ids": [],
+          "known_entities": [],
+          "registry_brain_version": 1
+        }
+      ],
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "fixture-or-negative-api",
+    "method": "POST",
+    "path": "/ai/story-brains/1c3eaead-6dca-471e-b3d3-e62e14c578bd/entity-reviews/cf4e6d9d-043d-43f4-86cc-b193475c5b4f/review",
+    "body": {
+      "expected_version": 1,
+      "decisions": [],
+      "finalize": true
+    },
+    "actor": "6dd336c9-5b8e-4ee4-8132-a8c6602a6d52",
+    "started": "2026-12-02T22:02:02.190Z",
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "chunks": [
+          {
+            "end": 17,
+            "start": 0
+          }
+        ],
+        "counts": {
+          "candidates": 0
+        },
+        "policy": "entity-candidates-v1",
+        "status": "entities_reviewed",
+        "aliases": [],
+        "request": {
+          "options": {
+            "extract_events": true,
+            "build_embeddings": false,
+            "extract_entities": true,
+            "check_consistency": true,
+            "extract_world_rules": true,
+            "extract_state_transitions": true
+          },
+          "novel_id": "1c3eaead-6dca-471e-b3d3-e62e14c578bd",
+          "operation": "bootstrap_manuscript",
+          "tenant_id": "00000000-0000-0000-0000-000000000001",
+          "chapter_id": "ef75a139-8fb4-45ff-93c6-4903b24f0c47",
+          "revision_id": "598e6134-1bfe-4ab1-bc5a-49daa28dd84f",
+          "content_hash": "e4fccfbddd23fdfaf660fa83a9567f0179733d9d11ece9ce08b723c44d33238a",
+          "idempotency_key": "bootstrap:c66d7f5f-08c5-5874-a8c2-fb907374ebc9:598e6134-1bfe-4ab1-bc5a-49daa28dd84f"
+        },
+        "entities": [],
+        "decisions": [],
+        "candidates": [],
+        "chapter_id": "ef75a139-8fb4-45ff-93c6-4903b24f0c47",
+        "revision_id": "598e6134-1bfe-4ab1-bc5a-49daa28dd84f",
+        "source_hash": "e4fccfbddd23fdfaf660fa83a9567f0179733d9d11ece9ce08b723c44d33238a",
+        "brain_version": 1,
+        "chapter_number": 1,
+        "review_version": 2,
+        "analysis_run_id": "cf4e6d9d-043d-43f4-86cc-b193475c5b4f",
+        "guidance_version": 0,
+        "pruned_candidates": {},
+        "known_name_decisions": 0,
+        "unanchored_discoveries": [
+          {
+            "name": "Tiêu Viêm",
+            "chunk_start": 0
+          }
+        ],
+        "provisional_identity_scope": "87bb29ebbfd7ae04b91c8a700b8a9206bbeed66f5f33cfae64025f317b7571b1",
+        "pending_candidate_ids": [],
+        "identity_inventory_version": 2,
+        "review_finalize": true,
+        "review_submitted_decisions": [],
+        "review_input_version": 1,
+        "reviewed_decisions": [],
+        "review_schema_version": 1,
+        "known_entities": [],
+        "registry_brain_version": 1
+      },
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "fixture-or-negative-api",
+    "method": "POST",
+    "path": "/ai/story-brains/1c3eaead-6dca-471e-b3d3-e62e14c578bd/entity-reviews/cf4e6d9d-043d-43f4-86cc-b193475c5b4f/continue",
+    "body": {},
+    "actor": "6dd336c9-5b8e-4ee4-8132-a8c6602a6d52",
+    "started": "2026-12-02T22:02:02.233Z",
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "analysis_run_id": "cf4e6d9d-043d-43f4-86cc-b193475c5b4f",
+        "status": "completed",
+        "proposal_count": 1,
+        "deduplicated": false,
+        "dropped_events": 0
+      },
+      "error": null,
+      "meta": {}
+    }
+  },
+  {
+    "transport": "fixture-or-negative-api",
+    "method": "POST",
+    "path": "/ai/story-brains/1c3eaead-6dca-471e-b3d3-e62e14c578bd/baseline/activate",
+    "body": {
+      "job_id": "c66d7f5f-08c5-5874-a8c2-fb907374ebc9"
+    },
+    "actor": "6dd336c9-5b8e-4ee4-8132-a8c6602a6d52",
+    "started": "2026-12-02T22:02:02.294Z",
+    "status": 409,
+    "response": {
+      "success": false,
+      "data": null,
+      "error": {
+        "code": "BASELINE_REVIEW_REQUIRED",
+        "message": "AI Service returned status 409",
+        "details": {
+          "code": "BASELINE_REVIEW_REQUIRED",
+          "pending_proposal_ids": [
+            "499d6ba4-066c-531b-a936-7bb29871767f"
+          ]
+        }
+      },
+      "meta": {}
+    }
+  }
+]

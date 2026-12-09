@@ -1,0 +1,38 @@
+======================================================================
+GATE AI-PIPE-03A: BOUNDED AUTONOMOUS CONTROLLER INTEGRATION RUNNER
+Backend URL:    http://127.0.0.1:4361/api/v1
+AI Service URL: http://127.0.0.1:8361
+Database URL:   localhost:5432/ephurin_test_aib0603a_ad759cf7ae87
+======================================================================
+[AUTH] Author authenticated: c6ceea4e-6e95-4bcf-b75e-5ab59ac8247d (reader03)
+[FIXTURE] Created novel: 250ae16f-5fab-4b96-94fb-56ee53a77461
+[FIXTURE] Setup complete with 3 chapters, revisions, and active Story Plan.
+[FIXTURE] Seeded unrelated proposal a210522d-44d4-496c-816a-b6ae2431354c with foreign revision provenance.
+[PASS] Checkpoint 01: Autonomous Run Creation via Node Boundary -> Autonomous run ea3ca006-ab2a-4508-bef7-0135d74e6478 created successfully via Node API boundary
+[PASS] Checkpoint 02: Caller Ownership & Role Enforcement -> Ownership enforced: non-owner blocked with 403 FORBIDDEN, admin allowed
+[PASS] Checkpoint 03: Durable PostgreSQL Persistence -> Run ea3ca006-ab2a-4508-bef7-0135d74e6478 durably persisted in narrative.autonomous_runs with schema and invariants intact
+[PASS] Checkpoint 04: Serialized Single-Writer Invariant -> Single-writer enforced: concurrent race resolved to [201, 409], idempotency conflict returns 409
+[PASS] Checkpoint 05: Active Story Plan & Version Pinned -> Story Plan 023fa3e2-d8aa-4410-83d0-d9f7ca2d37f3 pinned at version 1
+[PASS] Checkpoint 06: Deterministic Current Objective Selection -> Step 1 selected Objective #1 ('Thức tỉnh tại Tháp Qua Nhĩ') deterministically
+[PASS] Checkpoint 07: Standard P1 Generation Path Reused -> P1 WritingService generation baa0f21d-4b90-5519-a0bf-7cd7eba0ca57 completed successfully
+[PASS] Checkpoint 08: Deterministic Quality Gate Acceptance -> Deterministic quality gate passed: generation status=completed, validation passed, brain fresh
+[PASS] Checkpoint 10: Accepted Generation Persists via acceptDraft() -> Revision deb9d8f0-642c-4427-97e8-8e2350aa2e9b persisted with source_type='AI_DRAFT_ACCEPT' and source_generation_id=baa0f21d-4b90-5519-a0bf-7cd7eba0ca57
+[PASS] Checkpoint 11: Transactional Outbox Completes & Story Brain Advances -> Transactional outbox processed, Story Brain advanced to version 2, unrelated proposal preserved pending
+[PASS] Checkpoint 12: Explicit Objective Progress Update -> Objective #1 status explicitly updated to 'completed' following accepted draft
+[PROBE] Executing crash/resume probe: reload run state by run_id
+[PROBE] Reloaded run ea3ca006-ab2a-4508-bef7-0135d74e6478 at iteration 1 cleanly from PostgreSQL.
+[PROBE] Simulating intermediate process crash before run-state PATCH...
+[PROBE] Crash recovery verified: 0 duplicate revisions, run cleanly advanced to iteration 1.
+[PASS] Checkpoint 09: Failed Generation Safety (Zero Canon & Plan Progress Mutation) -> Rejected generation mutated neither canon (0 new revisions) nor plan progress (objective incomplete)
+[PASS] Checkpoint 13: Next Iteration Observes Updated Brain & Next Objective -> Step 2 completed Objective #2 observing updated brain_version 3
+[PASS] Checkpoint 14: Idempotent Retry / Resume Semantics -> Reloading run state produced zero duplicate revisions and preserved iteration progress
+[PASS] Checkpoint 15: Maximum Retry Guard Fails Closed -> Max retries guard failed closed: run transitioned to 'failed' with stop_reason='max_retries_exceeded'
+[PASS] Checkpoint 16: Stop / Cancel Prevents Further Generation -> Stop command transitioned run to 'stopped'; subsequent step was no-op preserving canon
+[PASS] Checkpoint 17: Terminal Objective Intentional Completion -> Terminal objective completion intentionally transitioned run status to 'completed'
+[PASS] Checkpoint 18: Completed Run Performs Zero Post-Terminal Generations -> Subsequent step calls on completed run perform zero extra generations (count unchanged)
+
+======================================================================
+GATE AI-PIPE-03A COMPLETE: 18/18 PASSED
+Evidence artifact saved to: ~\Documents\GitHub\ephurin-ai-test\docs\development\AI-TEST-2026-12-03\dot2-lop-B\b06-03a-r3\b06-03a.json
+======================================================================
+

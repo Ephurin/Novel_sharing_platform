@@ -1,0 +1,30 @@
+▶ Accept Draft Server-to-Server Trust Contract (P0/P1 Hardening)
+  ✔ calls authenticated /internal/v1/writing/generations/{id} route with service token and headers (38.0101ms)
+  ✔ rejects with 400 NOVEL_MISMATCH if generation novel does not match chapter novel (7.1298ms)
+  ✔ rejects raw JSON envelopes even if an old generation claims validation passed (8.1904ms)
+  ✔ rejects with 400 CHAPTER_MISMATCH if generation chapter does not match target chapter (6.6135ms)
+[OutboxProcessor] Event 4fd65318-d5c7-4f54-8293-f91c0d6127ef (INCREMENTAL_ANALYSIS) failed (attempt 1): res.text is not a function
+  ✔ rejects with 403 FORBIDDEN if generation belongs to another tenant or actor (6.9386ms)
+  ✔ rejects with 409 GENERATION_NOT_COMPLETED if generation status is not completed (6.3658ms)
+  ✔ rejects with 422 GENERATION_VALIDATION_FAILED if validation_status is not passed (6.4181ms)
+  ✔ dismissed persisted draft cannot be accepted or create a revision/outbox (10.4713ms)
+  ✔ rejects a failed rewrite insertion without creating a revision, outbox event or draft mutation (16.194ms)
+  ✔ rejects with 422 INVALID_PATCH if patch structure is missing or malformed (6.1152ms)
+  ✔ rejects with 409 BRAIN_VERSION_CONFLICT if current Story Brain has advanced beyond generation brain_version_used (6.1445ms)
+  ✔ rejects with 404 STORY_BRAIN_NOT_FOUND if Story Brain route returns 404 when brain is required (6.4266ms)
+  ✔ rejects with 409 OBJECTIVE_INTENT_REQUIRED if P3 controller idempotency_key is malformed (7.9807ms)
+  ✔ rejects with 409 OBJECTIVE_INTENT_SUPERSEDED if P3 controller intent changed or plan missing (8.7376ms)
+  ✔ rejects with 404 BASE_REVISION_NOT_FOUND if base revision does not belong to chapter (10.4558ms)
+  ✔ rejects with 409 STALE_BASE_REVISION if base revision is no longer current latest revision (10.4464ms)
+  ✔ rejects with 409 CONTENT_HASH_MISMATCH if base revision content hash does not match generation (11.8418ms)
+{"level":30,"time":1796248537913,"pid":2732,"hostname":"DESKTOP-M8EQ0MT","msg":"PostgreSQL connection closed"}
+✔ Accept Draft Server-to-Server Trust Contract (P0/P1 Hardening) (327.3054ms)
+{"level":30,"time":1796248537915,"pid":2732,"hostname":"DESKTOP-M8EQ0MT","msg":"MongoDB connection closed"}
+ℹ tests 17
+ℹ suites 1
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1212.5048

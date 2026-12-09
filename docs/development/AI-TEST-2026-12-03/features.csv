@@ -1,0 +1,81 @@
+﻿tinh_nang,lop,bo_kiem_thu,so_lan_chay,so_lan_dat,ti_le_dat,so_test_moi_lan,ghi_chu
+"1. Writing Copilot gợi ý, dự phòng, timeout (TC-AI-04, TC-AI-06)",A,"backend (A3, cả bộ AI)",3,3,100%,117,tệp: llm-provider.test.ts
+"1. Writing Copilot gợi ý, dự phòng, timeout (TC-AI-04, TC-AI-06)",B (độ bền),R06 Phân quyền: độc giả và tác giả không sở hữu truyện bị 403,3,3,100%,1,
+"1. Writing Copilot gợi ý, dự phòng, timeout (TC-AI-04, TC-AI-06)",B (độ bền),"R10 TC-AI-04/06 Copilot: gợi ý được; 503, treo, tắt đều trả AI_001 trong 5 giây",3,3,100%,1,
+2. Trợ lý sáng tác: bản nháp tạo/chấp nhận/từ chối/bỏ qua,A,ai-service pytest (A1+A2),3,3,100%,141,"module: writing_, ai_pipe_01_p1_closed_loop, p1_contract_alignment, p1_fe_final_contracts"
+2. Trợ lý sáng tác: bản nháp tạo/chấp nhận/từ chối/bỏ qua,A,"backend (A3, cả bộ AI)",3,3,100%,117,"tệp: writing-drafts*, accept-draft-contract, p1-closed-loop-gateway"
+2. Trợ lý sáng tác: bản nháp tạo/chấp nhận/từ chối/bỏ qua,B,"B01 run_ai_pipe_01 (closed loop, trong bộ nhớ)",3,3,100%,15,
+2. Trợ lý sáng tác: bản nháp tạo/chấp nhận/từ chối/bỏ qua,B,B02 run_ai_pipe_01a + verify_01 (persistence),3,3,100%,15,
+2. Trợ lý sáng tác: bản nháp tạo/chấp nhận/từ chối/bỏ qua,B,B03 run_ai_pipe_01b (main E2E),3,0,0%,1,
+2. Trợ lý sáng tác: bản nháp tạo/chấp nhận/từ chối/bỏ qua,B (độ bền),R02 Tác giả quyết định: bản nháp AI chưa chấp nhận không đổi chương và bộ nhớ,3,3,100%,1,
+2. Trợ lý sáng tác: bản nháp tạo/chấp nhận/từ chối/bỏ qua,B (độ bền),R03 Gửi lại cùng yêu cầu viết (idempotent) trả cùng job,3,3,100%,1,
+2. Trợ lý sáng tác: bản nháp tạo/chấp nhận/từ chối/bỏ qua,B (độ bền),R05 Hai yêu cầu viết đồng thời trên cùng truyện,3,3,100%,1,
+2. Trợ lý sáng tác: bản nháp tạo/chấp nhận/từ chối/bỏ qua,B (độ bền),R06 Phân quyền: độc giả và tác giả không sở hữu truyện bị 403,3,3,100%,1,
+2. Trợ lý sáng tác: bản nháp tạo/chấp nhận/từ chối/bỏ qua,B (độ bền),"R09 AI service tắt rồi khởi động lại: lỗi nhanh khi tắt, chạy lại được sau đó",3,3,100%,1,
+2. Trợ lý sáng tác: bản nháp tạo/chấp nhận/từ chối/bỏ qua,B (độ bền),"R11a LLM của ai-service lỗi, cấu hình mặc định: không đưa văn bản giữ chỗ ra như bản nháp AI",3,0,0%,1,
+2. Trợ lý sáng tác: bản nháp tạo/chấp nhận/từ chối/bỏ qua,B (độ bền),"R11b LLM của ai-service lỗi, tắt dự phòng cục bộ: job thất bại có mã lỗi, chương không đổi",3,3,100%,1,
+2. Trợ lý sáng tác: bản nháp tạo/chấp nhận/từ chối/bỏ qua,C,UI-AI-01 Tạo bản nháp AI rồi chấp nhận (chrome),2,2,100%,1,
+2. Trợ lý sáng tác: bản nháp tạo/chấp nhận/từ chối/bỏ qua,C,UI-AI-01 Tạo bản nháp AI rồi chấp nhận (edge),2,2,100%,1,
+2. Trợ lý sáng tác: bản nháp tạo/chấp nhận/từ chối/bỏ qua,C,UI-AI-02 Tạo bản nháp AI rồi từ chối (chrome),2,2,100%,1,
+2. Trợ lý sáng tác: bản nháp tạo/chấp nhận/từ chối/bỏ qua,C,UI-AI-02 Tạo bản nháp AI rồi từ chối (edge),2,2,100%,1,
+"3. Story Brain: phân tích, đề xuất, hồ sơ, gộp/loại, sửa, khoá quan hệ, bộ nhớ",A,ai-service pytest (A1+A2),3,0,0%,437,"module: entity_, p1_memory_entity_hitl, p1_entity_semantics, p1_identity_final, identity_variants, fragment_aliases, candidate_noise, individual_entity_rejection, atomic_group_rejection, c01_canon_group, state_, revision_, close_chapter_analysis, structured_extraction, vi_entity_extraction, memory_cleanup, narrative_, postgres_integration, fewer_calls_per_chapter"
+"3. Story Brain: phân tích, đề xuất, hồ sơ, gộp/loại, sửa, khoá quan hệ, bộ nhớ",A,"backend (A3, cả bộ AI)",3,3,100%,117,"tệp: entity-profile-gateway, entity-review-backlog, story-brain-bible.postgres"
+"3. Story Brain: phân tích, đề xuất, hồ sơ, gộp/loại, sửa, khoá quan hệ, bộ nhớ",B,"B01 run_ai_pipe_01 (closed loop, trong bộ nhớ)",3,3,100%,15,
+"3. Story Brain: phân tích, đề xuất, hồ sơ, gộp/loại, sửa, khoá quan hệ, bộ nhớ",B,B02 run_ai_pipe_01a + verify_01 (persistence),3,3,100%,15,
+"3. Story Brain: phân tích, đề xuất, hồ sơ, gộp/loại, sửa, khoá quan hệ, bộ nhớ",B,B03 run_ai_pipe_01b (main E2E),3,0,0%,1,
+"3. Story Brain: phân tích, đề xuất, hồ sơ, gộp/loại, sửa, khoá quan hệ, bộ nhớ",B (độ bền),R06 Phân quyền: độc giả và tác giả không sở hữu truyện bị 403,3,3,100%,1,
+"3. Story Brain: phân tích, đề xuất, hồ sơ, gộp/loại, sửa, khoá quan hệ, bộ nhớ",B (độ bền),"R08 Chương tiếng Việt có dấu, dài ~30.000 ký tự: phân tích lại hoàn tất",3,3,100%,1,
+"3. Story Brain: phân tích, đề xuất, hồ sơ, gộp/loại, sửa, khoá quan hệ, bộ nhớ",C,"UI-AI-03 Phân tích lại chương: đề xuất chờ duyệt, bộ nhớ chưa đổi (chrome)",2,2,100%,1,
+"3. Story Brain: phân tích, đề xuất, hồ sơ, gộp/loại, sửa, khoá quan hệ, bộ nhớ",C,"UI-AI-03 Phân tích lại chương: đề xuất chờ duyệt, bộ nhớ chưa đổi (edge)",2,2,100%,1,
+"3. Story Brain: phân tích, đề xuất, hồ sơ, gộp/loại, sửa, khoá quan hệ, bộ nhớ",C,UI-AI-04 Duyệt nhóm đề xuất thì bộ nhớ được cập nhật (chrome),2,2,100%,1,
+"3. Story Brain: phân tích, đề xuất, hồ sơ, gộp/loại, sửa, khoá quan hệ, bộ nhớ",C,UI-AI-04 Duyệt nhóm đề xuất thì bộ nhớ được cập nhật (edge),2,2,100%,1,
+"3. Story Brain: phân tích, đề xuất, hồ sơ, gộp/loại, sửa, khoá quan hệ, bộ nhớ",C,UI-AI-05 Loại đề xuất thì bộ nhớ giữ nguyên (chrome),2,2,100%,1,
+"3. Story Brain: phân tích, đề xuất, hồ sơ, gộp/loại, sửa, khoá quan hệ, bộ nhớ",C,UI-AI-05 Loại đề xuất thì bộ nhớ giữ nguyên (edge),2,2,100%,1,
+"3. Story Brain: phân tích, đề xuất, hồ sơ, gộp/loại, sửa, khoá quan hệ, bộ nhớ",C,UI-AI-06 Cẩm nang thế giới hiện dữ liệu đã duyệt (chrome),2,2,100%,1,
+"3. Story Brain: phân tích, đề xuất, hồ sơ, gộp/loại, sửa, khoá quan hệ, bộ nhớ",C,UI-AI-06 Cẩm nang thế giới hiện dữ liệu đã duyệt (edge),2,2,100%,1,
+"4. Thiết lập ban đầu, kích hoạt, sửa luật thế giới",A,ai-service pytest (A1+A2),3,3,100%,167,"module: setup_, world_rule_"
+"4. Thiết lập ban đầu, kích hoạt, sửa luật thế giới",B,B04 run_ai_pipe_02a + verify (idea bootstrap),3,3,100%,13,
+"5. Khởi tạo từ ý tưởng/dàn ý, story plans",A,ai-service pytest (A1+A2),3,3,100%,102,"module: idea_bootstrap_routes, p2_, story_plan_routes, plan_edit, plan_review, writing_plan_authority"
+"5. Khởi tạo từ ý tưởng/dàn ý, story plans",B,B04 run_ai_pipe_02a + verify (idea bootstrap),3,3,100%,13,
+"5. Khởi tạo từ ý tưởng/dàn ý, story plans",B,B05 run_ai_pipe_02b + verify (outline planning),3,3,100%,16,
+6. Brainstorm,A,ai-service pytest (A1+A2),3,3,100%,51,module: brainstorm_
+6. Brainstorm,B (độ bền),R06 Phân quyền: độc giả và tác giả không sở hữu truyện bị 403,3,3,100%,1,
+6. Brainstorm,P,p1_final_acceptance --builtin-fake (mỗi lần 14/17 bước),2,0,0%,17,"bước lỗi: P-ai-postgres, P-browser-review, P-web-assets"
+7. Nhập bản thảo và trích xuất,A,ai-service pytest (A1+A2),3,3,100%,29,"module: manuscript_bootstrap, p8_, unadapted_narrative"
+7. Nhập bản thảo và trích xuất,A,"backend (A3, cả bộ AI)",3,3,100%,117,tệp: manuscript-import-contract
+7. Nhập bản thảo và trích xuất,B,"B01 run_ai_pipe_01 (closed loop, trong bộ nhớ)",3,3,100%,15,
+7. Nhập bản thảo và trích xuất,B,B02 run_ai_pipe_01a + verify_01 (persistence),3,3,100%,15,
+7. Nhập bản thảo và trích xuất,B (độ bền),R01 Tác giả quyết định: đề xuất chưa duyệt không vào bộ nhớ chính thức,3,3,100%,1,
+7. Nhập bản thảo và trích xuất,B (độ bền),R04 Gửi lại bootstrap cùng khoá: không tạo job mới,3,3,100%,1,
+7. Nhập bản thảo và trích xuất,B (độ bền),"R09 AI service tắt rồi khởi động lại: lỗi nhanh khi tắt, chạy lại được sau đó",3,3,100%,1,
+7. Nhập bản thảo và trích xuất,C,UI-AI-07 Nhập bản thảo vào truyện mới rồi kích hoạt Story Brain (chrome),2,2,100%,1,
+7. Nhập bản thảo và trích xuất,C,UI-AI-07 Nhập bản thảo vào truyện mới rồi kích hoạt Story Brain (edge),2,2,100%,1,
+7. Nhập bản thảo và trích xuất,C,UI-AI-08 Nhập bản thảo nối tiếp vào truyện đã có Story Brain (chrome),2,0,0%,1,
+7. Nhập bản thảo và trích xuất,C,UI-AI-08 Nhập bản thảo nối tiếp vào truyện đã có Story Brain (edge),2,0,0%,1,
+8. Kiểm tra nhất quán (TC-AI-05),A,ai-service pytest (A1+A2),3,3,100%,13,"module: author_operation_consistency, rule_consistency, consistency_finding_merge"
+8. Kiểm tra nhất quán (TC-AI-05),B (độ bền),"R07 TC-AI-05 kiểm tra nhất quán: có cảnh báo, không tự sửa",3,3,100%,1,
+8. Kiểm tra nhất quán (TC-AI-05),P,p1_final_acceptance --builtin-fake (mỗi lần 14/17 bước),2,0,0%,17,"bước lỗi: P-ai-postgres, P-browser-review, P-web-assets"
+9. Bộ điều khiển tự động,A,ai-service pytest (A1+A2),3,3,100%,6,module: autonomous_routes
+9. Bộ điều khiển tự động,A,"backend (A3, cả bộ AI)",3,3,100%,117,tệp: autonomous-controller.test.ts
+9. Bộ điều khiển tự động,B,B06 run_ai_pipe_03a + verify (autonomous),3,3,100%,18,
+"10. Lấy ngữ cảnh (CTX-RD-01, semantic retrieval)",A,ai-service pytest (A1+A2),3,3,100%,115,"module: context_, ctx_rd_, semantic_, hybrid_ranker, p65_, p7_"
+"10. Lấy ngữ cảnh (CTX-RD-01, semantic retrieval)",B,B07 verify_ctx_rd_01_live_acceptance (qua wrapper),3,0,0%,8,
+★. Tác giả quyết định (AI không ghi bộ nhớ khi chưa duyệt),A,ai-service pytest (A1+A2),3,3,100%,96,"module: p1_memory_entity_hitl, atomic_group_rejection, individual_entity_rejection, c01_canon_group"
+★. Tác giả quyết định (AI không ghi bộ nhớ khi chưa duyệt),A,"backend (A3, cả bộ AI)",3,3,100%,117,tệp: p1-production-persistence.postgres
+★. Tác giả quyết định (AI không ghi bộ nhớ khi chưa duyệt),B,B02 run_ai_pipe_01a + verify_01 (persistence),3,3,100%,15,
+★. Tác giả quyết định (AI không ghi bộ nhớ khi chưa duyệt),B,B05 run_ai_pipe_02b + verify (outline planning),3,3,100%,16,
+★. Tác giả quyết định (AI không ghi bộ nhớ khi chưa duyệt),B,B06 run_ai_pipe_03a + verify (autonomous),3,3,100%,18,
+★. Tác giả quyết định (AI không ghi bộ nhớ khi chưa duyệt),B (độ bền),R01 Tác giả quyết định: đề xuất chưa duyệt không vào bộ nhớ chính thức,3,3,100%,1,
+★. Tác giả quyết định (AI không ghi bộ nhớ khi chưa duyệt),B (độ bền),R02 Tác giả quyết định: bản nháp AI chưa chấp nhận không đổi chương và bộ nhớ,3,3,100%,1,
+★. Tác giả quyết định (AI không ghi bộ nhớ khi chưa duyệt),C,UI-AI-01 Tạo bản nháp AI rồi chấp nhận (chrome),2,2,100%,1,
+★. Tác giả quyết định (AI không ghi bộ nhớ khi chưa duyệt),C,UI-AI-01 Tạo bản nháp AI rồi chấp nhận (edge),2,2,100%,1,
+★. Tác giả quyết định (AI không ghi bộ nhớ khi chưa duyệt),C,UI-AI-02 Tạo bản nháp AI rồi từ chối (chrome),2,2,100%,1,
+★. Tác giả quyết định (AI không ghi bộ nhớ khi chưa duyệt),C,UI-AI-02 Tạo bản nháp AI rồi từ chối (edge),2,2,100%,1,
+★. Tác giả quyết định (AI không ghi bộ nhớ khi chưa duyệt),C,"UI-AI-03 Phân tích lại chương: đề xuất chờ duyệt, bộ nhớ chưa đổi (chrome)",2,2,100%,1,
+★. Tác giả quyết định (AI không ghi bộ nhớ khi chưa duyệt),C,"UI-AI-03 Phân tích lại chương: đề xuất chờ duyệt, bộ nhớ chưa đổi (edge)",2,2,100%,1,
+★. Tác giả quyết định (AI không ghi bộ nhớ khi chưa duyệt),C,UI-AI-05 Loại đề xuất thì bộ nhớ giữ nguyên (chrome),2,2,100%,1,
+★. Tác giả quyết định (AI không ghi bộ nhớ khi chưa duyệt),C,UI-AI-05 Loại đề xuất thì bộ nhớ giữ nguyên (edge),2,2,100%,1,
+★. Tác giả quyết định (AI không ghi bộ nhớ khi chưa duyệt),C,UI-AI-07 Nhập bản thảo vào truyện mới rồi kích hoạt Story Brain (chrome),2,2,100%,1,
+★. Tác giả quyết định (AI không ghi bộ nhớ khi chưa duyệt),C,UI-AI-07 Nhập bản thảo vào truyện mới rồi kích hoạt Story Brain (edge),2,2,100%,1,
+"—. Hạ tầng và hồi quy khác (settings, migrations, live_retest*_fixes...)",A,ai-service pytest (A1+A2),3,3,100%,84,"module: settings, migrations, app, llm_services, output_language_prompts, live_retest, live_structured_schemas"
+"TC-AI-01, TC-AI-02, TC-AI-03",—,—,0,0,,0,Chưa triển khai: không có API trong backend và ai-service; không viết test giả

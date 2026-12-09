@@ -1,0 +1,21 @@
+{
+  "gate": "AI-PIPE-01B",
+  "timestamp": "2026-12-02T20:44:53.978335+00:00",
+  "tested_main_sha": "356d3d48fa7f64453c72f5b8866763e186a698e8",
+  "product_ui_baseline": "e15ef105afbffdb1ee9d8a1ee8bc4e69f32ff5b2",
+  "repaired_code_sha": "b460c2aae926aa6a7e3b8d1c7b6efde2c14b4269",
+  "branch": "astra/ai-pipe-01b-main-e2e-repair",
+  "checkpoints": {
+    "E2E-A": {
+      "name": "Main UI Smoke & Navigation",
+      "status": "PASS",
+      "novel_id": "81b923d7-5507-48ea-9a84-5303fd1de5f4",
+      "chapter_id": "c660bede-0493-4a46-97f2-6d01c8ddd3db",
+      "chapters_count": 10,
+      "auth_role": "AUTHOR",
+      "notes": "Route endpoints (/novels/me, /novels/:id, /novels/:id/chapters, /chapters/:id) respond 200 with non-mock backend data."
+    }
+  },
+  "verdict": "MAIN_UI_E2E_FAIL",
+  "error": "Autosave PATCH failed: {\"success\":false,\"data\":null,\"error\":{\"code\":\"DRAFT_VERSION_REQUIRED\",\"message\":\"Đọc phiên bản bản nháp trước khi lưu\"},\"meta\":{}}"
+}

@@ -1,0 +1,70 @@
+{
+  "tested_commit": "b460c2aae926aa6a7e3b8d1c7b6efde2c14b4269",
+  "routing_status": "routed",
+  "selected_tier": 12000,
+  "entity_count_before": 25,
+  "entity_count_after": 5,
+  "states_count_after": 5,
+  "semantic_retained_count": 8,
+  "recent_retained_count": 20,
+  "rules_retained_count": 4,
+  "protected_overflow": false,
+  "dropped_artifacts": 0,
+  "story_brain_estimated_size": 5442,
+  "scope_entity_ids": [
+    "040384c4-1d40-53f8-ae93-a797f5f661d0",
+    "e1591f0f-5874-5e76-9ff5-a788ec8f8fde",
+    "4cc95b65-c8ef-502e-b56d-4f866e25ef84",
+    "dc588230-6ad7-59e5-8cca-49c4c1423c5a",
+    "0f7989bd-91fc-5b11-a48c-c78493e8bd8d"
+  ],
+  "semantic_entity_ids": [
+    "4cc95b65-c8ef-502e-b56d-4f866e25ef84",
+    "dc588230-6ad7-59e5-8cca-49c4c1423c5a",
+    "040384c4-1d40-53f8-ae93-a797f5f661d0"
+  ],
+  "recent_participant_ids": [
+    "040384c4-1d40-53f8-ae93-a797f5f661d0",
+    "0f7989bd-91fc-5b11-a48c-c78493e8bd8d",
+    "4cc95b65-c8ef-502e-b56d-4f866e25ef84",
+    "dc588230-6ad7-59e5-8cca-49c4c1423c5a"
+  ],
+  "retained_semantic_ids": [
+    "2458a5d1-d1a0-5756-96dc-1044d5e3f2d6",
+    "98b10ce9-64cb-529c-9eff-db54c9b2ee4f",
+    "64312ad9-bcf0-5194-8285-6ea0e507996e",
+    "27a1e57b-5134-5145-9d6a-31b6c3188d92",
+    "6e9863e1-2b77-5b3f-9e29-c7da63545995",
+    "8a195684-1d2d-5aa7-988e-eea5017c2c32",
+    "25536c58-7f46-51bb-9671-c68490dbfe83",
+    "654d5697-00f2-547f-929d-e97044e5e1ba"
+  ],
+  "retained_rule_ids": [
+    "3a38c0c3-ad39-503c-9f21-9f94a032edb1",
+    "9fbfa563-10de-5356-8dbf-8fc5a6a173ea",
+    "0d641911-833c-5845-8c01-b2454e4cc55f",
+    "513583cf-9d60-52c2-bdc5-dedd8b6e66c8"
+  ],
+  "context_hash": "ae4d6b0f1b1e4d45c5c0130bc368a792bc1280aeb16a2a8e54547c76ac7c141d",
+  "generation_success": false,
+  "latency_ms": 77.52,
+  "checks": {
+    "semantic_retrieval_status_ok": true,
+    "ranking_version_hybrid": true,
+    "hybrid_signals_resolved": true,
+    "chapter_cutoff": 35,
+    "semantic_limit": 8,
+    "semantic_retained_exact": true,
+    "recent_limit": 20,
+    "recent_retained_exact": true,
+    "rules_retained_exact": true,
+    "recent_participant_identity": true,
+    "routing_version": true,
+    "routing_status": true,
+    "selected_tier": true,
+    "protected_overflow_false": true,
+    "dropped_artifacts_zero": true,
+    "scope_filtered_distractors": true,
+    "generation_completed": false
+  }
+}

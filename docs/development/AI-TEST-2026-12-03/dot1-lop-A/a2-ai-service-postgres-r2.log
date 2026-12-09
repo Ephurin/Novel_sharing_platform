@@ -1,0 +1,233 @@
+........................................................................ [ 15%]
+.....FFFFFFF............................................................ [ 31%]
+........................................................................ [ 46%]
+........................................................................ [ 62%]
+........................................................................ [ 77%]
+...............................................................sssssssss [ 93%]
+s.............................                                           [100%]
+================================== FAILURES ===================================
+_ TestProfileRemediation.test_h01_generation_without_character_or_events[legacy-v1-False-postgres] _
+
+self = <tests.test_entity_profile_remediation.TestProfileRemediation object at 0x0000017DA40DEB40>
+profile = namespace(repo=<infrastructure.postgres_narrative_repository.PostgresNarrativeRepository object at 0x0000017DA7599760>...00-000000000001', 'X-Author-Id': '00000000-0000-0000-0000-000000000002', 'Idempotency-Key': 'edit-one'}, postgres=True)
+policy = 'legacy-v1', semantic_enabled = False
+
+    @pytest.mark.parametrize('policy,semantic_enabled', [('legacy-v1', False), ('legacy-v1', True), ('balanced-scope-v1', True)])
+    def test_h01_generation_without_character_or_events(self, profile, policy, semantic_enabled):
+        f = profile
+        assert save(f, payload(appearance='H01 blue eyes', author_notes='PRIVATE_SENTINEL')).status_code == 200
+        other = add_entity(f, 'Lan')
+        edit(f, other, appearance='UNRELATED red hair', effective_from_chapter=3)
+        service, transport, revision = setup_service(f, policy, semantic_enabled=semantic_enabled)
+        with f.factory() as session:
+            assert not session.scalars(select(EventRecord).where(EventRecord.novel_id == uuid.UUID(f.novel))).all()
+            assert not session.scalars(select(FactRecord).where(FactRecord.novel_id == uuid.UUID(f.novel))).all()
+        # First call is start_generation, never a separate preview. Name resolution
+        # runs in the production semantic repository despite no event embeddings.
+        job = generate(f, service, revision, 'Write a scene about Minh.')
+>       assert job.status == 'completed', job.error
+E       AssertionError: {'code': 'WRITING_CONTEXT_AUTHORITY_DENIED', 'message': 'Writing context authorization failed'}
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+tests\test_entity_profile_remediation.py:119: AssertionError
+_ TestProfileRemediation.test_h01_generation_without_character_or_events[legacy-v1-True-postgres] _
+
+self = <tests.test_entity_profile_remediation.TestProfileRemediation object at 0x0000017DA40DE150>
+profile = namespace(repo=<infrastructure.postgres_narrative_repository.PostgresNarrativeRepository object at 0x0000017DA88EEB10>...00-000000000001', 'X-Author-Id': '00000000-0000-0000-0000-000000000002', 'Idempotency-Key': 'edit-one'}, postgres=True)
+policy = 'legacy-v1', semantic_enabled = True
+
+    @pytest.mark.parametrize('policy,semantic_enabled', [('legacy-v1', False), ('legacy-v1', True), ('balanced-scope-v1', True)])
+    def test_h01_generation_without_character_or_events(self, profile, policy, semantic_enabled):
+        f = profile
+        assert save(f, payload(appearance='H01 blue eyes', author_notes='PRIVATE_SENTINEL')).status_code == 200
+        other = add_entity(f, 'Lan')
+        edit(f, other, appearance='UNRELATED red hair', effective_from_chapter=3)
+        service, transport, revision = setup_service(f, policy, semantic_enabled=semantic_enabled)
+        with f.factory() as session:
+            assert not session.scalars(select(EventRecord).where(EventRecord.novel_id == uuid.UUID(f.novel))).all()
+            assert not session.scalars(select(FactRecord).where(FactRecord.novel_id == uuid.UUID(f.novel))).all()
+        # First call is start_generation, never a separate preview. Name resolution
+        # runs in the production semantic repository despite no event embeddings.
+        job = generate(f, service, revision, 'Write a scene about Minh.')
+>       assert job.status == 'completed', job.error
+E       AssertionError: {'code': 'WRITING_CONTEXT_AUTHORITY_DENIED', 'message': 'Writing context authorization failed'}
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+tests\test_entity_profile_remediation.py:119: AssertionError
+_ TestProfileRemediation.test_h01_generation_without_character_or_events[balanced-scope-v1-True-postgres] _
+
+self = <tests.test_entity_profile_remediation.TestProfileRemediation object at 0x0000017DA40DE090>
+profile = namespace(repo=<infrastructure.postgres_narrative_repository.PostgresNarrativeRepository object at 0x0000017DA72757C0>...00-000000000001', 'X-Author-Id': '00000000-0000-0000-0000-000000000002', 'Idempotency-Key': 'edit-one'}, postgres=True)
+policy = 'balanced-scope-v1', semantic_enabled = True
+
+    @pytest.mark.parametrize('policy,semantic_enabled', [('legacy-v1', False), ('legacy-v1', True), ('balanced-scope-v1', True)])
+    def test_h01_generation_without_character_or_events(self, profile, policy, semantic_enabled):
+        f = profile
+        assert save(f, payload(appearance='H01 blue eyes', author_notes='PRIVATE_SENTINEL')).status_code == 200
+        other = add_entity(f, 'Lan')
+        edit(f, other, appearance='UNRELATED red hair', effective_from_chapter=3)
+        service, transport, revision = setup_service(f, policy, semantic_enabled=semantic_enabled)
+        with f.factory() as session:
+            assert not session.scalars(select(EventRecord).where(EventRecord.novel_id == uuid.UUID(f.novel))).all()
+            assert not session.scalars(select(FactRecord).where(FactRecord.novel_id == uuid.UUID(f.novel))).all()
+        # First call is start_generation, never a separate preview. Name resolution
+        # runs in the production semantic repository despite no event embeddings.
+        job = generate(f, service, revision, 'Write a scene about Minh.')
+>       assert job.status == 'completed', job.error
+E       AssertionError: {'code': 'WRITING_CONTEXT_AUTHORITY_DENIED', 'message': 'Writing context authorization failed'}
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+tests\test_entity_profile_remediation.py:119: AssertionError
+_ TestProfileRemediation.test_h02_homonym_uuid_and_ambiguous_name[True-postgres] _
+
+self = <tests.test_entity_profile_remediation.TestProfileRemediation object at 0x0000017DA3FC5280>
+profile = namespace(repo=<infrastructure.postgres_narrative_repository.PostgresNarrativeRepository object at 0x0000017DA90A25A0>...00-000000000001', 'X-Author-Id': '00000000-0000-0000-0000-000000000002', 'Idempotency-Key': 'edit-one'}, postgres=True)
+semantic_enabled = True
+
+    @pytest.mark.parametrize('semantic_enabled', [True, False])
+    def test_h02_homonym_uuid_and_ambiguous_name(self, profile, semantic_enabled):
+        f = profile
+        edit(f, appearance='FIRST blue eyes', personality='FIRST patient', effective_from_chapter=1)
+        other = add_entity(f, locked=True)
+        with f.factory.begin() as session:
+            for eid in (f.eid, other):
+                session.add(EntityAliasRecord(entity_id=uuid.UUID(eid), alias='Watcher',
+                    normalized_alias='watcher', source_type='author', confirmation_status='confirmed'))
+        edit(f, other, appearance='SECOND red hair', personality='SECOND angry', effective_from_chapter=1)
+        service, transport, revision = setup_service(f, semantic_enabled=semantic_enabled)
+        semantic = PostgresSemanticMemoryRepository(f.factory, tenant_id=TENANT)
+        assert semantic.get_hybrid_ranking_signals(f.novel, query_text='Minh', chapter_number=3).query_entity_ids == ()
+        assert semantic.get_hybrid_ranking_signals(f.novel, query_text='Watcher', chapter_number=3).query_entity_ids == ()
+        for target, selected, excluded in [(f.eid, 'FIRST', 'SECOND'), (other, 'SECOND', 'FIRST')]:
+            job = generate(f, service, revision, 'Write about Minh, canonical UUID ' + target)
+>           assert job.status == 'completed', job.error
+E           AssertionError: {'code': 'WRITING_CONTEXT_AUTHORITY_DENIED', 'message': 'Writing context authorization failed'}
+E           assert 'failed' == 'completed'
+E             
+E             - completed
+E             + failed
+
+tests\test_entity_profile_remediation.py:147: AssertionError
+_ TestProfileRemediation.test_h02_homonym_uuid_and_ambiguous_name[False-postgres] _
+
+self = <tests.test_entity_profile_remediation.TestProfileRemediation object at 0x0000017DA4105E80>
+profile = namespace(repo=<infrastructure.postgres_narrative_repository.PostgresNarrativeRepository object at 0x0000017DA92BF050>...00-000000000001', 'X-Author-Id': '00000000-0000-0000-0000-000000000002', 'Idempotency-Key': 'edit-one'}, postgres=True)
+semantic_enabled = False
+
+    @pytest.mark.parametrize('semantic_enabled', [True, False])
+    def test_h02_homonym_uuid_and_ambiguous_name(self, profile, semantic_enabled):
+        f = profile
+        edit(f, appearance='FIRST blue eyes', personality='FIRST patient', effective_from_chapter=1)
+        other = add_entity(f, locked=True)
+        with f.factory.begin() as session:
+            for eid in (f.eid, other):
+                session.add(EntityAliasRecord(entity_id=uuid.UUID(eid), alias='Watcher',
+                    normalized_alias='watcher', source_type='author', confirmation_status='confirmed'))
+        edit(f, other, appearance='SECOND red hair', personality='SECOND angry', effective_from_chapter=1)
+        service, transport, revision = setup_service(f, semantic_enabled=semantic_enabled)
+        semantic = PostgresSemanticMemoryRepository(f.factory, tenant_id=TENANT)
+        assert semantic.get_hybrid_ranking_signals(f.novel, query_text='Minh', chapter_number=3).query_entity_ids == ()
+        assert semantic.get_hybrid_ranking_signals(f.novel, query_text='Watcher', chapter_number=3).query_entity_ids == ()
+        for target, selected, excluded in [(f.eid, 'FIRST', 'SECOND'), (other, 'SECOND', 'FIRST')]:
+            job = generate(f, service, revision, 'Write about Minh, canonical UUID ' + target)
+>           assert job.status == 'completed', job.error
+E           AssertionError: {'code': 'WRITING_CONTEXT_AUTHORITY_DENIED', 'message': 'Writing context authorization failed'}
+E           assert 'failed' == 'completed'
+E             
+E             - completed
+E             + failed
+
+tests\test_entity_profile_remediation.py:147: AssertionError
+_ TestProfileRemediation.test_h03_locked_long_profiles_and_fail_closed[postgres] _
+
+self = <tests.test_entity_profile_remediation.TestProfileRemediation object at 0x0000017DA4104D70>
+profile = namespace(repo=<infrastructure.postgres_narrative_repository.PostgresNarrativeRepository object at 0x0000017DA93B6060>...00-000000000001', 'X-Author-Id': '00000000-0000-0000-0000-000000000002', 'Idempotency-Key': 'edit-one'}, postgres=True)
+
+    def test_h03_locked_long_profiles_and_fail_closed(self, profile):
+        f = profile
+        ids = [f.eid] + [add_entity(f, 'Person' + str(i), locked=True) for i in range(7)]
+        with f.factory.begin() as session:
+            session.get(EntityRecord, uuid.UUID(f.eid)).is_locked = True
+        for eid in ids:
+            edit(f, eid, description='d'*4000, appearance='a'*4000,
+                personality='p'*4000, background='b'*4000, effective_from_chapter=1)
+        instruction = 'Write about canonical entities ' + ' '.join(ids)
+        service, transport, revision = setup_service(f, 'legacy-v1')
+        job = generate(f, service, revision, instruction)
+>       assert job.status == 'completed', job.error
+E       AssertionError: {'code': 'WRITING_CONTEXT_AUTHORITY_DENIED', 'message': 'Writing context authorization failed'}
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+tests\test_entity_profile_remediation.py:172: AssertionError
+_ TestProfileRemediation.test_h04_whole_snapshot_cutoff_retains_old_fields_without_leakage[postgres] _
+
+self = <tests.test_entity_profile_remediation.TestProfileRemediation object at 0x0000017DA4125220>
+profile = namespace(repo=<infrastructure.postgres_narrative_repository.PostgresNarrativeRepository object at 0x0000017DA9472CF0>...00-000000000001', 'X-Author-Id': '00000000-0000-0000-0000-000000000002', 'Idempotency-Key': 'edit-one'}, postgres=True)
+
+    def test_h04_whole_snapshot_cutoff_retains_old_fields_without_leakage(self, profile):
+        f = profile
+        edit(f, appearance='OLD blue eyes', description='OLD baseline', effective_from_chapter=1)
+        service, transport, revision = setup_service(f)
+        job = generate(f, service, revision, 'Write about Minh.', chapter=3)
+>       assert 'OLD blue eyes' in transport.prompts[-1]['user']
+                                  ^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests\test_entity_profile_remediation.py:199: IndexError
+============================== warnings summary ===============================
+main.py:170
+  ~\Documents\GitHub\ephurin-ai-test\ai-service\main.py:170: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+..\..\..\..\AppData\Local\ephurin-test-venv\Lib\site-packages\fastapi\applications.py:5039
+..\..\..\..\AppData\Local\ephurin-test-venv\Lib\site-packages\fastapi\applications.py:5039
+  ~\AppData\Local\ephurin-test-venv\Lib\site-packages\fastapi\applications.py:5039: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+main.py:175
+  ~\Documents\GitHub\ephurin-ai-test\ai-service\main.py:175: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+tests/test_p8_json_postgres_cutover_integration.py::test_legacy_only_noncanonical_fields_are_archival_warnings
+  ~\AppData\Local\ephurin-test-venv\Lib\site-packages\pydantic\main.py:587: UserWarning: Pydantic serializer warnings:
+    PydanticSerializationUnexpectedValue(Expected `EventHistoryEntry` - serialized value may not be as expected [field_name='event_history', input_value={'event_id': 'old-history...'event_type': 'general'}, input_type=dict])
+    return self.__pydantic_serializer__.to_json(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_entity_profile_remediation.py::TestProfileRemediation::test_h01_generation_without_character_or_events[legacy-v1-False-postgres]
+FAILED tests/test_entity_profile_remediation.py::TestProfileRemediation::test_h01_generation_without_character_or_events[legacy-v1-True-postgres]
+FAILED tests/test_entity_profile_remediation.py::TestProfileRemediation::test_h01_generation_without_character_or_events[balanced-scope-v1-True-postgres]
+FAILED tests/test_entity_profile_remediation.py::TestProfileRemediation::test_h02_homonym_uuid_and_ambiguous_name[True-postgres]
+FAILED tests/test_entity_profile_remediation.py::TestProfileRemediation::test_h02_homonym_uuid_and_ambiguous_name[False-postgres]
+FAILED tests/test_entity_profile_remediation.py::TestProfileRemediation::test_h03_locked_long_profiles_and_fail_closed[postgres]
+FAILED tests/test_entity_profile_remediation.py::TestProfileRemediation::test_h04_whole_snapshot_cutoff_retains_old_fields_without_leakage[postgres]
+7 failed, 445 passed, 10 skipped, 712 deselected, 5 warnings in 133.36s (0:02:13)
+

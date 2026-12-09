@@ -1,0 +1,14 @@
+.......F                                                                 [100%]
+Selenium chrome: 7/8 PASS; teardown_ok=True; shared_changes=none; VERDICT=FAIL
+
+================================== FAILURES ===================================
+E   AssertionError: Nhập dở dang: "Kết quả nhập: 0/2 chương hoàn tất", DB đã tạo chương [4]; thông báo: "Lỗi khi tạo snapshot revision cho chương "Chương 4: Rời sa mạc" (2415f403-501d-47e8-aff2-0583add984c8): Cannot create bootstrap snapshot for a novel with an act"
+    assert (False or not [4])
+     +  where False = <built-in method endswith of str object at 0x0000019C553F32B0>('2/2 chương hoàn tất')
+     +    where <built-in method endswith of str object at 0x0000019C553F32B0> = 'Kết quả nhập: 0/2 chương hoàn tất'.endswith
+~\Documents\GitHub\ephurin-ai-test\tests\selenium\test_ai_studio.py:276: AssertionError: Nhập dở dang: "Kết quả nhập: 0/2 chương hoàn tất", DB đã tạo chương [4]; thông báo: "Lỗi khi tạo snapshot revision cho chương "Chương 4: Rời sa mạc" (2415f403-501d-47e8-aff2-0583add984c8): Cannot create bootstrap snapshot for a novel with an act"
+- Generated html report: file:///<home>/Documents/GitHub/ephurin-ai-test/docs/development/AI-TEST-2026-12-03/dot3-lop-C/chrome-r1/report.html -
+=========================== short test summary info ===========================
+FAILED tests\selenium\test_ai_studio.py::test_import_manuscript_into_active_novel
+1 failed, 7 passed in 117.29s (0:01:57)
+

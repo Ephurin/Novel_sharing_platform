@@ -1,0 +1,30 @@
+✖ Real production Author IDE: mandatory S09–S11 and cross-feature acceptance (3635.1988ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4216.9423
+
+✖ failing tests:
+
+test at tests\p1-final-acceptance.browser.test.mjs:11:1
+✖ Real production Author IDE: mandatory S09–S11 and cross-feature acceptance (3635.1988ms)
+  AssertionError [ERR_ASSERTION]: POST /ai/story-brains/1c3eaead-6dca-471e-b3d3-e62e14c578bd/baseline/activate 409 {"success":false,"data":null,"error":{"code":"BASELINE_REVIEW_REQUIRED","message":"AI Service returned status 409","details":{"code":"BASELINE_REVIEW_REQUIRED","pending_proposal_ids":["499d6ba4-066c-531b-a936-7bb29871767f"]}},"meta":{}}
+      at api (file:///<home>/Documents/GitHub/ephurin-ai-test/web/tests/helpers/p1-real-stack.mjs:76:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Object.seed (file:///<home>/Documents/GitHub/ephurin-ai-test/web/tests/helpers/p1-fixtures.mjs:73:5)
+      at async file:///<home>/Documents/GitHub/ephurin-ai-test/web/tests/p1-final-acceptance.browser.test.mjs:20:11
+      at async Object.step (file:///<home>/Documents/GitHub/ephurin-ai-test/web/tests/helpers/p1-real-stack.mjs:165:11)
+      at async TestContext.<anonymous> (file:///<home>/Documents/GitHub/ephurin-ai-test/web/tests/p1-final-acceptance.browser.test.mjs:19:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

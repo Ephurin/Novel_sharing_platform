@@ -1,0 +1,15 @@
+RUN backend-regression-migrations
+backend-regression-migrations exit 0
+RUN backend-regression-alembic
+backend-regression-alembic exit 0
+RUN backend-typecheck
+backend-typecheck exit 0
+RUN backend-deterministic
+backend-deterministic exit 0
+RUN backend-accept-draft-contract.test.ts
+backend-accept-draft-contract.test.ts exit 0
+RUN backend-p1-production-persistence.postgres.test.ts
+backend-p1-production-persistence.postgres.test.ts exit 0
+RUN backend-fixture-lifecycle-resilience.postgres.test.ts
+backend-fixture-lifecycle-resilience.postgres.test.ts exit 0
+

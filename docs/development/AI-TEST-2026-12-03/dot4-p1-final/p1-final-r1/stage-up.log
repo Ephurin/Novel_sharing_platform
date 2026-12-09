@@ -1,0 +1,5 @@
+RUN budget-initialize
+budget-initialize exit 0
+RUN compose-stack-up
+compose-stack-up exit 0
+

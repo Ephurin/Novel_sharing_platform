@@ -1,0 +1,31 @@
+{
+  "project": "codex-p1-final-401e789a2d",
+  "private_env_file": ".env.codex-p1-final-401e789a2d",
+  "values": {
+    "WAVE1D_PROJECT": "codex-p1-final-401e789a2d",
+    "POSTGRES_DB": "ephurin_test_p1_final_401e789a2d",
+    "POSTGRES_USER": "p123",
+    "POSTGRES_PASSWORD": "[REDACTED]",
+    "JWT_ACCESS_SECRET": "[REDACTED]",
+    "JWT_REFRESH_SECRET": "[REDACTED]",
+    "PLATFORM_SERVICE_TOKEN": "[REDACTED]",
+    "AI_WORKER_TOKEN": "[REDACTED]",
+    "BACKEND_WORKER_TOKEN": "[REDACTED]",
+    "OFFLINE_UPSTREAM_KEY": "[REDACTED]",
+    "WAVE1D_AUTHOR_EMAIL": "codex-p1-final-401e789a2d@example.invalid",
+    "WAVE1D_AUTHOR_USERNAME": "codex_p1_final_401e789a2d",
+    "WAVE1D_AUTHOR_PASSWORD": "[REDACTED]",
+    "WAVE1D_WEB_PORT": "52018",
+    "WAVE1D_BACKEND_PORT": "52019",
+    "WAVE1D_AI_PORT": "52020",
+    "WAVE1D_GATE_PORT": "52021",
+    "WAVE1D_FAKE_PORT": "52022",
+    "WAVE1D_PG_PORT": "52023",
+    "WAVE1D_MONGO_PORT": "52024",
+    "P123_WORKER_SUBNET": "172.29.241.0/24",
+    "P123_UPSTREAM_SUBNET": "172.29.115.0/24",
+    "P123_EDGE_SUBNET": "172.29.33.0/24"
+  },
+  "fresh_resources_only": true,
+  "fake_providers_only": true
+}

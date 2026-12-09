@@ -1,0 +1,9 @@
+CTX-RD-01 LIVE ACCEPTANCE ENVIRONMENT
+Timestamp: 2026-12-02T20:41:47.267066+00:00
+Tested commit: b460c2aae926aa6a7e3b8d1c7b6efde2c14b4269
+Python version: 3.12.15 (main, Oct 14 2026, 01:08:45) [MSC v.1944 64 bit (AMD64)]
+Database URL: postgresql+psycopg://postgres:postgres@localhost:5432/ephurin_test_aictx_750798489f86
+PostgreSQL: PostgreSQL 16 (pgvector/pgvector:pg16)
+Docker Compose Service: novel_sharing_platform-postgres-1, novel_sharing_platform-ai-service-1
+Active Embedding Version: fake-embedding-768-v1 (DeterministicFakeEmbeddingProvider)
+Active Ranking Version: hybrid-v1

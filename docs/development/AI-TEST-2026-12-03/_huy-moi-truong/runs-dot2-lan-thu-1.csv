@@ -1,0 +1,58 @@
+﻿dot,lop,bo_kiem_thu,lan,bat_dau,thoi_gian_s,tong,dat,loi,bo_qua,ket_qua,ghi_chu,bang_chung
+dot2-lop-B,B,"B01 run_ai_pipe_01 (closed loop, trong bộ nhớ)",1,2026-12-03T03:10:49+07:00,1,15,15,0,0,PASS,,dot2-lop-B/b01-closed-loop-r1/run.log
+dot2-lop-B,B,B02 run_ai_pipe_01a + verify_01 (persistence),1,2026-12-03T03:10:50+07:00,7,0,0,0,0,FAIL,"RuntimeError: backend_db_migrate failed (exit 1):
+in/Documents/GitHub/ephurin-ai-test/backend/node_modules/zod/v3/types.js:39
+                const error = new ZodError(ctx.common.issues);
+                              ^
+
+ZodError: [
+  {
+    ""code"": ""invalid_type"",
+    ""expected"": ""string"",
+    ""received"": ""undefined"",
+    ""path"": [
+      ""JWT_ACCESS_SECRET""
+    ],
+    ""message"": ""Required""
+  },
+  {
+    ""code"": ""invalid_type"",
+    ""expected"": ""string"",
+    ""received"": ""undefined"",
+    ""path"": [
+      ""JWT_REFRESH_SECRET""
+    ],
+    ""message"": ""Required""
+  }
+]
+    at get error (file:///<home>/Documents/GitHub/ephurin-ai-test/backend/node_modules/zod/v3/types.js:39:31)
+    at ZodEffects.parse (file:///<home>/Documents/GitHub/ephurin-ai-test/backend/node_modules/zod/v3/types.js:114:22)
+    at <anonymous> (~\Documents\GitHub\ephurin-ai-test\backend\src\core\config\env.ts:103:",dot2-lop-B/b02-01a-r1/run.log
+dot2-lop-B,B,B03 run_ai_pipe_01b (main E2E),1,2026-12-03T03:10:58+07:00,7,0,0,0,0,FAIL,"RuntimeError: backend_db_migrate failed (exit 1):
+in/Documents/GitHub/ephurin-ai-test/backend/node_modules/zod/v3/types.js:39
+                const error = new ZodError(ctx.common.issues);
+                              ^
+
+ZodError: [
+  {
+    ""code"": ""invalid_type"",
+    ""expected"": ""string"",
+    ""received"": ""undefined"",
+    ""path"": [
+      ""JWT_ACCESS_SECRET""
+    ],
+    ""message"": ""Required""
+  },
+  {
+    ""code"": ""invalid_type"",
+    ""expected"": ""string"",
+    ""received"": ""undefined"",
+    ""path"": [
+      ""JWT_REFRESH_SECRET""
+    ],
+    ""message"": ""Required""
+  }
+]
+    at get error (file:///<home>/Documents/GitHub/ephurin-ai-test/backend/node_modules/zod/v3/types.js:39:31)
+    at ZodEffects.parse (file:///<home>/Documents/GitHub/ephurin-ai-test/backend/node_modules/zod/v3/types.js:114:22)
+    at <anonymous> (~\Documents\GitHub\ephurin-ai-test\backend\src\core\config\env.ts:103:",dot2-lop-B/b03-01b-r1/run.log

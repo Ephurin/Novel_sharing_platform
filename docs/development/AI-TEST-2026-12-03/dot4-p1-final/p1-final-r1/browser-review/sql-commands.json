@@ -1,0 +1,22 @@
+[
+  {
+    "query": "\n      with account as (insert into users(email, username, password_hash, role) values($1,$2,$3,$4) returning user_id),\n        profile as (insert into user_profiles(user_id, display_name) select user_id, $2 from account),\n        wallet as (insert into wallets(user_id) select user_id from account)\n      select user_id from account",
+    "params": [
+      "author-19ec0bf5f44d@example.invalid",
+      "p1_19ec0bf5f44d",
+      "[REDACTED]",
+      "AUTHOR"
+    ],
+    "at": "2026-12-02T21:55:50.924Z"
+  },
+  {
+    "query": "\n      with account as (insert into users(email, username, password_hash, role) values($1,$2,$3,$4) returning user_id),\n        profile as (insert into user_profiles(user_id, display_name) select user_id, $2 from account),\n        wallet as (insert into wallets(user_id) select user_id from account)\n      select user_id from account",
+    "params": [
+      "author-1f652bea6c4d@example.invalid",
+      "p1_1f652bea6c4d",
+      "[REDACTED]",
+      "AUTHOR"
+    ],
+    "at": "2026-12-02T21:55:51.481Z"
+  }
+]

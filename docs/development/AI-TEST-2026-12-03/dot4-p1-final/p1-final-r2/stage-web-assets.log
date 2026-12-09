@@ -1,0 +1,10 @@
+RUN web-assets
+web-assets exit 1
+
+Traceback (most recent call last):
+  File "~\Documents\GitHub\ephurin-ai-test\scripts\p1_final_acceptance.py", line 148, in <module>
+    run(MODE,['node','--test','tests/offline-assets.browser.test.mjs'],cwd=ROOT/'web',env=env)
+  File "~\Documents\GitHub\ephurin-ai-test\scripts\p1_final_acceptance.py", line 47, in run
+    if p.returncode:raise RuntimeError(scrub(p.stderr[-1800:]))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError
