@@ -1,0 +1,33 @@
+{
+  "status": "BLOCKED",
+  "commit_sha": "1ea504183888b420b2dd8617ca3359a26b834707",
+  "attempted_at": "2026-12-11T23:53:35.719558+07:00",
+  "measurement_started": false,
+  "embedding_model": "gemini-embedding-2",
+  "embedding_version": "gemini-embedding-2-768-v1",
+  "embedding_dimension": 768,
+  "normalization": "l2",
+  "metric": "cosine",
+  "modes": [
+    "recent",
+    "semantic-only",
+    "hybrid-v1"
+  ],
+  "weights": {
+    "semantic": 0.75,
+    "entity_overlap": 0.03,
+    "temporal": 0.08,
+    "importance": 0.1,
+    "relationship": 0.04
+  },
+  "live_model_preflight": {
+    "success": true,
+    "returned_dimensions": 768,
+    "raw_vector_l2_norm": 1.0000000154798658
+  },
+  "index_verification": "not_measured",
+  "query_embedding_p50_ms": "not_measured",
+  "blocker": "TypeError: vars() argument must have __dict__ attribute; new evaluation harness metadata serialization, before materialization",
+  "production_code_modified": false,
+  "frozen_inputs_modified": false
+}
