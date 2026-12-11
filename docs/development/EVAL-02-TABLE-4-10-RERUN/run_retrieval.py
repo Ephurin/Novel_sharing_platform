@@ -1,4 +1,5 @@
 """Retrieval-only EVAL-02; production adapters and immutable Frozen_v1 inputs."""
+import dataclasses
 import hashlib
 import json
 import math
@@ -65,7 +66,7 @@ def run():
     splits = {s: json.loads(paths[n].read_text(encoding='utf-8'))['queries'] for s,n in [('core_gold','core_gold_queries.json'),('vietnamese_diagnostic','vietnamese_diagnostic_queries.json')]}
     assert len(memories) == 216 and len(splits['core_gold']) == 21 and len(splits['vietnamese_diagnostic']) == 10
     ranker = HybridRanker()
-    config = {'experiment_id':'EVAL-02-TABLE-4-10-RERUN','status':'RUNNING','commit_sha':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'started_at':now(),'embedding_model':provider.model,'embedding_version':provider.version,'embedding_dimension':768,'normalization':'l2','metric':'cosine','operator':'<=>','modes':['recent','semantic-only','hybrid-v1'],'ks':[5,10,20],'weights':vars(ranker.weights),'temporal_half_life_chapters':12.0,'semantic_candidate_limit':20,'input_sha256':hashes,'credential_source':'environment populated from user-specified .env.eval.local slot-1; value never logged','database_container':'eval02-table410-20261211','database_endpoint':'127.0.0.1:55432/novel_platform','execution_mode':os.getenv('AI_EXECUTION_MODE','offline_test'),'execution_mode_note':'Existing adapter default permits direct live Gemini calls; no fake provider or guard bypass patches used.','generation':'not_run'}
+    config = {'experiment_id':'EVAL-02-TABLE-4-10-RERUN','status':'RUNNING','commit_sha':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'started_at':now(),'embedding_model':provider.model,'embedding_version':provider.version,'embedding_dimension':768,'normalization':'l2','metric':'cosine','operator':'<=>','modes':['recent','semantic-only','hybrid-v1'],'ks':[5,10,20],'weights':dataclasses.asdict(ranker.weights),'temporal_half_life_chapters':12.0,'semantic_candidate_limit':20,'input_sha256':hashes,'credential_source':'environment populated from user-specified .env.eval.local slot-1; value never logged','database_container':'eval02-table410-20261211','database_endpoint':'127.0.0.1:55432/novel_platform','execution_mode':os.getenv('AI_EXECUTION_MODE','offline_test'),'execution_mode_note':'Existing adapter default permits direct live Gemini calls; no fake provider or guard bypass patches used.','generation':'not_run'}
     save('runtime-config.json',config)
     engine = create_database_engine(os.environ['DATABASE_URL'])
     factory = create_session_factory(engine)
