@@ -1,10 +1,15 @@
 {
-  "status": "BLOCKED",
-  "at": "2026-12-11T23:52:38.227866+07:00",
-  "error_chain": [
-    {
-      "type": "TypeError",
-      "status_code": null
-    }
-  ]
+  "status": "RESOLVED",
+  "resolved_by_commit": "2eef9ada19e722e02a8e5c867ec0be24e2e462c6",
+  "verified_by": "Successful full EVAL-02 rerun; runtime-config.json status PASS",
+  "prior_blocker": {
+    "status": "BLOCKED",
+    "at": "2026-12-11T23:52:38.227866+07:00",
+    "error_chain": [
+      {
+        "type": "TypeError",
+        "status_code": null
+      }
+    ]
+  }
 }

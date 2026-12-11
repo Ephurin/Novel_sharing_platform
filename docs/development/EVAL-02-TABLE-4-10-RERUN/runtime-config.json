@@ -1,17 +1,23 @@
 {
-  "status": "BLOCKED",
-  "commit_sha": "1ea504183888b420b2dd8617ca3359a26b834707",
-  "attempted_at": "2026-12-11T23:53:35.719558+07:00",
-  "measurement_started": false,
+  "experiment_id": "EVAL-02-TABLE-4-10-RERUN",
+  "status": "PASS",
+  "commit_sha": "2eef9ada19e722e02a8e5c867ec0be24e2e462c6",
+  "started_at": "2026-12-11T23:55:53.003519+07:00",
   "embedding_model": "gemini-embedding-2",
   "embedding_version": "gemini-embedding-2-768-v1",
   "embedding_dimension": 768,
   "normalization": "l2",
   "metric": "cosine",
+  "operator": "<=>",
   "modes": [
     "recent",
     "semantic-only",
     "hybrid-v1"
+  ],
+  "ks": [
+    5,
+    10,
+    20
   ],
   "weights": {
     "semantic": 0.75,
@@ -20,14 +26,49 @@
     "importance": 0.1,
     "relationship": 0.04
   },
-  "live_model_preflight": {
-    "success": true,
-    "returned_dimensions": 768,
-    "raw_vector_l2_norm": 1.0000000154798658
+  "temporal_half_life_chapters": 12.0,
+  "semantic_candidate_limit": 20,
+  "input_sha256": {
+    "memory_chunks_canonical.json": "659fae8d523c2336d25d173961fa28892d80be690189d172de67448dc6023764",
+    "core_gold_queries.json": "b3bc90ffa66201c4723b88358d7be3fddcfd94a8416365b298d2198d3b2bd332",
+    "vietnamese_diagnostic_queries.json": "933cb72ce0f4512b061ade074d5588d9e0927f757321b602a7fd29a0bc0c3680"
   },
-  "index_verification": "not_measured",
-  "query_embedding_p50_ms": "not_measured",
-  "blocker": "TypeError: vars() argument must have __dict__ attribute; new evaluation harness metadata serialization, before materialization",
-  "production_code_modified": false,
-  "frozen_inputs_modified": false
+  "credential_source": "environment populated from user-specified .env.eval.local slot-1; value never logged",
+  "database_container": "eval02-table410-20261211",
+  "database_endpoint": "127.0.0.1:55432/novel_platform",
+  "execution_mode": "offline_test",
+  "execution_mode_note": "Existing adapter default permits direct live Gemini calls; no fake provider or guard bypass patches used.",
+  "generation": "not_run",
+  "database_version": "PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+  "pgvector_version": "0.8.6",
+  "entity_metadata_sha256": "9a079aa31578d9f5970d106e0db0f4d16bba455f50a2f389bce8de7a0a6e2fb0",
+  "materialization": {
+    "embedding_version": "gemini-embedding-2-768-v1",
+    "source_count": 216,
+    "memory_chunk_count": 216,
+    "removed_chunk_count": 0,
+    "embedded_count": 216,
+    "reused_embedding_count": 0,
+    "fresh_embedding_count": 216,
+    "stale_embedding_count": 0,
+    "missing_embedding_count": 0
+  },
+  "pre_measurement_index_verification": {
+    "verified_at": "2026-12-11T23:58:23.727857+07:00",
+    "row_count": 216,
+    "all_model_version_dimension_normalization_match": true,
+    "min_l2_norm": 0.9999999789572008,
+    "max_l2_norm": 1.0000000190922287,
+    "coverage": {
+      "total_chunks": 216,
+      "embedded": 216,
+      "current": 216,
+      "stale": 0,
+      "missing": 0,
+      "fresh_embeddings": 216
+    }
+  },
+  "finished_at": "2026-12-11T23:59:22.257242+07:00",
+  "future_survivors": 0,
+  "wrong_version_survivors": 0
 }
