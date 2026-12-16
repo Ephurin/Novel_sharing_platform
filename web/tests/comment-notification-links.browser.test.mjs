@@ -36,14 +36,26 @@ test('notification links open the right comment and reply page, including existi
         { notificationId: 'root', type: 'COMMENT_REPLY', payload: { href: '/public/novels/novel-1', commentId: 'root-general' } },
         { notificationId: 'gone', type: 'COMMENT_REPLY', payload: { href: '/public/novels/novel-1', commentId: 'gone' } }
       ].map(item => ({ ...item, title: 'Có trả lời bình luận mới', content: novel.title, status: 'UNREAD', createdAt: '2026-11-17T00:00:00Z', readAt: null }));
+      notifications.unshift(
+        { ...notifications[0], notificationId: 'system', type: 'SYSTEM', title: 'Cập nhật hệ thống', content: 'Đã hoàn tất bảo trì.', payload: {} },
+        { ...notifications[0], notificationId: 'review', type: 'PUBLICATION_REVIEW', title: 'Nội dung đã được duyệt', content: 'Chương 4: Bản thảo mới', payload: {}, status: 'READ' }
+      );
       const requests = [];
       await page.route('**/api/v1/**', async route => {
         const url = new URL(route.request().url());
         requests.push(url.pathname + url.search);
         let data = [], meta = { totalItems: 0, totalPages: 0 };
         if (url.pathname.endsWith('/auth/me')) data = { userId: 'reader-1', username: 'reader', email: 'reader@example.invalid', role: 'READER', status: 'ACTIVE' };
-        else if (url.pathname.endsWith('/notifications')) { data = notifications; meta = { totalItems: notifications.length, totalPages: 1 }; }
-        else if (url.pathname.endsWith('/read')) data = { ...notifications[0], status: 'READ' };
+        else if (url.pathname.endsWith('/notifications')) {
+          const status = url.searchParams.get('status');
+          const filtered = notifications.filter(item => !status || item.status === status);
+          data = filtered.slice(0, Number(url.searchParams.get('limit') || 20));
+          meta = { totalItems: filtered.length, totalPages: 1 };
+        }
+        else if (url.pathname.endsWith('/read')) {
+          data = notifications.find(item => item.notificationId === url.pathname.split('/').at(-2));
+          data.status = 'READ';
+        }
         else if (url.pathname.endsWith('/locator')) {
           data = url.pathname.includes('/chapters/')
             ? { novelId: 'novel-1', novelSlug: 'truyen-thu', chapterId: 'c-1', chapterSlug: 'chuong-1' }
@@ -73,6 +85,26 @@ test('notification links open the right comment and reply page, including existi
         await route.fulfill({ json: { success: true, data, meta } });
       });
       try {
+        await page.goto(`${base}/thu-vien`);
+        const bell = page.getByRole('button', { name: /^Thông báo,/ });
+        await expect(bell).toHaveAccessibleName('Thông báo, 5 chưa đọc');
+        await bell.click();
+        const popup = page.getByRole('dialog', { name: 'Thông báo' });
+        await expect(popup.getByText('Nội dung đã được duyệt')).toBeVisible();
+        await expect(page).toHaveURL(`${base}/thu-vien`);
+        await expect(popup).toHaveCSS('opacity', '1');
+        await expect(popup).toBeInViewport({ ratio: 1 });
+        await page.evaluate(() => document.fonts.ready);
+        await page.screenshot({ path: path.join(output, `popup-${width}-${theme}.png`) });
+        await popup.getByRole('radio', { name: 'Chưa đọc' }).click();
+        await expect(popup.getByText('Nội dung đã được duyệt')).toHaveCount(0);
+        await popup.getByRole('button', { name: /Cập nhật hệ thống/ }).click();
+        await expect(popup.getByText('Cập nhật hệ thống')).toHaveCount(0);
+        await expect(bell).toHaveAccessibleName('Thông báo, 4 chưa đọc');
+        await popup.getByRole('link', { name: /Có trả lời bình luận mới/ }).first().click();
+        await expect(popup).toHaveCount(0);
+        await expect(page).toHaveURL(`${base}/truyen/truyen-thu?commentId=linked-general#reader-comments`);
+        await expect.poll(() => notifications.find(item => item.notificationId === 'old').status).toBe('READ');
         for (const [noticeId, linkedId, targetPath] of [
           ['old', 'linked-general', '/truyen/truyen-thu'],
           ['chapter', 'linked-chapter', '/truyen/truyen-thu/chuong/chuong-1'],

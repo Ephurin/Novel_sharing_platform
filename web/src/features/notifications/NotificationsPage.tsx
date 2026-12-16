@@ -6,14 +6,12 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Badge, Box, Button, Group, Pagination, Paper, SegmentedControl, Stack, Text, Title } from '@mantine/core';
 import {
   getUnreadNotificationCount,
-  listNotifications,
   markAllNotificationsRead,
-  markNotificationRead,
   notificationHref,
   notificationTypeLabel,
-  groupNotifications,
-  type AppNotification
+  groupNotifications
 } from './notification-api';
+import { useMarkNotificationRead, useNotifications } from './useNotifications';
 import { useAuthStore } from '../auth/useAuthStore';
 import { ResultsSurface } from '../../shared/components/AuthorAdminMotion';
 import { EmptyState, ErrorState, LoadingState } from '../../shared/components/PageStates';
@@ -25,11 +23,7 @@ export function NotificationsPage() {
   const [filter, setFilter] = useState<'ALL' | 'UNREAD' | 'READ'>('ALL');
   const [page, setPage] = useState(1);
 
-  const query = useQuery({
-    queryKey: ['notifications', filter, page],
-    queryFn: () => listNotifications(filter === 'ALL' ? undefined : filter, page),
-    refetchInterval: 15000
-  });
+  const query = useNotifications(filter, page);
   const unreadCountQuery = useQuery({
     queryKey: ['notifications', 'unread-count', user?.userId],
     queryFn: getUnreadNotificationCount,
@@ -37,15 +31,7 @@ export function NotificationsPage() {
     refetchInterval: 15000
   });
 
-  const mark = useMutation({
-    // A grouped card marks every notice it stands for.
-    mutationFn: async (item: AppNotification & { grouped?: AppNotification[] }) => {
-      for (const notice of item.grouped ?? [item]) {
-        if (notice.status === 'UNREAD') await markNotificationRead(notice.notificationId);
-      }
-    },
-    onSettled: () => cache.invalidateQueries({ queryKey: ['notifications'] })
-  });
+  const mark = useMarkNotificationRead();
   const markAll = useMutation({
     mutationFn: () => markAllNotificationsRead(query.data?.data ?? []),
     onSettled: () => cache.invalidateQueries({ queryKey: ['notifications'] })
@@ -96,9 +82,9 @@ export function NotificationsPage() {
         <ResultsSurface identity={`${filter}-${page}`} busy={query.isFetching}>
           <Stack gap="sm">
             {groupNotifications(query.data?.data ?? []).map((group) => {
-              const item = { ...group.lead, grouped: group.items };
+              const item = group.lead;
               const href = notificationHref(item, reader);
-              const isMarkingThis = mark.isPending && mark.variables?.notificationId === item.notificationId;
+              const isMarkingThis = mark.isPending && mark.variables.lead.notificationId === item.notificationId;
               return (
                 <Paper
                   key={item.notificationId}
@@ -133,7 +119,7 @@ export function NotificationsPage() {
                           variant="light"
                           size="xs"
                           onClick={() => {
-                            if (item.status === 'UNREAD') mark.mutate(item);
+                            if (item.status === 'UNREAD') mark.mutate(group);
                           }}
                         >
                           Xem nội dung
@@ -145,7 +131,7 @@ export function NotificationsPage() {
                           size="xs"
                           loading={isMarkingThis}
                           disabled={markAll.isPending}
-                          onClick={() => mark.mutate(item)}
+                          onClick={() => mark.mutate(group)}
                         >
                           Đánh dấu đã đọc
                         </Button>

@@ -1,0 +1,83 @@
+.sc-notification-bell[aria-expanded="true"] {
+  background: var(--sc-primary-soft);
+  color: var(--sc-primary-text);
+}
+
+.sc-notification-popup {
+  z-index: 310;
+  display: flex;
+  flex-direction: column;
+  width: min(392px, var(--radix-popover-content-available-width));
+  max-height: min(580px, var(--radix-popover-content-available-height));
+  padding: 12px 0 8px;
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius-card);
+  background: var(--sc-surface-elevated);
+  color: var(--sc-text);
+  box-shadow: 0 8px 32px color-mix(in srgb, var(--sc-overlay) 32%, transparent);
+  font: 400 14px/22px var(--sc-font);
+}
+
+.sc-notification-popup header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px 8px;
+}
+.sc-notification-popup header a { color: var(--sc-primary-text); padding-block: 8px; }
+.sc-notification-popup header a:hover { text-decoration: underline; }
+.sc-notification-popup .sc-choice-group { padding: 0 16px 12px; gap: 4px; }
+.sc-notification-popup .sc-choice-item {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sc-text-muted);
+}
+.sc-notification-popup .sc-choice-item[data-state="on"] {
+  background: var(--sc-primary-soft);
+  color: var(--sc-primary-text);
+  box-shadow: none;
+}
+
+.sc-notification-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 8px 0;
+  border-top: 1px solid var(--sc-border);
+}
+.sc-notification-list > p { padding: 24px 8px; text-align: center; color: var(--sc-text-muted); }
+.sc-notification-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 8px;
+  border-radius: var(--sc-radius-control);
+  color: var(--sc-text-muted);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.sc-notification-row:is(a, button):hover { background: var(--sc-neutral-bg); }
+.sc-notification-popup :is(a, button):focus-visible { outline: 2px solid var(--sc-focus-ring); outline-offset: -2px; }
+.sc-notification-row .material-symbols-outlined {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--sc-neutral-bg);
+  font-size: 20px;
+}
+.sc-notification-copy { display: grid; flex: 1; min-width: 0; gap: 2px; }
+.sc-notification-copy strong { font-weight: 500; }
+.sc-notification-copy > :is(strong, span) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.sc-notification-row.is-unread { color: var(--sc-text); }
+.sc-notification-row.is-unread strong { font-weight: 600; }
+.sc-notification-row.is-unread time { color: var(--sc-primary-text); font-weight: 500; }
+.sc-notification-row.is-unread .material-symbols-outlined { color: var(--sc-primary-text); background: var(--sc-primary-soft); }
+.sc-notification-dot { flex: 0 0 8px; height: 8px; border-radius: 50%; background: var(--sc-primary-text); }

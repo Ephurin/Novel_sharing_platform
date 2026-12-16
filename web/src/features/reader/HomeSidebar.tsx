@@ -8,6 +8,7 @@ import { useAuthStore } from '../auth/useAuthStore';
 import {
   listNotifications,
   notificationHref,
+  notificationIconName,
   notificationTypeLabel,
   type AppNotification,
 } from '../notifications/notification-api';
@@ -20,14 +21,6 @@ import {
 import { HomeNovelCover } from './HomeNovelCover';
 
 const count = (value = 0) => value.toLocaleString('vi-VN');
-
-function activityIconName(type: string) {
-  const upper = (type || '').toUpperCase();
-  if (upper.includes('CHAPTER')) return 'menu_book';
-  if (upper.includes('COMMENT') || upper.includes('REPLY')) return 'forum';
-  if (upper.includes('FOLLOW') || upper.includes('DONATION') || upper.includes('LIKE')) return 'favorite';
-  return 'notifications';
-}
 
 type RankTab = 'views' | 'recent' | 'likes';
 
@@ -278,7 +271,7 @@ export function HomeSidebar({
                 return (
                   <Link key={item.notificationId} className="sc-home-activity-row" to={target}>
                     <span className="sc-home-activity-icon" aria-hidden="true">
-                      <span className="material-symbols-outlined">{activityIconName(item.type)}</span>
+                      <span className="material-symbols-outlined">{notificationIconName(item.type)}</span>
                     </span>
                     <span className="sc-home-activity-copy">
                       <strong>{item.title}</strong>
