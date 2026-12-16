@@ -7,9 +7,9 @@
   z-index: 310;
   display: flex;
   flex-direction: column;
-  width: min(392px, var(--radix-popover-content-available-width));
-  max-height: min(580px, var(--radix-popover-content-available-height));
-  padding: 12px 0 8px;
+  width: min(328px, var(--radix-popover-content-available-width));
+  max-height: min(416px, var(--radix-popover-content-available-height));
+  padding: 8px 0 4px;
   border: 1px solid var(--sc-border);
   border-radius: var(--sc-radius-card);
   background: var(--sc-surface-elevated);
@@ -22,11 +22,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 16px 8px;
+  padding: 0 12px 4px;
 }
 .sc-notification-popup header a { color: var(--sc-primary-text); padding-block: 8px; }
 .sc-notification-popup header a:hover { text-decoration: underline; }
-.sc-notification-popup .sc-choice-group { padding: 0 16px 12px; gap: 4px; }
+.sc-notification-popup .sc-choice-group { padding: 0 12px 8px; gap: 4px; }
 .sc-notification-popup .sc-choice-item {
   border: 0;
   border-radius: 999px;
@@ -42,16 +42,16 @@
 .sc-notification-list {
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 4px 8px 0;
+  padding: 4px 4px 0;
   border-top: 1px solid var(--sc-border);
 }
 .sc-notification-list > p { padding: 24px 8px; text-align: center; color: var(--sc-text-muted); }
 .sc-notification-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   width: 100%;
-  padding: 12px 8px;
+  padding: 8px;
   border-radius: var(--sc-radius-control);
   color: var(--sc-text-muted);
   text-align: left;
@@ -62,13 +62,13 @@
 .sc-notification-row .material-symbols-outlined {
   display: grid;
   place-items: center;
-  flex: 0 0 40px;
-  height: 40px;
+  flex: 0 0 32px;
+  height: 32px;
   border-radius: 50%;
   background: var(--sc-neutral-bg);
-  font-size: 20px;
+  font-size: 16px;
 }
-.sc-notification-copy { display: grid; flex: 1; min-width: 0; gap: 2px; }
+.sc-notification-copy { display: grid; flex: 1; min-width: 0; }
 .sc-notification-copy strong { font-weight: 500; }
 .sc-notification-copy > :is(strong, span) {
   display: -webkit-box;
