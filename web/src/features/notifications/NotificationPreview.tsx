@@ -21,7 +21,7 @@ export function NotificationPreview() {
   return (
     <>
       <header>
-        <h2 className="text-section-title">Thông báo</h2>
+        <h2 className="text-card-title">Thông báo</h2>
         <Popover.Close asChild>
           <Link className="text-button" to={navigationHref('/notifications')}>Xem tất cả</Link>
         </Popover.Close>
