@@ -101,7 +101,27 @@ test('notification links open the right comment and reply page, including existi
         await popup.getByRole('button', { name: /Cập nhật hệ thống/ }).click();
         await expect(popup.getByText('Cập nhật hệ thống')).toHaveCount(0);
         await expect(bell).toHaveAccessibleName('Thông báo, 4 chưa đọc');
-        await popup.getByRole('link', { name: /Có trả lời bình luận mới/ }).first().click();
+        // Hold the first PATCH until the preview has unmounted on the destination page.
+        const pendingRead = Promise.withResolvers();
+        await page.route('**/notifications/old/read', async route => {
+          assert.equal(route.request().method(), 'PATCH');
+          await pendingRead.promise;
+          await route.fulfill({ status: 500, json: { success: false, error: { code: 'INTERNAL_ERROR' } } });
+        }, { times: 1 });
+        const firstReply = popup.getByRole('link', { name: /Có trả lời bình luận mới/ }).first();
+        try {
+          await firstReply.click();
+          await expect(popup).toHaveCount(0);
+          await expect(page).toHaveURL(`${base}/truyen/truyen-thu?commentId=linked-general#reader-comments`);
+        } finally {
+          pendingRead.resolve();
+        }
+        await expect(page.locator('.sc-toast[data-tone="error"]')).toHaveText(/Không thể đánh dấu thông báo là đã đọc/);
+        await expect(bell).toHaveAccessibleName('Thông báo, 4 chưa đọc');
+        await page.goto(`${base}/thu-vien`);
+        await bell.click();
+        await popup.getByRole('radio', { name: 'Chưa đọc' }).click();
+        await firstReply.click();
         await expect(popup).toHaveCount(0);
         await expect(page).toHaveURL(`${base}/truyen/truyen-thu?commentId=linked-general#reader-comments`);
         await expect.poll(() => notifications.find(item => item.notificationId === 'old').status).toBe('READ');

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Popover } from '@animate-ui/react/primitives/radix-ui/popover';
 import { AnimatedChoiceGroup } from '../../shared/components/AnimatedChoiceGroup';
 import { ErrorState } from '../../shared/components/PageStates';
+import { useToast } from '../../shared/components/ToastProvider';
 import { formatDateTime } from '../../shared/lib/format-vi';
 import { navigationHref } from '../../shared/routes';
 import { hasReaderCapability } from '../auth/auth-types';
@@ -16,6 +17,10 @@ export function NotificationPreview() {
   const [filter, setFilter] = useState<'ALL' | 'UNREAD'>('ALL');
   const query = useNotifications(filter);
   const mark = useMarkNotificationRead();
+  const { showToast } = useToast();
+  const markOnNavigate = useMarkNotificationRead(() => {
+    showToast('Không thể đánh dấu thông báo là đã đọc. Vui lòng thử lại.', 'error');
+  });
   const groups = groupNotifications(query.data?.data ?? []);
 
   return (
@@ -59,7 +64,7 @@ export function NotificationPreview() {
           const className = unread ? 'sc-notification-row is-unread' : 'sc-notification-row';
           if (href) return (
             <Popover.Close key={item.notificationId} asChild>
-              <Link className={className} to={href} onClick={() => { if (unread) mark.mutate(group); }}>
+              <Link className={className} to={href} onClick={() => { if (unread) markOnNavigate.mutate(group); }}>
                 {content}
               </Link>
             </Popover.Close>

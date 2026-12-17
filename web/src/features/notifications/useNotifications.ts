@@ -12,7 +12,7 @@ export function useNotifications(filter: 'ALL' | 'UNREAD' | 'READ', page = 1) {
   });
 }
 
-export function useMarkNotificationRead() {
+export function useMarkNotificationRead(onError?: () => void) {
   const cache = useQueryClient();
   return useMutation({
     mutationFn: async (group: NotificationGroup) => {
@@ -20,6 +20,7 @@ export function useMarkNotificationRead() {
         if (notice.status === 'UNREAD') await markNotificationRead(notice.notificationId);
       }
     },
+    onError,
     onSettled: () => cache.invalidateQueries({ queryKey: ['notifications'] })
   });
 }
