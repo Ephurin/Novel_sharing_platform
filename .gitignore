@@ -78,6 +78,11 @@ celerybeat-schedule
 .expo/
 mobile/dist-social/
 
+# Local Archify reports and skills
+.archify/
+.agents/skills/archify/
+.agents/skills/archify-pr/
+
 # Local-only seed data (never commit third-party stories)
 backend/local-seeds/
 **/stories_seeds*.json

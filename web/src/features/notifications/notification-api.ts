@@ -48,6 +48,16 @@ const NOTIFICATION_TYPE_LABELS: Record<string, string> = {
   SYSTEM_ANNOUNCEMENT: 'Thông báo hệ thống'
 };
 
+export function notificationIconName(type: string) {
+  const upper = (type || '').toUpperCase();
+  if (upper.includes('CHAPTER')) return 'menu_book';
+  if (upper.includes('COMMENT') || upper.includes('REPLY')) return 'forum';
+  if (upper.includes('FOLLOW') || upper.includes('DONATION') || upper.includes('LIKE')) return 'favorite';
+  if (upper.includes('REVIEW') || upper.includes('MODERATION')) return 'fact_check';
+  if (upper.includes('WITHDRAW') || upper.includes('INCOME')) return 'account_balance_wallet';
+  return 'notifications';
+}
+
 export function notificationTypeLabel(type: string): string {
   if (!type) return 'Thông báo hệ thống';
   const mapped = NOTIFICATION_TYPE_LABELS[type];
