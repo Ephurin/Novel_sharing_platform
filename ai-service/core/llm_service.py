@@ -61,6 +61,40 @@ class LLMServiceError(RuntimeError):
 
 logger = logging.getLogger(__name__)
 
+# Exception classes (openai, httpx, google-genai) that mean the provider could not be reached or answered
+# in time. Matched by name so this module does not import the SDKs.
+_OUTAGE_EXCEPTION_NAMES = frozenset({
+    "APIConnectionError", "APITimeoutError", "InternalServerError", "ServiceUnavailableError",
+    "ConnectError", "ConnectTimeout", "ReadTimeout", "TimeoutException", "ServerError",
+})
+
+
+def _is_provider_outage(exc: BaseException) -> bool:
+    """True when the error chain shows the provider down, overloaded or too slow (not a bad request)."""
+    seen: set[int] = set()
+    current: BaseException | None = exc
+    while current is not None and id(current) not in seen:
+        seen.add(id(current))
+        if isinstance(current, (TimeoutError, ConnectionError)) or type(current).__name__ in _OUTAGE_EXCEPTION_NAMES:
+            return True
+        status = getattr(current, "status_code", None) or getattr(current, "code", None)
+        if isinstance(status, int) and status in DIRECT_TRANSIENT_HTTP_CODES:
+            return True
+        current = current.__cause__ or current.__context__
+    return False
+
+
+def _writing_failure(exc: Exception) -> LLMServiceError:
+    """The error a writing job reports when the provider call fails; never a substitute draft (AI-P01)."""
+    message = str(exc)
+    if message.startswith(("BUDGET_GUARD_DENIED", PROVIDER_UNAVAILABLE_CODE)):
+        # Already classified by the guarded path; keep the code so writing_failure_error can map it.
+        return exc if isinstance(exc, LLMServiceError) else LLMServiceError(message)
+    if _is_provider_outage(exc):
+        logger.warning("Writing provider unavailable: %s", provider_error_excerpt(message))
+        return LLMServiceError(f"{PROVIDER_UNAVAILABLE_CODE} retry_after=60")
+    return LLMServiceError(f"Writing generation failed: {exc}")
+
 _FORBIDDEN_PRIVATE_NOTE_KEYS = frozenset({
     "author_notes",
     "private_author_notes",
@@ -888,7 +922,7 @@ class LLMService:
         style: dict[str, Any] | None = None,
         constraints: list[str] | tuple[str, ...] | None = None,
     ) -> dict[str, Any]:
-        """Generate draft text and patch coordinates using LLM or local fallback."""
+        """Generate draft text and patch coordinates with the LLM; a failed call raises LLMServiceError."""
         sanitized_context = _strip_private_notes(context_package or {})
         context_str = json.dumps(
             sanitized_context,
@@ -937,6 +971,10 @@ class LLMService:
         else:
             raise LLMServiceError(f'Unsupported writing operation: {operation}')
 
+        # AI-P01: a failed provider call never yields a draft. The old local fallback returned a placeholder
+        # sentence that the job reported as a completed, validated AI draft the author could accept. The
+        # failure now reaches the job (status failed) with a code the author can read; LLM_LOCAL_FALLBACK
+        # no longer applies to writing drafts.
         try:
             token = _writing_response.set(True)
             try:
@@ -944,16 +982,11 @@ class LLMService:
             finally:
                 _writing_response.reset(token)
         except Exception as exc:
-            if self._local_fallback_enabled():
-                logger.warning("LLM generation failed, using local draft fallback: %s", exc)
-                draft_text = f"Đoạn văn tự động bổ sung dựa trên hướng dẫn: {instruction.strip() or 'Tiếp diễn mạch truyện'}"
-            else:
-                raise LLMServiceError(f"Writing generation failed: {exc}") from exc
-        else:
-            try:
-                draft_text = parse_writing_output(raw_output)
-            except ValueError as exc:
-                raise LLMServiceError(str(exc)) from exc
+            raise _writing_failure(exc) from exc
+        try:
+            draft_text = parse_writing_output(raw_output)
+        except ValueError as exc:
+            raise LLMServiceError(str(exc)) from exc
 
         return {
             "draft_text": draft_text,
