@@ -2675,14 +2675,14 @@ class PostgresNarrativeRepository:
             # 2. Entity state resolution (as-of chapter cutoff if chapter_number specified)
             state_by_entity: dict[str, dict[str, Any]] = {}
             if chapter_number is not None:
-                active_event_uuids = [ev.id for ev in active_events]
+                candidate_event_uuids = [ev.id for ev in candidate_events]
                 allowed_fact_uuids = [f.id for f in facts]
                 trans_stmt = select(StateTransitionRecord).where(
                     *self._scope(StateTransitionRecord, novel_id),
                 )
                 conditions = []
-                if active_event_uuids:
-                    conditions.append(StateTransitionRecord.event_id.in_(active_event_uuids))
+                if candidate_event_uuids:
+                    conditions.append(StateTransitionRecord.event_id.in_(candidate_event_uuids))
                 if allowed_fact_uuids:
                     conditions.append(StateTransitionRecord.fact_id.in_(allowed_fact_uuids))
                 if conditions:
@@ -2704,7 +2704,8 @@ class PostgresNarrativeRepository:
                     }
                     for f in facts
                 ]
-                proj_events = [self._to_event(e) for e in active_events]
+                # Projection validates lineage and replays successors at their root's position.
+                proj_events = [self._to_event(e) for e in candidate_events]
                 proj_trans = [
                     {
                         "transition_id": str(t.id),

@@ -838,7 +838,8 @@ class InMemoryNarrativeRepository:
 
         candidate_events = sorted(
             candidate_events,
-            key=lambda x: (getattr(x, "narrative_order", 0) or getattr(x, "chapter", 0) or 0, getattr(x, "event_id", "")),
+            # Stable sort: ties keep append order, so a correction stays after its root.
+            key=lambda x: getattr(x, "narrative_order", 0) or getattr(x, "chapter", 0) or 0,
         )
 
         by_id = {}
@@ -872,18 +873,19 @@ class InMemoryNarrativeRepository:
         # 2. Entity State Resolution (as-of chapter cutoff if chapter_number specified)
         as_of_states: dict[str, dict[str, Any]] = {}
         if chapter_number is not None and getattr(brain, "transitions", None):
-            active_event_ids = {str(ev.event_id) for ev in active_events}
+            candidate_event_ids = {str(ev.event_id) for ev in candidate_events}
             active_fact_ids = {str(f.get("id") or f.get("fact_id")) for f in active_facts}
             active_transitions = [
                 t for t in brain.transitions
                 if (t.get("fact_id") and str(t.get("fact_id")) in active_fact_ids)
-                or (t.get("event_id") and str(t.get("event_id")) in active_event_ids)
+                or (t.get("event_id") and str(t.get("event_id")) in candidate_event_ids)
             ]
             try:
                 proj = project(
                     brain.entities,
                     [{**f, "supersedes_id": None} for f in active_facts],
-                    active_events,
+                    # Keep roots for lineage validation and successor replay order.
+                    candidate_events,
                     active_transitions,
                 )
                 as_of_states = proj.get("entities", {})
@@ -926,7 +928,7 @@ class InMemoryNarrativeRepository:
         )
         raw_current_state = (
             brain.current_state.get("entities", brain.current_state)
-            if isinstance(brain.current_state, dict)
+            if chapter_number is None and isinstance(brain.current_state, dict)
             else {}
         )
 
