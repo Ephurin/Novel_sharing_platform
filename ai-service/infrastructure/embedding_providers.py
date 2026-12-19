@@ -33,7 +33,12 @@ class GeminiEmbeddingProvider:
             or os.getenv("GOOGLE_API_KEY")
             or ""
         ).strip()
-        if self._client is None and not self._api_key:
+        guarded_live = (
+            os.getenv("AI_EXECUTION_MODE", "offline_test").lower().strip() == "live_free_tier"
+            and bool(os.getenv("BUDGET_GUARD_URL", "").rstrip("/"))
+            and os.getenv("BUDGET_GUARD_MODE") == "proxy"
+        )
+        if self._client is None and not self._api_key and not guarded_live:
             raise EmbeddingProviderError(
                 "GEMINI_API_KEY or GOOGLE_API_KEY is required for Gemini embeddings"
             )
