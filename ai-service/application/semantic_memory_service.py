@@ -25,15 +25,15 @@ class SemanticMemoryMaterializationService:
         self._repository = repository
         self._embedding_provider = embedding_provider
 
-    def materialize_event_memories(self, story_id: str) -> dict[str, int | str]:
-        sources = self._repository.list_event_memory_sources(story_id)
+    def materialize_event_memories(self, novel_id: str) -> dict[str, int | str]:
+        sources = self._repository.list_event_memory_sources(novel_id)
         usable_sources = [source for source in sources if source.summary.strip()]
         active_source_keys = {
             self._event_source_key(source.event_id) for source in usable_sources
         }
 
         removed_chunks = self._repository.delete_memory_chunks_not_in_sources(
-            story_id,
+            novel_id,
             memory_type=EVENT_MEMORY_TYPE,
             active_source_keys=active_source_keys,
         )
@@ -50,7 +50,7 @@ class SemanticMemoryMaterializationService:
             content_hash = self._content_hash(content)
             source_key = self._event_source_key(source.event_id)
             chunk = self._repository.upsert_memory_chunk(
-                story_id,
+                novel_id,
                 source_key=source_key,
                 memory_type=EVENT_MEMORY_TYPE,
                 content=content,
@@ -70,7 +70,7 @@ class SemanticMemoryMaterializationService:
             chunk_count += 1
 
             existing = self._repository.get_embedding(
-                story_id,
+                novel_id,
                 chunk.memory_chunk_id,
                 self._embedding_provider.version,
             )
@@ -120,7 +120,7 @@ class SemanticMemoryMaterializationService:
                     )
                 )
                 self._repository.upsert_embedding(
-                    story_id,
+                    novel_id,
                     SemanticMemoryEmbedding(
                         embedding_id=embedding_id,
                         memory_chunk_id=chunk.memory_chunk_id,
@@ -138,7 +138,7 @@ class SemanticMemoryMaterializationService:
                 embedded_count += 1
 
         coverage = self._repository.embedding_coverage(
-            story_id,
+            novel_id,
             self._embedding_provider.version,
         )
         fresh_count = int(coverage.get("current", coverage.get("fresh_embeddings", 0)))
@@ -172,19 +172,30 @@ class SemanticMemoryMaterializationService:
 
 def refresh_semantic_memory_safely(
     service: SemanticMemoryMaterializationService | None,
-    story_id: str,
+    novel_id: str,
 ) -> dict[str, int | str]:
     """Best-effort post-commit refresh; never rolls back canonical acceptance."""
     if service is None:
         return {"status": "disabled"}
     try:
-        result = service.materialize_event_memories(story_id)
+        result = service.materialize_event_memories(novel_id)
+        logger.info(
+            "Semantic-memory refresh succeeded for novel %s: chunks=%s "
+            "embedded=%s reused=%s fresh=%s stale=%s missing=%s",
+            novel_id,
+            result["memory_chunk_count"],
+            result["embedded_count"],
+            result["reused_embedding_count"],
+            result["fresh_embedding_count"],
+            result["stale_embedding_count"],
+            result["missing_embedding_count"],
+        )
         return {"status": "ok", **result}
     except Exception as exc:
         logger.warning(
-            "Semantic-memory refresh failed for story %s (%s); "
+            "Semantic-memory refresh failed for novel %s (%s); "
             "canonical Story Brain remains authoritative",
-            story_id,
+            novel_id,
             type(exc).__name__,
         )
         return {"status": "fallback", "reason": type(exc).__name__}

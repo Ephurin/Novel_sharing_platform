@@ -1510,27 +1510,34 @@ def create_writing_generation(
 
 
 @internal_router.post(
-    "/story-brains/{brain_id}/semantic-memory/rebuild",
+    "/story-brains/{novel_id}/semantic-memory/rebuild",
     status_code=202,
 )
 def rebuild_semantic_memory(
-    brain_id: str,
+    novel_id: str,
     background_tasks: BackgroundTasks,
     semantic_materializer = Depends(get_semantic_materializer),
+    repository = Depends(get_narrative_repository),
 ):
+    """Queue a rebuild by novel id; Story Brain ids are not accepted."""
     if semantic_materializer is None:
         raise HTTPException(
             status_code=503,
             detail={"code": "SEMANTIC_MEMORY_DISABLED"},
         )
+    try:
+        repository.get_story_brain(novel_id, read_only=True)
+    except (KeyError, ValueError) as exc:
+        raise HTTPException(404, detail={"code": "STORY_BRAIN_NOT_FOUND"}) from exc
     background_tasks.add_task(
         refresh_semantic_memory_safely,
         semantic_materializer,
-        brain_id,
+        novel_id,
     )
     return {
         "data": {
-            "story_brain_id": brain_id,
+            "story_brain_id": novel_id,
+            "novel_id": novel_id,
             "status": "queued",
         }
     }
